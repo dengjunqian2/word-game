@@ -31,8 +31,17 @@ export const MOLTEN_MULTIPLIER = 2;
 export const STREAK_STEP = 0.1;
 export const STREAK_CAP = 2.0;
 
-// A theme word pays 50% extra; the master word pays a flat bonus and ends the level.
+// A theme word pays 50% extra; a linked word (starts with the anchor)
+// pays 50% extra too — playing the chain deliberately beats playing safe.
+// A LOOP word starts AND ends with the anchor: it pays double, counts as a
+// LINK, and keeps the anchor for the next word. LINKs in a row build a
+// chain: each one in a row adds 10%, up to +50%. The master word pays a
+// flat bonus and ends the level.
 export const THEME_MULTIPLIER = 1.5;
+export const LINK_MULTIPLIER = 1.5;
+export const LOOP_MULTIPLIER = 2;
+export const CHAIN_STEP = 0.1;
+export const CHAIN_CAP = 1.5;
 export const MASTER_BONUS = 500;
 
 // Length bonus: 1 + 0.15 per letter past 3.
@@ -62,7 +71,15 @@ export const BADGES = [
   { id: 'speedy', name: 'Speedy', desc: 'Forge 3 words within 20 seconds' },
   { id: 'comeback', name: 'Comeback', desc: 'Forge right after 2 misses' },
   { id: 'perfect', name: 'Perfect', desc: 'Finish a level with no misses' },
-  { id: 'legend', name: 'Legend', desc: 'Finish level 12, Master Forge' },
+  { id: 'link-smith', name: 'Link Smith', desc: 'Forge 3 linked words in one round' },
+  { id: 'molten-keeper', name: 'Molten Keeper', desc: 'Go molten twice in one round' },
+  { id: 'hoarder', name: 'Hoarder', desc: 'Forge 12 words in one round' },
+  { id: 'grand-smith', name: 'Grand Smith', desc: 'Forge the WORDSMITH Master Word' },
+  { id: 'legend', name: 'Legend', desc: 'Finish level 20, Grand Forge' },
+  { id: 'loop-smith', name: 'Loop Smith', desc: 'Forge a LOOP word' },
+  { id: 'chain-reaction', name: 'Chain Reaction', desc: 'Forge 5 LINKs in a row' },
+  { id: 'molten-loop', name: 'Molten Loop', desc: 'Forge a LOOP while molten' },
+  { id: 'marathon', name: 'Marathon', desc: 'Forge 15 words in one round' },
 ];
 
 // The 12 campaign levels: theme, goal, time, master word and its hint.
@@ -79,10 +96,18 @@ export const LEVELS = [
   { name: 'Garden', theme: 'garden', goal: 9, seconds: 150, master: 'BUTTERFLY', hint: 'B _ _ _ _ _ _ _ Y' },
   { name: 'Travel', theme: 'travel', goal: 9, seconds: 150, master: 'ADVENTURE', hint: 'A _ _ _ _ _ _ _ E' },
   { name: 'Master Forge', theme: 'mixed', goal: 10, seconds: 180, master: 'LEXIFORGE', hint: 'L _ _ _ _ _ _ _ E' },
+  { name: 'Forest', theme: 'forest', goal: 10, seconds: 180, master: 'REDWOOD', hint: 'R _ _ _ _ _ D' },
+  { name: 'Winter', theme: 'winter', goal: 10, seconds: 180, master: 'SNOWFLAKE', hint: 'S _ _ _ _ _ _ _ E' },
+  { name: 'Castle', theme: 'castle', goal: 11, seconds: 180, master: 'TREASURE', hint: 'T _ _ _ _ _ _ E' },
+  { name: 'Desert', theme: 'desert', goal: 11, seconds: 180, master: 'MIRAGE', hint: 'M _ _ _ _ E' },
+  { name: 'Jungle', theme: 'jungle', goal: 11, seconds: 180, master: 'JAGUAR', hint: 'J _ _ _ _ R' },
+  { name: 'Volcano', theme: 'volcano', goal: 12, seconds: 210, master: 'ERUPTION', hint: 'E _ _ _ _ _ _ N' },
+  { name: 'Summit', theme: 'sky', goal: 12, seconds: 210, master: 'RAINBOW', hint: 'R _ _ _ _ _ W' },
+  { name: 'Grand Forge', theme: 'mixed', goal: 12, seconds: 210, master: 'WORDSMITH', hint: 'W _ _ _ _ _ _ _ H' },
 ];
 
 export const MODES = {
-  campaign: { name: 'Campaign', desc: '12 themed levels — forge the goal words before time runs out' },
+  campaign: { name: 'Campaign', desc: '20 themed levels — forge the goal words before time runs out' },
   blitz: { name: 'Blitz', desc: '90 seconds, endless rack — how much can you forge?' },
   zen: { name: 'Zen', desc: 'No timer — forge 15 words at your own pace' },
 };

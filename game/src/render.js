@@ -133,7 +133,7 @@ function drawTitle(ctx, engine) {
   text(ctx, 'Every word must carry the Anchor — and hands its last letter on to the next word.', W / 2, 248, 17, COLORS.dim, 'center');
 
   const items = [
-    { label: 'CAMPAIGN', sub: '12 themed levels — forge the goal before time runs out', action: 'menu-campaign' },
+    { label: 'CAMPAIGN', sub: '20 themed levels — forge the goal before time runs out', action: 'menu-campaign' },
     { label: 'BLITZ', sub: '90 seconds, endless rack — how much can you forge?', action: 'menu-blitz' },
     { label: 'ZEN', sub: 'No timer — forge 15 words at your own pace', action: 'menu-zen' },
     { label: 'HOW TO PLAY', sub: 'Rules, controls and scoring', action: 'menu-howto' },
@@ -146,7 +146,7 @@ function drawTitle(ctx, engine) {
 
   const save = engine.save;
   const best = Math.max(0, ...Object.values(save.best), save.blitzBest, save.zenBest);
-  text(ctx, `Best score ${best}   ·   Badges ${save.badges.length} / ${BADGES.length}   ·   Levels unlocked ${save.unlocked} / 12`, W / 2, 620, 16, COLORS.dim, 'center');
+  text(ctx, `Best score ${best}   ·   Badges ${save.badges.length} / ${BADGES.length}   ·   Levels unlocked ${save.unlocked} / ${LEVELS.length}`, W / 2, 620, 16, COLORS.dim, 'center');
   text(ctx, 'ENTER start   ·   ↑ ↓ choose   ·   Ctrl+M mute', W / 2, 760, 15, COLORS.faint, 'center');
 }
 
@@ -161,20 +161,26 @@ function drawHowto(ctx, engine) {
     '• When you forge a word, the anchor becomes that word’s LAST letter.',
     '  So each word hands its final letter to the next: a chain of words, linked letter to letter.',
     '• Example chain:  CAT  →  TIGER  →  RAIN  —  CAT ends in T, TIGER ends in R, RAIN follows.',
+    '• THE LINK — if your word STARTS with the anchor, it is a LINK and pays +50%.',
+    '  Link words on purpose: the chain is not just a rule, it is how you score big.',
+    '• THE LOOP — if your word STARTS and ENDS with the anchor, it is a LOOP and pays ×2.',
+    '  A LOOP also counts as a LINK, and it keeps the anchor — the next word starts from the same letter.',
+    '• LINK CHAIN — LINKs in a row build a chain: each one in a row adds +10%, up to +50%.',
+    '  A word that is not a LINK, or a miss, breaks the chain.',
     '',
     'THE FURNACE — every forged word adds heat. At full heat the forge goes MOLTEN for 20 seconds:',
     'all points double and tiles glow gold. Forging while molten adds +5 seconds.',
     '',
     'SCORING — letters pay their value (rare letters pay more); longer words pay more;',
-    'a streak of good forges raises your multiplier up to ×2.0; a theme word pays +50%;',
-    'the level’s Master Word pays +500 and finishes the level at once.',
+    'a streak of good forges raises your multiplier up to ×2.0; a theme word pays +50%; a LINK pays +50%;',
+    'a LOOP pays ×2; the level’s Master Word pays +500 and finishes the level at once.',
     '',
     'CONTROLS — type or click tiles to build · ENTER forge · BACKSPACE undo a letter',
     'Ctrl+S shuffle (free) · Ctrl+N new letters (−15 pts, breaks streak) · Ctrl+H hint (−10 pts, 3 per round)',
     'Esc pause · Ctrl+M mute · click a word tile to undo a letter · CLEAR empties the word',
   ];
   lines.forEach((line, i) => {
-    text(ctx, line, 90, 185 + i * 26, line.startsWith('•') || line.startsWith('THE') || line.startsWith('SCORING') || line.startsWith('CONTROLS') ? 18 : 17, line === '' ? COLORS.ink : COLORS.ink, 'left', line.startsWith('•') || line.startsWith('THE') || line.startsWith('SCORING') || line.startsWith('CONTROLS') ? 'bold' : '');
+    text(ctx, line, 90, 176 + i * 23, line.startsWith('•') || line.startsWith('THE') || line.startsWith('SCORING') || line.startsWith('CONTROLS') ? 18 : 17, line === '' ? COLORS.ink : COLORS.ink, 'left', line.startsWith('•') || line.startsWith('THE') || line.startsWith('SCORING') || line.startsWith('CONTROLS') ? 'bold' : '');
   });
 
   // The example chain, drawn as tiles.
@@ -201,13 +207,13 @@ function drawLevels(ctx, engine) {
   drawFrame(ctx, engine);
   text(ctx, 'CHOOSE A LEVEL', W / 2, 80, 40, COLORS.gold, 'center', 'bold', 'Georgia, serif');
   text(ctx, 'Forge the goal words before time runs out — or forge the Master Word to finish at once.', W / 2, 112, 17, COLORS.dim, 'center');
-  const cols = 4;
-  const cw = 280;
-  const ch = 150;
-  const gapX = 22;
-  const gapY = 20;
+  const cols = 5;
+  const cw = 228;
+  const ch = 130;
+  const gapX = 16;
+  const gapY = 14;
   const x0 = (W - (cols * cw + (cols - 1) * gapX)) / 2;
-  const y0 = 150;
+  const y0 = 140;
   LEVELS.forEach((level, i) => {
     const col = i % cols;
     const row = Math.floor(i / cols);
@@ -222,14 +228,14 @@ function drawLevels(ctx, engine) {
     ctx.strokeStyle = hot ? COLORS.gold : COLORS.panelEdge;
     ctx.lineWidth = hot ? 3 : 1.5;
     ctx.stroke();
-    text(ctx, `${i + 1}. ${level.name}`, x + 18, y + 34, 20, locked ? COLORS.faint : COLORS.ink, 'left', 'bold');
-    text(ctx, locked ? 'Locked — finish the level before it' : `Theme: ${level.theme}`, x + 18, y + 60, 14, COLORS.dim, 'left');
-    text(ctx, `Goal ${level.goal} words · ${fmtTime(level.seconds)}`, x + 18, y + 86, 15, locked ? COLORS.faint : COLORS.ink, 'left');
-    text(ctx, `Master: ${level.hint} (${level.master.length})`, x + 18, y + 110, 15, locked ? COLORS.faint : COLORS.gold, 'left');
-    text(ctx, best > 0 ? `Best ${best}` : 'Not played yet', x + 18, y + 136, 14, COLORS.dim, 'left');
+    text(ctx, `${i + 1}. ${level.name}`, x + 18, y + 28, 19, locked ? COLORS.faint : COLORS.ink, 'left', 'bold');
+    text(ctx, locked ? 'Locked — finish the level before it' : `Theme: ${level.theme}`, x + 18, y + 50, 13, COLORS.dim, 'left');
+    text(ctx, `Goal ${level.goal} words · ${fmtTime(level.seconds)}`, x + 18, y + 70, 14, locked ? COLORS.faint : COLORS.ink, 'left');
+    text(ctx, `Master: ${level.hint} (${level.master.length})`, x + 18, y + 92, 14, locked ? COLORS.faint : COLORS.gold, 'left');
+    text(ctx, best > 0 ? `Best ${best}` : 'Not played yet', x + 18, y + 112, 13, COLORS.dim, 'left');
     rects.push({ x, y, w: cw, h: ch, action: `level-${i}` });
   });
-  button(ctx, W / 2 - 130, 700, 260, 44, 'BACK  (ESC)', '', { action: 'levels-back', size: 18 });
+  button(ctx, W / 2 - 130, 730, 260, 44, 'BACK  (ESC)', '', { action: 'levels-back', size: 18 });
 }
 
 // ---- Play screen ----
@@ -288,7 +294,11 @@ function drawPlay(ctx, engine) {
   // Word value preview.
   if (word.length > 0) {
     const preview = previewScore(engine, word);
-    text(ctx, `worth ~${preview} pts`, 170, 236, 16, COLORS.dim, 'left');
+    const isLink = word[0] === round.anchor;
+    const isLoop = isLink && word[word.length - 1] === round.anchor;
+    const chainNext = isLink ? (round.chainCombo || 0) + 1 : 0;
+    const suffix = (isLoop ? '  ·  LOOP!' : isLink ? '  ·  LINK!' : '') + (chainNext >= 2 ? `  ·  CHAIN x${chainNext}` : '');
+    text(ctx, `worth ~${preview} pts${suffix}`, 170, 236, 16, isLink ? COLORS.gold : COLORS.dim, 'left');
   }
   // Message line: feedback on the last forge or miss.
   if (engine.message) {
@@ -328,6 +338,7 @@ function drawPlay(ctx, engine) {
   button(ctx, 724, by, 120, 56, 'Clear', 'empty the word', { action: 'clear-word', size: 17 });
   text(ctx, 'Esc pause · Ctrl+M mute · click a word tile to undo a letter', 40, by + 84, 14, COLORS.faint, 'left');
   text(ctx, 'Streak ×' + streakMult(engine).toFixed(1), 724, by + 84, 15, COLORS.gold, 'left', 'bold');
+  if (round.chainCombo >= 2) text(ctx, `Link chain ×${round.chainCombo} — next LINK pays +${Math.min(10 * round.chainCombo, 50)}% more`, 40, by + 110, 15, COLORS.gold, 'left', 'bold');
   button(ctx, 1060, 742, 180, 36, engine.muted ? 'SOUND: OFF' : 'SOUND: ON', '', { action: 'toggle-mute', size: 15 });
 
   // Floating scores.
@@ -356,14 +367,23 @@ function drawPlay(ctx, engine) {
     // Highlight the anchor letter this word had to carry: the last letter of the previous word.
     const prev = round.chain[round.chain.length - shown.length + i - 1];
     const link = prev ? prev[prev.length - 1] : null;
+    const isLinkWord = link && w[0] === link;
+    const isLoopWord = isLinkWord && w[w.length - 1] === link;
     let x = px + 24;
     let linked = false;
-    for (const ch of w) {
-      const isLink = link && ch === link && !linked;
-      if (isLink) linked = true;
-      text(ctx, ch, x, y, 19, isLink ? COLORS.gold : COLORS.ink, 'left', isLink ? 'bold' : '');
+    for (let ci = 0; ci < w.length; ci += 1) {
+      const ch = w[ci];
+      const isLinkLetter = link && ch === link && !linked;
+      if (isLinkLetter) linked = true;
+      const isLoopLetter = isLoopWord && ci === w.length - 1;
+      const gold = isLinkLetter || isLoopLetter;
+      text(ctx, ch, x, y, 19, gold ? COLORS.gold : COLORS.ink, 'left', gold ? 'bold' : '');
       x += ctx.measureText(ch).width + 1;
     }
+    // A word that starts with the anchor it was handed is a LINK — mark it;
+    // one that also ends with it is a LOOP and keeps the anchor.
+    if (isLoopWord) text(ctx, 'LOOP', x + 10, y, 13, COLORS.gold, 'left', 'bold');
+    else if (isLinkWord) text(ctx, 'LINK', x + 10, y, 13, COLORS.gold, 'left', 'bold');
     text(ctx, `+${wordScore(engine, w)}`, px + pw - 24, y, 15, COLORS.dim, 'right');
   });
   if (round.chain.length === 0) text(ctx, 'Forge your first word to start the chain.', px + 24, 168, 15, COLORS.faint, 'left');
@@ -411,6 +431,10 @@ function previewScore(engine, word) {
   pts *= 1 + 0.15 * Math.max(0, word.length - 3);
   pts *= streakMult(engine);
   if (round.themeSet.has(word)) pts *= 1.5;
+  const isLink = word[0] === round.anchor;
+  if (isLink) pts *= 1.5;
+  if (isLink && word[word.length - 1] === round.anchor) pts *= 2;
+  if (isLink) pts *= Math.min(1 + 0.1 * (round.chainCombo || 0), 1.5);
   if (round.moltenLeft > 0) pts *= 2;
   return Math.round(pts);
 }
@@ -447,7 +471,8 @@ function drawLevelDone(ctx, engine) {
   drawStats(ctx, engine, `${modeName} COMPLETE!`, [
     `Score ${engine.score}`,
     `Words forged ${s.forged} · Best word ${s.bestWord || '—'} (+${s.bestWordScore})`,
-    `Theme words ${s.themeWords} · Misses ${s.misses}`,
+    `Theme words ${s.themeWords} · Linked words ${s.links} · Loops ${s.loops} · Misses ${s.misses}`,
+    `Longest link chain ×${s.maxChainCombo}`,
     engine.mode === 'campaign' ? `Time left ${fmtTime(engine.round.timeLeft)}` : '',
   ].filter(Boolean), engine.mode === 'campaign' && engine.levelIndex < LEVELS.length - 1
     ? [{ label: 'NEXT LEVEL', action: 'next-level' }, { label: 'REPLAY', action: 'replay' }, { label: 'LEVELS', action: 'to-levels' }]
@@ -460,7 +485,8 @@ function drawRoundOver(ctx, engine) {
   drawStats(ctx, engine, 'TIME UP!', [
     `Score ${engine.score}`,
     `Words forged ${s.forged} of ${goal === Infinity ? '∞' : goal} · Best word ${s.bestWord || '—'} (+${s.bestWordScore})`,
-    `Theme words ${s.themeWords} · Misses ${s.misses}`,
+    `Theme words ${s.themeWords} · Linked words ${s.links} · Loops ${s.loops} · Misses ${s.misses}`,
+    `Longest link chain ×${s.maxChainCombo}`,
     'The goal was close — forge faster, or use a hint.',
   ], [{ label: 'TRY AGAIN', action: 'replay' }, { label: 'LEVELS', action: 'to-levels' }, { label: 'TITLE', action: 'to-title' }]);
 }
@@ -468,7 +494,7 @@ function drawRoundOver(ctx, engine) {
 function drawCampaignDone(ctx, engine) {
   const total = Object.values(engine.save.best).reduce((a, b) => a + b, 0);
   drawStats(ctx, engine, 'MASTER OF THE FORGE!', [
-    'You finished all 12 levels of LEXIFORGE.',
+    `You finished all ${LEVELS.length} levels of LEXIFORGE.`,
     `Total best score across levels: ${total}`,
     `Badges ${engine.save.badges.length} / ${BADGES.length}`,
     'Play Blitz for a score attack, or replay any level to beat its best.',

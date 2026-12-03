@@ -1,6 +1,7 @@
 // LEXIFORGE wiring: the frame loop, keyboard and mouse input, and the
 // screen-to-screen actions. Rendering lives in render.js, rules in engine.js.
-import { LEVELS } from './config.js';
+import { BADGES, LEVELS } from './config.js';
+import { DICTIONARY } from './letters.js';
 import { makeAudio } from './audio.js';
 import {
   SCREEN_CAMPAIGN_DONE, SCREEN_HOWTO, SCREEN_LEVELS, SCREEN_LEVEL_DONE,
@@ -23,8 +24,9 @@ const shot = params.get('shot');
 const engine = makeEngine(seed);
 const input = makeInput(canvas);
 const audio = makeAudio();
-// Test hook: the play-test reads the rack and anchor through this handle.
-window.__lexiforge = { engine };
+// Test hook: the play-test reads the rack, anchor, content counts and
+// engine functions through this handle.
+window.__lexiforge = { engine, LEVELS, BADGES, DICTIONARY, startRound, forgeWord };
 
 let lastStatus = '';
 function announce(text) {
@@ -64,14 +66,15 @@ if (shot) {
 
 function handleKeys() {
   const pressed = input.pressed;
-  if (Object.keys(pressed).length === 0) return;
+  if (pressed.length === 0) return;
   audio.unlock();
   const screen = engine.screen;
 
   const take = (key) => {
-    const had = !!pressed[key];
-    if (had) delete pressed[key];
-    return had;
+    const i = pressed.indexOf(key);
+    if (i < 0) return false;
+    pressed.splice(i, 1);
+    return true;
   };
 
   if (take('Ctrl+M')) {
@@ -93,8 +96,8 @@ function handleKeys() {
     if (take('Escape')) { engine.screen = SCREEN_TITLE; audio.click(); }
     if (take('ArrowLeft')) { engine.levelChoice = Math.max(0, engine.levelChoice - 1); audio.click(); }
     if (take('ArrowRight')) { engine.levelChoice = Math.min(LEVELS.length - 1, engine.levelChoice + 1); audio.click(); }
-    if (take('ArrowUp')) { engine.levelChoice = Math.max(0, engine.levelChoice - 4); audio.click(); }
-    if (take('ArrowDown')) { engine.levelChoice = Math.min(LEVELS.length - 1, engine.levelChoice + 4); audio.click(); }
+    if (take('ArrowUp')) { engine.levelChoice = Math.max(0, engine.levelChoice - 5); audio.click(); }
+    if (take('ArrowDown')) { engine.levelChoice = Math.min(LEVELS.length - 1, engine.levelChoice + 5); audio.click(); }
     if (take('Enter')) openLevel(engine.levelChoice);
     return;
   }
@@ -111,12 +114,16 @@ function handleKeys() {
 
   // In play: letters build the word, Enter forges, Backspace undoes.
   // Command keys are Ctrl+letter so they never steal a typed letter.
-  for (const key of Object.keys(pressed)) {
+  // The queue keeps every press, so a word with a repeated letter
+  // (LEVEL, TENT, EVERGREEN) survives fast typing.
+  for (let i = 0; i < pressed.length; i += 1) {
+    const key = pressed[i];
     if (/^[A-Z]$/.test(key)) {
       const round = engine.round;
-      const idx = round.rack.findIndex((t, i) => !t.used && t.letter === key && !round.word.includes(i));
+      const idx = round.rack.findIndex((t, j) => !t.used && t.letter === key && !round.word.includes(j));
       if (idx >= 0 && pickTile(engine, idx)) audio.tile();
-      delete pressed[key];
+      pressed.splice(i, 1);
+      i -= 1;
     }
   }
   if (take('Enter')) {

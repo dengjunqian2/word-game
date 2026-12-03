@@ -1,9 +1,12 @@
 // Keyboard and mouse state: the game loop consumes pressed keys each frame,
 // and click positions are handed to the renderer hit tests.
+// `pressed` is a queue, not a map: two presses of the same key inside one
+// frame must both land, or a word with a repeated letter (LEVEL, TENT)
+// loses a letter when typed fast.
 export function makeInput(canvas) {
   const input = {
     keys: {},
-    pressed: {},
+    pressed: [],
     mouseX: -1,
     mouseY: -1,
     clicked: false,
@@ -22,7 +25,7 @@ export function makeInput(canvas) {
       ? (e.ctrlKey || e.metaKey ? 'Ctrl+' : '') + e.key.toUpperCase()
       : e.key;
     input.keys[name] = true;
-    input.pressed[name] = true;
+    input.pressed.push(name);
     if ([' ', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Tab'].includes(e.key)) e.preventDefault();
   });
   window.addEventListener('keyup', (e) => {

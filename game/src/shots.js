@@ -21,63 +21,78 @@ function buildWord(round, word) {
 
 /**
  * Set `engine` to the named scene and return the screen to draw.
- * play: mid-round, level 4 Space, chain of 5, furnace 80%, SPACE being built.
- * howto: the how-to-play screen.
- * molten: molten mode, golden tiles, chain of 8, GALAXY being built.
- * end: level 4 complete, TELESCOPE forged as the Master Word.
+ * play: mid-round, level 16 Desert, chain of 5 with 4 LINKs and 1 LOOP
+ *   (ELSE starts and ends with the anchor E), LINK CHAIN x4, furnace 80%,
+ *   EYE being built — a LOOP in progress (starts and ends with E).
+ * howto: the how-to-play screen (now documents LINK, LOOP and LINK CHAIN).
+ * molten: molten mode, golden tiles, chain of 8 — 7 LINKs and 1 LOOP (TENT),
+ *   LINK CHAIN x7, TEST being built (LINK + LOOP).
+ * end: level 20 Grand Forge complete, WORDSMITH forged as the Master Word,
+ *   9 LINKs, 1 LOOP (NEON), longest link chain x5.
  */
 export function stageShot(name, engine) {
   if (name === 'howto') {
     return { screen: SCREEN_HOWTO };
   }
   if (name === 'end') {
-    startRound(engine, 'campaign', 3);
+    startRound(engine, 'campaign', 19);
     const round = engine.round;
-    round.chain = ['CAT', 'TIGER', 'RAIN', 'NIGHT', 'TIDE', 'EARTH', 'TELESCOPE'];
+    round.chain = ['WORD', 'DRAGON', 'NIGHT', 'TIGER', 'RAIN', 'NEON', 'TREE', 'EMBER', 'REDWOOD', 'DAWN', 'RAINBOW', 'WORDSMITH'];
     round.timeLeft = 41;
     round.over = true;
     round.won = true;
-    engine.score = 980;
-    engine.stats.forged = 7;
-    engine.stats.bestWord = 'TELESCOPE';
-    engine.stats.bestWordScore = 540;
-    engine.stats.themeWords = 3;
+    engine.score = 1240;
+    engine.stats.forged = 12;
+    engine.stats.links = 9;
+    engine.stats.loops = 1;
+    engine.stats.maxChainCombo = 5;
+    engine.stats.bestWord = 'WORDSMITH';
+    engine.stats.bestWordScore = 603;
+    engine.stats.themeWords = 1;
     engine.stats.misses = 1;
-    engine.newBadges = ['master-smith', 'theme-hunter'];
+    engine.newBadges = ['grand-smith', 'legend', 'link-smith', 'loop-smith'];
     return { screen: SCREEN_LEVEL_DONE };
   }
   if (name === 'molten') {
     startRound(engine, 'campaign', 3);
     const round = engine.round;
-    round.chain = ['CAT', 'TIGER', 'RAIN', 'NIGHT', 'TIDE', 'EARTH', 'HEAT', 'TEA'];
-    round.anchor = 'A';
+    round.chain = ['CAT', 'TIGER', 'RAIN', 'NIGHT', 'TIDE', 'EARTH', 'HEAT', 'TENT'];
+    round.anchor = 'T';
     round.heat = 0;
     round.moltenLeft = 18;
     round.streak = 8;
+    round.chainCombo = 7;
     round.timeLeft = 72;
     engine.score = 212;
     engine.stats.forged = 8;
-    engine.stats.themeWords = 3;
-    setRack(round, 'GALAXYBRD');
-    buildWord(round, 'GALAXY');
-    engine.message = 'TEA forged! +10';
+    engine.stats.links = 7;
+    engine.stats.loops = 1;
+    engine.stats.maxChainCombo = 7;
+    engine.stats.themeWords = 1;
+    setRack(round, 'TESTABCDX');
+    buildWord(round, 'TEST');
+    engine.message = 'TENT forged! +10';
     engine.messageKind = 'good';
     return { screen: SCREEN_PLAY };
   }
   // Default: play.
-  startRound(engine, 'campaign', 3);
+  startRound(engine, 'campaign', 15);
   const round = engine.round;
-  round.chain = ['QUIZ', 'ZOO', 'OCTOPUS', 'SOLAR', 'RAIN'];
-  round.anchor = 'N';
+  round.chain = ['SAND', 'DUNE', 'ELM', 'MAPLE', 'ELSE'];
+  round.anchor = 'E';
   round.heat = 80;
   round.streak = 5;
+  round.chainCombo = 4;
   round.timeLeft = 84;
   engine.score = 96;
   engine.stats.forged = 5;
-  engine.stats.themeWords = 1;
-  setRack(round, 'NEBULAXTR');
-  buildWord(round, 'NEBULA');
-  engine.message = 'RAIN forged! +7';
+  engine.stats.links = 4;
+  engine.stats.loops = 1;
+  engine.stats.maxChainCombo = 4;
+  engine.stats.themeWords = 2;
+  setRack(round, 'EYEWODENX');
+  buildWord(round, 'EYE');
+  engine.message = 'ELSE forged! +12';
   engine.messageKind = 'good';
   return { screen: SCREEN_PLAY };
 }

@@ -1,8 +1,8 @@
 // The game engine: state, validation, scoring, furnace, chain, badges,
 // level/round flow and persistence. No drawing here — render.js draws it.
 import {
-  BADGES, BLITZ_SECONDS, HEAT_PER_WORD, HINTS_PER_ROUND, LENGTH_BONUS_PER_LETTER,
-  LEVELS, MASTER_BONUS, MAX_WORD, MIN_WORD, MOLTEN_BONUS_SECONDS, MOLTEN_MAX_SECONDS,
+  BADGES, BLITZ_SECONDS, CHAIN_CAP, CHAIN_STEP, HEAT_PER_WORD, HINTS_PER_ROUND, LENGTH_BONUS_PER_LETTER,
+  LEVELS, LINK_MULTIPLIER, LOOP_MULTIPLIER, MASTER_BONUS, MAX_WORD, MIN_WORD, MOLTEN_BONUS_SECONDS, MOLTEN_MAX_SECONDS,
   MOLTEN_MULTIPLIER, MOLTEN_SECONDS, REDRAW_COST, REDRAW_TILES, HINT_COST,
   STREAK_CAP, STREAK_STEP, THEME_MULTIPLIER, ZEN_GOAL,
 } from './config.js';
@@ -73,7 +73,7 @@ export function makeEngine(seed) {
     // Level select selection.
     levelChoice: 0,
     // How-to page scroll is fixed; nothing to track.
-    stats: { forged: 0, bestWord: '', bestWordScore: 0, themeWords: 0, misses: 0, consecMisses: 0, moltenWords: 0, startTime: 0, lastForgeAt: 0, forgeTimes: [] },
+    stats: { forged: 0, bestWord: '', bestWordScore: 0, themeWords: 0, links: 0, loops: 0, maxChainCombo: 0, moltenCount: 0, misses: 0, consecMisses: 0, moltenWords: 0, startTime: 0, lastForgeAt: 0, forgeTimes: [] },
   };
 
   for (let i = 0; i < 26; i += 1) {
@@ -91,7 +91,7 @@ export function startRound(engine, mode, levelIndex) {
   engine.floats = [];
   engine.message = '';
   engine.newBadges = [];
-  engine.stats = { forged: 0, bestWord: '', bestWordScore: 0, themeWords: 0, misses: 0, consecMisses: 0, moltenWords: 0, startTime: 0, lastForgeAt: 0, forgeTimes: [] };
+  engine.stats = { forged: 0, bestWord: '', bestWordScore: 0, themeWords: 0, links: 0, loops: 0, maxChainCombo: 0, moltenCount: 0, misses: 0, consecMisses: 0, moltenWords: 0, startTime: 0, lastForgeAt: 0, forgeTimes: [] };
 
   const level = mode === 'campaign' ? LEVELS[levelIndex] : null;
   const master = level ? level.master : '';
@@ -124,6 +124,7 @@ export function startRound(engine, mode, levelIndex) {
     heat: 0,
     moltenLeft: 0,
     streak: 0,
+    chainCombo: 0,
     hintsLeft: HINTS_PER_ROUND,
     hintWord: '',
     hintAt: 0,
@@ -227,6 +228,7 @@ export function forgeWord(engine) {
     stats.misses += 1;
     stats.consecMisses += 1;
     round.streak = 0;
+    round.chainCombo = 0;
     engine.message = reason;
     engine.messageKind = 'bad';
     return { ok: false, reason };
@@ -238,13 +240,24 @@ export function forgeWord(engine) {
   if (!isMaster && !DICTIONARY.has(word.toLowerCase())) return fail('Not a word');
   if (round.chain.includes(word)) return fail('Already forged this round');
 
-  // Score: letter values, length bonus, streak, theme, molten.
+  // Score: letter values, length bonus, streak, theme, link, loop, chain, molten.
+  // A linked word starts with the anchor — the chain played deliberately.
+  // A LOOP word starts AND ends with the anchor: double points, and the
+  // anchor stays put for the next word. LINKs in a row build a chain:
+  // each one in a row adds 10%, up to +50%; a non-LINK forge breaks it.
   const isTheme = round.themeSet.has(word);
+  const isLink = word[0] === round.anchor;
+  const isLoop = isLink && word[word.length - 1] === round.anchor;
+  const newCombo = isLink ? (round.chainCombo || 0) + 1 : 0;
+  const comboMult = isLink ? Math.min(1 + CHAIN_STEP * (newCombo - 1), CHAIN_CAP) : 1;
   let points = baseScore(word);
   points *= 1 + LENGTH_BONUS_PER_LETTER * (word.length - MIN_WORD);
   const streakMult = 1 + Math.min(round.streak, 10) * STREAK_STEP;
   points *= Math.min(streakMult, STREAK_CAP);
   if (isTheme) points *= THEME_MULTIPLIER;
+  if (isLink) points *= LINK_MULTIPLIER;
+  if (isLoop) points *= LOOP_MULTIPLIER;
+  points *= comboMult;
   if (round.moltenLeft > 0) points *= MOLTEN_MULTIPLIER;
   points = Math.round(points);
   if (isMaster) points += MASTER_BONUS;
@@ -252,13 +265,28 @@ export function forgeWord(engine) {
   engine.score += points;
   stats.forged += 1;
   if (isTheme) stats.themeWords += 1;
+  if (isLink) {
+    stats.links += 1;
+    if (stats.links === 3) grantBadge(engine, 'link-smith');
+  }
+  if (isLoop) {
+    stats.loops += 1;
+    grantBadge(engine, 'loop-smith');
+    if (round.moltenLeft > 0) grantBadge(engine, 'molten-loop');
+  }
+  round.chainCombo = newCombo;
+  if (newCombo > stats.maxChainCombo) stats.maxChainCombo = newCombo;
+  if (newCombo === 5) grantBadge(engine, 'chain-reaction');
+  if (stats.forged === 15) grantBadge(engine, 'marathon');
   if (points > stats.bestWordScore) { stats.bestWordScore = points; stats.bestWord = word; }
   if (word.length >= MAX_WORD) grantBadge(engine, 'big-word');
   if (points >= 120) grantBadge(engine, 'high-roller');
   if (isMaster) grantBadge(engine, 'master-smith');
+  if (isMaster && engine.levelIndex === LEVELS.length - 1) grantBadge(engine, 'grand-smith');
   if (stats.forged === 1) grantBadge(engine, 'first-forge');
   if (stats.forged === 5) grantBadge(engine, 'chain-5');
   if (stats.forged === 10) grantBadge(engine, 'chain-10');
+  if (stats.forged === 12) grantBadge(engine, 'hoarder');
   if (stats.themeWords === 3) grantBadge(engine, 'theme-hunter');
   if (stats.consecMisses >= 2) grantBadge(engine, 'comeback');
   stats.consecMisses = 0;
@@ -269,6 +297,9 @@ export function forgeWord(engine) {
   const tags = [];
   if (isMaster) tags.push('MASTER!');
   if (isTheme) tags.push('THEME!');
+  if (isLoop) tags.push('LOOP!');
+  else if (isLink) tags.push('LINK!');
+  if (newCombo >= 2) tags.push(`CHAIN x${newCombo}`);
   if (round.moltenLeft > 0) tags.push('MOLTEN x2');
   if (streakMult > 1.01) tags.push(`STREAK x${Math.min(streakMult, STREAK_CAP).toFixed(1)}`);
   engine.floats.push({ text: `+${points}`, tags, at: Date.now(), y: 0 });
@@ -290,6 +321,8 @@ export function forgeWord(engine) {
       round.heat = 0;
       round.moltenLeft = MOLTEN_SECONDS;
       round.moltenActive = true;
+      stats.moltenCount += 1;
+      if (stats.moltenCount === 2) grantBadge(engine, 'molten-keeper');
       engine.message = 'MOLTEN! Double points for 20 seconds!';
     }
   }

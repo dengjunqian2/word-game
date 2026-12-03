@@ -153,7 +153,61 @@ export const DICTIONARY_WORDS =
   'will win wind window wine wing winner winter wipe wire wisdom wise wish with ' +
   'within without witness wolf woman wonder wood wool word work world worry worth would ' +
   'wound wrap wrist write wrong yard year yellow yes yet yield yoga young youth ' +
-  'zebra zero zone zoo';
+  'zebra zero zone zoo ' +
+  'apricot avocado banana blueberry coconut cranberry fig kiwi lime mango melon papaya plum ' +
+  'raspberry tangerine artichoke asparagus broccoli cabbage celery cucumber eggplant lettuce mushroom ' +
+  'pumpkin radish spinach turnip zucchini almond cashew chestnut hazelnut pecan pistachio walnut basil ' +
+  'cilantro cinnamon ginger nutmeg oregano paprika parsley rosemary saffron thyme turmeric vanilla vinegar ' +
+  'mustard ketchup barbecue burrito lasagna spaghetti ravioli gnocchi sushi tempura wasabi kimchi falafel ' +
+  'hummus tortilla enchilada guacamole salsa nachos popcorn pretzel brownie cupcake pudding custard sorbet ' +
+  'gelato espresso latte mocha smoothie lemonade milkshake salmon trout tuna bass carp eel manta squid ' +
+  'jellyfish seahorse angelfish clownfish swordfish catfish bacon bagel broth bun candy cereal chili cocoa ' +
+  'crust curry donut garlic honey kale lamb lentil loaf maize mint muffin noodle oat pasta pear pea pork ' +
+  'prawn prune rye sage stew tart tofu veal wheat yam yeast zest pickle pizza sausage shrimp ' +
+  'turkey waffle yogurt olive chin cheek forehead eyebrow nostril shin calf thigh waist belly ' +
+  'spine skull eyelash knuckle palm sole cloak gown hood robe shorts sleeve socks sweater trousers ' +
+  'tunic veil vest basement bathroom bedroom cellar closet hallway pantry porch stairs balcony chimney ' +
+  'fireplace pillow mattress sofa armchair cabinet drawer faucet bathtub sponge algebra atlas biology ' +
+  'calculus chemistry geography geometry grammar physics sociology economics politics botany zoology geology ' +
+  'anatomy ecology fraction decimal equation formula theorem backpack notebook textbook workbook handbook ' +
+  'yearbook scrapbook magazine newspaper brochure pamphlet paragraph sentence spelling ' +
+  'humble loyal faithful generous joyful peaceful hopeful fearless wonderful beautiful brilliant fantastic ' +
+  'amazing awesome splendid charming graceful precious freedom justice courage patience silence mystery ' +
+  'destiny discovery knowledge education airplane subway railway airport runway sailor driver passenger ' +
+  'luggage highway tunnel traffic scooter tricycle carriage wagon sleigh canoe kayak ferry yacht compass ' +
+  'sculpt carve knit sew grill simmer whisk peel grate rake sow reap paddle glide bounce ' +
+  'tumble leap hop skip jog stroll wander roam hike trek gaze stare peek frown badger beaver bison bobcat ' +
+  'coyote donkey falcon ferret flamingo gazelle gorilla hamster hedgehog hyena jaguar koala leopard llama ' +
+  'lynx meerkat mongoose ocelot ostrich otter parrot pelican raccoon reindeer sparrow squirrel tortoise ' +
+  'vulture walrus weasel wombat yak python cobra viper crocodile alligator chameleon iguana turtle seagull ' +
+  'puffin stork heron crane peacock robin crow raven pigeon finch wren astronaut satellite cosmonaut ' +
+  'starship moonlight starlight supernova quasar pulsar andromeda celestial orbital astronomy solstice ' +
+  'equinox zenith mercury venus jupiter saturn uranus neptune pluto titan europa ganymede callisto phobos ' +
+  'deimos banjo cello clarinet harmonica mandolin saxophone trombone ukulele speaker playlist festival ' +
+  'symphony orchestra ensemble soloist composer lyrics chorus verse ballad sonnet lullaby anthem serenade ' +
+  'overture tempo octave chord vibrato falsetto karaoke encore applause backstage spotlight archery ' +
+  'badminton baseball bowling cricket cycling fencing handball judo karate lacrosse marathon rowing rugby ' +
+  'skating skiing snowboard softball surfing wrestling aerobics workout dumbbell treadmill hurdle javelin ' +
+  'discus triathlon decathlon playoff semifinal penalty offside striker defender referee umpire whistle ' +
+  'timeout overtime comeback squash lagoon mermaid nautical pirate plankton sailboat seashell seashore ' +
+  'seaweed starfish tsunami whirlpool abyss atoll bayou estuary fjord glacier iceberg kelp mangrove ' +
+  'cyclone drizzle drought foggy hailstorm humidity hurricane lightning monsoon overcast snowstorm sunbeam ' +
+  'sunshine tempest tornado typhoon windmill windy misty hazy muggy arid balmy blustery chilly gusty ' +
+  'scorching freezing melting evaporate dew sleet slush alder aspen beech birch blossom bough cedar ' +
+  'clover elm evergreen fern fir flora foliage grove hemlock ivy juniper laurel linden maple meadow moss ' +
+  'pine pinecone poplar redwood rowan sapling seedling sequoia shrub spruce stump sycamore thorn timber ' +
+  'trail trunk twig willow woods yew acorn lumber avalanche blanket blizzard boots gloves hearth icicle ' +
+  'mitten mittens muffler parka polar scarf skate sled snowball snowfall snowy thaw toboggan ' +
+  'december frosty frozen cozy snowman dragon dungeon emperor empire fortress joust kingdom knight lance ' +
+  'legend moat princess quest shield spear squire siege sorcery throne trumpet wizard ' +
+  'dune oasis cactus mirage sahara canyon scorpion mesa gobi nomad caravan dusty sandstorm sphinx pyramid pharaoh mummy jackal lizard gecko ' +
+  'canopy toucan orchid panther cheetah sloth tapir macaw anaconda boa bamboo swamp marsh humid tribal safari liana kapok mahogany teak hibiscus ' +
+  'volcano eruption magma lava crater basalt obsidian pumice sulfur molten smolder fume vent fissure tremor seismic tectonic mantle igneous granite marble caldera geyser fumarole ashfall scoria tuff andesite rhyolite dacite ' +
+  'aurora gust zephyr cirrus cumulus stratus nimbus sunset twilight dusk altitude ozone vapor haze halo corona stellar cosmic neon ' +
+  'abacus abalone abbey abbot abdomen abide ablaze abode abolish abound abrupt absorb abstract absurd academy account achieve acid acquire acrobat adept adhere admire adobe adore adorn advance adverse advocate aerial affirm agency agenda agile aisle algae allege alliance alloy altar amaze ambition amid ample amuse announce annoy applaud approve assemble attain await bathe calculate celebrate challenge cheer clap concern confirm continue crawl forbid forgive hide include kneel realize roar ' +
+  'baker banker barber bard bishop butler carpenter cashier cobbler dancer dentist editor farmer fisher gardener hunter juggler keeper lawyer leader librarian maid maker manager mason mentor merchant miner monk musician painter pastor porter rancher reader scholar sculptor senator tailor tenant trader tutor vicar waiter warrior weaver widow worker writer ' +
+  'ember mist pebble boulder cavern grotto summit ridge gorge ravine prairie savanna tundra flake ruby emerald sapphire opal jade ivory slate flint quartz topaz onyx agate jasper garnet peridot turquoise lapis malachite hammer wrench pliers chisel drill shovel spade trowel anvil kiln loom spindle lever pulley washer hinge latch padlock socket battery magnet prism doormat cushion lantern toaster blender mixer razor scissors zipper wallet purse suitcase umbrella raincoat shampoo thread bellows saw ' +
+  'anxious ardent awkward bent capable certain cheerful damp devout dizzy fatal favorite fearful fond foolish formal fortunate fragile fright grim guilty harsh hasty healthy hungry icy immense lively lonely lovely merry mortal muddy mute nasty noisy numerous oral pleasant rigid ripe rival robust sandy sane savage scared senior severe shabby shallow skinny sober sour speedy stern sticky stormy stubborn sturdy superb swift tame tasty tender tense thirsty thorough tidy tired tragic trusty unique united vivid vocal vulgar wary weary willing witty wooden woolly worthy zealous';
 
 export const THEMES = {
   everyday: 'sun rise morning coffee bread house garden street window table chair clock book pen paper water light night sleep dream smile laugh friend family home work school shop',
@@ -167,6 +221,13 @@ export const THEMES = {
   weather: 'rain snow wind cloud storm thunder sunny fog frost hail breeze shower cloudy rainbow season spring summer autumn winter weather',
   garden: 'flower rose tulip daisy petal leaf stem root soil seed plant tree bush grass bloom garden water sun rain spring bee bird green garden',
   travel: 'trip road map train plane ticket hotel beach mountain journey travel tour guide passport camera explore voyage cruise travel',
+  forest: 'forest tree pine oak maple birch leaf branch root moss fern pinecone acorn squirrel deer owl fox wolf bear trail stream shade green grove timber lumber camp hike climb woods elm evergreen cedar willow',
+  winter: 'winter snow ice frost cold sled skate ski chill freeze snowman blizzard storm scarf glove mitten cocoa fire warm blanket frozen season december january frosty cozy avalanche snowball snowfall sleet slush parka sweater',
+  castle: 'castle king queen prince knight dragon sword shield crown throne tower stone wall gate moat armor royal palace guard battle magic wizard legend hero quest gold jewel princess kingdom fortress dungeon joust lance spear trumpet emperor',
+  desert: 'desert sand dune oasis cactus mirage camel sahara canyon scorpion mesa gobi nomad caravan arid dusty drought sandstorm sphinx pyramid pharaoh mummy cobra viper jackal coyote vulture lizard gecko heat dry rock dust sun',
+  jungle: 'jungle monkey parrot jaguar vine canopy toucan python orchid gorilla leopard panther cheetah hyena sloth tapir macaw anaconda boa cobra chameleon foliage bamboo fern moss swamp marsh lagoon monsoon humid tribal safari trek liana kapok mahogany teak hibiscus',
+  volcano: 'volcano eruption magma lava ash crater basalt obsidian pumice sulfur ember flame blaze molten smolder smoke fume vent fissure tremor seismic tectonic mantle crust igneous granite marble caldera geyser fumarole ashfall scoria tuff andesite rhyolite dacite',
+  sky: 'sky cloud rainbow aurora eclipse comet meteor star moon sun breeze gust zephyr cirrus cumulus stratus nimbus thunder lightning sunset sunrise twilight dusk dawn horizon zenith altitude ozone vapor mist fog haze halo corona solar lunar stellar cosmic nebula galaxy quasar pulsar rocket shuttle orbit satellite',
   mixed: 'sunrise kitchen animal space sport music ocean school weather garden travel word letter forge fire gold chain score level play game fun',
 };
 
@@ -182,5 +243,12 @@ export const MASTER_WORDS = {
   weather: 'THUNDER',
   garden: 'BUTTERFLY',
   travel: 'ADVENTURE',
+  forest: 'REDWOOD',
+  winter: 'SNOWFLAKE',
+  castle: 'TREASURE',
+  desert: 'MIRAGE',
+  jungle: 'JAGUAR',
+  volcano: 'ERUPTION',
+  sky: 'RAINBOW',
   mixed: 'LEXIFORGE',
 };
