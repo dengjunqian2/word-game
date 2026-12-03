@@ -1,0 +1,72 @@
+# LEXIFORGE
+
+Forge words. Feed the furnace. Chain the letters.
+
+A small, complete, original word game that plays in a desktop browser
+from static files — no install, no network, no libraries. Open `game/index.html`
+(serve the `game/` folder, e.g. `node serve.ts`, then open
+http://localhost:8081) and play with keyboard and mouse.
+
+## The twist: the Anchor Chain
+
+You have a rack of 9 letter tiles. Every word you forge must contain the
+**Anchor Letter** — the big gold tile. When you forge a word, the anchor
+becomes that word's **last letter**, so each word hands its final letter
+to the next: a chain of words, linked letter to letter.
+
+Example chain: CAT → TIGER → RAIN — CAT ends in T, TIGER ends in R,
+RAIN follows.
+
+## The furnace
+
+Every forged word adds heat. At full heat the forge goes **MOLTEN** for
+20 seconds: all points double and tiles glow gold. Forging while molten
+adds +5 seconds.
+
+## Scoring
+
+Letters pay their value (rare letters pay more); longer words pay more;
+a streak of good forges raises your multiplier up to ×2.0; a theme word
+pays +50%; the level's **Master Word** pays +500 and finishes the level
+at once.
+
+## Modes
+
+- **Campaign** — 12 themed levels (Kitchen, Animals, Space, Sports,
+  Music, Ocean, School, Weather, Garden, Travel, and the Master Forge).
+  Forge the goal words before time runs out, or forge the Master Word.
+- **Blitz** — 90 seconds, endless rack, score attack.
+- **Zen** — no timer, forge 15 words at your own pace.
+
+12 badges to earn, best scores and unlocked levels saved in the browser.
+
+## Controls
+
+- Type letters or click tiles to build a word
+- **Enter** forge · **Backspace** undo a letter
+- **Ctrl+S** shuffle (free) · **Ctrl+N** new letters (−15 pts, breaks streak)
+- **Ctrl+H** hint (−10 pts, 3 per round) · **Esc** pause · **Ctrl+M** mute
+
+## How to run
+
+```
+node serve.ts        # serves game/ on http://localhost:8081
+```
+
+Or serve `game/` with any static file server and open `index.html`.
+All sounds are synthesised with the Web Audio API; all art is drawn in
+code. Nothing is fetched from the network.
+
+## Entry
+
+Built for the make.fun bounty "Build a Word Game People Want to Play"
+($100 pool, 10 places paid). The hand-in program is `main.ts` (Node 22,
+standard library only): it copies `game/` and `screenshots/` to the
+output directory and writes `dossier.json` with the vendored library in
+`vendor/makefun-game.ts`.
+
+```
+mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+```
+
+MIT licensed. Original game, words and art — no copy of any commercial game.

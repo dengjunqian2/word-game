@@ -1,0 +1,203 @@
+# LEXIFORGE — prose build spec for a fresh post-opening session
+===============================================================
+This spec describes the game in words only. It contains no code. A fresh
+agent session starting at or after the competition opening
+(u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01, opened
+2026-12-02 19:40 UTC, closes 2026-12-06 20:00 UTC / Dec 7 04:00 Beijing)
+should rebuild the game from this spec alone, writing every file itself in
+its own session, so the transcripts of that session cover the submitted code.
+There is no earlier build of this game; build from this spec.
+
+The game
+---------
+Name: LEXIFORGE. A word-forging game on one screen, 1280 by 800 logical
+pixels, drawn on a single canvas with plain 2D drawing calls. No libraries,
+no assets, no network requests: every picture is drawn in code and every
+sound is synthesised with the Web Audio API. Keyboard and mouse.
+
+The twist — THE ANCHOR CHAIN. The player has a rack of 9 letter tiles.
+Every word they forge must contain the Anchor Letter, shown as one big
+gold tile. When a word is forged, the Anchor becomes the LAST letter of
+that word — so each word hands its final letter to the next, and the words
+link into a visible chain, like a snake of words. The chain is shown as a
+list on the right panel, with the linking letter of each word highlighted
+in gold. That is the whole wordplay at the heart of the game: find words
+that carry the anchor, and choose words whose last letter opens up the
+next word.
+
+The furnace. Every forged word adds heat to the furnace (+20). At 100 heat
+the forge goes MOLTEN for 20 seconds: all points double, tiles glow gold,
+embers fly, and forging during molten adds +5 seconds (max 30). The
+furnace is a vertical gauge on the right panel with a flame.
+
+Scoring. Each letter has a value (Scrabble-like: common letters 1,
+rare letters up to 10). A forged word scores the sum of its letter values
+times a length bonus (1 + 0.15 per letter past 3), times the streak
+multiplier (starts x1.0, +0.1 per consecutive valid forge without a miss,
+capped x2.0), times 2 in molten mode. A word from the level's theme list
+earns +50% and a "THEME!" tag. Forging the level's Master Word earns +500
+and completes the level at once. A miss (not a word, too short, missing
+the anchor) resets the streak to x1.0 and shows exactly why it failed.
+
+Levels and modes
+----------------
+- Campaign: 12 themed levels. Each level has a goal (forge N words) and a
+  timer. Completing the goal before time runs out completes the level;
+  forging the Master Word completes it at once with +500.
+  1 First Light (any words) — master SUNRISE — 6 words, 150 s
+  2 Kitchen — master SAUCEPAN — 7 words, 150 s
+  3 Animals — master ELEPHANT — 7 words, 150 s
+  4 Space — master TELESCOPE — 7 words, 150 s
+  5 Sports — master CHAMPION — 8 words, 150 s
+  6 Music — master HARMONY — 8 words, 150 s
+  7 Ocean — master DOLPHIN — 8 words, 150 s
+  8 School — master LIBRARY — 8 words, 150 s
+  9 Weather — master THUNDER — 9 words, 150 s
+  10 Garden — master BUTTERFLY — 9 words, 150 s
+  11 Travel — master ADVENTURE — 9 words, 150 s
+  12 Master Forge — master LEXIFORGE — 10 words, 180 s
+  The Master Word hint shows its first letter, blanks and length, e.g.
+  "S _ _ _ _ _ E (7)". The first rack of each level is seeded with the
+  master word's letters plus fillers, so the master word is always
+  forgeable at the start of its level if the player spots it.
+- Blitz: 90 seconds, endless rack, score attack, no goal; ends on the
+  timer with a score screen and a best score.
+- Zen: no timer, forge 15 words to finish; a relaxed round.
+- Level select shows all 12 levels with lock state (level N unlocks when
+  N-1 is completed) and best score per level. Best scores, unlocked
+  levels and badges persist in localStorage.
+
+Rack and letters
+----------------
+- Rack of 9 tiles. Click a tile or type its letter to add it to the
+  current word (each tile used once per word); click a word tile or press
+  Backspace to take its last letter back. ENTER or the FORGE button forges
+  the word. A forged word's tiles are replaced with fresh letters.
+- Rack generation: pick a random dictionary word of 4-9 letters, take its
+  letters, fill the rest with weighted random letters, so the rack can
+  always form at least one word. The Anchor Letter is always present in
+  the rack: if it is missing after a refill, swap one random tile for it.
+  After every refill the rack is checked to hold at least one forgeable
+  word containing the anchor; if it does not, letters of such a word are
+  planted into the rack, so the player is never stuck.
+- Letter values: 1: A E I O U L N S T R; 2: D G; 3: B C M P; 4: F H V W Y;
+  5: K; 8: J X; 10: Q Z.
+- Dictionary: about 2,100 common English words, 3-9 letters, embedded in
+  the game files. Each level also has a theme list of about 24 words
+  (all in the dictionary).
+- Buttons: Shuffle (Ctrl+S, free, rearranges the rack), New Letters (Ctrl+N, redraws
+  up to 3 unselected tiles, -15 points, breaks the streak), Hint (Ctrl+H, shows
+  one valid word the rack can forge that contains the anchor, -10 points,
+  max 3 per round).
+
+Flow and screens
+----------------
+- Title screen: LEXIFORGE in a gold-to-ember gradient, the one-line rule
+  ("Every word must carry the Anchor — and hands its last letter on"),
+  mode buttons (Campaign, Blitz, Zen), How to Play, best score, and a
+  pulsing "Click or press ENTER".
+- How to Play screen: the rules, the anchor chain explained with a small
+  example (CAT -> TIGER -> RAIN), the controls, the scoring table and the
+  furnace/molten rules. Readable at a glance.
+- Level select: 12 level cards in a grid, each with theme, master word
+  hint, goal and best score; locked levels greyed out.
+- Play: header (level/theme, score, best, timer, goal progress), the
+  forge area (current word as big tiles), the rack, the anchor tile, the
+  FORGE/Shuffle/New Letters/Hint buttons, the right panel (chain list,
+  furnace gauge, master word hint, theme progress).
+- Pause (P or Esc): overlay with resume/restart/quit. M toggles mute.
+- Level complete: stats (words forged, best word, theme words, misses,
+  time left, score), badges earned, "Next level" / "Replay" / "Levels".
+- Round over (time up, goal unmet): score, words forged, "Try again".
+- Campaign complete after level 12: total score, badges, "Play again".
+
+Badges (12): First Forge, Chain of 5, Chain of 10, Molten Master (forge
+5 words in one molten), Theme Hunter (3 theme words in one level),
+Master Smith (forge a master word), Big Word (a 9-letter word),
+High Roller (one word worth 120+ points), Speedy (3 words in 20 seconds),
+Comeback (forge right after 2 misses), Perfect (a level with no misses),
+Legend (finish level 12).
+
+Look and sound
+--------------
+- Warm forge theme: dark charcoal background, ember orange and gold,
+  an anvil silhouette and rising ember particles on the title screen.
+  Tiles are rounded rects with a letter and a small point value; the
+  anchor tile is gold and larger; molten mode turns tiles gold with a
+  glow and speeds the embers.
+- Feedback is readable: every forge shows a floating "+120" and a tag
+  (THEME! / MASTER! / MOLTEN x2 / STREAK x1.5); every miss shakes the
+  word and shows the exact reason ("Not a word", "Needs the anchor R",
+  "Too short — 3 letters min").
+- Sounds, all synthesised: tile click, forge chime (rising arpeggio),
+  error buzz, molten fanfare, level-complete fanfare, a tick under 10
+  seconds. Audio starts only after the first key press or click.
+
+Files (one clear job each)
+--------------------------
+- game/index.html: the page, a 1280 by 800 canvas, one module script tag.
+- game/src/config.js: all tuning numbers, letter values, levels, modes,
+  badge definitions.
+- game/src/words.js: the dictionary, the 12 theme lists, the master words.
+- game/src/random.js: a small seeded random generator and helpers.
+- game/src/letters.js: rack generation (seeded with a dictionary word,
+  anchor guaranteed), letter values, finding a valid hint word.
+- game/src/audio.js: the synthesised sound bank described above.
+- game/src/input.js: keyboard and mouse state, clicks as tile/button hits.
+- game/src/engine.js: the game state machine, word validation, scoring,
+  streak, furnace and molten mode, chain tracking, level/round flow,
+  badges, localStorage persistence.
+- game/src/render.js: all drawing — title, how-to, level select, play
+  (header, forge area, rack, anchor, buttons, chain panel, furnace,
+  feedback), pause, level complete, round over, campaign complete.
+- game/src/shots.js: four staged scenes for the screenshots (see below).
+- game/src/main.js: the loop, state wiring, the start and restart paths.
+- shots.json: the four screenshots, in order, each naming its staged
+  scene and seed 7.
+- main.ts: the hand-in program (Node 22, standard library only). It copies
+  game/ and screenshots/ beside it to the output directory (or the directory
+  named by the MAKEFUN_OUTPUT_DIR environment variable) and writes
+  dossier.json there with the vendored dossier library from
+  vendor/makefun-game.ts, using a text cap of 163840 bytes, at most 4
+  screenshots, at most 993 game files, at most 50331648 game bytes, and
+  paths at most 1000 bytes.
+- serve.ts: a tiny static file server for play-testing on port 8081.
+- vendor/makefun-game.ts: the kit's copy, unchanged.
+- LICENSE: the kit starter's MIT licence.
+- README.md: the game's name, what it is, how to run it and how to play.
+- VERIFICATION.md: the verification record for this entry.
+
+Screenshots (four, 1280 by 800 JPEG, each under 256 KiB)
+--------------------------------------------------------
+Staged through a query string: ?shot=NAME&seed=7, where the scene builder
+freezes the game in the staged state (render only, no simulation).
+- 1-cover.jpg, scene "play": mid-round in level 4 Space, chain of 5 words
+  visible, furnace at 80%, score 1,240, timer 1:24, goal 5/7, the word
+  GALAXY being built in the forge area with the anchor Y, rack full.
+- 2-howto.jpg, scene "howto": the how-to-play screen with the rules, the
+  anchor-chain example, controls and scoring table.
+- 3-molten.jpg, scene "molten": molten mode in progress, golden tiles,
+  "MOLTEN x2" banner, furnace full, chain of 8 words, score 2,310.
+- 4-end.jpg, scene "end": level complete screen, level 4 Space complete,
+  7 words forged, best word TELESCOPE +500 MASTER!, 2 theme words,
+  1 miss, time left 0:41, badges earned (Master Smith, Theme Hunter).
+
+Testing (what the rebuild must pass)
+------------------------------------
+- A browser play-test with Playwright driving the real game: title shows
+  on load; ENTER starts; typing letters builds the current word; ENTER
+  forges a valid word and the score rises, the chain grows and the anchor
+  becomes the word's last letter; an invalid word shows its reason and
+  does not score; a word without the anchor is refused with its reason;
+  Shuffle rearranges the rack; New Letters replaces tiles at -15 points;
+  Hint shows a valid word; the furnace fills and molten mode doubles
+  points; forging the master word completes the level; the timer running
+  out ends the round; Esc pauses and resumes; Ctrl+M mutes; no console errors,
+  page errors, failed or external requests.
+- A 60-second live auto-play soak with no errors (autopilot forges valid
+  words from the rack using the hint finder).
+- The hand-in program run twice must write byte-identical dossier output.
+- The official kit check (from the unpacked kit: the check command with
+  the kit directory, the repository directory and the worktree flag) must
+  pass everything except the two items that can only pass at submission
+  time (the competition being open, and transcripts being present).
