@@ -155,6 +155,111 @@ function check(name, ok, extra = '') {
   await sleep(300);
   check('zen starts', (await state()).includes('Score 0'));
 
+  // v3 content: 20 levels, 20 badges, 3,097-word dictionary, JAGUAR/WORDSMITH finale.
+  const content = await page.evaluate(() => {
+    const h = window.__lexiforge;
+    return {
+      levels: h.LEVELS.length,
+      badges: h.BADGES.length,
+      dict: h.DICTIONARY.size,
+      level13: h.LEVELS[12].name,
+      level16: h.LEVELS[15].name,
+      level17: h.LEVELS[16].name,
+      level20master: h.LEVELS[19].master,
+    };
+  });
+  console.log('content:', JSON.stringify(content));
+  check('20 levels', content.levels === 20, 'got ' + content.levels);
+  check('20 badges', content.badges === 20, 'got ' + content.badges);
+  check('3,097-word dictionary', content.dict === 3097, 'got ' + content.dict);
+  check('level 13 is Forest', content.level13 === 'Forest', content.level13);
+  check('level 16 is Desert', content.level16 === 'Desert', content.level16);
+  check('level 17 is Jungle', content.level17 === 'Jungle', content.level17);
+  check('level 20 master is WORDSMITH', content.level20master === 'WORDSMITH', content.level20master);
+
+  // LINK test: fresh Kitchen round (anchor S, rack holds SAUCEPAN letters).
+  // SAUCE starts with the anchor and is a theme word: 7 base x1.3 length
+  // x1.5 theme x1.5 link = 20 points (14 without the link bonus).
+  await page.evaluate(() => {
+    const h = window.__lexiforge;
+    h.startRound(h.engine, 'campaign', 1);
+  });
+  await sleep(300);
+  for (const ch of 'SAUCE') await page.keyboard.press(ch);
+  await sleep(200);
+  const sauceState = await state();
+  check('SAUCE builds from the rack', sauceState.includes('Word SAUCE'), sauceState);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  const linkState = await state();
+  check('linked word pays the LINK bonus (score 20)', linkState.includes('Score 20') && linkState.includes('SAUCE forged!'), linkState);
+  const links = await page.evaluate(() => window.__lexiforge.engine.stats.links);
+  check('link counted in stats', links === 1, 'links=' + links);
+
+  // LOOP test: School round (level 8), anchor L. LEVEL starts AND ends with
+  // the anchor: 8 base x1.3 length x1.5 link x2 loop = 31 points, and the
+  // anchor stays L after the forge.
+  await page.evaluate(() => {
+    const h = window.__lexiforge;
+    h.startRound(h.engine, 'campaign', 7);
+    const e = h.engine;
+    e.round.anchor = 'L';
+    e.round.rack = 'LEVELXQZJ'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(300);
+  for (const ch of 'LEVEL') await page.keyboard.press(ch);
+  await sleep(200);
+  const levelState = await state();
+  check('LEVEL builds from the rack', levelState.includes('Word LEVEL'), levelState);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  const loopState = await state();
+  check('LOOP word pays double (score 31)', loopState.includes('Score 31') && loopState.includes('LEVEL forged!'), loopState);
+  const loopInfo = await page.evaluate(() => {
+    const e = window.__lexiforge.engine;
+    return { loops: e.stats.loops, anchor: e.round.anchor, combo: e.round.chainCombo };
+  });
+  check('loop counted in stats', loopInfo.loops === 1, 'loops=' + loopInfo.loops);
+  check('LOOP keeps the anchor L', loopInfo.anchor === 'L', 'anchor=' + loopInfo.anchor);
+  check('LOOP starts the chain (combo 1)', loopInfo.combo === 1, 'combo=' + loopInfo.combo);
+
+  // LINK CHAIN test: a second LINK in a row adds +10% (chain x2).
+  // LION: 4 base x1.15 length x1.1 streak x1.5 link x1.1 chain = 8 points.
+  await page.evaluate(() => {
+    const e = window.__lexiforge.engine;
+    e.round.rack = 'LIONXQZJK'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(200);
+  for (const ch of 'LION') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  const chainState = await state();
+  check('second LINK pays the chain bonus (score 39)', chainState.includes('Score 39') && chainState.includes('LION forged!'), chainState);
+  const chainInfo = await page.evaluate(() => {
+    const e = window.__lexiforge.engine;
+    return { links: e.stats.links, combo: e.round.chainCombo, maxCombo: e.stats.maxChainCombo };
+  });
+  check('links counted (2)', chainInfo.links === 2, 'links=' + chainInfo.links);
+  check('chain combo is 2', chainInfo.combo === 2, 'combo=' + chainInfo.combo);
+  check('longest chain is 2', chainInfo.maxCombo === 2, 'maxCombo=' + chainInfo.maxCombo);
+
+  // A non-LINK forge breaks the chain: SUN (anchor N) pays no chain bonus.
+  // 3 base x1.0 length x1.2 streak = 4 points.
+  await page.evaluate(() => {
+    const e = window.__lexiforge.engine;
+    e.round.rack = 'SUNXQZJKB'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(200);
+  for (const ch of 'SUN') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  const resetState = await state();
+  check('non-LINK forge pays no chain bonus (score 43)', resetState.includes('Score 43') && resetState.includes('SUN forged!'), resetState);
+  const resetCombo = await page.evaluate(() => window.__lexiforge.engine.round.chainCombo);
+  check('chain resets to 0', resetCombo === 0, 'combo=' + resetCombo);
+
   // Errors?
   check('no console/page/request errors', errors.length === 0, errors.join(' | ').slice(0, 500));
 
