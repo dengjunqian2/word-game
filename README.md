@@ -1,3 +1,7 @@
+![reward](https://make.fun/badge/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01.svg)
+![rank](https://make.fun/badge/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01/dengjunqian2/word-game/rank.svg)
+![reward](https://make.fun/badge/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01/dengjunqian2/word-game/reward.svg)
+
 # LEXIFORGE
 
 Forge words. Feed the furnace. Chain the letters.
@@ -70,3 +74,5 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 ```
 
 MIT licensed. Original game, words and art — no copy of any commercial game.
+
+See https://make.fun/bounty/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01
