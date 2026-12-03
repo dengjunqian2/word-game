@@ -1,0 +1,519 @@
+// All drawing: every screen of LEXIFORGE on one 1280x800 canvas.
+// Layout is computed here and the hit test in clickAction() answers
+// main.js with what the player clicked (a tile, a button, a menu row).
+import { BADGES, COLORS, LEVELS, MODES, VIEW } from './config.js';
+import { letterValue } from './letters.js';
+import {
+  SCREEN_CAMPAIGN_DONE, SCREEN_HOWTO, SCREEN_LEVELS, SCREEN_LEVEL_DONE,
+  SCREEN_PAUSE, SCREEN_PLAY, SCREEN_ROUND_OVER, SCREEN_TITLE,
+} from './engine.js';
+
+const W = VIEW.width;
+const H = VIEW.height;
+
+// Interactive rects rebuilt on every draw; clickAction reads them.
+let rects = [];
+let rackRects = [];
+let wordRects = [];
+
+export function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function text(ctx, str, x, y, size, color, align = 'left', weight = '', font = 'Arial, sans-serif') {
+  ctx.fillStyle = color;
+  ctx.font = `${weight} ${size}px ${font}`;
+  ctx.textAlign = align;
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillText(str, x, y);
+}
+
+function button(ctx, x, y, w, h, label, sub, opts = {}) {
+  const hot = opts.hot || false;
+  ctx.fillStyle = opts.bg || (hot ? COLORS.ember : '#2e251d');
+  roundRect(ctx, x, y, w, h, 10);
+  ctx.fill();
+  ctx.strokeStyle = opts.edge || (hot ? COLORS.gold : COLORS.panelEdge);
+  ctx.lineWidth = hot ? 2.5 : 1.5;
+  ctx.stroke();
+  text(ctx, label, x + w / 2, y + (sub ? h / 2 - 2 : h / 2 + 7), opts.size || 20, opts.ink || COLORS.ink, 'center', 'bold');
+  if (sub) text(ctx, sub, x + w / 2, y + h / 2 + 20, 13, hot ? '#5a3208' : COLORS.dim, 'center');
+  rects.push({ x, y, w, h, action: opts.action });
+  return { x, y, w, h };
+}
+
+function tile(ctx, x, y, size, letter, opts = {}) {
+  const molten = opts.molten || false;
+  const used = opts.used || false;
+  const gold = opts.gold || false;
+  ctx.fillStyle = used ? '#3a2f24' : molten || gold ? COLORS.molten : COLORS.tile;
+  roundRect(ctx, x, y, size, size, 9);
+  ctx.fill();
+  ctx.strokeStyle = used ? '#4a3d2c' : molten || gold ? '#ff9d2e' : COLORS.tileEdge;
+  ctx.lineWidth = gold || molten ? 3 : 1.5;
+  ctx.stroke();
+  if (!used) {
+    text(ctx, letter, x + size / 2, y + size / 2 + 16, 34, COLORS.tileInk, 'center', 'bold');
+    text(ctx, String(letterValue(letter)), x + size - 9, y + size - 8, 13, '#8a6f45', 'right', 'bold');
+  }
+  return { x, y, w: size, h: size };
+}
+
+function drawEmbers(ctx, engine) {
+  for (const e of engine.embers) {
+    ctx.globalAlpha = 0.25 + 0.45 * Math.sin(e.y / 60 + e.s * 5);
+    ctx.fillStyle = '#ff9d2e';
+    ctx.beginPath();
+    ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+}
+
+function drawAnvil(ctx, x, y, scale, alpha) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(scale, scale);
+  ctx.globalAlpha = alpha;
+  ctx.fillStyle = '#241d18';
+  ctx.beginPath();
+  ctx.moveTo(-90, -18);
+  ctx.lineTo(70, -18);
+  ctx.quadraticCurveTo(95, -18, 95, -6);
+  ctx.lineTo(60, 6);
+  ctx.lineTo(30, 6);
+  ctx.lineTo(22, 34);
+  ctx.lineTo(-22, 34);
+  ctx.lineTo(-30, 6);
+  ctx.lineTo(-70, 6);
+  ctx.quadraticCurveTo(-95, 6, -90, -18);
+  ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle = COLORS.panelEdge;
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.restore();
+}
+
+function fmtTime(seconds) {
+  if (!Number.isFinite(seconds)) return '∞';
+  const s = Math.max(0, Math.ceil(seconds));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+}
+
+/** The frame every screen shares: dark forge background, embers, vignette. */
+export function drawFrame(ctx, engine) {
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, COLORS.bg2);
+  g.addColorStop(1, COLORS.bg);
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+  drawEmbers(ctx, engine);
+}
+
+// ---- Title screen ----
+function drawTitle(ctx, engine) {
+  drawFrame(ctx, engine);
+  drawAnvil(ctx, W / 2, 640, 1.6, 0.9);
+  const g = ctx.createLinearGradient(W / 2 - 320, 0, W / 2 + 320, 0);
+  g.addColorStop(0, COLORS.gold);
+  g.addColorStop(0.5, COLORS.ember);
+  g.addColorStop(1, COLORS.goldDeep);
+  ctx.fillStyle = g;
+  ctx.font = 'bold 96px Georgia, serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('LEXIFORGE', W / 2, 170);
+  text(ctx, 'Forge words. Feed the furnace. Chain the letters.', W / 2, 215, 24, COLORS.ink, 'center');
+  text(ctx, 'Every word must carry the Anchor — and hands its last letter on to the next word.', W / 2, 248, 17, COLORS.dim, 'center');
+
+  const items = [
+    { label: 'CAMPAIGN', sub: '12 themed levels — forge the goal before time runs out', action: 'menu-campaign' },
+    { label: 'BLITZ', sub: '90 seconds, endless rack — how much can you forge?', action: 'menu-blitz' },
+    { label: 'ZEN', sub: 'No timer — forge 15 words at your own pace', action: 'menu-zen' },
+    { label: 'HOW TO PLAY', sub: 'Rules, controls and scoring', action: 'menu-howto' },
+  ];
+  items.forEach((item, i) => {
+    const y = 300 + i * 74;
+    const hot = engine.titleChoice === i;
+    button(ctx, W / 2 - 300, y, 600, 60, item.label, item.sub, { hot, action: item.action, size: 22 });
+  });
+
+  const save = engine.save;
+  const best = Math.max(0, ...Object.values(save.best), save.blitzBest, save.zenBest);
+  text(ctx, `Best score ${best}   ·   Badges ${save.badges.length} / ${BADGES.length}   ·   Levels unlocked ${save.unlocked} / 12`, W / 2, 620, 16, COLORS.dim, 'center');
+  text(ctx, 'ENTER start   ·   ↑ ↓ choose   ·   Ctrl+M mute', W / 2, 760, 15, COLORS.faint, 'center');
+}
+
+// ---- How to play ----
+function drawHowto(ctx, engine) {
+  drawFrame(ctx, engine);
+  text(ctx, 'HOW TO PLAY', W / 2, 90, 44, COLORS.gold, 'center', 'bold', 'Georgia, serif');
+  text(ctx, 'The twist: THE ANCHOR CHAIN', 90, 150, 24, COLORS.ember, 'left', 'bold');
+  const lines = [
+    '• You have a rack of 9 letter tiles. Type letters or click tiles to build a word.',
+    '• Every word you forge must contain the ANCHOR letter — the big gold tile.',
+    '• When you forge a word, the anchor becomes that word’s LAST letter.',
+    '  So each word hands its final letter to the next: a chain of words, linked letter to letter.',
+    '• Example chain:  CAT  →  TIGER  →  RAIN  —  CAT ends in T, TIGER ends in R, RAIN follows.',
+    '',
+    'THE FURNACE — every forged word adds heat. At full heat the forge goes MOLTEN for 20 seconds:',
+    'all points double and tiles glow gold. Forging while molten adds +5 seconds.',
+    '',
+    'SCORING — letters pay their value (rare letters pay more); longer words pay more;',
+    'a streak of good forges raises your multiplier up to ×2.0; a theme word pays +50%;',
+    'the level’s Master Word pays +500 and finishes the level at once.',
+    '',
+    'CONTROLS — type or click tiles to build · ENTER forge · BACKSPACE undo a letter',
+    'Ctrl+S shuffle (free) · Ctrl+N new letters (−15 pts, breaks streak) · Ctrl+H hint (−10 pts, 3 per round)',
+    'Esc pause · Ctrl+M mute · click a word tile to undo a letter · CLEAR empties the word',
+  ];
+  lines.forEach((line, i) => {
+    text(ctx, line, 90, 185 + i * 26, line.startsWith('•') || line.startsWith('THE') || line.startsWith('SCORING') || line.startsWith('CONTROLS') ? 18 : 17, line === '' ? COLORS.ink : COLORS.ink, 'left', line.startsWith('•') || line.startsWith('THE') || line.startsWith('SCORING') || line.startsWith('CONTROLS') ? 'bold' : '');
+  });
+
+  // The example chain, drawn as tiles.
+  const chain = [['C', 'A', 'T'], ['T', 'I', 'G', 'E', 'R'], ['R', 'A', 'I', 'N']];
+  let x = 90;
+  const y = 690;
+  chain.forEach((word, wi) => {
+    word.forEach((letter, li) => {
+      const link = (wi === 0 && li === word.length - 1) || (wi > 0 && li === 0);
+      tile(ctx, x, y, 44, letter, { gold: link });
+      x += 52;
+    });
+    if (wi < chain.length - 1) {
+      text(ctx, '→', x - 2, y + 32, 26, COLORS.ember, 'center', 'bold');
+      x += 44;
+    }
+  });
+  text(ctx, 'gold = the linking letter', x + 16, y + 32, 16, COLORS.dim, 'left');
+  button(ctx, W / 2 - 130, 745, 260, 44, 'BACK  (ESC)', '', { action: 'howto-back', size: 18 });
+}
+
+// ---- Level select ----
+function drawLevels(ctx, engine) {
+  drawFrame(ctx, engine);
+  text(ctx, 'CHOOSE A LEVEL', W / 2, 80, 40, COLORS.gold, 'center', 'bold', 'Georgia, serif');
+  text(ctx, 'Forge the goal words before time runs out — or forge the Master Word to finish at once.', W / 2, 112, 17, COLORS.dim, 'center');
+  const cols = 4;
+  const cw = 280;
+  const ch = 150;
+  const gapX = 22;
+  const gapY = 20;
+  const x0 = (W - (cols * cw + (cols - 1) * gapX)) / 2;
+  const y0 = 150;
+  LEVELS.forEach((level, i) => {
+    const col = i % cols;
+    const row = Math.floor(i / cols);
+    const x = x0 + col * (cw + gapX);
+    const y = y0 + row * (ch + gapY);
+    const locked = i + 1 > engine.save.unlocked;
+    const best = engine.save.best[i] || 0;
+    const hot = engine.levelChoice === i;
+    ctx.fillStyle = locked ? '#1d1815' : '#241d18';
+    roundRect(ctx, x, y, cw, ch, 12);
+    ctx.fill();
+    ctx.strokeStyle = hot ? COLORS.gold : COLORS.panelEdge;
+    ctx.lineWidth = hot ? 3 : 1.5;
+    ctx.stroke();
+    text(ctx, `${i + 1}. ${level.name}`, x + 18, y + 34, 20, locked ? COLORS.faint : COLORS.ink, 'left', 'bold');
+    text(ctx, locked ? 'Locked — finish the level before it' : `Theme: ${level.theme}`, x + 18, y + 60, 14, COLORS.dim, 'left');
+    text(ctx, `Goal ${level.goal} words · ${fmtTime(level.seconds)}`, x + 18, y + 86, 15, locked ? COLORS.faint : COLORS.ink, 'left');
+    text(ctx, `Master: ${level.hint} (${level.master.length})`, x + 18, y + 110, 15, locked ? COLORS.faint : COLORS.gold, 'left');
+    text(ctx, best > 0 ? `Best ${best}` : 'Not played yet', x + 18, y + 136, 14, COLORS.dim, 'left');
+    rects.push({ x, y, w: cw, h: ch, action: `level-${i}` });
+  });
+  button(ctx, W / 2 - 130, 700, 260, 44, 'BACK  (ESC)', '', { action: 'levels-back', size: 18 });
+}
+
+// ---- Play screen ----
+function drawPlay(ctx, engine) {
+  const round = engine.round;
+  const molten = round.moltenLeft > 0;
+  drawFrame(ctx, engine);
+
+  // Header: level/theme, score, timer, goal.
+  const levelName = round.mode === 'campaign' ? `LEVEL ${round.levelIndex + 1} — ${round.level.name}` : round.mode === 'blitz' ? 'BLITZ' : 'ZEN';
+  text(ctx, levelName, 40, 44, 22, COLORS.ink, 'left', 'bold');
+  text(ctx, round.mode === 'campaign' ? `Theme: ${round.level.theme}` : round.mode === 'blitz' ? 'Score attack — 90 seconds' : 'Forge 15 words, no timer', 40, 68, 15, COLORS.dim, 'left');
+  text(ctx, `SCORE ${engine.score}`, W / 2, 46, 30, molten ? COLORS.molten : COLORS.gold, 'center', 'bold');
+  const best = engine.mode === 'campaign' ? (engine.save.best[engine.levelIndex] || 0) : engine.mode === 'blitz' ? engine.save.blitzBest : engine.save.zenBest;
+  text(ctx, `Best ${best}`, W / 2, 70, 14, COLORS.dim, 'center');
+  const timeText = fmtTime(round.timeLeft);
+  const lowTime = Number.isFinite(round.timeLeft) && round.timeLeft <= 10;
+  text(ctx, timeText, W - 40, 46, 30, lowTime ? COLORS.red : COLORS.ink, 'right', 'bold');
+  text(ctx, `Goal ${engine.stats.forged}/${round.goal === Infinity ? '∞' : round.goal} words`, W - 40, 70, 14, COLORS.dim, 'right');
+  // Goal progress bar.
+  const gp = round.goal === Infinity ? 0 : Math.min(1, engine.stats.forged / round.goal);
+  ctx.fillStyle = '#33291f';
+  roundRect(ctx, W - 240, 78, 200, 8, 4);
+  ctx.fill();
+  ctx.fillStyle = COLORS.green;
+  roundRect(ctx, W - 240, 78, 200 * gp, 8, 4);
+  ctx.fill();
+
+  // Anchor tile: the big gold tile the whole game turns on.
+  text(ctx, 'ANCHOR', 40, 130, 15, COLORS.dim, 'left', 'bold');
+  tile(ctx, 40, 140, 96, round.anchor, { gold: true, molten });
+  text(ctx, 'hands its last', 40, 262, 13, COLORS.dim, 'left');
+  text(ctx, 'letter to the', 40, 280, 13, COLORS.dim, 'left');
+  text(ctx, 'next word', 40, 298, 13, COLORS.dim, 'left');
+
+  // Forge area: the current word as big tiles.
+  const word = round.word.map((i) => round.rack[i].letter).join('');
+  text(ctx, 'YOUR WORD', 170, 130, 15, COLORS.dim, 'left', 'bold');
+  const tileSize = 64;
+  const gap = 8;
+  wordRects = [];
+  const startX = 170;
+  for (let i = 0; i < round.word.length; i += 1) {
+    const r = tile(ctx, startX + i * (tileSize + gap), 140, tileSize, round.rack[round.word[i]].letter, { molten, gold: round.rack[round.word[i]].letter === round.anchor });
+    wordRects.push({ ...r, action: 'unpick' });
+  }
+  // Empty slots show where the word can grow.
+  for (let i = round.word.length; i < 9; i += 1) {
+    ctx.strokeStyle = '#3a2d22';
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([5, 5]);
+    roundRect(ctx, startX + i * (tileSize + gap), 140, tileSize, tileSize, 9);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  // Word value preview.
+  if (word.length > 0) {
+    const preview = previewScore(engine, word);
+    text(ctx, `worth ~${preview} pts`, 170, 236, 16, COLORS.dim, 'left');
+  }
+  // Message line: feedback on the last forge or miss.
+  if (engine.message) {
+    text(ctx, engine.message, 170, 268, 19, engine.messageKind === 'bad' ? COLORS.red : COLORS.green, 'left', 'bold');
+  }
+  // Hint line.
+  if (round.hintWord) {
+    text(ctx, `Hint: ${round.hintWord}  (contains the anchor ${round.anchor})`, 170, 296, 17, COLORS.gold, 'left');
+  }
+  // Molten banner.
+  if (molten) {
+    ctx.fillStyle = '#4a2c08';
+    roundRect(ctx, 170, 308, 560, 40, 10);
+    ctx.fill();
+    ctx.strokeStyle = COLORS.gold;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    text(ctx, `MOLTEN — double points! ${Math.ceil(round.moltenLeft)}s left`, 450, 335, 20, COLORS.molten, 'center', 'bold');
+  }
+
+  // Rack: 9 tiles along the bottom of the main area.
+  text(ctx, 'YOUR RACK — click a tile or type its letter', 40, 420, 15, COLORS.dim, 'left', 'bold');
+  rackRects = [];
+  const rackSize = 72;
+  const rackGap = 10;
+  round.rack.forEach((t, i) => {
+    const r = tile(ctx, 40 + i * (rackSize + rackGap), 436, rackSize, t.letter, { used: t.used, molten, gold: t.letter === round.anchor && !t.used });
+    rackRects.push({ ...r, action: `rack-${i}` });
+  });
+
+  // Buttons.
+  const by = 540;
+  button(ctx, 40, by, 180, 56, 'FORGE  (Enter)', '', { hot: true, action: 'forge', size: 20 });
+  button(ctx, 236, by, 140, 56, 'Shuffle', 'Ctrl+S · free', { action: 'shuffle', size: 17 });
+  button(ctx, 392, by, 170, 56, 'New letters', 'Ctrl+N · −15 pts', { action: 'redraw', size: 17 });
+  button(ctx, 578, by, 130, 56, 'Hint', `Ctrl+H · ${round.hintsLeft} left`, { action: 'hint', size: 17 });
+  button(ctx, 724, by, 120, 56, 'Clear', 'empty the word', { action: 'clear-word', size: 17 });
+  text(ctx, 'Esc pause · Ctrl+M mute · click a word tile to undo a letter', 40, by + 84, 14, COLORS.faint, 'left');
+  text(ctx, 'Streak ×' + streakMult(engine).toFixed(1), 724, by + 84, 15, COLORS.gold, 'left', 'bold');
+  button(ctx, 1060, 742, 180, 36, engine.muted ? 'SOUND: OFF' : 'SOUND: ON', '', { action: 'toggle-mute', size: 15 });
+
+  // Floating scores.
+  for (const f of engine.floats) {
+    const age = Date.now() - f.at;
+    const alpha = Math.max(0, 1 - age / 1800);
+    ctx.globalAlpha = alpha;
+    text(ctx, `${f.text}  ${f.tags.join('  ')}`, 450, 380 - age / 18, 24, COLORS.gold, 'center', 'bold');
+    ctx.globalAlpha = 1;
+  }
+
+  // Right panel: chain, furnace, master word.
+  const px = 860;
+  const pw = 380;
+  ctx.fillStyle = COLORS.panel;
+  roundRect(ctx, px, 100, pw, 620, 14);
+  ctx.fill();
+  ctx.strokeStyle = COLORS.panelEdge;
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+  text(ctx, 'THE CHAIN', px + 24, 136, 18, COLORS.ink, 'left', 'bold');
+  text(ctx, `${round.chain.length} forged`, px + pw - 24, 136, 14, COLORS.dim, 'right');
+  const shown = round.chain.slice(-9);
+  shown.forEach((w, i) => {
+    const y = 168 + i * 30;
+    // Highlight the anchor letter this word had to carry: the last letter of the previous word.
+    const prev = round.chain[round.chain.length - shown.length + i - 1];
+    const link = prev ? prev[prev.length - 1] : null;
+    let x = px + 24;
+    let linked = false;
+    for (const ch of w) {
+      const isLink = link && ch === link && !linked;
+      if (isLink) linked = true;
+      text(ctx, ch, x, y, 19, isLink ? COLORS.gold : COLORS.ink, 'left', isLink ? 'bold' : '');
+      x += ctx.measureText(ch).width + 1;
+    }
+    text(ctx, `+${wordScore(engine, w)}`, px + pw - 24, y, 15, COLORS.dim, 'right');
+  });
+  if (round.chain.length === 0) text(ctx, 'Forge your first word to start the chain.', px + 24, 168, 15, COLORS.faint, 'left');
+
+  // Furnace gauge.
+  const fy = 470;
+  text(ctx, 'FURNACE', px + 24, fy, 18, COLORS.ink, 'left', 'bold');
+  text(ctx, molten ? 'MOLTEN!' : `${Math.round(round.heat)}%`, px + pw - 24, fy, 16, molten ? COLORS.molten : COLORS.dim, 'right');
+  ctx.fillStyle = '#33291f';
+  roundRect(ctx, px + 24, fy + 14, pw - 48, 22, 8);
+  ctx.fill();
+  const fillW = (pw - 48) * (molten ? 1 : round.heat / 100);
+  const fg = ctx.createLinearGradient(px + 24, 0, px + pw - 24, 0);
+  fg.addColorStop(0, COLORS.emberDeep);
+  fg.addColorStop(1, COLORS.gold);
+  ctx.fillStyle = fg;
+  if (fillW > 0) { roundRect(ctx, px + 24, fy + 14, fillW, 22, 8); ctx.fill(); }
+  text(ctx, '5 forged words fill the furnace — then 20s of double points.', px + 24, fy + 56, 13, COLORS.dim, 'left');
+
+  // Master word hint (campaign only).
+  const my = 580;
+  text(ctx, 'MASTER WORD', px + 24, my, 18, COLORS.ink, 'left', 'bold');
+  if (round.level) {
+    text(ctx, `+${500} and the level ends at once`, px + pw - 24, my, 13, COLORS.dim, 'right');
+    text(ctx, round.level.hint, px + 24, my + 32, 24, COLORS.gold, 'left', 'bold');
+    text(ctx, `(${round.master.length} letters)`, px + 24, my + 60, 14, COLORS.dim, 'left');
+  } else {
+    text(ctx, 'No Master Word in this mode —', px + 24, my + 32, 16, COLORS.dim, 'left');
+    text(ctx, 'forge freely and chase the score.', px + 24, my + 58, 16, COLORS.dim, 'left');
+  }
+  // Badges earned so far.
+  text(ctx, `Badges ${engine.save.badges.length} / ${BADGES.length}`, px + 24, 690, 14, COLORS.dim, 'left');
+}
+
+function streakMult(engine) {
+  const round = engine.round;
+  if (!round) return 1;
+  return Math.min(1 + Math.min(round.streak, 10) * 0.1, 2.0);
+}
+
+function previewScore(engine, word) {
+  const round = engine.round;
+  let pts = 0;
+  for (const ch of word) pts += letterValue(ch);
+  pts *= 1 + 0.15 * Math.max(0, word.length - 3);
+  pts *= streakMult(engine);
+  if (round.themeSet.has(word)) pts *= 1.5;
+  if (round.moltenLeft > 0) pts *= 2;
+  return Math.round(pts);
+}
+
+function wordScore(engine, w) {
+  let pts = 0;
+  for (const ch of w) pts += letterValue(ch);
+  return Math.round(pts * (1 + 0.15 * Math.max(0, w.length - 3)));
+}
+
+// ---- End screens ----
+function drawStats(ctx, engine, title, lines, buttons) {
+  drawFrame(ctx, engine);
+  text(ctx, title, W / 2, 130, 44, COLORS.gold, 'center', 'bold', 'Georgia, serif');
+  lines.forEach((line, i) => {
+    text(ctx, line, W / 2, 210 + i * 34, 20, i === 0 ? COLORS.ink : COLORS.dim, 'center', i === 0 ? 'bold' : '');
+  });
+  if (engine.newBadges.length > 0) {
+    text(ctx, 'BADGES EARNED', W / 2, 210 + lines.length * 34 + 24, 18, COLORS.ember, 'center', 'bold');
+    engine.newBadges.forEach((id, i) => {
+      const badge = BADGES.find((b) => b.id === id);
+      if (badge) text(ctx, `★ ${badge.name} — ${badge.desc}`, W / 2, 210 + lines.length * 34 + 56 + i * 28, 17, COLORS.gold, 'center');
+    });
+  }
+  const totalH = 210 + lines.length * 34 + (engine.newBadges.length > 0 ? 60 + engine.newBadges.length * 28 : 0);
+  buttons.forEach((b, i) => {
+    button(ctx, W / 2 - 300 + i * 210, totalH + 40, 190, 52, b.label, '', { hot: i === 0, action: b.action, size: 18 });
+  });
+}
+
+function drawLevelDone(ctx, engine) {
+  const s = engine.stats;
+  const modeName = engine.mode === 'campaign' ? `LEVEL ${engine.levelIndex + 1} — ${engine.round.level.name}` : engine.mode === 'zen' ? 'ZEN ROUND' : 'BLITZ';
+  drawStats(ctx, engine, `${modeName} COMPLETE!`, [
+    `Score ${engine.score}`,
+    `Words forged ${s.forged} · Best word ${s.bestWord || '—'} (+${s.bestWordScore})`,
+    `Theme words ${s.themeWords} · Misses ${s.misses}`,
+    engine.mode === 'campaign' ? `Time left ${fmtTime(engine.round.timeLeft)}` : '',
+  ].filter(Boolean), engine.mode === 'campaign' && engine.levelIndex < LEVELS.length - 1
+    ? [{ label: 'NEXT LEVEL', action: 'next-level' }, { label: 'REPLAY', action: 'replay' }, { label: 'LEVELS', action: 'to-levels' }]
+    : [{ label: 'PLAY AGAIN', action: 'replay' }, { label: 'LEVELS', action: 'to-levels' }, { label: 'TITLE', action: 'to-title' }]);
+}
+
+function drawRoundOver(ctx, engine) {
+  const s = engine.stats;
+  const goal = engine.round.goal;
+  drawStats(ctx, engine, 'TIME UP!', [
+    `Score ${engine.score}`,
+    `Words forged ${s.forged} of ${goal === Infinity ? '∞' : goal} · Best word ${s.bestWord || '—'} (+${s.bestWordScore})`,
+    `Theme words ${s.themeWords} · Misses ${s.misses}`,
+    'The goal was close — forge faster, or use a hint.',
+  ], [{ label: 'TRY AGAIN', action: 'replay' }, { label: 'LEVELS', action: 'to-levels' }, { label: 'TITLE', action: 'to-title' }]);
+}
+
+function drawCampaignDone(ctx, engine) {
+  const total = Object.values(engine.save.best).reduce((a, b) => a + b, 0);
+  drawStats(ctx, engine, 'MASTER OF THE FORGE!', [
+    'You finished all 12 levels of LEXIFORGE.',
+    `Total best score across levels: ${total}`,
+    `Badges ${engine.save.badges.length} / ${BADGES.length}`,
+    'Play Blitz for a score attack, or replay any level to beat its best.',
+  ], [{ label: 'PLAY BLITZ', action: 'menu-blitz' }, { label: 'LEVELS', action: 'to-levels' }, { label: 'TITLE', action: 'to-title' }]);
+}
+
+function drawPause(ctx, engine) {
+  drawPlay(ctx, engine);
+  ctx.fillStyle = 'rgba(10, 8, 6, 0.78)';
+  ctx.fillRect(0, 0, W, H);
+  text(ctx, 'PAUSED', W / 2, 300, 52, COLORS.gold, 'center', 'bold', 'Georgia, serif');
+  text(ctx, 'Take a breath — the furnace keeps glowing.', W / 2, 340, 18, COLORS.dim, 'center');
+  button(ctx, W / 2 - 300, 420, 190, 52, 'RESUME  (Esc)', '', { action: 'resume', size: 18 });
+  button(ctx, W / 2 - 90, 420, 190, 52, 'RESTART', '', { action: 'replay', size: 18 });
+  button(ctx, W / 2 + 120, 420, 190, 52, 'QUIT TO TITLE', '', { action: 'to-title', size: 18 });
+}
+
+// ---- Top-level draw ----
+export function draw(ctx, engine) {
+  rects = [];
+  switch (engine.screen) {
+    case SCREEN_TITLE: drawTitle(ctx, engine); break;
+    case SCREEN_HOWTO: drawHowto(ctx, engine); break;
+    case SCREEN_LEVELS: drawLevels(ctx, engine); break;
+    case SCREEN_PLAY: drawPlay(ctx, engine); break;
+    case SCREEN_PAUSE: drawPause(ctx, engine); break;
+    case SCREEN_LEVEL_DONE: drawLevelDone(ctx, engine); break;
+    case SCREEN_ROUND_OVER: drawRoundOver(ctx, engine); break;
+    case SCREEN_CAMPAIGN_DONE: drawCampaignDone(ctx, engine); break;
+    default: drawTitle(ctx, engine);
+  }
+}
+
+/** What did the player click? A button action, a rack tile, a word tile, or ''. */
+export function clickAction(engine, x, y) {
+  for (const r of rects) {
+    if (x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h) return r.action;
+  }
+  if (engine.screen === SCREEN_PLAY) {
+    for (const r of wordRects) {
+      if (x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h) return 'unpick';
+    }
+    for (const r of rackRects) {
+      if (x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h) return r.action;
+    }
+  }
+  return '';
+}

@@ -1,0 +1,186 @@
+// The dictionary: common English words, 3 to 8 letters, one space-separated
+// string. Every forged word is checked against this set, and the rack
+// generator draws its seed words from it too.
+export const DICTIONARY_WORDS =
+  'able about above absent accent accept access accord accuse across action active actor actual ' +
+  'acute adapt add admit adopt adult adventure advice advise affair affect afford afraid after ' +
+  'again agent agree ahead alarm album alert alike alive alley allow almost alone aloud ' +
+  'alpha already also alter always amber amend amount anchor ancient anger angle angry animal ' +
+  'ankle answer antenna antique anxiety apart apology appeal appear apple apply appoint april apron ' +
+  'arch area arena argue arise armor army around arrange arrest arrive arrow art ash ' +
+  'aside ask asleep aspect assault assert assess asset assign assist assume assure asteroid athlete ' +
+  'atom attach attack attempt attend attic attract august aunt author autumn avenue average avoid ' +
+  'awake award aware awful axis axle baby back badge bag bake balance ball band ' +
+  'bank bar bare bark barn base basic basket bath battle bay beach beam bean ' +
+  'bear beard beast beat beauty become bed bee beef beer before begin behave behind ' +
+  'being belief bell belong below belt bench bend benefit berry beside best bet better ' +
+  'beyond bicycle bid big bill bind bird birth birthday bit bite bitter black blade ' +
+  'blame blank blast blaze blend bless blind block blood bloom blow blue board boat ' +
+  'body boil bold bolt bomb bond bone bonus book boost boot border born borrow ' +
+  'boss both bother bottle bottom bound bowl box boxing boy brain branch brand brave ' +
+  'bread break breath breeze brick bridge brief bright bring broad broken brook broom brother ' +
+  'brown brush bubble bucket budget build bulb bulk bullet bunch burden burn burst bury ' +
+  'bus bush business busy but butter butterfly button buy buyer buzz cabin cable cage ' +
+  'cake calm camel camera camp can canal cancel candle canvas cap capital captain capture ' +
+  'car card care career careful carpet carry cart case cash cast castle cat catch ' +
+  'cattle cause cease ceiling cell center century chain chair chalk champion chance change channel ' +
+  'chaos chapter charge charity chart chase cheap check cheese chef chest chicken chief child ' +
+  'chill chip choice choir choose chop church circle citizen city civil claim class clay ' +
+  'clean clear clerk clever click cliff climb clinic clock close cloth cloud cloudy club ' +
+  'coach coal coast coat code coffee coin cold collapse collar collect college color column ' +
+  'comb come comedy comet comfort comic command comment common company compare compete complain complete ' +
+  'complex compose concert conduct cone connect consider consist constant contact contain content contest context ' +
+  'cook cool cope copy coral core corn corner correct cosmos cost cotton couch cough ' +
+  'could count county couple course court cousin cover cow crab crack craft crash crazy ' +
+  'cream create credit creek crew crime crisis crisp critic crop cross crowd crown crude ' +
+  'cruel cruise crush cry crystal cup cure curious current curtain curve custom cut cycle ' +
+  'dad daily dairy daisy damage dance danger dare dark data date daughter dawn day ' +
+  'dead deal dear death debate debt decade decide deck declare decline deep deer defeat ' +
+  'defend define degree delay deliver demand demo dense deny depart depend deposit depth deputy ' +
+  'derive describe desert design desk despite detail detect develop device devote diagram dial diamond ' +
+  'diary dice die diet differ dig digital dim dinner direct dirt dirty disagree discover ' +
+  'discuss disease dish dismiss display distance distant distinct ditch dive divide doctor dog doll ' +
+  'dollar dolphin domain donate door dose dot double doubt dove down dozen draft drag ' +
+  'drain drama draw dream dress drift drink drive drop drum dry duck due dull ' +
+  'dump dust dutch duty dwell each eager eagle ear early earn earth ease east ' +
+  'easy eat echo eclipse edge edit educate effort egg eight either elbow elder elect ' +
+  'elegant element elephant elite else email embark emerge emotion employ empty enable end enemy ' +
+  'energy engage engine english enjoy enough ensure enter entire entry envelope equal equip era ' +
+  'erase error escape essay estate estimate ethics even evening event every evidence evil exact ' +
+  'exam examine example exceed except exchange excite excuse exercise exhaust exhibit exist exit expand ' +
+  'expect expense expert explain explode explore export expose express extend extra eye face fact ' +
+  'factor fail fair faith fall false family famous fancy far farm fashion fast fat ' +
+  'fate father fault favor fear feather feature february fee feed feel fellow fence fever ' +
+  'few fiction field fierce fifteen fifth fifty fight figure file fill film final finance ' +
+  'find fine finger finish fire firm first fish fit five fix flag flame flash ' +
+  'flat flavor flee fleet flesh flex flight float flood floor flour flow flower fluent ' +
+  'fluid flute fly foam focus fog fold folk follow food fool foot for force ' +
+  'forecast forest forge forget fork form former forth fortune forward found four fox frame ' +
+  'free freeze frequent fresh friend frog from front frost fruit fry fuel full fun ' +
+  'fund funny fur future gain galaxy gallery game gap garage garden gas gate gather ' +
+  'gay gear gem gender general genius gentle gift giraffe girl give glad glance glass ' +
+  'global glory glove glow goal goat god gold golf good goose govern grab grace ' +
+  'grade grain grand grant grape graph grasp grass grateful grave gravity gray great green ' +
+  'greet grey grid grief grin grip grocery ground group grow growth guard guess guest ' +
+  'guide guilt guitar gun guy habit hail hair half hall hand handle hang happen ' +
+  'happy harbor hard harm harmony harvest hat hate have hawk hay hazard head heal ' +
+  'health hear heart heat heavy heel height hello helmet help hen hence her here ' +
+  'hero hidden high hill hint hire his history hit hobby hockey hold hole holiday ' +
+  'hollow home homework honest honor hook hope horizon horn horse hospital host hotel hour ' +
+  'house how however huge human humor hundred hunt hurry hurt husband hut ice icon ' +
+  'idea ideal idle ignore ill image imagine impact import impose improve inch income indeed ' +
+  'index indian indoor industry infant infect inform initial injury inner input insect inside insist ' +
+  'inspect inspire install instance instead insult intact intake intend intense interest internal into invent ' +
+  'invest invite involve iron island issue item jacket jail jam january japan jar jazz ' +
+  'jeans jet jewel job join joint joke journal journey joy judge juice july jump ' +
+  'june jungle junior jury just kangaroo keen keep kettle key kick kid kill kind ' +
+  'king kiss kit kitchen knee knife knock know known lab label labor lack ladder ' +
+  'lady lake lamp land lane language lap large laser last late laugh launch law ' +
+  'lawn layer lazy lead leaf league lean learn least leather leave lecture left leg ' +
+  'legal lemon lend length lens less lesson let letter level lexiforge liar liberty library ' +
+  'license lid life lift light like likely limb limit line link lion lip liquid ' +
+  'list listen little live load loan local locate lock log lone long look loose ' +
+  'lord lose loss lost lot loud love low lower luck lump lunar lunch lung ' +
+  'machine mad magic mail main major make male mall man manage manner manual many ' +
+  'map march margin mark market marriage married marry mars mask mass master match mate ' +
+  'math matter may maybe mayor meal mean measure meat medal media medical meet melody ' +
+  'melt member memory mental mention menu mercy mere merit mess metal meteor meter method ' +
+  'middle might mild mile milk mill mind mine minor minute mirror miss mistake mix ' +
+  'mode model modern modest moment money monitor monkey month mood moon moral more morning ' +
+  'most mother motion motor mount mountain mouse mouth move movie much mud mug multiple ' +
+  'muscle museum music must mutual myth nail naked name narrow nation native natural nature ' +
+  'near neat nebula neck need needle negative neighbor neither nerve nest net network neutral ' +
+  'never new news next nice night nine noble nod noise none noon nor north ' +
+  'nose note nothing notice notion novel now nuclear number nurse nut oak obey object ' +
+  'observe obtain obvious occasion occupy occur ocean october octopus odd off offer officer often ' +
+  'oil old once one onion only open opera opinion oppose option orange orbit order ' +
+  'organ origin other ought our out outer outfit output outside oven over owe owl ' +
+  'own owner pace pack page pain paint pair palace pale pan panda panel panic ' +
+  'paper parade parent park part party pass passport past path patient pattern pause pay ' +
+  'peace peach peak peanut pearl pen pencil penguin people pepper per perfect perform perhaps ' +
+  'period permit person pet petal phase phone photo phrase physical piano pick picnic picture ' +
+  'pie piece pig pilot pin pink pipe pitch pity place plain plan plane planet ' +
+  'plant plastic plate play player plaza please plenty plot plug plus pocket poem poet ' +
+  'point police policy polite pond pool poor pop popular port pose post pot potato ' +
+  'pound pour powder power praise pray precise predict prefer prepare present press pretty prevent ' +
+  'price pride priest prime prince print prior prison private prize probable problem process produce ' +
+  'profile profit program project promise prompt proof proper propose protect proud prove provide public ' +
+  'pull pulse pump punch pupil pure purple purpose push put quality quarter queen quick ' +
+  'quiet quit quite quiz quote rabbit race radio rail rain rainbow raise rally ram ' +
+  'random range rank rapid rare rate rather raw ray reach react read ready real ' +
+  'realm reason recall receive recent recipe record recover red reduce reef refer reflect reform ' +
+  'refuse regard region regret regular relate relax release relief rely remain remark remedy remember ' +
+  'remind remote remove rent repair repeat replace reply report require rescue research reserve resist ' +
+  'resolve resort respect respond rest result resume retain retire return reveal review reward rhythm ' +
+  'rice rich ride right ring rise risk river road roast rock rocket role roll ' +
+  'roof room root rope rose rough round route row royal rub rude rug rule ' +
+  'ruler run rural rush rust sad safe sail salad sale salt same sample sand ' +
+  'satisfy sauce saucepan save say scale scan scare scene scheme school science score scout ' +
+  'scrap screen screw sea seal search season seat second secret section secure see seed ' +
+  'seek seem segment seize select sell send sense sent series serious serve session set ' +
+  'settle seven several shade shadow shake shall shame shape share shark sharp she sheep ' +
+  'sheet shelf shell shelter shift shine ship shirt shock shoe shoot shop shore short ' +
+  'shot should shoulder shout show shower shut shuttle shy sick side sigh sight sign ' +
+  'silent silk silly silver similar simple since sing singer single sink sir sister sit ' +
+  'site six size ski skill skin skirt sky sleep slice slide slight slim slip ' +
+  'slope slow small smart smell smile smoke smooth snack snake snow soap soccer social ' +
+  'sock soda soft soil solar soldier solid solve some son song soon sore sorry ' +
+  'sort soul sound soup source south space spare spark speak special speed spell spend ' +
+  'sphere spill spin spirit split spoke spoon sport spot spray spring sprint square stable ' +
+  'staff stage stain stair stand star start state station stay steady steak steal steam ' +
+  'steel steep steer stem step stick still stir stock stomach stone stop store storm ' +
+  'story stove straight strange strap straw stream street stress stretch strict strike string strip ' +
+  'stroke strong struggle student studio study stuff stupid style subject submit success such sudden ' +
+  'suffer sugar suggest suit summer sun sunny sunrise super supply support suppose sure surf ' +
+  'surface surprise surround survey survive suspect swallow swan swear sweat sweep sweet swim swing ' +
+  'switch sword symbol system table tackle tail take tale talk tall tank tap tape ' +
+  'target task taste tax tea teach teacher team tear telescope tell temple ten tend ' +
+  'tennis tent term test text than thank that the their them theme then there ' +
+  'these they thick thief thin thing think third this those though thought thousand threat ' +
+  'three throat through throw thumb thunder thursday thus ticket tide tie tiger tight till ' +
+  'time tin tiny tip tire title toast today toe together toilet token told tomato ' +
+  'tomorrow tone tongue tonight too tool tooth top topic torch total touch tough tour ' +
+  'towel tower town toy trace track trade train travel tray treat tree trend trial ' +
+  'tribe trick trip troop truck true trust truth try tube tuesday tulip tune turn ' +
+  'twelve twenty twice twin two type ugly ultimate unable uncle under unfair uniform union ' +
+  'unit unite unity universe until upon upper upset urban urge use used useful usual ' +
+  'vacant vacation vacuum vague valid valley value van various vary vast vehicle vendor venture ' +
+  'verb very vessel veteran via victim victory video view village vine violent violin virtual ' +
+  'virus visible vision visit visual vital voice volume vote voyage wage wait wake walk ' +
+  'wall want war warm warn wash waste watch water wave way weak wealth weapon ' +
+  'wear weather weave web wedding week weird welcome well west wet whale what wheel ' +
+  'when where whether which while whisper white who whole whose why wide wife wild ' +
+  'will win wind window wine wing winner winter wipe wire wisdom wise wish with ' +
+  'within without witness wolf woman wonder wood wool word work world worry worth would ' +
+  'wound wrap wrist write wrong yard year yellow yes yet yield yoga young youth ' +
+  'zebra zero zone zoo';
+
+export const THEMES = {
+  everyday: 'sun rise morning coffee bread house garden street window table chair clock book pen paper water light night sleep dream smile laugh friend family home work school shop',
+  kitchen: 'pot pan oven stove spoon fork knife plate bowl cup mug cook bake fry boil steam taste salt pepper sugar flour butter milk egg cheese bread rice soup salad sauce cake pie kitchen',
+  animals: 'dog cat bird fish lion tiger bear wolf fox deer horse cow pig sheep goat duck goose hen owl eagle snake frog mouse rabbit monkey panda camel zebra shark whale dolphin elephant giraffe kangaroo penguin animal',
+  space: 'star moon sun earth mars comet orbit rocket planet galaxy nebula cosmos lunar solar meteor asteroid eclipse gravity vacuum shuttle station universe space',
+  sports: 'ball goal team win race run jump kick swim score coach player field court track match champion medal sprint tennis soccer golf hockey boxing winner league season sport',
+  music: 'song tune note beat drum piano guitar violin flute horn band choir melody rhythm harmony singer concert stage album dance opera jazz rock pop music',
+  ocean: 'sea wave sand beach shore tide coral reef shark whale dolphin octopus crab shell pearl sail boat ship storm surf dive deep blue salt foam coast ocean',
+  school: 'book pen class lesson teacher student exam grade pencil ruler desk chair library science math history english learn read write study homework school',
+  weather: 'rain snow wind cloud storm thunder sunny fog frost hail breeze shower cloudy rainbow season spring summer autumn winter weather',
+  garden: 'flower rose tulip daisy petal leaf stem root soil seed plant tree bush grass bloom garden water sun rain spring bee bird green garden',
+  travel: 'trip road map train plane ticket hotel beach mountain journey travel tour guide passport camera explore voyage cruise travel',
+  mixed: 'sunrise kitchen animal space sport music ocean school weather garden travel word letter forge fire gold chain score level play game fun',
+};
+
+export const MASTER_WORDS = {
+  everyday: 'SUNRISE',
+  kitchen: 'SAUCEPAN',
+  animals: 'ELEPHANT',
+  space: 'TELESCOPE',
+  sports: 'CHAMPION',
+  music: 'HARMONY',
+  ocean: 'DOLPHIN',
+  school: 'LIBRARY',
+  weather: 'THUNDER',
+  garden: 'BUTTERFLY',
+  travel: 'ADVENTURE',
+  mixed: 'LEXIFORGE',
+};
