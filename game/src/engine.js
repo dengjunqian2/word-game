@@ -3,7 +3,7 @@ import {
   BADGES, BLITZ_SECONDS, CHAIN_CAP, CHAIN_STEP, DAILY_GOAL, DAILY_MASTERS, DAILY_SECONDS, ANAGRAM_MULTIPLIER, DOUBLE_MULTIPLIER, ECHO_MULTIPLIER, HEAT_PER_WORD, HINTS_PER_ROUND, LADDER_MULTIPLIER, LENGTH_BONUS_PER_LETTER,
   LEVELS, LINK_MULTIPLIER, LOOP_MULTIPLIER, MASTER_BONUS, MAX_WORD, MIN_WORD, MIRROR_MULTIPLIER, MOLTEN_BONUS_SECONDS, MOLTEN_MAX_SECONDS,
   MOLTEN_MULTIPLIER, MOLTEN_SECONDS, NEST_MULTIPLIER, REDRAW_COST, REDRAW_TILES, HINT_COST, FUSE_MULTIPLIER, STAIR_MULTIPLIER, SLIDE_MULTIPLIER, PEAK_MULTIPLIER, VALLEY_MULTIPLIER, WAVE_MULTIPLIER, WEAVE_MULTIPLIER, DUET_MULTIPLIER, UNISON_MULTIPLIER, TWIN_MULTIPLIER, DRY_MULTIPLIER, QUINTET_MULTIPLIER, CLUSTER_MULTIPLIER, CHOIR_MULTIPLIER, BOOKEND_MULTIPLIER,
-  STREAK_CAP, STREAK_STEP, THEME_MULTIPLIER, TAIL_MULTIPLIER, SANDWICH_MULTIPLIER, EDGE_MULTIPLIER, GAP_MULTIPLIER, ZEN_GOAL,
+  STREAK_CAP, STREAK_STEP, THEME_MULTIPLIER, TAIL_MULTIPLIER, SANDWICH_MULTIPLIER, EDGE_MULTIPLIER, GAP_MULTIPLIER, BRIDGE_MULTIPLIER, ZEN_GOAL,
 } from './config.js';
 import { makeRng } from './random.js';
 import { DICTIONARY, baseScore, canSpell, dealMasterRack, dealRack, ensureAnchor, ensureForgeable, findHint, refillRack } from './letters.js';
@@ -46,6 +46,10 @@ export function saveSave(save) {
   }
 }
 
+function freshStats() {
+  return { forged: 0, bestWord: '', bestWordScore: 0, themeWords: 0, links: 0, loops: 0, doubles: 0, mirrors: 0, echoes: 0, anagrams: 0, ladders: 0, nests: 0, fuses: 0, stairs: 0, slides: 0, peaks: 0, valleys: 0, waves: 0, weaves: 0, duets: 0, unisons: 0, twins: 0, drys: 0, quintets: 0, clusters: 0, choirs: 0, bookends: 0, tails: 0, sandwiches: 0, edges: 0, gaps: 0, bridges: 0, maxChainCombo: 0, moltenCount: 0, misses: 0, consecMisses: 0, moltenWords: 0, startTime: 0, lastForgeAt: 0, forgeTimes: [] };
+}
+
 export function makeEngine(seed) {
   const rng = makeRng(seed);
   const save = loadSave();
@@ -66,7 +70,7 @@ export function makeEngine(seed) {
 
     titleChoice: 0,
     levelChoice: 0,
-    stats: { forged: 0, bestWord: '', bestWordScore: 0, themeWords: 0, links: 0, loops: 0, doubles: 0, mirrors: 0, echoes: 0, anagrams: 0, ladders: 0, nests: 0, fuses: 0, stairs: 0, slides: 0, peaks: 0, valleys: 0, waves: 0, weaves: 0, duets: 0, unisons: 0, twins: 0, drys: 0, quintets: 0, clusters: 0, choirs: 0, bookends: 0, tails: 0, sandwiches: 0, edges: 0, gaps: 0, maxChainCombo: 0, moltenCount: 0, misses: 0, consecMisses: 0, moltenWords: 0, startTime: 0, lastForgeAt: 0, forgeTimes: [] },
+    stats: freshStats(),
   };
 
   for (let i = 0; i < 26; i += 1) {
@@ -99,7 +103,7 @@ export function startRound(engine, mode, levelIndex) {
   engine.floats = [];
   engine.message = '';
   engine.newBadges = [];
-  engine.stats = { forged: 0, bestWord: '', bestWordScore: 0, themeWords: 0, links: 0, loops: 0, doubles: 0, mirrors: 0, echoes: 0, anagrams: 0, ladders: 0, nests: 0, fuses: 0, stairs: 0, slides: 0, peaks: 0, valleys: 0, waves: 0, weaves: 0, duets: 0, unisons: 0, twins: 0, drys: 0, quintets: 0, clusters: 0, choirs: 0, bookends: 0, tails: 0, sandwiches: 0, edges: 0, gaps: 0, maxChainCombo: 0, moltenCount: 0, misses: 0, consecMisses: 0, moltenWords: 0, startTime: 0, lastForgeAt: 0, forgeTimes: [] };
+  engine.stats = freshStats();
 
   const level = mode === 'campaign' ? LEVELS[levelIndex] : null;
   const daily = mode === 'daily' ? dailyInfo() : null;
@@ -348,6 +352,12 @@ export function forgeWord(engine) {
   const isSandwich = [...word].some((c, i) => i >= 2 && c === word[i - 2] && c !== word[i - 1]);
   const isEdge = Math.abs(word.charCodeAt(0) - word.charCodeAt(word.length - 1)) === 1;
   const isGap = Math.abs(word.charCodeAt(0) - word.charCodeAt(word.length - 1)) === 2;
+  const isBridge = (() => {
+    for (let i = 3; i < word.length; i += 1) {
+      if (word[i] === word[i - 3] && word[i - 1] !== word[i - 3] && word[i - 2] !== word[i - 3]) return true;
+    }
+    return false;
+  })();
   const newCombo = isLink ? (round.chainCombo || 0) + 1 : 0;
   const comboMult = isLink ? Math.min(1 + CHAIN_STEP * (newCombo - 1), CHAIN_CAP) : 1;
   let points = baseScore(word);
@@ -382,6 +392,7 @@ export function forgeWord(engine) {
   if (isSandwich) points *= SANDWICH_MULTIPLIER;
   if (isEdge) points *= EDGE_MULTIPLIER;
   if (isGap) points *= GAP_MULTIPLIER;
+  if (isBridge) points *= BRIDGE_MULTIPLIER;
   points *= comboMult;
   if (round.moltenLeft > 0) points *= MOLTEN_MULTIPLIER;
   points = Math.round(points);
@@ -414,115 +425,36 @@ export function forgeWord(engine) {
     if (stats.echoes === 1) grantBadge(engine, 'echo-smith');
     if (stats.echoes === 3) grantBadge(engine, 'echo-chamber');
   }
-  if (isAnagram) {
-    stats.anagrams += 1;
-    if (stats.anagrams === 1) grantBadge(engine, 'anagram-smith');
-    if (stats.anagrams === 3) grantBadge(engine, 'anagram-alley');
-  }
-  if (isLadder) {
-    stats.ladders += 1;
-    if (stats.ladders === 1) grantBadge(engine, 'ladder-smith');
-    if (stats.ladders === 3) grantBadge(engine, 'ladder-alley');
-  }
-  if (isNest) {
-    stats.nests += 1;
-    if (stats.nests === 1) grantBadge(engine, 'nest-smith');
-    if (stats.nests === 3) grantBadge(engine, 'nest-alley');
-  }
-  if (isFuse) {
-    stats.fuses += 1;
-    if (stats.fuses === 1) grantBadge(engine, 'fuse-smith');
-    if (stats.fuses === 3) grantBadge(engine, 'fuse-alley');
-  }
-  if (isStair) {
-    stats.stairs += 1;
-    if (stats.stairs === 1) grantBadge(engine, 'stair-smith');
-    if (stats.stairs === 3) grantBadge(engine, 'stair-alley');
-  }
-  if (isSlide) {
-    stats.slides += 1;
-    if (stats.slides === 1) grantBadge(engine, 'slide-smith');
-    if (stats.slides === 3) grantBadge(engine, 'slide-alley');
-  }
-  if (isPeak) {
-    stats.peaks += 1;
-    if (stats.peaks === 1) grantBadge(engine, 'peak-smith');
-    if (stats.peaks === 3) grantBadge(engine, 'peak-alley');
-  }
-  if (isValley) {
-    stats.valleys += 1;
-    if (stats.valleys === 1) grantBadge(engine, 'valley-smith');
-    if (stats.valleys === 3) grantBadge(engine, 'valley-alley');
-  }
-  if (isWave) {
-    stats.waves += 1;
-    if (stats.waves === 1) grantBadge(engine, 'wave-smith');
-    if (stats.waves === 3) grantBadge(engine, 'wave-alley');
-  }
-  if (isWeave) {
-    stats.weaves += 1;
-    if (stats.weaves === 1) grantBadge(engine, 'weave-smith');
-    if (stats.weaves === 3) grantBadge(engine, 'weave-alley');
-  }
-  if (isDuet) {
-    stats.duets += 1;
-    if (stats.duets === 1) grantBadge(engine, 'duet-smith');
-    if (stats.duets === 3) grantBadge(engine, 'duet-alley');
-  }
-  if (isUnison) {
-    stats.unisons += 1;
-    if (stats.unisons === 1) grantBadge(engine, 'unison-smith');
-    if (stats.unisons === 3) grantBadge(engine, 'unison-alley');
-  }
-  if (isTwin) {
-    stats.twins += 1;
-    if (stats.twins === 1) grantBadge(engine, 'twin-smith');
-    if (stats.twins === 3) grantBadge(engine, 'twin-alley');
-  }
-  if (isDry) {
-    stats.drys += 1;
-    if (stats.drys === 1) grantBadge(engine, 'dry-smith');
-    if (stats.drys === 3) grantBadge(engine, 'dry-alley');
-  }
-  if (isQuintet) {
-    stats.quintets += 1;
-    if (stats.quintets === 1) grantBadge(engine, 'quintet-smith');
-    if (stats.quintets === 3) grantBadge(engine, 'quintet-alley');
-  }
-  if (isCluster) {
-    stats.clusters += 1;
-    if (stats.clusters === 1) grantBadge(engine, 'cluster-smith');
-    if (stats.clusters === 3) grantBadge(engine, 'cluster-alley');
-  }
-  if (isChoir) {
-    stats.choirs += 1;
-    if (stats.choirs === 1) grantBadge(engine, 'choir-smith');
-    if (stats.choirs === 3) grantBadge(engine, 'choir-alley');
-  }
-  if (isBookend) {
-    stats.bookends += 1;
-    if (stats.bookends === 1) grantBadge(engine, 'bookend-smith');
-    if (stats.bookends === 3) grantBadge(engine, 'bookend-alley');
-  }
-  if (isTail) {
-    stats.tails += 1;
-    if (stats.tails === 1) grantBadge(engine, 'tail-smith');
-    if (stats.tails === 3) grantBadge(engine, 'tail-alley');
-  }
-  if (isSandwich) {
-    stats.sandwiches += 1;
-    if (stats.sandwiches === 1) grantBadge(engine, 'sandwich-smith');
-    if (stats.sandwiches === 3) grantBadge(engine, 'sandwich-alley');
-  }
-  if (isEdge) {
-    stats.edges += 1;
-    if (stats.edges === 1) grantBadge(engine, 'edge-smith');
-    if (stats.edges === 3) grantBadge(engine, 'edge-alley');
-  }
-  if (isGap) {
-    stats.gaps += 1;
-    if (stats.gaps === 1) grantBadge(engine, 'gap-smith');
-    if (stats.gaps === 3) grantBadge(engine, 'gap-alley');
+  const badgeRows = [
+    [isAnagram, 'anagrams', 'anagram-smith', 'anagram-alley'],
+    [isLadder, 'ladders', 'ladder-smith', 'ladder-alley'],
+    [isNest, 'nests', 'nest-smith', 'nest-alley'],
+    [isFuse, 'fuses', 'fuse-smith', 'fuse-alley'],
+    [isStair, 'stairs', 'stair-smith', 'stair-alley'],
+    [isSlide, 'slides', 'slide-smith', 'slide-alley'],
+    [isPeak, 'peaks', 'peak-smith', 'peak-alley'],
+    [isValley, 'valleys', 'valley-smith', 'valley-alley'],
+    [isWave, 'waves', 'wave-smith', 'wave-alley'],
+    [isWeave, 'weaves', 'weave-smith', 'weave-alley'],
+    [isDuet, 'duets', 'duet-smith', 'duet-alley'],
+    [isUnison, 'unisons', 'unison-smith', 'unison-alley'],
+    [isTwin, 'twins', 'twin-smith', 'twin-alley'],
+    [isDry, 'drys', 'dry-smith', 'dry-alley'],
+    [isQuintet, 'quintets', 'quintet-smith', 'quintet-alley'],
+    [isCluster, 'clusters', 'cluster-smith', 'cluster-alley'],
+    [isChoir, 'choirs', 'choir-smith', 'choir-alley'],
+    [isBookend, 'bookends', 'bookend-smith', 'bookend-alley'],
+    [isTail, 'tails', 'tail-smith', 'tail-alley'],
+    [isSandwich, 'sandwiches', 'sandwich-smith', 'sandwich-alley'],
+    [isEdge, 'edges', 'edge-smith', 'edge-alley'],
+    [isGap, 'gaps', 'gap-smith', 'gap-alley'],
+    [isBridge, 'bridges', 'bridge-smith', 'bridge-alley'],
+  ];
+  for (const [hit, key, smith, alley] of badgeRows) {
+    if (!hit) continue;
+    stats[key] += 1;
+    if (stats[key] === 1) grantBadge(engine, smith);
+    if (stats[key] === 3) grantBadge(engine, alley);
   }
   round.chainCombo = newCombo;
   if (newCombo > stats.maxChainCombo) stats.maxChainCombo = newCombo;
@@ -576,6 +508,7 @@ export function forgeWord(engine) {
   if (isSandwich) tags.push('SANDWICH!');
   if (isEdge) tags.push('EDGE!');
   if (isGap) tags.push('GAP!');
+  if (isBridge) tags.push('BRIDGE!');
   if (newCombo >= 2) tags.push(`CHAIN x${newCombo}`);
   if (round.moltenLeft > 0) tags.push('MOLTEN x2');
   if (streakMult > 1.01) tags.push(`STREAK x${Math.min(streakMult, STREAK_CAP).toFixed(1)}`);
