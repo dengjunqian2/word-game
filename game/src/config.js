@@ -129,6 +129,7 @@ export const STAIR_MULTIPLIER = 1.5;
 export const SLIDE_MULTIPLIER = 1.5;
 export const PEAK_MULTIPLIER = 1.5;
 export const VALLEY_MULTIPLIER = 1.5;
+export const WAVE_MULTIPLIER = 1.5;
 export const CHAIN_STEP = 0.1;
 export const CHAIN_CAP = 1.5;
 export const MASTER_BONUS = 500;
@@ -164,7 +165,7 @@ export const BADGES = [
   { id: 'molten-keeper', name: 'Molten Keeper', desc: 'Go molten twice in one round' },
   { id: 'hoarder', name: 'Hoarder', desc: 'Forge 12 words in one round' },
   { id: 'grand-smith', name: 'Grand Smith', desc: 'Forge the WORDSMITH Master Word' },
-  { id: 'legend', name: 'Legend', desc: 'Finish level 64, Grand Forge' },
+  { id: 'legend', name: 'Legend', desc: 'Finish level 68, Grand Forge' },
   { id: 'loop-smith', name: 'Loop Smith', desc: 'Forge a LOOP word' },
   { id: 'chain-reaction', name: 'Chain Reaction', desc: 'Forge 5 LINKs in a row' },
   { id: 'molten-loop', name: 'Molten Loop', desc: 'Forge a LOOP while molten' },
@@ -191,11 +192,13 @@ export const BADGES = [
   { id: 'peak-alley', name: 'Peak Alley', desc: 'Forge 3 PEAK words in one round' },
   { id: 'valley-smith', name: 'Valley Smith', desc: 'Forge a VALLEY word' },
   { id: 'valley-alley', name: 'Valley Alley', desc: 'Forge 3 VALLEY words in one round' },
+  { id: 'wave-smith', name: 'Wave Smith', desc: 'Forge a WAVE word' },
+  { id: 'wave-alley', name: 'Wave Alley', desc: 'Forge 3 WAVE words in one round' },
   { id: 'chain-master', name: 'Chain Master', desc: 'Reach a link chain of 8 in one round' },
   { id: 'collector', name: 'Collector', desc: 'Forge 5 theme words in one round' },
 ];
 
-// The 56 campaign levels: theme, goal, time, master word and its hint.
+// The 68 campaign levels: theme, goal, time, master word and its hint.
 export const LEVELS = [
   { name: 'First Light', theme: 'everyday', goal: 6, seconds: 150, master: 'SUNRISE', hint: 'S _ _ _ _ _ E' },
   { name: 'Kitchen', theme: 'kitchen', goal: 7, seconds: 150, master: 'SAUCEPAN', hint: 'S _ _ _ _ _ _ N' },
@@ -260,6 +263,10 @@ export const LEVELS = [
   { name: 'Warren', theme: 'warren', goal: 14, seconds: 240, master: 'RABBIT', hint: 'R _ _ _ _ T' },
   { name: 'Cabin', theme: 'cabin', goal: 14, seconds: 240, master: 'CABIN', hint: 'C _ _ _ N' },
   { name: 'Outback', theme: 'outback', goal: 14, seconds: 240, master: 'WOMBAT', hint: 'W _ _ _ _ T' },
+  { name: 'Surf', theme: 'surf', goal: 14, seconds: 240, master: 'WAVE', hint: 'W _ _ E' },
+  { name: 'Gale', theme: 'gale', goal: 14, seconds: 240, master: 'WIND', hint: 'W _ _ D' },
+  { name: 'Playground', theme: 'play', goal: 14, seconds: 240, master: 'JUMP', hint: 'J _ _ P' },
+  { name: 'Dunes', theme: 'dunes', goal: 14, seconds: 240, master: 'SAND', hint: 'S _ _ D' },
   { name: 'Grand Forge', theme: 'mixed', goal: 12, seconds: 210, master: 'WORDSMITH', hint: 'W _ _ _ _ _ _ _ H' },
 ];
 
@@ -272,7 +279,7 @@ export const MODES = {
 
 // Daily Forge: one master word a day, picked by the day of the year, so
 // every player gets the same puzzle on the same day.
-export const DAILY_MASTERS = ['EMBER', 'FORGE', 'ANVIL', 'FLAME', 'STEEL', 'CROWN', 'SILVER', 'GOLD', 'PEARL', 'RUBY', 'COPPER', 'BRONZE', 'CRYSTAL', 'MARBLE', 'OPAL', 'JADE', 'IVORY', 'AMBER', 'CORAL', 'ONYX', 'TOPAZ', 'SAPPHIRE', 'EMERALD', 'QUARTZ', 'GARNET', 'PLATINUM', 'TITANIUM', 'ZIRCON', 'AMETHYST', 'OBSIDIAN', 'MOONSTONE', 'SUNSTONE', 'TURQUOISE', 'MALACHITE', 'LAPIS', 'DIAMOND', 'AGATE', 'JASPER', 'PERIDOT', 'BERYL', 'CITRINE', 'FLINT', 'SPINEL', 'HEMATITE', 'MAGNETITE', 'BISMUTH', 'COBALT', 'NICKEL', 'ZINC', 'SLATE', 'GRANITE', 'BASALT', 'PUMICE', 'SULFUR', 'PEBBLE', 'BOULDER', 'ALLOY', 'INGOT', 'HAMMER', 'SPARK', 'WELD', 'GRIND', 'MOLD', 'APPLE', 'BOOK', 'COOKIE', 'BLOOM', 'MOON', 'DEED', 'NOON', 'CAT', 'RAIN', 'TEAL', 'TIGER', 'NIGHT', 'WET', 'SAW'];
+export const DAILY_MASTERS = ['EMBER', 'FORGE', 'ANVIL', 'FLAME', 'STEEL', 'CROWN', 'SILVER', 'GOLD', 'PEARL', 'RUBY', 'COPPER', 'BRONZE', 'CRYSTAL', 'MARBLE', 'OPAL', 'JADE', 'IVORY', 'AMBER', 'CORAL', 'ONYX', 'TOPAZ', 'SAPPHIRE', 'EMERALD', 'QUARTZ', 'GARNET', 'PLATINUM', 'TITANIUM', 'ZIRCON', 'AMETHYST', 'OBSIDIAN', 'MOONSTONE', 'SUNSTONE', 'TURQUOISE', 'MALACHITE', 'LAPIS', 'DIAMOND', 'AGATE', 'JASPER', 'PERIDOT', 'BERYL', 'CITRINE', 'FLINT', 'SPINEL', 'HEMATITE', 'MAGNETITE', 'BISMUTH', 'COBALT', 'NICKEL', 'ZINC', 'SLATE', 'GRANITE', 'BASALT', 'PUMICE', 'SULFUR', 'PEBBLE', 'BOULDER', 'ALLOY', 'INGOT', 'HAMMER', 'SPARK', 'WELD', 'GRIND', 'MOLD', 'APPLE', 'BOOK', 'COOKIE', 'BLOOM', 'MOON', 'DEED', 'NOON', 'CAT', 'RAIN', 'TEAL', 'TIGER', 'NIGHT', 'WET', 'SAW', 'WAVE', 'WIND', 'JUMP', 'SAND', 'LIVE', 'RIVER', 'WATER'];
 export const DAILY_GOAL = 8;
 export const DAILY_SECONDS = 150;
 

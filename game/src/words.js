@@ -234,7 +234,8 @@ export const DICTIONARY_WORDS =
   'wold tromp trope trod troll woof womb morph nook goof tomb toll tore torn sold yore yon yoke yolk dorm dome done boom bore cord ford fore hoof lore morn pope poll pomp rook toad bog lily mosquito reeds cattail cypress gator egret ibis leech slime muck murky lichen barren caribou musk husky banner festive carnival confetti sparkler diver snorkel fan void poof pooh yule wonk won ' +
   'aloof bleed bloomed blouse booked boomed boon breed brood brute bud bug bunk clue cooked coon coupe creed crook cub doomed dunk dug flue flume freed funk gloom glue glued glume glute goon greed groom groomed gut hooked hub hug hunk jut jug junk loomed looked loon louse lug rut steed stool stood stook sub tub tug ' +
   'cab dab gab nab cad fad lad wad sag wag tag lag nag jag ham yap sap rap bad pad had gag nan wax wry tow paw jaw caw maw pew mew hew get met zag zap wade rode wader wades woken poker tokens cabins waxy weakly weeds weekly weep went widen wider wilt wily wins women yell ' +
-  'droop sway warren burrow furry den bunny outback emu dingo spinifex billy damper ';
+  'droop sway warren burrow furry den bunny outback emu dingo spinifex billy damper ' +
+  'waver waves waving woven rover roves lives winds minds kinds sands bands hands lands wands saver saves caver caves paver bakes waker wakes taker takes taken makes carer cares dares fares hares harem mares rares rarer wares bases baser cases dates fates gates hates hater later mates mater rates rater handy bandy dandy wipes wiper ripes ripen pipes piper liver wove rove haven nave navel gavel gave pave paves gale puzzle giggle recess playroom ';
 
 export const THEMES = {
   everyday: 'sun rise morning coffee bread house garden street window table chair clock book pen paper water light night sleep dream smile laugh friend family home work school shop',
@@ -299,6 +300,10 @@ export const THEMES = {
   warren: 'warren rabbit burrow hole tunnel dig earth grass clover carrot hop jump furry soft nose ear tail paw den nest family baby bunny brown grey white black field meadow garden fence gate path bush flower leaf twig sun rain spring',
   cabin: 'cabin log wood fire stove kettle blanket quilt pillow lamp candle porch door window roof chimney smoke pine forest lake fish boat paddle canoe trail hike camp night star moon quiet cozy warm wool sweater boots hat scarf glove snow',
   outback: 'outback desert red sand rock sun heat dry wombat koala kangaroo emu dingo lizard snake spinifex scrub bush plain station fence road track dust wind storm night star moon camp fire billy tea damper bread water bottle hat boot socks',
+  surf: 'wave surf tide foam beach shore ocean sea salt swim dive board sail boat storm deep blue coast sand shell pearl crab starfish seahorse jellyfish lagoon atoll bayou estuary fjord seasick seaside seaport whirlpool abyss water spray splash current ripple',
+  gale: 'wind breeze gust storm gale windy chilly thunder lightning rain cloud fog mist haze cyclone typhoon tornado hurricane monsoon drizzle tempest cirrus cumulus stratus nimbus sunset twilight dusk dawn sky air blow gusty balmy muggy arid hazy dew sleet slush',
+  play: 'jump hop skip leap bounce tumble swing slide climb run race ball game toy kite doll puzzle dance sing laugh fun happy joy cheer clap giggle recess tag hide seek chase catch throw kick score win team coach sport playroom',
+  dunes: 'sand dune desert oasis cactus mirage camel sahara canyon scorpion mesa gobi nomad caravan dusty sandstorm sphinx pyramid pharaoh mummy jackal lizard gecko heat dry rock dust sun arid drought wind storm shade water spring trail hike climb eagle hawk',
   mixed: 'sunrise kitchen animal space sport music ocean school weather garden travel word letter forge fire gold chain score level play game fun',
 };
 
@@ -361,5 +366,9 @@ export const MASTER_WORDS = {
   warren: 'RABBIT',
   cabin: 'CABIN',
   outback: 'WOMBAT',
+  surf: 'WAVE',
+  gale: 'WIND',
+  play: 'JUMP',
+  dunes: 'SAND',
   mixed: 'LEXIFORGE',
 };
