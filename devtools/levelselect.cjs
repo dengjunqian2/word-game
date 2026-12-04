@@ -1,4 +1,4 @@
-// Capture the level-select screen for eyeballing the 88-level grid.
+// Capture the level-select screen for eyeballing the 92-level grid.
 const { chromium } = require('/home/hatch/workspace/pwtest2/node_modules/playwright-core');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 (async () => {
