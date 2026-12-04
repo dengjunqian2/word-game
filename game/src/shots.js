@@ -22,7 +22,7 @@ export function stageShot(name, engine) {
     return { screen: SCREEN_HOWTO };
   }
   if (name === 'end') {
-    startRound(engine, 'campaign', 147);  // Grand Forge, level 148
+    startRound(engine, 'campaign', 151);  // Grand Forge, level 152
     const round = engine.round;
     round.chain = ['CAT', 'TIGER', 'RAIN', 'NIGHT', 'LETTER', 'REED', 'DOOR', 'ROOD', 'DREAM', 'MADAM', 'MEAD', 'DAME', 'EAT', 'EDUCATION', 'QUAINT', 'TRYST', 'COMMITTEE', 'TEN', 'ANT', 'TENANT', 'WORDSMITH'];
     round.timeLeft = 41;
@@ -64,6 +64,7 @@ export function stageShot(name, engine) {
     engine.stats.quads = 1;
     engine.stats.spans = 1;
     engine.stats.leaps = 1;
+    engine.stats.vaults = 0;  // the staged chain holds no VAULT word (engine-audited)
     engine.stats.maxChainCombo = 8;
     engine.stats.bestWord = 'WORDSMITH';
     engine.stats.bestWordScore = 603;

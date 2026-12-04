@@ -213,6 +213,14 @@ export function isLeapWord(word) {
   return word.length >= 3 && Math.abs(word.charCodeAt(0) - word.charCodeAt(word.length - 1)) === 4;
 }
 
+// VAULT — first and last letters exactly five apart in the alphabet
+// (BOXING, MASTER, WINTER, TEMPO), no A/Z wrap. Extends the
+// positional family with BOOKEND (0 apart), EDGE (1), GAP (2), SPAN
+// (3) and LEAP (4): the six ways a word's ends can relate, all paying.
+export function isVaultWord(word) {
+  return word.length >= 3 && Math.abs(word.charCodeAt(0) - word.charCodeAt(word.length - 1)) === 5;
+}
+
 // The intrinsic (no-earlier-word) mechanic tags, in display order, shared by
 // the preview line and the chain panel so the two can never drift apart.
 export function intrinsicTags(word) {
@@ -244,5 +252,6 @@ export function intrinsicTags(word) {
   if (isQuadWord(word)) tags.push('QUAD');
   if (isSpanWord(word)) tags.push('SPAN');
   if (isLeapWord(word)) tags.push('LEAP');
+  if (isVaultWord(word)) tags.push('VAULT');
   return tags;
 }
