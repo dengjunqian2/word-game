@@ -111,33 +111,50 @@ export function isTailWord(word) {
   return word.length >= 3 && /(.)\1$/.test(word);
 }
 
-export function isSandwichWord(word) {
-  return [...word].some((c, i) => i >= 2 && c === word[i - 2] && c !== word[i - 1]);
-}
-
-export function isEdgeWord(word) {
-  return word.length >= 3 && Math.abs(word.charCodeAt(0) - word.charCodeAt(word.length - 1)) === 1;
-}
-
-export function isGapWord(word) {
-  return word.length >= 3 && Math.abs(word.charCodeAt(0) - word.charCodeAt(word.length - 1)) === 2;
-}
-
-export function isBridgeWord(word) {
-  if (word.length < 4) return false;
-  for (let i = 3; i < word.length; i += 1) {
-    if (word[i] === word[i - 3] && word[i - 1] !== word[i - 3] && word[i - 2] !== word[i - 3]) return true;
+// Repeat family — a letter repeats with exactly N letters between it,
+// all N between letters differing from the repeated one: SANDWICH 1 (MOM,
+// BABY, ALARM) / BRIDGE 2 (ALWAYS, CLOCK, CHECK) / TRIO 3 (GLOBAL,
+// GROCERY, HOMEWORK) / QUAD 4 (ADVENTURE, VEHICLE, TORNADO) — the four
+// ways a letter can repeat across a gap, all paying. (Dossier lever: four
+// near-identical loops share one.)
+function repeatGap(word, gap) {
+  if (word.length < gap + 2) return false;
+  for (let i = gap + 1; i < word.length; i += 1) {
+    if (word[i] !== word[i - gap - 1]) continue;
+    let clean = true;
+    for (let j = 1; j <= gap; j += 1) if (word[i - j] === word[i - gap - 1]) clean = false;
+    if (clean) return true;
   }
   return false;
 }
+export const isSandwichWord = (w) => repeatGap(w, 1);
+export const isBridgeWord = (w) => repeatGap(w, 2);
+export const isTrioWord = (w) => repeatGap(w, 3);
+export const isQuadWord = (w) => repeatGap(w, 4);
 
-export function isTrioWord(word) {
-  if (word.length < 5) return false;
-  for (let i = 4; i < word.length; i += 1) {
-    if (word[i] === word[i - 4] && word[i - 1] !== word[i - 4] && word[i - 2] !== word[i - 4] && word[i - 3] !== word[i - 4]) return true;
-  }
-  return false;
+// Positional family — first and last letters exactly N apart, no A/Z
+// wrap: EDGE 1 (CAB, BANANA, CLOUD) / GAP 2 (BED, ROCKET, LISTEN) /
+// SPAN 3 (BADGE, BRIDGE, EPOCH) / LEAP 4 (ADVICE, EULOGIA, ACTIVE) /
+// VAULT 5 (BOXING, MASTER, WINTER) / STRIDE 6 (FESTIVAL, THORN, LUMBER) /
+// BOUND 7 (NUTMEG, ROSEMARY, ANGELFISH) / REACH 8 (MACHINE, STICK,
+// STOCK) / STRETCH 9 (BRICK, THINK, PRICEY) / DECADE 10 (DESIGN, RADISH,
+// BENGAL) — with BOOKEND 0, the eleven ways a word's ends can relate,
+// all paying. (Dossier lever: ten near-identical one-liners share one.)
+function posDiff(word, n) {
+  return word.length >= 3 && Math.abs(word.charCodeAt(0) - word.charCodeAt(word.length - 1)) === n;
 }
+export const isEdgeWord = (w) => posDiff(w, 1);
+export const isGapWord = (w) => posDiff(w, 2);
+export const isSpanWord = (w) => posDiff(w, 3);
+export const isLeapWord = (w) => posDiff(w, 4);
+export const isVaultWord = (w) => posDiff(w, 5);
+export const isStrideWord = (w) => posDiff(w, 6);
+export const isBoundWord = (w) => posDiff(w, 7);
+export const isReachWord = (w) => posDiff(w, 8);
+export const isStretchWord = (w) => posDiff(w, 9);
+export const isDecadeWord = (w) => posDiff(w, 10);
+
+
 
 // STUMBLE — exactly one adjacent descent, with a strict ascent on both
 // sides of the dip: the letters climb, dip once, then climb again
@@ -184,51 +201,10 @@ export function isDipWord(word) {
   return before && after;
 }
 
-// QUAD — a letter repeats with exactly four letters between it (X????X),
-// the same guard as TRIO: the four letters between must differ from the
-// repeated one (ADVENTURE, VEHICLE, TORNADO). Completes the repeat family
-// with SANDWICH (1), BRIDGE (2) and TRIO (3): the four ways a letter can
-// repeat across a gap, all paying.
-export function isQuadWord(word) {
-  if (word.length < 6) return false;
-  for (let i = 5; i < word.length; i += 1) {
-    if (word[i] === word[i - 5] && word[i - 1] !== word[i - 5] && word[i - 2] !== word[i - 5] && word[i - 3] !== word[i - 5] && word[i - 4] !== word[i - 5]) return true;
-  }
-  return false;
-}
 
-// SPAN — first and last letters exactly three apart in the alphabet
-// (BADGE, BRIDGE, EPOCH), no A/Z wrap. Completes the positional family
-// with BOOKEND (0 apart), EDGE (1) and GAP (2): the four ways a word's
-// ends can relate, all paying.
-export function isSpanWord(word) {
-  return word.length >= 3 && Math.abs(word.charCodeAt(0) - word.charCodeAt(word.length - 1)) === 3;
-}
 
-// LEAP — first and last letters exactly four apart in the alphabet
-// (ACTIVE, PARENT, PLANET, PROFIT), no A/Z wrap. Completes the
-// positional family with BOOKEND (0 apart), EDGE (1), GAP (2) and
-// SPAN (3): the five ways a word's ends can relate, all paying.
-export function isLeapWord(word) {
-  return word.length >= 3 && Math.abs(word.charCodeAt(0) - word.charCodeAt(word.length - 1)) === 4;
-}
 
-// VAULT — first and last letters exactly five apart in the alphabet
-// (BOXING, MASTER, WINTER, TEMPO), no A/Z wrap. Extends the
-// positional family with BOOKEND (0 apart), EDGE (1), GAP (2), SPAN
-// (3) and LEAP (4): the six ways a word's ends can relate, all paying.
-export function isVaultWord(word) {
-  return word.length >= 3 && Math.abs(word.charCodeAt(0) - word.charCodeAt(word.length - 1)) === 5;
-}
 
-// STRIDE — first and last letters exactly six apart in the alphabet
-// (FESTIVAL, THORN, LUMBER, FORMAL, FRUGAL), no A/Z wrap. Extends the
-// positional family with BOOKEND (0 apart), EDGE (1), GAP (2), SPAN (3),
-// LEAP (4) and VAULT (5): the seven ways a word's ends can relate, all
-// paying. 231 words in the dictionary stride, 5 of them bare.
-export function isStrideWord(word) {
-  return word.length >= 3 && Math.abs(word.charCodeAt(0) - word.charCodeAt(word.length - 1)) === 6;
-}
 
 // Shared slope scan for the four multi-change slope detectors: [first
 // direction, direction-change count], or null on a flat step. (Dossier
@@ -248,31 +224,8 @@ function slopeScan(word) {
   return [firstDir, changes];
 }
 
-// BOUND — first and last letters exactly seven apart in the alphabet
-// (NUTMEG, ROSEMARY, ANGELFISH, GOLDEN), no A/Z wrap. Extends the
-// positional family with BOOKEND (0 apart), EDGE (1), GAP (2), SPAN (3),
-// LEAP (4), VAULT (5) and STRIDE (6): the eight ways a word's ends can
-// relate, all paying.
-export function isBoundWord(word) {
-  return word.length >= 3 && Math.abs(word.charCodeAt(0) - word.charCodeAt(word.length - 1)) === 7;
-}
 
-// REACH — first and last letters exactly eight apart in the alphabet
-// (MACHINE, STICK, STOCK, UNIFORM, COMEBACK, MEGAPHONE), no A/Z wrap.
-// Extends the positional family with BOOKEND (0 apart), EDGE (1), GAP (2),
-// SPAN (3), LEAP (4), VAULT (5), STRIDE (6) and BOUND (7): the nine ways
-// a word's ends can relate, all paying.
-export function isReachWord(word) {
-  return word.length >= 3 && Math.abs(word.charCodeAt(0) - word.charCodeAt(word.length - 1)) === 8;
-}
 
-// STRETCH — first and last letters exactly nine apart in the alphabet
-// (BRICK, THINK, PRICEY), no A/Z wrap. The tenth positional member:
-// BOOKEND 0, EDGE 1, GAP 2, SPAN 3, LEAP 4, VAULT 5, STRIDE 6, BOUND 7,
-// REACH 8, STRETCH 9.
-export function isStretchWord(word) {
-  return word.length >= 3 && Math.abs(word.charCodeAt(0) - word.charCodeAt(word.length - 1)) === 9;
-}
 
 // RAVINE — letters fall, rise, fall, rise, then fall again: exactly four
 // direction changes, the first a descent, with no flat step (LEXIFORGE,
@@ -359,5 +312,6 @@ export function intrinsicTags(word) {
   if (isBoundWord(word)) tags.push('BOUND');
   if (isReachWord(word)) tags.push('REACH');
   if (isStretchWord(word)) tags.push('STRETCH');
+  if (isDecadeWord(word)) tags.push('DECADE');
   return tags;
 }

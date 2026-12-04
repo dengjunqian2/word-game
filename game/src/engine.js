@@ -47,7 +47,7 @@ export function saveSave(save) {
 }
 
 function freshStats() {
-  return { forged: 0, bestWord: '', bestWordScore: 0, themeWords: 0, links: 0, loops: 0, doubles: 0, mirrors: 0, echoes: 0, anagrams: 0, ladders: 0, nests: 0, fuses: 0, stairs: 0, slides: 0, peaks: 0, valleys: 0, waves: 0, weaves: 0, duets: 0, unisons: 0, twins: 0, drys: 0, quintets: 0, clusters: 0, choirs: 0, bookends: 0, tails: 0, sandwiches: 0, edges: 0, gaps: 0, bridges: 0, trios: 0, stumbles: 0, dips: 0, quads: 0, spans: 0, leaps: 0, vaults: 0, troughs: 0, crests: 0, ravines: 0, ranges: 0, strides: 0, bounds: 0, reaches: 0, stretches: 0, maxChainCombo: 0, moltenCount: 0, misses: 0, consecMisses: 0, moltenWords: 0, startTime: 0, lastForgeAt: 0, forgeTimes: [] };
+  return { forged: 0, bestWord: '', bestWordScore: 0, themeWords: 0, links: 0, loops: 0, doubles: 0, mirrors: 0, echoes: 0, anagrams: 0, ladders: 0, nests: 0, fuses: 0, stairs: 0, slides: 0, peaks: 0, valleys: 0, waves: 0, weaves: 0, duets: 0, unisons: 0, twins: 0, drys: 0, quintets: 0, clusters: 0, choirs: 0, bookends: 0, tails: 0, sandwiches: 0, edges: 0, gaps: 0, bridges: 0, trios: 0, stumbles: 0, dips: 0, quads: 0, spans: 0, leaps: 0, vaults: 0, troughs: 0, crests: 0, ravines: 0, ranges: 0, strides: 0, bounds: 0, reaches: 0, stretches: 0, decades: 0, maxChainCombo: 0, moltenCount: 0, misses: 0, consecMisses: 0, moltenWords: 0, startTime: 0, lastForgeAt: 0, forgeTimes: [] };
 }
 
 export function makeEngine(seed) {
@@ -304,6 +304,7 @@ export function forgeWord(engine) {
   const isBound = det.isBoundWord(word);
   const isReach = det.isReachWord(word);
   const isStretch = det.isStretchWord(word);
+  const isDecade = det.isDecadeWord(word);
   const newCombo = isLink ? (round.chainCombo || 0) + 1 : 0;
   const comboMult = isLink ? Math.min(1 + CHAIN_STEP * (newCombo - 1), CHAIN_CAP) : 1;
   let points = baseScore(word);
@@ -316,7 +317,7 @@ export function forgeWord(engine) {
   // multiplier product is order-independent (all exact binary fractions),
   // and the badge set is unchanged — only the grant order of mirror-smith
   // vs double-smith swaps when one word grants both.
-  const MECH = [[isMirror, 'MIRROR'], [isDouble, 'DOUBLE'], [isEcho, 'ECHO'], [isAnagram, 'ANAGRAM'], [isLadder, 'LADDER'], [isNest, 'NEST'], [isFuse, 'FUSE'], [isStair, 'STAIR'], [isSlide, 'SLIDE'], [isPeak, 'PEAK'], [isValley, 'VALLEY'], [isWave, 'WAVE'], [isWeave, 'WEAVE'], [isDuet, 'DUET'], [isUnison, 'UNISON'], [isTwin, 'TWIN'], [isDry, 'DRY'], [isQuintet, 'QUINTET'], [isCluster, 'CLUSTER'], [isChoir, 'CHOIR'], [isBookend, 'BOOKEND'], [isTail, 'TAIL'], [isSandwich, 'SANDWICH'], [isEdge, 'EDGE'], [isGap, 'GAP'], [isBridge, 'BRIDGE'], [isTrio, 'TRIO'], [isStumble, 'STUMBLE'], [isDip, 'DIP'], [isQuad, 'QUAD'], [isSpan, 'SPAN'], [isLeap, 'LEAP'], [isVault, 'VAULT'], [isTrough, 'TROUGH'], [isCrest, 'CREST'], [isRavine, 'RAVINE'], [isRange, 'RANGE'], [isStride, 'STRIDE'], [isBound, 'BOUND'], [isReach, 'REACH'], [isStretch, 'STRETCH']];
+  const MECH = [[isMirror, 'MIRROR'], [isDouble, 'DOUBLE'], [isEcho, 'ECHO'], [isAnagram, 'ANAGRAM'], [isLadder, 'LADDER'], [isNest, 'NEST'], [isFuse, 'FUSE'], [isStair, 'STAIR'], [isSlide, 'SLIDE'], [isPeak, 'PEAK'], [isValley, 'VALLEY'], [isWave, 'WAVE'], [isWeave, 'WEAVE'], [isDuet, 'DUET'], [isUnison, 'UNISON'], [isTwin, 'TWIN'], [isDry, 'DRY'], [isQuintet, 'QUINTET'], [isCluster, 'CLUSTER'], [isChoir, 'CHOIR'], [isBookend, 'BOOKEND'], [isTail, 'TAIL'], [isSandwich, 'SANDWICH'], [isEdge, 'EDGE'], [isGap, 'GAP'], [isBridge, 'BRIDGE'], [isTrio, 'TRIO'], [isStumble, 'STUMBLE'], [isDip, 'DIP'], [isQuad, 'QUAD'], [isSpan, 'SPAN'], [isLeap, 'LEAP'], [isVault, 'VAULT'], [isTrough, 'TROUGH'], [isCrest, 'CREST'], [isRavine, 'RAVINE'], [isRange, 'RANGE'], [isStride, 'STRIDE'], [isBound, 'BOUND'], [isReach, 'REACH'], [isStretch, 'STRETCH'], [isDecade, 'DECADE']];
   for (const [hit, k] of [[isTheme, 'THEME'], [isLink, 'LINK'], [isLoop, 'LOOP'], ...MECH]) if (hit) points *= MULTIPLIERS[k];
   points *= comboMult;
   if (round.moltenLeft > 0) points *= MULTIPLIERS.MOLTEN;
