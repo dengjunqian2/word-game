@@ -228,7 +228,8 @@ export const DICTIONARY_WORDS =
   'croissant pancake chickpea taco pesto marinara alfredo risotto paella tapas kebab shawarma brunch supper dessert appetizer feast banquet buffet cookbook wok skillet griddle ladle spatula tongs colander strainer peeler grater zester beater foil scrub rinse fizz gleam glint shimmer glitter twinkle flicker midnight afternoon breakfast sundae scoop cider ' +
   'rood leer emit laid moor loot lager drab tips naps span warts tuber rebut diaper repaid keel leek tink stink knits doom loop reed ward pit nap was rat tar bat tab lee ton not pets tops spots stops rats pots trap bookworm paradise cottage reel regal spit ink poetry archive dam falls ripple cave wordsmith ' +
   'workshop nails grind weld mold clang vise clamp sharpen temper quench sparks furnace ' +
-  'pleat stale crate caret vile pore vase worn teas eats angel glean plea mite demon notes tones tare arts tars mead dame enlist inlets buttercup stargazer grapevine platinum titanium zircon vintage hillside signal hopper ladybug kite ant pollen nectar sprout barrel cork aged';
+  'pleat stale crate caret vile pore vase worn teas eats angel glean plea mite demon notes tones tare arts tars mead dame enlist inlets buttercup stargazer grapevine platinum titanium zircon vintage hillside signal hopper ladybug kite ant pollen nectar sprout barrel cork aged ' +
+  'lace seam cot cop hog bust peer weed elevate amethyst moonstone sunstone foundry ingot crucible graft juicy statue fossil relic roman greek scroll bead dinosaur arctic borealis australis plasma ribbon violet ';
 
 export const THEMES = {
   everyday: 'sun rise morning coffee bread house garden street window table chair clock book pen paper water light night sleep dream smile laugh friend family home work school shop',
@@ -265,6 +266,10 @@ export const THEMES = {
   observatory: 'star telescope planet galaxy comet orbit lunar solar eclipse nebula cosmic stellar space rocket shuttle satellite astronomy zenith mercury venus jupiter saturn uranus neptune pluto titan europa ganymede callisto phobos deimos quasar pulsar andromeda celestial orbital moonlight starlight supernova stargazer',
   vineyard: 'grape vine vineyard harvest barrel cellar wine bottle cork oak leaf soil sun rain autumn crush press juice sweet red white rose dry aged vintage estate valley hillside row field fence farmer market apple pumpkin potato carrot onion cabbage lettuce',
   lighthouse: 'light beam tower coast shore sailor ship storm fog wave rock cliff gull sea ocean tide boat harbor dock pier lantern flame bright night dark guide watch keeper stairs door window lamp oil signal rescue safe home dawn dusk mist',
+  foundry: 'forge fire steel iron metal anvil hammer mold melt cast furnace kiln bellows tongs grind weld spark ember glow heat smoke craft build bench vise clamp temper quench sparks nails saw drill wrench pliers chisel bronze copper alloy ingot crucible',
+  orchard: 'apple pear peach plum cherry orchard tree fruit harvest pick basket ladder branch leaf blossom petal bee sun rain soil seed graft prune ripe juicy cider pie jam grove row fence farmer market autumn spring shade green walnut almond hazelnut',
+  museum: 'art gallery statue fossil relic exhibit hall tour guide ticket ancient roman greek vase coin jewel crown armor sword shield mummy scroll map globe frame canvas paint marble bronze stone bone skull clay pot mask bead silk robe dinosaur pyramid',
+  aurora: 'sky night star moon light green glow polar north arctic winter snow ice cold dark magic dance curtain veil solar wind storm silent wonder borealis australis circle magnet plasma shimmer flicker ribbon halo corona neon violet purple pink red oxygen',
   mixed: 'sunrise kitchen animal space sport music ocean school weather garden travel word letter forge fire gold chain score level play game fun',
 };
 
@@ -299,5 +304,9 @@ export const MASTER_WORDS = {
   observatory: 'STARGAZER',
   vineyard: 'GRAPEVINE',
   lighthouse: 'LANTERN',
+  foundry: 'FOUNDRY',
+  orchard: 'ORCHARD',
+  museum: 'MUSEUM',
+  aurora: 'AURORA',
   mixed: 'LEXIFORGE',
 };
