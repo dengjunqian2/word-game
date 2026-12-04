@@ -221,6 +221,26 @@ export function isVaultWord(word) {
   return word.length >= 3 && Math.abs(word.charCodeAt(0) - word.charCodeAt(word.length - 1)) === 5;
 }
 
+// TROUGH — letters fall, rise, fall, then rise again: exactly three
+// direction changes, the first a descent, with no flat step (BASKET,
+// MARKET, TRAVEL, HARVEST). The fall-first twin of CREST (two peaks);
+// the slope family gains its two-valleys member.
+export function isTroughWord(word) {
+  if (word.length < 5) return false;
+  const letters = [...word];
+  let prevDir = 0;
+  let firstDir = 0;
+  let changes = 0;
+  for (let i = 1; i < letters.length; i += 1) {
+    const d = Math.sign(letters[i].charCodeAt(0) - letters[i - 1].charCodeAt(0));
+    if (d === 0) return false;
+    if (firstDir === 0) firstDir = d;
+    else if (d !== prevDir) changes += 1;
+    prevDir = d;
+  }
+  return firstDir === -1 && changes === 3;
+}
+
 // The intrinsic (no-earlier-word) mechanic tags, in display order, shared by
 // the preview line and the chain panel so the two can never drift apart.
 export function intrinsicTags(word) {
@@ -253,5 +273,6 @@ export function intrinsicTags(word) {
   if (isSpanWord(word)) tags.push('SPAN');
   if (isLeapWord(word)) tags.push('LEAP');
   if (isVaultWord(word)) tags.push('VAULT');
+  if (isTroughWord(word)) tags.push('TROUGH');
   return tags;
 }
