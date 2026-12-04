@@ -1,7 +1,7 @@
 // The game engine: state, validation, scoring, furnace, chain, badges,
 // level/round flow and persistence. No drawing here — render.js draws it.
 import {
-  BADGES, BLITZ_SECONDS, CHAIN_CAP, CHAIN_STEP, DAILY_GOAL, DAILY_MASTERS, DAILY_SECONDS, DOUBLE_MULTIPLIER, HEAT_PER_WORD, HINTS_PER_ROUND, LENGTH_BONUS_PER_LETTER,
+  BADGES, BLITZ_SECONDS, CHAIN_CAP, CHAIN_STEP, DAILY_GOAL, DAILY_MASTERS, DAILY_SECONDS, ANAGRAM_MULTIPLIER, DOUBLE_MULTIPLIER, ECHO_MULTIPLIER, HEAT_PER_WORD, HINTS_PER_ROUND, LENGTH_BONUS_PER_LETTER,
   LEVELS, LINK_MULTIPLIER, LOOP_MULTIPLIER, MASTER_BONUS, MAX_WORD, MIN_WORD, MIRROR_MULTIPLIER, MOLTEN_BONUS_SECONDS, MOLTEN_MAX_SECONDS,
   MOLTEN_MULTIPLIER, MOLTEN_SECONDS, REDRAW_COST, REDRAW_TILES, HINT_COST,
   STREAK_CAP, STREAK_STEP, THEME_MULTIPLIER, ZEN_GOAL,
@@ -74,7 +74,7 @@ export function makeEngine(seed) {
     // Level select selection.
     levelChoice: 0,
     // How-to page scroll is fixed; nothing to track.
-    stats: { forged: 0, bestWord: '', bestWordScore: 0, themeWords: 0, links: 0, loops: 0, doubles: 0, mirrors: 0, maxChainCombo: 0, moltenCount: 0, misses: 0, consecMisses: 0, moltenWords: 0, startTime: 0, lastForgeAt: 0, forgeTimes: [] },
+    stats: { forged: 0, bestWord: '', bestWordScore: 0, themeWords: 0, links: 0, loops: 0, doubles: 0, mirrors: 0, echoes: 0, anagrams: 0, maxChainCombo: 0, moltenCount: 0, misses: 0, consecMisses: 0, moltenWords: 0, startTime: 0, lastForgeAt: 0, forgeTimes: [] },
   };
 
   for (let i = 0; i < 26; i += 1) {
@@ -107,7 +107,7 @@ export function startRound(engine, mode, levelIndex) {
   engine.floats = [];
   engine.message = '';
   engine.newBadges = [];
-  engine.stats = { forged: 0, bestWord: '', bestWordScore: 0, themeWords: 0, links: 0, loops: 0, doubles: 0, mirrors: 0, maxChainCombo: 0, moltenCount: 0, misses: 0, consecMisses: 0, moltenWords: 0, startTime: 0, lastForgeAt: 0, forgeTimes: [] };
+  engine.stats = { forged: 0, bestWord: '', bestWordScore: 0, themeWords: 0, links: 0, loops: 0, doubles: 0, mirrors: 0, echoes: 0, anagrams: 0, maxChainCombo: 0, moltenCount: 0, misses: 0, consecMisses: 0, moltenWords: 0, startTime: 0, lastForgeAt: 0, forgeTimes: [] };
 
   const level = mode === 'campaign' ? LEVELS[levelIndex] : null;
   const daily = mode === 'daily' ? dailyInfo() : null;
@@ -263,21 +263,34 @@ export function forgeWord(engine) {
   if (round.chain.includes(word)) return fail('Already forged this round');
 
   // Score: letter values, length bonus, streak, theme, link, loop, double,
-  // mirror, chain, molten.
+  // mirror, echo, anagram, chain, molten.
   // A linked word starts with the anchor — the chain played deliberately.
   // A LOOP word starts AND ends with the anchor: double points, and the
   // anchor stays put for the next word. A DOUBLE word carries a doubled
   // letter (LETTER, COFFEE, APPLE): twin letters pay 25% extra. A MIRROR
   // word reads the same forwards and backwards (LEVEL, NOON, MADAM): a
   // palindrome pays 50% extra, on top of anything else it is — a LOOP that
-  // is also a MIRROR is the richest single word in the game. LINKs in
-  // a row build a chain: each one in a row adds 10%, up to +50%; a
-  // non-LINK forge breaks it.
+  // is also a MIRROR is the richest single word in the game. An ECHO word
+  // is the reverse of a word already forged this round (LIVE, then EVIL):
+  // the mirror's twin, it pays 50% extra too, on top of anything else it
+  // is — an ECHO that is also a LINK and a DOUBLE is a rich word, and the
+  // reverse is usually a LINK as well, since it starts with the letter the
+  // word it echoes ended on. An ANAGRAM word is a rearrangement of a word
+  // already forged this round (LISTEN, then SILENT; DUSTY, then STUDY):
+  // the same letters in a new order, it pays 50% extra too, on top of
+  // anything else it is — an ANAGRAM that is also a LINK is a rich word.
+  // A word that is the reverse of a forged word counts as an ECHO, not an
+  // ANAGRAM, and a palindrome is never an ANAGRAM of itself. LINKs in a
+  // row build a chain: each one in a row adds 10%, up to +50%; a non-LINK
+  // forge breaks it.
   const isTheme = round.themeSet.has(word);
   const isLink = word[0] === round.anchor;
   const isLoop = isLink && word[word.length - 1] === round.anchor;
   const isDouble = /(.)\1/.test(word);
   const isMirror = word === word.split('').reverse().join('');
+  const isEcho = !isMirror && round.chain.some((w) => w === word.split('').reverse().join(''));
+  const sortedKey = (w) => w.split('').sort().join('');
+  const isAnagram = !isMirror && !isEcho && round.chain.some((w) => sortedKey(w) === sortedKey(word));
   const newCombo = isLink ? (round.chainCombo || 0) + 1 : 0;
   const comboMult = isLink ? Math.min(1 + CHAIN_STEP * (newCombo - 1), CHAIN_CAP) : 1;
   let points = baseScore(word);
@@ -289,6 +302,8 @@ export function forgeWord(engine) {
   if (isLoop) points *= LOOP_MULTIPLIER;
   if (isDouble) points *= DOUBLE_MULTIPLIER;
   if (isMirror) points *= MIRROR_MULTIPLIER;
+  if (isEcho) points *= ECHO_MULTIPLIER;
+  if (isAnagram) points *= ANAGRAM_MULTIPLIER;
   points *= comboMult;
   if (round.moltenLeft > 0) points *= MOLTEN_MULTIPLIER;
   points = Math.round(points);
@@ -315,6 +330,16 @@ export function forgeWord(engine) {
     stats.mirrors += 1;
     if (stats.mirrors === 1) grantBadge(engine, 'mirror-smith');
     if (stats.mirrors === 3) grantBadge(engine, 'hall-of-mirrors');
+  }
+  if (isEcho) {
+    stats.echoes += 1;
+    if (stats.echoes === 1) grantBadge(engine, 'echo-smith');
+    if (stats.echoes === 3) grantBadge(engine, 'echo-chamber');
+  }
+  if (isAnagram) {
+    stats.anagrams += 1;
+    if (stats.anagrams === 1) grantBadge(engine, 'anagram-smith');
+    if (stats.anagrams === 3) grantBadge(engine, 'anagram-alley');
   }
   round.chainCombo = newCombo;
   if (newCombo > stats.maxChainCombo) stats.maxChainCombo = newCombo;
@@ -345,6 +370,8 @@ export function forgeWord(engine) {
   else if (isLink) tags.push('LINK!');
   if (isMirror) tags.push('MIRROR!');
   if (isDouble) tags.push('DOUBLE!');
+  if (isEcho) tags.push('ECHO!');
+  if (isAnagram) tags.push('ANAGRAM!');
   if (newCombo >= 2) tags.push(`CHAIN x${newCombo}`);
   if (round.moltenLeft > 0) tags.push('MOLTEN x2');
   if (streakMult > 1.01) tags.push(`STREAK x${Math.min(streakMult, STREAK_CAP).toFixed(1)}`);

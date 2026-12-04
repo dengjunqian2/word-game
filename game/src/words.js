@@ -226,7 +226,9 @@ export const DICTIONARY_WORDS =
   'audience script props costume makeup ballet musical director rehearsal tragedy monologue dialogue character acting theater theatre lights megaphone ' +
   'lodge alpine oxygen zigzag waterfall cascade marmot chamois ibex condor elk moose hare ' +
   'croissant pancake chickpea taco pesto marinara alfredo risotto paella tapas kebab shawarma brunch supper dessert appetizer feast banquet buffet cookbook wok skillet griddle ladle spatula tongs colander strainer peeler grater zester beater foil scrub rinse fizz gleam glint shimmer glitter twinkle flicker midnight afternoon breakfast sundae scoop cider ' +
-  'workshop nails grind weld mold clang vise clamp sharpen temper quench sparks furnace';
+  'rood leer emit laid moor loot lager drab tips naps span warts tuber rebut diaper repaid keel leek tink stink knits doom loop reed ward pit nap was rat tar bat tab lee ton not pets tops spots stops rats pots trap bookworm paradise cottage reel regal spit ink poetry archive dam falls ripple cave wordsmith ' +
+  'workshop nails grind weld mold clang vise clamp sharpen temper quench sparks furnace ' +
+  'pleat stale crate caret vile pore vase worn teas eats angel glean plea mite demon notes tones tare arts tars mead dame enlist inlets buttercup stargazer grapevine platinum titanium zircon vintage hillside signal hopper ladybug kite ant pollen nectar sprout barrel cork aged';
 
 export const THEMES = {
   everyday: 'sun rise morning coffee bread house garden street window table chair clock book pen paper water light night sleep dream smile laugh friend family home work school shop',
@@ -255,6 +257,14 @@ export const THEMES = {
   theater: 'stage actor drama comedy curtain spotlight audience ticket script scene props costume makeup ballet opera musical director rehearsal applause encore balcony orchestra tragedy monologue dialogue character writer theater theatre lights megaphone acting show play role cast crew set sound speaker backstage',
   mountain: 'peak summit ridge slope cliff rock snow ice glacier avalanche trail hike climb camp lodge alpine meadow valley canyon gorge river lake forest pine eagle goat bear frost cold wind cloud storm altitude oxygen backpack boots rope map compass zigzag boulder granite marble quartz crystal waterfall cascade',
   workshop: 'workshop hammer anvil forge fire steel iron metal tool wrench pliers chisel drill saw nails screw bolt hinge latch lever pulley chain bellows kiln tongs grind weld spark smoke heat glow ember furnace craft build mold clang bench vise clamp',
+  library: 'book read shelf novel story author page cover quiet study atlas diary poem poet verse paper print learn school class lesson pencil ink wisdom knowledge library chapter volume fiction mystery history science poetry essay thesis archive borrow return silence whisper',
+  river: 'water stream flow bank current rapid creek brook river lake pond fish trout salmon boat canoe kayak paddle stone pebble bridge dam falls cascade ripple wave splash swim dive depth shore sand mud reed willow alder otter beaver heron crane',
+  island: 'palm sand beach coral shell tide wave ocean sea sun breeze coconut mango banana papaya lime lemon orange island coast shore cliff cave lagoon reef atoll bay harbor port dock pier boat sail ship anchor rope sailor captain fish crab',
+  village: 'cottage farm barn church market school house home family friend garden field wheat corn hay horse cow pig sheep goat chicken duck dog cat bird tree flower rose tulip daisy stream bridge road lane path trail well pump bucket basket',
+  meadow: 'meadow grass flower daisy clover bloom petal butterfly bee breeze sunny picnic blanket basket ladybug hopper ant hill pond frog duck kite cloud sun shade trail walk hike berry apple peach plum cherry honey pollen nectar sprout robin sparrow finch',
+  observatory: 'star telescope planet galaxy comet orbit lunar solar eclipse nebula cosmic stellar space rocket shuttle satellite astronomy zenith mercury venus jupiter saturn uranus neptune pluto titan europa ganymede callisto phobos deimos quasar pulsar andromeda celestial orbital moonlight starlight supernova stargazer',
+  vineyard: 'grape vine vineyard harvest barrel cellar wine bottle cork oak leaf soil sun rain autumn crush press juice sweet red white rose dry aged vintage estate valley hillside row field fence farmer market apple pumpkin potato carrot onion cabbage lettuce',
+  lighthouse: 'light beam tower coast shore sailor ship storm fog wave rock cliff gull sea ocean tide boat harbor dock pier lantern flame bright night dark guide watch keeper stairs door window lamp oil signal rescue safe home dawn dusk mist',
   mixed: 'sunrise kitchen animal space sport music ocean school weather garden travel word letter forge fire gold chain score level play game fun',
 };
 
@@ -281,5 +291,13 @@ export const MASTER_WORDS = {
   circus: 'ACROBAT',
   market: 'MERCHANT',
   harbor: 'ANCHOR',
+  library: 'BOOKWORM',
+  river: 'WATERFALL',
+  island: 'PARADISE',
+  village: 'COTTAGE',
+  meadow: 'BUTTERCUP',
+  observatory: 'STARGAZER',
+  vineyard: 'GRAPEVINE',
+  lighthouse: 'LANTERN',
   mixed: 'LEXIFORGE',
 };
