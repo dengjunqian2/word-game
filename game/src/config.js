@@ -57,6 +57,7 @@ export const QUINTET_MULTIPLIER = 1.5;
 export const CLUSTER_MULTIPLIER = 1.5;
 export const CHOIR_MULTIPLIER = 1.5;
 export const BOOKEND_MULTIPLIER = 1.5;
+export const TAIL_MULTIPLIER = 1.5;
 export const CHAIN_STEP = 0.1;
 export const CHAIN_CAP = 1.5;
 export const MASTER_BONUS = 500;
@@ -92,7 +93,7 @@ export const BADGES = [
   { id: 'molten-keeper', name: 'Molten Keeper', desc: 'Go molten twice in one round' },
   { id: 'hoarder', name: 'Hoarder', desc: 'Forge 12 words in one round' },
   { id: 'grand-smith', name: 'Grand Smith', desc: 'Forge the WORDSMITH Master Word' },
-  { id: 'legend', name: 'Legend', desc: 'Finish level 104, Grand Forge' },
+  { id: 'legend', name: 'Legend', desc: 'Finish level 108, Grand Forge' },
   { id: 'loop-smith', name: 'Loop Smith', desc: 'Forge a LOOP word' },
   { id: 'chain-reaction', name: 'Chain Reaction', desc: 'Forge 5 LINKs in a row' },
   { id: 'molten-loop', name: 'Molten Loop', desc: 'Forge a LOOP while molten' },
@@ -139,6 +140,8 @@ export const BADGES = [
   { id: 'choir-alley', name: 'Choir Alley', desc: 'Forge 3 CHOIR words in one round' },
   { id: 'bookend-smith', name: 'Bookend Smith', desc: 'Forge a BOOKEND word' },
   { id: 'bookend-alley', name: 'Bookend Alley', desc: 'Forge 3 BOOKEND words in one round' },
+  { id: 'tail-smith', name: 'Tail Smith', desc: 'Forge a TAIL word' },
+  { id: 'tail-alley', name: 'Tail Alley', desc: 'Forge 3 TAIL words in one round' },
   { id: 'chain-master', name: 'Chain Master', desc: 'Reach a link chain of 8 in one round' },
   { id: 'collector', name: 'Collector', desc: 'Forge 5 theme words in one round' },
 ];
@@ -248,18 +251,22 @@ export const LEVELS = [
   { name: 'Elevate', theme: 'elevate', goal: 14, seconds: 240, master: 'ELEVATE', hint: 'E _ _ _ _ _ E' },
   { name: 'Seamless', theme: 'seamless', goal: 14, seconds: 240, master: 'SEAMLESS', hint: 'S _ _ _ _ _ _ S' },
   { name: 'Memory', theme: 'memory', goal: 14, seconds: 240, master: 'REMEMBER', hint: 'R _ _ _ _ _ _ R' },
+  { name: 'Full', theme: 'full', goal: 14, seconds: 240, master: 'FULL', hint: 'F _ _ L' },
+  { name: 'Bell', theme: 'bell', goal: 14, seconds: 240, master: 'BELL', hint: 'B _ _ L' },
+  { name: 'Class', theme: 'class', goal: 14, seconds: 240, master: 'CLASS', hint: 'C _ _ _ S' },
+  { name: 'Jazz', theme: 'jazz', goal: 14, seconds: 240, master: 'JAZZ', hint: 'J _ _ Z' },
   { name: 'Grand Forge', theme: 'mixed', goal: 12, seconds: 210, master: 'WORDSMITH', hint: 'W _ _ _ _ _ _ _ H' },
 ];
 
 export const MODES = {
-  campaign: { name: 'Campaign', desc: '104 themed levels — forge the goal words before time runs out' },
+  campaign: { name: 'Campaign', desc: '108 themed levels — forge the goal words before time runs out' },
   blitz: { name: 'Blitz', desc: '90 seconds, endless rack — how much can you forge?' },
   zen: { name: 'Zen', desc: 'No timer — forge 15 words at your own pace' },
   daily: { name: 'Daily Forge', desc: "Today's puzzle — one master word, same for everyone" },
 };
 
 
-export const DAILY_MASTERS = ['EMBER', 'FORGE', 'ANVIL', 'FLAME', 'STEEL', 'CROWN', 'SILVER', 'GOLD', 'PEARL', 'RUBY', 'COPPER', 'BRONZE', 'CRYSTAL', 'MARBLE', 'OPAL', 'JADE', 'IVORY', 'AMBER', 'CORAL', 'ONYX', 'TOPAZ', 'SAPPHIRE', 'EMERALD', 'QUARTZ', 'GARNET', 'PLATINUM', 'TITANIUM', 'ZIRCON', 'AMETHYST', 'OBSIDIAN', 'MOONSTONE', 'SUNSTONE', 'TURQUOISE', 'MALACHITE', 'LAPIS', 'DIAMOND', 'AGATE', 'JASPER', 'PERIDOT', 'BERYL', 'CITRINE', 'FLINT', 'SPINEL', 'HEMATITE', 'MAGNETITE', 'BISMUTH', 'COBALT', 'NICKEL', 'ZINC', 'SLATE', 'GRANITE', 'BASALT', 'PUMICE', 'SULFUR', 'PEBBLE', 'BOULDER', 'ALLOY', 'INGOT', 'HAMMER', 'SPARK', 'WELD', 'GRIND', 'MOLD', 'APPLE', 'BOOK', 'COOKIE', 'BLOOM', 'MOON', 'DEED', 'NOON', 'CAT', 'RAIN', 'TEAL', 'TIGER', 'NIGHT', 'WET', 'SAW', 'WAVE', 'WIND', 'JUMP', 'SAND', 'LIVE', 'RIVER', 'WATER', 'PAPER', 'BANANA', 'PALACE', 'LEVEL', 'MUSIC', 'TOMATO', 'VENUS', 'BEACH', 'QUEEN', 'CLOUD', 'HOUSE', 'BREAD', 'TOAST', 'OCEAN', 'AGREE', 'BREEZE', 'CHEESE', 'FLOOR', 'PROOF', 'SLEEP', 'SWEET', 'BALLOON', 'COFFEE', 'SUCCESS', 'COMMITTEE', 'FOOTBALL', 'OCCASION', 'ACCESS', 'RHYTHM', 'SYZYGY', 'GLYPH', 'NYMPH', 'CRYPT', 'MYTH', 'LYNX', 'SEQUOIA', 'FACETIOUS', 'EDUCATION', 'EUNOIA', 'EQUATION', 'DIALOGUE', 'AUDIOTAPE', 'STREET', 'SCHOOL', 'SPRING', 'THREE', 'BATTLE', 'BRIGHT', 'WATCH', 'QUEUE', 'BEAUTIFUL', 'CURIOUS', 'PRECIOUS', 'GORGEOUS', 'DELICIOUS', 'SERIOUS', 'CLASSIC', 'ELEVATE', 'SEAMLESS', 'REMEMBER', 'RUMOR', 'ALFALFA', 'DEIFIED'];
+export const DAILY_MASTERS = ['EMBER', 'FORGE', 'ANVIL', 'FLAME', 'STEEL', 'CROWN', 'SILVER', 'GOLD', 'PEARL', 'RUBY', 'COPPER', 'BRONZE', 'CRYSTAL', 'MARBLE', 'OPAL', 'JADE', 'IVORY', 'AMBER', 'CORAL', 'ONYX', 'TOPAZ', 'SAPPHIRE', 'EMERALD', 'QUARTZ', 'GARNET', 'PLATINUM', 'TITANIUM', 'ZIRCON', 'AMETHYST', 'OBSIDIAN', 'MOONSTONE', 'SUNSTONE', 'TURQUOISE', 'MALACHITE', 'LAPIS', 'DIAMOND', 'AGATE', 'JASPER', 'PERIDOT', 'BERYL', 'CITRINE', 'FLINT', 'SPINEL', 'HEMATITE', 'MAGNETITE', 'BISMUTH', 'COBALT', 'NICKEL', 'ZINC', 'SLATE', 'GRANITE', 'BASALT', 'PUMICE', 'SULFUR', 'PEBBLE', 'BOULDER', 'ALLOY', 'INGOT', 'HAMMER', 'SPARK', 'WELD', 'GRIND', 'MOLD', 'APPLE', 'BOOK', 'COOKIE', 'BLOOM', 'MOON', 'DEED', 'NOON', 'CAT', 'RAIN', 'TEAL', 'TIGER', 'NIGHT', 'WET', 'SAW', 'WAVE', 'WIND', 'JUMP', 'SAND', 'LIVE', 'RIVER', 'WATER', 'PAPER', 'BANANA', 'PALACE', 'LEVEL', 'MUSIC', 'TOMATO', 'VENUS', 'BEACH', 'QUEEN', 'CLOUD', 'HOUSE', 'BREAD', 'TOAST', 'OCEAN', 'AGREE', 'BREEZE', 'CHEESE', 'FLOOR', 'PROOF', 'SLEEP', 'SWEET', 'BALLOON', 'COFFEE', 'SUCCESS', 'COMMITTEE', 'FOOTBALL', 'OCCASION', 'ACCESS', 'RHYTHM', 'SYZYGY', 'GLYPH', 'NYMPH', 'CRYPT', 'MYTH', 'LYNX', 'SEQUOIA', 'FACETIOUS', 'EDUCATION', 'EUNOIA', 'EQUATION', 'DIALOGUE', 'AUDIOTAPE', 'STREET', 'SCHOOL', 'SPRING', 'THREE', 'BATTLE', 'BRIGHT', 'WATCH', 'QUEUE', 'BEAUTIFUL', 'CURIOUS', 'PRECIOUS', 'GORGEOUS', 'DELICIOUS', 'SERIOUS', 'CLASSIC', 'ELEVATE', 'SEAMLESS', 'REMEMBER', 'RUMOR', 'ALFALFA', 'DEIFIED', 'FULL', 'BELL', 'CLASS', 'FREE', 'JAZZ', 'GRASS', 'STRESS'];
 export const DAILY_GOAL = 8;
 export const DAILY_SECONDS = 150;
 
