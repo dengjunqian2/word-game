@@ -231,7 +231,8 @@ export const DICTIONARY_WORDS =
   'pleat stale crate caret vile pore vase worn teas eats angel glean plea mite demon notes tones tare arts tars mead dame enlist inlets buttercup stargazer grapevine platinum titanium zircon vintage hillside signal hopper ladybug kite ant pollen nectar sprout barrel cork aged ' +
   'lace seam cot cop hog bust peer weed elevate amethyst moonstone sunstone foundry ingot crucible graft juicy statue fossil relic roman greek scroll bead dinosaur arctic borealis australis plasma ribbon violet ' +
   'nesting greatest beaten eaten hearty restart artist keyboard firefly dragonfly speedboat houseboat helper cooker sweeper cleaner football beryl citrine spinel rhino hippo antelope baboon acacia baobab jeep berg streak teardrop moonbeam sunlight daylight backbone wishbone crossbow longbow firework seaside seasick airfield seaport bookshelf hotdog weekend raindrop spaceship spaceport air hot brow lash bow hematite magnetite bismuth cobalt nickel zinc abhor alum amp ants befit bells bits bows buns chintz cops cots cups deft deity dewy dill dims elms fins firs fits flop ghost gilt gins girt hilt hips hits hops mineral opts pest ' +
-  'wold tromp trope trod troll woof womb morph nook goof tomb toll tore torn sold yore yon yoke yolk dorm dome done boom bore cord ford fore hoof lore morn pope poll pomp rook toad bog lily mosquito reeds cattail cypress gator egret ibis leech slime muck murky lichen barren caribou musk husky banner festive carnival confetti sparkler diver snorkel fan void poof pooh yule wonk won ';
+  'wold tromp trope trod troll woof womb morph nook goof tomb toll tore torn sold yore yon yoke yolk dorm dome done boom bore cord ford fore hoof lore morn pope poll pomp rook toad bog lily mosquito reeds cattail cypress gator egret ibis leech slime muck murky lichen barren caribou musk husky banner festive carnival confetti sparkler diver snorkel fan void poof pooh yule wonk won ' +
+  'aloof bleed bloomed blouse booked boomed boon breed brood brute bud bug bunk clue cooked coon coupe creed crook cub doomed dunk dug flue flume freed funk gloom glue glued glume glute goon greed groom groomed gut hooked hub hug hunk jut jug junk loomed looked loon louse lug rut steed stool stood stook sub tub tug ';
 
 export const THEMES = {
   everyday: 'sun rise morning coffee bread house garden street window table chair clock book pen paper water light night sleep dream smile laugh friend family home work school shop',
@@ -288,6 +289,10 @@ export const THEMES = {
   swamp: 'crocodile alligator frog toad swamp marsh mud bog bayou water lily heron turtle snake mosquito humid mist fog moss algae vine fern reeds dragonfly cattail willow cypress gator egret ibis otter beaver mink raccoon owl firefly leech slime muck murky',
   tundra: 'walrus polar arctic snow ice frost cold seal whale penguin fox wolf bear owl moss lichen tundra frozen winter blizzard storm wind white barren rock stone caribou reindeer musk oxen sled husky aurora night camp trek hike guide north remote',
   reef: 'octopus coral reef fish shark turtle ray eel clam crab shrimp squid seahorse starfish anemone kelp seaweed shell pearl sand wave tide blue deep diver snorkel bright color pink orange purple garden flower fan current bubble swim dive boat sail',
+  grove: 'grove tree apple pear plum cherry orchard fruit harvest pick basket ladder branch leaf blossom petal bee sun rain soil seed graft prune ripe juicy cider pie jam row fence farmer market autumn spring shade green walnut almond hazelnut peach',
+  bookshop: 'book shop shelf novel story author page cover quiet study atlas diary poem poet verse paper print learn school class lesson pencil ink wisdom knowledge library chapter volume fiction mystery history science poetry essay thesis archive borrow return silence whisper',
+  sweets: 'sweet sugar candy cake cookie pie jam honey treat fudge vanilla cream frosting icing muffin cupcake brownie donut waffle pancake syrup pudding custard sorbet gelato scone brioche bagel croissant tart bake oven flour butter milk egg cheese bread rice lollipop',
+  blossom: 'blossom flower rose tulip daisy petal leaf stem root soil seed plant tree bush grass bloom garden water sun rain spring bee bird green sprout orchid lily violet pollen nectar honey butterfly ladybug meadow sunny picnic clover peach apple plum',
   mixed: 'sunrise kitchen animal space sport music ocean school weather garden travel word letter forge fire gold chain score level play game fun',
 };
 
@@ -342,5 +347,9 @@ export const MASTER_WORDS = {
   swamp: 'CROCODILE',
   tundra: 'WALRUS',
   reef: 'OCTOPUS',
+  grove: 'APPLE',
+  bookshop: 'BOOK',
+  sweets: 'COOKIE',
+  blossom: 'BLOOM',
   mixed: 'LEXIFORGE',
 };

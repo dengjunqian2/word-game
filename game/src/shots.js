@@ -38,7 +38,7 @@ function buildWord(round, word) {
  *   letters fall in the alphabet; SOFA, its letters fall in the
  *   alphabet), LINK CHAIN x11, ALMOST being built (a LINK and a STAIR in
  *   progress, worth ~157 pts).
- * end: level 56 Grand Forge complete, WORDSMITH forged as the Master Word,
+ * end: level 60 Grand Forge complete, WORDSMITH forged as the Master Word,
  *   13 LINKs, 2 LOOPs (MADAM, TENANT), 4 DOUBLEs (LETTER, REED, DOOR,
  *   ROOD), 1 MIRROR (MADAM), 1 ECHO (ROOD, the reverse of DOOR), 1 ANAGRAM
  *   (DAME, a rearrangement of MEAD), 2 LADDERs (EAT, one letter off CAT;
@@ -53,7 +53,7 @@ export function stageShot(name, engine) {
     return { screen: SCREEN_HOWTO };
   }
   if (name === 'end') {
-    startRound(engine, 'campaign', 55);
+    startRound(engine, 'campaign', 59);
     const round = engine.round;
     round.chain = ['CAT', 'TIGER', 'RAIN', 'NIGHT', 'LETTER', 'REED', 'DOOR', 'ROOD', 'DREAM', 'MADAM', 'MEAD', 'DAME', 'EAT', 'BEAT', 'BEST', 'TONE', 'TEN', 'ANT', 'TENANT', 'WORDSMITH'];
     round.timeLeft = 41;

@@ -183,12 +183,13 @@ function drawHowto(ctx, engine) {
     '  Two pieces fused into one — it also counts as a NEST, since it swallows both parts whole. A FUSE is never a LADDER, an ANAGRAM or an ECHO.',
     '• STAIR — a word whose letters climb in alphabetical order (BELL, BEST, FIRST, GHOST) pays ×1.5; it is never a LOOP or a MIRROR.',
     '• SLIDE — a word whose letters fall in alphabetical order (WON, POND, ROOF, WOLF) pays ×1.5; it is never a LOOP, a MIRROR or a STAIR.',
+    '• PEAK — a word whose letters rise to a high point, then fall (BOOK, MOON, APPLE, COOKIE) pays ×1.5; it is never a STAIR or a SLIDE.',
     'THE FURNACE — every forged word adds heat. At full heat the forge goes MOLTEN for 20 seconds:',
     'all points double and tiles glow gold. Forging while molten adds +5 seconds.',
     'SCORING — letters pay their value (rare letters pay more); longer words pay more;',
     'a streak of good forges raises your multiplier up to ×2.0; a theme word pays +50%; a LINK pays +50%;',
     'a LOOP pays ×2; a DOUBLE pays +25%; a MIRROR pays ×1.5; an ECHO pays ×1.5; an ANAGRAM pays ×1.5;',
-    'a LADDER pays ×1.5; a NEST pays ×1.5; a FUSE pays ×1.5; a STAIR pays ×1.5; a SLIDE pays ×1.5;',
+    'a LADDER pays ×1.5; a NEST pays ×1.5; a FUSE pays ×1.5; a STAIR pays ×1.5; a SLIDE pays ×1.5; a PEAK pays ×1.5;',
     'the level’s Master Word pays +500 and finishes the level at once.',
     'CONTROLS — type or click tiles to build · ENTER forge · BACKSPACE undo a letter',
     'Ctrl+S shuffle (free) · Ctrl+N new letters (−15 pts, breaks streak) · Ctrl+H hint (−10 pts, 3 per round)',
@@ -196,7 +197,7 @@ function drawHowto(ctx, engine) {
     'DAILY FORGE — one puzzle a day, the same master word for everyone. Come back tomorrow for a new one.',
   ];
   lines.forEach((line, i) => {
-    text(ctx, line, 90, 170 + i * 14, line.startsWith('•') || line.startsWith('THE') || line.startsWith('SCORING') || line.startsWith('CONTROLS') || line.startsWith('DAILY') ? 17 : 16, line === '' ? COLORS.ink : COLORS.ink, 'left', line.startsWith('•') || line.startsWith('THE') || line.startsWith('SCORING') || line.startsWith('CONTROLS') || line.startsWith('DAILY') ? 'bold' : '');
+    text(ctx, line, 90, 160 + i * 14, line.startsWith('•') || line.startsWith('THE') || line.startsWith('SCORING') || line.startsWith('CONTROLS') || line.startsWith('DAILY') ? 14 : 13, line === '' ? COLORS.ink : COLORS.ink, 'left', line.startsWith('•') || line.startsWith('THE') || line.startsWith('SCORING') || line.startsWith('CONTROLS') || line.startsWith('DAILY') ? 'bold' : '');
   });
 
   // The example chain, drawn as tiles.
@@ -225,9 +226,9 @@ function drawLevels(ctx, engine) {
   text(ctx, 'Forge the goal words before time runs out — or forge the Master Word to finish at once.', W / 2, 112, 17, COLORS.dim, 'center');
   const cols = 8;
   const cw = 140;
-  const ch = 80;
+  const ch = 70;
   const gapX = 12;
-  const gapY = 6;
+  const gapY = 5;
   const x0 = (W - (cols * cw + (cols - 1) * gapX)) / 2;
   const y0 = 118;
   LEVELS.forEach((level, i) => {
@@ -244,11 +245,11 @@ function drawLevels(ctx, engine) {
     ctx.strokeStyle = hot ? COLORS.gold : COLORS.panelEdge;
     ctx.lineWidth = hot ? 3 : 1.5;
     ctx.stroke();
-    text(ctx, `${i + 1}. ${level.name}`, x + 14, y + 18, 14, locked ? COLORS.faint : COLORS.ink, 'left', 'bold');
-    text(ctx, locked ? 'Locked' : `Theme: ${level.theme}`, x + 14, y + 32, 11, COLORS.dim, 'left');
-    text(ctx, `Goal ${level.goal} · ${fmtTime(level.seconds)}`, x + 14, y + 46, 12, locked ? COLORS.faint : COLORS.ink, 'left');
-    text(ctx, level.hint, x + 14, y + 60, 12, locked ? COLORS.faint : COLORS.gold, 'left');
-    text(ctx, best > 0 ? `Best ${best}` : 'Not played yet', x + 14, y + 74, 11, COLORS.dim, 'left');
+    text(ctx, `${i + 1}. ${level.name}`, x + 14, y + 16, 14, locked ? COLORS.faint : COLORS.ink, 'left', 'bold');
+    text(ctx, locked ? 'Locked' : `Theme: ${level.theme}`, x + 14, y + 29, 11, COLORS.dim, 'left');
+    text(ctx, `Goal ${level.goal} · ${fmtTime(level.seconds)}`, x + 14, y + 41, 12, locked ? COLORS.faint : COLORS.ink, 'left');
+    text(ctx, level.hint, x + 14, y + 53, 12, locked ? COLORS.faint : COLORS.gold, 'left');
+    text(ctx, best > 0 ? `Best ${best}` : 'Not played yet', x + 14, y + 64, 11, COLORS.dim, 'left');
     rects.push({ x, y, w: cw, h: ch, action: `level-${i}` });
   });
   button(ctx, W / 2 - 130, 730, 260, 44, 'BACK  (ESC)', '', { action: 'levels-back', size: 18 });
@@ -328,9 +329,10 @@ function drawPlay(ctx, engine) {
     }
     const isStair = word === [...word].sort().join('');
     const isSlide = word === [...word].sort().reverse().join('');
+    const isPeak = isPeakWord(word);
     const chainNext = isLink ? (round.chainCombo || 0) + 1 : 0;
-    const suffix = (isLoop ? '  ·  LOOP!' : isLink ? '  ·  LINK!' : '') + (isDouble ? '  ·  DOUBLE!' : '') + (isMirror ? '  ·  MIRROR!' : '') + (isEcho ? '  ·  ECHO!' : '') + (isAnagram ? '  ·  ANAGRAM!' : '') + (isLadder ? '  ·  LADDER!' : '') + (isNest ? '  ·  NEST!' : '') + (isFuse ? '  ·  FUSE!' : '') + (isStair ? '  ·  STAIR!' : '') + (isSlide ? '  ·  SLIDE!' : '') + (chainNext >= 2 ? `  ·  CHAIN x${chainNext}` : '');
-    text(ctx, `worth ~${preview} pts${suffix}`, 170, 236, 16, isLink || isDouble || isMirror || isEcho || isAnagram || isLadder || isNest || isFuse || isStair || isSlide ? COLORS.gold : COLORS.dim, 'left');
+    const suffix = (isLoop ? '  ·  LOOP!' : isLink ? '  ·  LINK!' : '') + (isDouble ? '  ·  DOUBLE!' : '') + (isMirror ? '  ·  MIRROR!' : '') + (isEcho ? '  ·  ECHO!' : '') + (isAnagram ? '  ·  ANAGRAM!' : '') + (isLadder ? '  ·  LADDER!' : '') + (isNest ? '  ·  NEST!' : '') + (isFuse ? '  ·  FUSE!' : '') + (isStair ? '  ·  STAIR!' : '') + (isSlide ? '  ·  SLIDE!' : '') + (isPeak ? '  ·  PEAK!' : '') + (chainNext >= 2 ? `  ·  CHAIN x${chainNext}` : '');
+    text(ctx, `worth ~${preview} pts${suffix}`, 170, 236, 16, isLink || isDouble || isMirror || isEcho || isAnagram || isLadder || isNest || isFuse || isStair || isSlide || isPeak ? COLORS.gold : COLORS.dim, 'left');
   }
   // Message line: feedback on the last forge or miss.
   if (engine.message) {
@@ -423,7 +425,8 @@ function drawPlay(ctx, engine) {
     // NEST. A word that is exactly two earlier words in the chain joined
     // together is a FUSE. A word whose letters climb in alphabetical
     // order is a STAIR. A word whose letters fall in alphabetical
-    // order is a SLIDE.
+    // order is a SLIDE. A word whose letters rise to a high point, then
+    // fall, is a PEAK.
     const isDoubleWord = /(.)\1/.test(w);
     const isMirrorWord = w === w.split('').reverse().join('');
     const globalIdx = round.chain.length - shown.length + i;
@@ -441,6 +444,7 @@ function drawPlay(ctx, engine) {
     }
     const isStairWord = w === [...w].sort().join('');
     const isSlideWord = w === [...w].sort().reverse().join('');
+    const isPeakHere = isPeakWord(w);
     let tag = '';
     if (isLoopWord) tag = 'LOOP';
     else if (isLinkWord) tag = 'LINK';
@@ -453,6 +457,7 @@ function drawPlay(ctx, engine) {
     if (isFuseWord) tag = tag ? `${tag} FUSE` : 'FUSE';
     if (isStairWord) tag = tag ? `${tag} STAIR` : 'STAIR';
     if (isSlideWord) tag = tag ? `${tag} SLIDE` : 'SLIDE';
+    if (isPeakHere) tag = tag ? `${tag} PEAK` : 'PEAK';
     if (tag) text(ctx, tag, x + 10, y, 13, COLORS.gold, 'left', 'bold');
     text(ctx, `+${wordScore(engine, w)}`, px + pw - 24, y, 15, COLORS.dim, 'right');
   });
@@ -494,6 +499,20 @@ function streakMult(engine) {
   return Math.min(1 + Math.min(round.streak, 10) * 0.1, 2.0);
 }
 
+/** A PEAK word's letters rise to a single high point, then fall: non-decreasing up to the first max letter, non-increasing after, with a strict rise before the peak and a strict fall after it. Never a STAIR (a STAIR never falls) or a SLIDE (a SLIDE never rises). */
+function isPeakWord(word) {
+  if (word.length < 3) return false;
+  const letters = [...word];
+  const max = Math.max(...letters.map((c) => c.charCodeAt(0)));
+  const p = letters.findIndex((c) => c.charCodeAt(0) === max);
+  if (p === 0 || p === letters.length - 1) return false;
+  for (let i = 1; i <= p; i += 1) if (letters[i] < letters[i - 1]) return false;
+  for (let i = p + 1; i < letters.length; i += 1) if (letters[i] > letters[i - 1]) return false;
+  const rose = letters.slice(1, p + 1).some((c, i) => c > letters[i]);
+  const fell = letters.slice(p + 1).some((c, i) => c < letters[p + i]);
+  return rose && fell;
+}
+
 function previewScore(engine, word) {
   const round = engine.round;
   let pts = 0;
@@ -523,6 +542,7 @@ function previewScore(engine, word) {
   if (isFuse) pts *= 1.5;
   if (word === [...word].sort().join('')) pts *= 1.5;
   if (word === [...word].sort().reverse().join('')) pts *= 1.5;
+  if (isPeakWord(word)) pts *= 1.5;
   if (isLink) pts *= Math.min(1 + 0.1 * (round.chainCombo || 0), 1.5);
   if (round.moltenLeft > 0) pts *= 2;
   return Math.round(pts);
@@ -576,7 +596,7 @@ function drawLevelDone(ctx, engine) {
     `Score ${engine.score}`,
     `Words forged ${s.forged} · Best word ${s.bestWord || '—'} (+${s.bestWordScore})`,
     `Theme words ${s.themeWords} · Linked words ${s.links} · Loops ${s.loops} · Doubles ${s.doubles} · Mirrors ${s.mirrors} · Echoes ${s.echoes}`,
-    `Anagrams ${s.anagrams} · Ladders ${s.ladders} · Nests ${s.nests} · Fuses ${s.fuses} · Stairs ${s.stairs} · Slides ${s.slides} · Misses ${s.misses}`,
+    `Anagrams ${s.anagrams} · Ladders ${s.ladders} · Nests ${s.nests} · Fuses ${s.fuses} · Stairs ${s.stairs} · Slides ${s.slides} · Peaks ${s.peaks} · Misses ${s.misses}`,
     `Longest link chain ×${s.maxChainCombo}`,
     engine.mode === 'campaign' ? `Time left ${fmtTime(engine.round.timeLeft)}` : '',
   ].filter(Boolean), engine.mode === 'campaign' && engine.levelIndex < LEVELS.length - 1
@@ -591,7 +611,7 @@ function drawRoundOver(ctx, engine) {
     `Score ${engine.score}`,
     `Words forged ${s.forged} of ${goal === Infinity ? '∞' : goal} · Best word ${s.bestWord || '—'} (+${s.bestWordScore})`,
     `Theme words ${s.themeWords} · Linked words ${s.links} · Loops ${s.loops} · Doubles ${s.doubles} · Mirrors ${s.mirrors} · Echoes ${s.echoes}`,
-    `Anagrams ${s.anagrams} · Ladders ${s.ladders} · Nests ${s.nests} · Fuses ${s.fuses} · Stairs ${s.stairs} · Slides ${s.slides} · Misses ${s.misses}`,
+    `Anagrams ${s.anagrams} · Ladders ${s.ladders} · Nests ${s.nests} · Fuses ${s.fuses} · Stairs ${s.stairs} · Slides ${s.slides} · Peaks ${s.peaks} · Misses ${s.misses}`,
     `Longest link chain ×${s.maxChainCombo}`,
     'The goal was close — forge faster, or use a hint.',
   ], [{ label: 'TRY AGAIN', action: 'replay' }, { label: 'LEVELS', action: 'to-levels' }, { label: 'TITLE', action: 'to-title' }]);
