@@ -236,7 +236,8 @@ export const DICTIONARY_WORDS =
   'cab dab gab nab cad fad lad wad sag wag tag lag nag jag ham yap sap rap bad pad had gag nan wax wry tow paw jaw caw maw pew mew hew get met zag zap wade rode wader wades woken poker tokens cabins waxy weakly weeds weekly weep went widen wider wilt wily wins women yell ' +
   'droop sway warren burrow furry den bunny outback emu dingo spinifex billy damper ' +
   'waver waves waving woven rover roves lives winds minds kinds sands bands hands lands wands saver saves caver caves paver bakes waker wakes taker takes taken makes carer cares dares fares hares harem mares rares rarer wares bases baser cases dates fates gates hates hater later mates mater rates rater handy bandy dandy wipes wiper ripes ripen pipes piper liver wove rove haven nave navel gavel gave pave paves gale puzzle giggle recess playroom ' +
-  'sin fin gin men ran ban tan pun got rot cog zig wig jig rig fake robot cougar gerbil sealion origami stamp poster clip sketch stripe prey claw fang pounce stalk siberian bengal tropical vitamin potassium duke velvet ballroom corridor pillar fountain servant ';
+  'sin fin gin men ran ban tan pun got rot cog zig wig jig rig fake robot cougar gerbil sealion origami stamp poster clip sketch stripe prey claw fang pounce stalk siberian bengal tropical vitamin potassium duke velvet ballroom corridor pillar fountain servant ' +
+  'puddle soaked raft hull oar knot audio treble stereo vinyl chant lyric fantasy snore cradle fairy wand charm toil pail aim said villain sustain snail frail avail boast feat peat foal ';
 
 export const THEMES = {
   everyday: 'sun rise morning coffee bread house garden street window table chair clock book pen paper water light night sleep dream smile laugh friend family home work school shop',
@@ -309,6 +310,10 @@ export const THEMES = {
   tiger: 'tiger stripe jungle wild hunt prey claw fang roar pounce stalk fierce orange black white cub den forest grass meat bone tooth tail paw ear nose eye night shadow swift strong brave king beast cat lion leopard panther siberian bengal',
   banana: 'banana fruit yellow peel sweet ripe bunch monkey tropical mango apple pear peach plum grape lemon orange melon berry cherry vitamin potassium snack lunch breakfast smoothie salad dessert candy cookie cake pie jam jelly syrup sugar honey jungle tree leaf',
   palace: 'palace king queen crown throne royal gold marble hall guard tower gate garden court prince princess duke lord lady silk velvet jewel banquet ballroom corridor stair balcony dome arch pillar statue fountain knight soldier servant feast music dance party castle',
+  rain: 'rain cloud storm thunder lightning shower drizzle puddle umbrella rainbow wet drop flood river stream weather wind fog mist snow hail sunny cloudy damp soaked splash ripple wave tide coast beach ocean lake pond boat sail fish duck frog raincoat',
+  boat: 'boat sail ship yacht ferry canoe kayak raft anchor harbor dock pier sailor captain crew deck hull mast rudder oar paddle wind wave tide ocean sea lake river stream coast beach island fish net rope knot buoy storm voyage cruise',
+  audio: 'audio sound music song sing voice ear hear listen melody rhythm beat tune piano violin guitar drum horn flute choir band concert radio speaker record album track noise echo tone pitch volume bass treble stereo vinyl chant lyric opera dance',
+  dream: 'dream sleep night moon star wish cloud pillow blanket bed rest quiet dark light hope magic wonder fantasy vision imagine asleep awake yawn snore lullaby cradle story tale adventure hero dragon castle princess prince fairy wand spell charm mystery secret',
   mixed: 'sunrise kitchen animal space sport music ocean school weather garden travel word letter forge fire gold chain score level play game fun',
 };
 
@@ -379,5 +384,9 @@ export const MASTER_WORDS = {
   tiger: 'TIGER',
   banana: 'BANANA',
   palace: 'PALACE',
+  rain: 'RAIN',
+  boat: 'BOAT',
+  audio: 'AUDIO',
+  dream: 'DREAM',
   mixed: 'LEXIFORGE',
 };

@@ -1,7 +1,5 @@
-// The screenshot scenes behind ?shot=play|howto|molten|end. Each one builds
-// a real game state through the engine (a real round, real rules), then
-// freezes it: render only, no simulation. The same seed always gives the
-// same frame.
+// Screenshot scenes behind ?shot=play|howto|molten|end: each builds a real
+// game state through the engine, then freezes it (render only, no simulation).
 import { SCREEN_HOWTO, SCREEN_LEVEL_DONE, SCREEN_PLAY, startRound } from './engine.js';
 
 function setRack(round, letters) {
@@ -21,31 +19,28 @@ function buildWord(round, word) {
 
 /**
  * Set `engine` to the named scene and return the screen to draw.
- * play: mid-round, level 44 Beach, chain of 11: 7 LINKs, 1 ANAGRAM (LATE),
- *   1 LADDER (EAT), 2 STAIRs (BEST, ANT), 1 SLIDE (TONE), 7 VALLEYs, 4 WAVEs,
- *   5 WEAVEs (CAT, TIGER, LATE, TONE, TEN), LINK CHAIN x7, furnace 80%,
- *   TENANT being built — LOOP + NEST (swallows TEN and ANT) + FUSE, ~112 pts.
- * howto: the how-to-play screen (now documents LINK, LOOP, LINK CHAIN,
- *   DOUBLE, MIRROR, ECHO, ANAGRAM, LADDER, NEST, FUSE, STAIR, SLIDE, PEAK,
- *   VALLEY, WAVE, WEAVE and Daily Forge).
- * molten: molten mode, golden tiles, chain of 14: 11 LINKs, 1 DOUBLE (TELL),
- *   1 ECHO (POT), 2 ANAGRAMs (LATE, PLEA), 2 LADDERs (EAT, TELL), 1 STAIR
- *   (BEST), 2 SLIDEs (PLEA, SOFA), 10 VALLEYs, 5 WAVEs, 6 WEAVEs (CAT, TIGER,
- *   LATE, TOP, POT, SOFA), LINK CHAIN x11, ALMOST being built — LINK + STAIR, ~157 pts.
- * end: level 72 Grand Forge complete, WORDSMITH forged as the Master Word,
- *   13 LINKs, 2 LOOPs (MADAM, TENANT), 4 DOUBLEs (LETTER, REED, DOOR,
- *   ROOD), 1 MIRROR (MADAM), 1 ECHO (ROOD), 1 ANAGRAM (DAME),
- *   2 LADDERs (EAT, BEST), 2 NESTs (BEAT, TENANT), 1 FUSE (TENANT),
+ * play: level 44 Beach, chain of 11: 7 LINKs, 1 ANAGRAM (LATE), 1 LADDER (EAT),
+ *   2 STAIRs (BEST, ANT), 1 SLIDE (TONE), 7 VALLEYs, 4 WAVEs, 5 WEAVEs, 3 DUETs
+ *   (RAIN, TEAL, EAT), LINK CHAIN x7, furnace 80%, TENANT being built — LOOP +
+ *   NEST + FUSE, ~112 pts.
+ * howto: the how-to-play screen (all 17 mechanics + Daily Forge).
+ * molten: chain of 14: 11 LINKs, 1 DOUBLE (TELL), 1 ECHO (POT), 2 ANAGRAMs
+ *   (LATE, PLEA), 2 LADDERs (EAT, TELL), 1 STAIR (BEST), 2 SLIDEs (PLEA, SOFA),
+ *   10 VALLEYs, 5 WAVEs, 6 WEAVEs, 5 DUETs (RAIN, TEAL, EAT, LEAP, PLEA),
+ *   LINK CHAIN x11, ALMOST being built — LINK + STAIR, ~157 pts.
+ * end: level 76 Grand Forge complete, WORDSMITH as Master Word: 13 LINKs,
+ *   2 LOOPs (MADAM, TENANT), 4 DOUBLEs, 1 MIRROR (MADAM), 1 ECHO (ROOD),
+ *   1 ANAGRAM (DAME), 2 LADDERs (EAT, BEST), 2 NESTs (BEAT, TENANT), 1 FUSE,
  *   3 STAIRs (DOOR, BEST, ANT), 3 SLIDEs (REED, ROOD, TONE), 7 VALLEYs,
- *   6 WAVEs, 6 WEAVEs (CAT, TIGER, MADAM, DAME, TONE, TEN),
- *   1 theme word (LETTER), longest link chain x8.
+ *   6 WAVEs, 6 WEAVEs, 5 DUETs (RAIN, DREAM, MEAD, EAT, BEAT), 1 theme word,
+ *   longest link chain x8.
  */
 export function stageShot(name, engine) {
   if (name === 'howto') {
     return { screen: SCREEN_HOWTO };
   }
   if (name === 'end') {
-    startRound(engine, 'campaign', 71);
+    startRound(engine, 'campaign', 75);
     const round = engine.round;
     round.chain = ['CAT', 'TIGER', 'RAIN', 'NIGHT', 'LETTER', 'REED', 'DOOR', 'ROOD', 'DREAM', 'MADAM', 'MEAD', 'DAME', 'EAT', 'BEAT', 'BEST', 'TONE', 'TEN', 'ANT', 'TENANT', 'WORDSMITH'];
     round.timeLeft = 41;
@@ -68,12 +63,13 @@ export function stageShot(name, engine) {
     engine.stats.valleys = 7;
     engine.stats.waves = 6;
     engine.stats.weaves = 6;
+    engine.stats.duets = 5;
     engine.stats.maxChainCombo = 8;
     engine.stats.bestWord = 'WORDSMITH';
     engine.stats.bestWordScore = 568;
     engine.stats.themeWords = 1;
     engine.stats.misses = 1;
-    engine.newBadges = ['grand-smith', 'legend', 'link-smith', 'loop-smith', 'twin-smith', 'mirror-smith', 'echo-smith', 'anagram-smith', 'ladder-smith', 'nest-smith', 'fuse-smith', 'stair-smith', 'slide-smith', 'valley-smith', 'valley-alley', 'wave-smith', 'wave-alley', 'weave-smith', 'weave-alley'];
+    engine.newBadges = ['grand-smith', 'legend', 'link-smith', 'loop-smith', 'twin-smith', 'mirror-smith', 'echo-smith', 'anagram-smith', 'ladder-smith', 'nest-smith', 'fuse-smith', 'stair-smith', 'slide-smith', 'valley-smith', 'valley-alley', 'wave-smith', 'wave-alley', 'weave-smith', 'weave-alley', 'duet-smith'];
     return { screen: SCREEN_LEVEL_DONE };
   }
   if (name === 'molten') {
@@ -101,6 +97,7 @@ export function stageShot(name, engine) {
     engine.stats.valleys = 10;
     engine.stats.waves = 5;
     engine.stats.weaves = 6;
+    engine.stats.duets = 5;
     engine.stats.maxChainCombo = 11;
     engine.stats.themeWords = 0;
     setRack(round, 'ALMOSTXQZ');
@@ -135,6 +132,7 @@ export function stageShot(name, engine) {
   engine.stats.valleys = 7;
   engine.stats.waves = 4;
   engine.stats.weaves = 5;
+  engine.stats.duets = 3;
   engine.stats.maxChainCombo = 7;
   engine.stats.themeWords = 0;
   setRack(round, 'TENANTXQZ');

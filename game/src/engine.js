@@ -3,7 +3,7 @@
 import {
   BADGES, BLITZ_SECONDS, CHAIN_CAP, CHAIN_STEP, DAILY_GOAL, DAILY_MASTERS, DAILY_SECONDS, ANAGRAM_MULTIPLIER, DOUBLE_MULTIPLIER, ECHO_MULTIPLIER, HEAT_PER_WORD, HINTS_PER_ROUND, LADDER_MULTIPLIER, LENGTH_BONUS_PER_LETTER,
   LEVELS, LINK_MULTIPLIER, LOOP_MULTIPLIER, MASTER_BONUS, MAX_WORD, MIN_WORD, MIRROR_MULTIPLIER, MOLTEN_BONUS_SECONDS, MOLTEN_MAX_SECONDS,
-  MOLTEN_MULTIPLIER, MOLTEN_SECONDS, NEST_MULTIPLIER, REDRAW_COST, REDRAW_TILES, HINT_COST, FUSE_MULTIPLIER, STAIR_MULTIPLIER, SLIDE_MULTIPLIER, PEAK_MULTIPLIER, VALLEY_MULTIPLIER, WAVE_MULTIPLIER, WEAVE_MULTIPLIER,
+  MOLTEN_MULTIPLIER, MOLTEN_SECONDS, NEST_MULTIPLIER, REDRAW_COST, REDRAW_TILES, HINT_COST, FUSE_MULTIPLIER, STAIR_MULTIPLIER, SLIDE_MULTIPLIER, PEAK_MULTIPLIER, VALLEY_MULTIPLIER, WAVE_MULTIPLIER, WEAVE_MULTIPLIER, DUET_MULTIPLIER,
   STREAK_CAP, STREAK_STEP, THEME_MULTIPLIER, ZEN_GOAL,
 } from './config.js';
 import { makeRng } from './random.js';
@@ -74,7 +74,7 @@ export function makeEngine(seed) {
     // Level select selection.
     levelChoice: 0,
     // How-to page scroll is fixed; nothing to track.
-    stats: { forged: 0, bestWord: '', bestWordScore: 0, themeWords: 0, links: 0, loops: 0, doubles: 0, mirrors: 0, echoes: 0, anagrams: 0, ladders: 0, nests: 0, fuses: 0, stairs: 0, slides: 0, peaks: 0, valleys: 0, waves: 0, weaves: 0, maxChainCombo: 0, moltenCount: 0, misses: 0, consecMisses: 0, moltenWords: 0, startTime: 0, lastForgeAt: 0, forgeTimes: [] },
+    stats: { forged: 0, bestWord: '', bestWordScore: 0, themeWords: 0, links: 0, loops: 0, doubles: 0, mirrors: 0, echoes: 0, anagrams: 0, ladders: 0, nests: 0, fuses: 0, stairs: 0, slides: 0, peaks: 0, valleys: 0, waves: 0, weaves: 0, duets: 0, maxChainCombo: 0, moltenCount: 0, misses: 0, consecMisses: 0, moltenWords: 0, startTime: 0, lastForgeAt: 0, forgeTimes: [] },
   };
 
   for (let i = 0; i < 26; i += 1) {
@@ -107,7 +107,7 @@ export function startRound(engine, mode, levelIndex) {
   engine.floats = [];
   engine.message = '';
   engine.newBadges = [];
-  engine.stats = { forged: 0, bestWord: '', bestWordScore: 0, themeWords: 0, links: 0, loops: 0, doubles: 0, mirrors: 0, echoes: 0, anagrams: 0, ladders: 0, nests: 0, fuses: 0, stairs: 0, slides: 0, peaks: 0, valleys: 0, waves: 0, weaves: 0, maxChainCombo: 0, moltenCount: 0, misses: 0, consecMisses: 0, moltenWords: 0, startTime: 0, lastForgeAt: 0, forgeTimes: [] };
+  engine.stats = { forged: 0, bestWord: '', bestWordScore: 0, themeWords: 0, links: 0, loops: 0, doubles: 0, mirrors: 0, echoes: 0, anagrams: 0, ladders: 0, nests: 0, fuses: 0, stairs: 0, slides: 0, peaks: 0, valleys: 0, waves: 0, weaves: 0, duets: 0, maxChainCombo: 0, moltenCount: 0, misses: 0, consecMisses: 0, moltenWords: 0, startTime: 0, lastForgeAt: 0, forgeTimes: [] };
 
   const level = mode === 'campaign' ? LEVELS[levelIndex] : null;
   const daily = mode === 'daily' ? dailyInfo() : null;
@@ -320,14 +320,10 @@ export function forgeWord(engine) {
       if (i !== j && round.chain[i] + round.chain[j] === word) { isFuse = true; break; }
     }
   }
-  // A STAIR word's letters climb in alphabetical order (BELL, BEST, FIRST,
-  // GHOST, ALMOST); a SLIDE word's letters fall (WON, POND, ROOF, WOLF).
-  // Neither can ever be a LOOP or a MIRROR, and a word cannot climb and fall
-  // at once, so a STAIR is never a SLIDE. All six slope mechanics are
-  // intrinsic: they need no earlier word, so they can fire on the first forge.
-  // A PEAK word's letters rise to a single high point, then fall (BOOK, MOON,
-  // APPLE, COOKIE, BLOOM). A PEAK is never a STAIR (it falls) or a SLIDE (it
-  // rises), but it stacks with everything else (DEED is LOOP+MIRROR+DOUBLE+PEAK).
+  // Slope words, all intrinsic (they fire on the first forge): STAIR climbs
+  // (BELL, BEST, FIRST, GHOST), SLIDE falls (WON, POND, ROOF, WOLF) — neither
+  // is ever a LOOP, a MIRROR or each other; PEAK rises then falls (BOOK, MOON,
+  // APPLE, COOKIE) — never a STAIR or a SLIDE (DEED is LOOP+MIRROR+DOUBLE+PEAK).
   const isStair = word === [...word].sort().join('');
   const isSlide = word === [...word].sort().reverse().join('');
   const isPeak = (() => {
@@ -342,9 +338,7 @@ export function forgeWord(engine) {
     const fell = letters.slice(p + 1).some((c, i) => c < letters[p + i]);
     return rose && fell;
   })();
-  // A VALLEY word's letters fall to a single low point, then rise (CAT, BAG,
-  // WET, SAW). A VALLEY is never a STAIR, a SLIDE or a PEAK, but it stacks with
-  // everything else (DAD is LOOP+MIRROR+VALLEY).
+  // VALLEY falls to a low point then rises (CAT, BAG, WET, SAW) — never a STAIR, SLIDE or PEAK (DAD is LOOP+MIRROR+VALLEY).
   const isValley = (() => {
     if (word.length < 3) return false;
     const letters = [...word];
@@ -357,11 +351,8 @@ export function forgeWord(engine) {
     const rose = letters.slice(p + 1).some((c, i) => c > letters[p + i]);
     return fell && rose;
   })();
-  // A WAVE word's letters zigzag up and down the alphabet at every step
-  // (WAVE, WIND, JUMP, SAND): strictly alternating up/down, so a flat step
-  // breaks it and a WAVE is never a DOUBLE. For 3 letters a WAVE is a PEAK or
-  // a VALLEY; for 4+ letters it is never a STAIR, a SLIDE, a PEAK or a VALLEY
-  // (MADAM is LOOP+MIRROR+WAVE; LEVEL is LOOP+MIRROR+WAVE).
+  // WAVE zigzags up and down at every step (WAVE, WIND, JUMP, SAND) — never a
+  // DOUBLE; for 3 letters a PEAK or a VALLEY, for 4+ never a STAIR, SLIDE, PEAK or VALLEY.
   const isWave = (() => {
     if (word.length < 3) return false;
     const letters = [...word];
@@ -374,11 +365,8 @@ export function forgeWord(engine) {
     }
     return true;
   })();
-  // A WEAVE word's letters alternate vowel and consonant at every step
-  // (CAT, DOG, BANANA, PAPER, TIGER — vowels AEIOU, Y counts as a
-  // consonant): a doubled letter is two same-type letters side by side,
-  // so a WEAVE is never a DOUBLE. It stacks with everything else
-  // (MADAM is LOOP+MIRROR+WAVE+WEAVE; LEVEL is LOOP+MIRROR+WAVE+WEAVE).
+  // WEAVE alternates vowel and consonant (CAT, DOG, BANANA, PAPER, TIGER; Y is
+  // a consonant) — never a DOUBLE (MADAM is LOOP+MIRROR+WAVE+WEAVE).
   const isWeave = (() => {
     if (word.length < 3) return false;
     const letters = [...word];
@@ -387,6 +375,17 @@ export function forgeWord(engine) {
       if (isVowel(letters[i]) === isVowel(letters[i - 1])) return false;
     }
     return true;
+  })();
+  // DUET holds two DIFFERENT vowels side by side (BEACH, RAIN, BOAT, READ,
+  // TOAD, PIANO, AUDIO, COOKIE); a doubled vowel is not a duet, and a DUET never collides with a WEAVE.
+  const isDuet = (() => {
+    if (word.length < 3) return false;
+    const letters = [...word];
+    const isVowel = (c) => 'AEIOU'.includes(c);
+    for (let i = 1; i < letters.length; i += 1) {
+      if (isVowel(letters[i]) && isVowel(letters[i - 1]) && letters[i] !== letters[i - 1]) return true;
+    }
+    return false;
   })();
   const newCombo = isLink ? (round.chainCombo || 0) + 1 : 0;
   const comboMult = isLink ? Math.min(1 + CHAIN_STEP * (newCombo - 1), CHAIN_CAP) : 1;
@@ -410,6 +409,7 @@ export function forgeWord(engine) {
   if (isValley) points *= VALLEY_MULTIPLIER;
   if (isWave) points *= WAVE_MULTIPLIER;
   if (isWeave) points *= WEAVE_MULTIPLIER;
+  if (isDuet) points *= DUET_MULTIPLIER;
   points *= comboMult;
   if (round.moltenLeft > 0) points *= MOLTEN_MULTIPLIER;
   points = Math.round(points);
@@ -492,6 +492,11 @@ export function forgeWord(engine) {
     if (stats.weaves === 1) grantBadge(engine, 'weave-smith');
     if (stats.weaves === 3) grantBadge(engine, 'weave-alley');
   }
+  if (isDuet) {
+    stats.duets += 1;
+    if (stats.duets === 1) grantBadge(engine, 'duet-smith');
+    if (stats.duets === 3) grantBadge(engine, 'duet-alley');
+  }
   round.chainCombo = newCombo;
   if (newCombo > stats.maxChainCombo) stats.maxChainCombo = newCombo;
   if (newCombo === 5) grantBadge(engine, 'chain-reaction');
@@ -532,6 +537,7 @@ export function forgeWord(engine) {
   if (isValley) tags.push('VALLEY!');
   if (isWave) tags.push('WAVE!');
   if (isWeave) tags.push('WEAVE!');
+  if (isDuet) tags.push('DUET!');
   if (newCombo >= 2) tags.push(`CHAIN x${newCombo}`);
   if (round.moltenLeft > 0) tags.push('MOLTEN x2');
   if (streakMult > 1.01) tags.push(`STREAK x${Math.min(streakMult, STREAK_CAP).toFixed(1)}`);
