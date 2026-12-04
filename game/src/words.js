@@ -237,7 +237,7 @@ export const DICTIONARY_WORDS =
   'droop sway warren burrow furry den bunny outback emu dingo spinifex billy damper ' +
   'waver waves waving woven rover roves lives winds minds kinds sands bands hands lands wands saver saves caver caves paver bakes waker wakes taker takes taken makes carer cares dares fares hares harem mares rares rarer wares bases baser cases dates fates gates hates hater later mates mater rates rater handy bandy dandy wipes wiper ripes ripen pipes piper liver wove rove haven nave navel gavel gave pave paves gale puzzle giggle recess playroom ' +
   'sin fin gin men ran ban tan pun got rot cog zig wig jig rig fake robot cougar gerbil sealion origami stamp poster clip sketch stripe prey claw fang pounce stalk siberian bengal tropical vitamin potassium duke velvet ballroom corridor pillar fountain servant ' +
-  'puddle soaked raft hull oar knot audio treble stereo vinyl chant lyric fantasy snore cradle fairy wand charm toil pail aim said villain sustain snail frail avail boast feat peat foal glee geese swoon been teen seen feet beet herb hedge pod french filter aroma barista arabica robusta crescent gibbous waxing waning husk kernel balloons footballs successes successor address addresses addressed committee misspell dispell excellent eggshell aggress redress madness sadness badness redness gladness goodness illness sweetness happiness fullness dullness wellness stillness smallness buffoon harass embarrass classroom passbook helium shiny sparkle triumph fame lucky talent meeting council decision secretary treasurer forum office trophy stadium jersey header dribble defense derby ';
+  'puddle soaked raft hull oar knot audio treble stereo vinyl chant lyric fantasy snore cradle fairy wand charm toil pail aim said villain sustain snail frail avail boast feat peat foal glee geese swoon been teen seen feet beet herb hedge pod french filter aroma barista arabica robusta crescent gibbous waxing waning husk kernel balloons footballs successes successor address addresses addressed committee misspell dispell excellent eggshell aggress redress madness sadness badness redness gladness goodness illness sweetness happiness fullness dullness wellness stillness smallness buffoon harass embarrass classroom passbook helium shiny sparkle triumph fame lucky talent meeting council decision secretary treasurer forum office trophy stadium jersey header dribble defense derby gym gyms syzygy gypsy glyph glyphs nymph nymphs sylph sylphs tryst trysts crypt crypts myths rhythms crwth cwm psst tsktsk ';
 
 export const THEMES = {
   everyday: 'sun rise morning coffee bread house garden street window table chair clock book pen paper water light night sleep dream smile laugh friend family home work school shop',
@@ -322,6 +322,10 @@ export const THEMES = {
   success: 'success win goal prize medal champion victory achieve triumph glory winner award honor fame fortune lucky proud brave strong effort focus dream hope faith trust hard work skill talent genius master leader hero star top best first great grand noble',
   committee: 'committee meeting member vote chair group council board decision discuss agree plan rule law order report minute agenda debate choose elect leader chief officer secretary treasurer speaker panel jury forum summit session office public policy civic local town city state',
   football: 'football ball goal team kick score field player match coach league season sport winner champion trophy stadium crowd cheer fan jersey boot whistle referee penalty corner header dribble tackle pass shoot sprint defense attack striker keeper captain club derby final',
+  rhythm: 'beat tempo pulse meter drum song dance music melody harmony tune note sound swing jazz rock folk choir band bass treble rhythm clap tap snap chant salsa accent chorus verse bridge encore concert stage album opera singer lyric vocal audio',
+  glyph: 'sign mark symbol letter script text word line shape carve stone ancient code icon token stamp print type character chisel scroll ink pen pencil paper book page chapter verse poem poet myth legend signal flag banner seal badge medal glyph',
+  crypt: 'tomb grave stone dark secret hidden skull ghost mummy pharaoh pyramid dungeon cellar tunnel cave shadow spirit fear night moon bat owl raven crow web dust mold moss damp cold chill silence whisper echo hollow empty deep under below crypt',
+  myth: 'god hero legend tale story magic dragon titan myth lore fate destiny doom quest trial labor victory glory honor fame crown throne sword shield armor bow arrow spear lance wing feather claw fang scale fire flame thunder lightning storm wind',
   mixed: 'sunrise kitchen animal space sport music ocean school weather garden travel word letter forge fire gold chain score level play game fun',
 };
 
@@ -404,5 +408,9 @@ export const MASTER_WORDS = {
   success: 'SUCCESS',
   committee: 'COMMITTEE',
   football: 'FOOTBALL',
+  rhythm: 'RHYTHM',
+  glyph: 'GLYPH',
+  crypt: 'CRYPT',
+  myth: 'MYTH',
   mixed: 'LEXIFORGE',
 };
