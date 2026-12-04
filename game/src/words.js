@@ -207,7 +207,26 @@ export const DICTIONARY_WORDS =
   'abacus abalone abbey abbot abdomen abide ablaze abode abolish abound abrupt absorb abstract absurd academy account achieve acid acquire acrobat adept adhere admire adobe adore adorn advance adverse advocate aerial affirm agency agenda agile aisle algae allege alliance alloy altar amaze ambition amid ample amuse announce annoy applaud approve assemble attain await bathe calculate celebrate challenge cheer clap concern confirm continue crawl forbid forgive hide include kneel realize roar ' +
   'baker banker barber bard bishop butler carpenter cashier cobbler dancer dentist editor farmer fisher gardener hunter juggler keeper lawyer leader librarian maid maker manager mason mentor merchant miner monk musician painter pastor porter rancher reader scholar sculptor senator tailor tenant trader tutor vicar waiter warrior weaver widow worker writer ' +
   'ember mist pebble boulder cavern grotto summit ridge gorge ravine prairie savanna tundra flake ruby emerald sapphire opal jade ivory slate flint quartz topaz onyx agate jasper garnet peridot turquoise lapis malachite hammer wrench pliers chisel drill shovel spade trowel anvil kiln loom spindle lever pulley washer hinge latch padlock socket battery magnet prism doormat cushion lantern toaster blender mixer razor scissors zipper wallet purse suitcase umbrella raincoat shampoo thread bellows saw ' +
-  'anxious ardent awkward bent capable certain cheerful damp devout dizzy fatal favorite fearful fond foolish formal fortunate fragile fright grim guilty harsh hasty healthy hungry icy immense lively lonely lovely merry mortal muddy mute nasty noisy numerous oral pleasant rigid ripe rival robust sandy sane savage scared senior severe shabby shallow skinny sober sour speedy stern sticky stormy stubborn sturdy superb swift tame tasty tender tense thirsty thorough tidy tired tragic trusty unique united vivid vocal vulgar wary weary willing witty wooden woolly worthy zealous';
+  'anxious ardent awkward bent capable certain cheerful damp devout dizzy fatal favorite fearful fond foolish formal fortunate fragile fright grim guilty harsh hasty healthy hungry icy immense lively lonely lovely merry mortal muddy mute nasty noisy numerous oral pleasant rigid ripe rival robust sandy sane savage scared senior severe shabby shallow skinny sober sour speedy stern sticky stormy stubborn sturdy superb swift tame tasty tender tense thirsty thorough tidy tired tragic trusty unique united vivid vocal vulgar wary weary willing witty wooden woolly worthy zealous ' +
+  'tractor plow silo pasture orchard vineyard miller churn thresh shears saddle corral shepherd cowboy wrangler haystack scarecrow sunflower cornfield barnyard farmhouse henhouse pigpen mule oxen ' +
+  'fleece shear trough pitchfork hoe livestock grazing feeding watering clown balloon circus trapeze carousel magician illusion hypnotist strongman tightrope ferris midway booth puppet jester harlequin ' +
+  'tumbler aerialist stilt stilts juggling balancing daring showman barker sideshow bigtop sawdust taffy fudge lollipop stall goods spice bargain haggle peddler customer checkout butcher florist ' +
+  'jeweler organic wholesale retail discount coupon receipt shopper browsing grocer deli bakery cafe bistro diner eatery takeout delivery coins pricey costly thrifty frugal lavish plush ' +
+  'luxury premium deluxe dock pier cargo buoy marina jetty wharf rudder mast rigging lookout seabird gull tern albatross mink sable ermine clam oyster mussel scallop ' +
+  'urchin anemone lobster rowboat tugboat freighter tanker trawler schooner frigate galleon flagship armada flotilla regatta laundry detergent mop duster ironing sewing knitting crochet patchwork quilt ' +
+  'tapestry driveway walkway doorstep threshold keyhole doorknob shutter blinds drapes shoes pants hoodie pajamas slippers sandals sneakers lunchbox thermos napkin placemat coaster fridge freezer jelly ' +
+  'syrup gravy sandwich burger fries beans peas carrot cherry chipmunk woodchuck porcupine armadillo anteater platypus echidna wallaby cassowary cockatoo starling magpie dash dart zoom scamper ' +
+  'scurry amble saunter meander trudge plod frolic gambol cavort prance swagger strut tiptoe creep slither wriggle squirm flutter flap soar swoop plunge splash sprinkle leak ' +
+  'drip trickle gush spurt bang smash shatter snap shred mash whip knead brew sip gulp nibble munch crunch chew savor relish cherish rejoice delight thrill ' +
+  'motivate encourage soothe yawn rip mince radiant glowing sparkling dazzling vibrant jolly jovial breezy snug comfy velvety silky satiny glossy matte rustic quaint handsome refined ' +
+  'polished sleek rugged delicate brittle crumbly flaky crispy crunchy chewy gooey creamy buttery spicy tangy zesty salty savory yummy bland eraser globe diploma graduate semester ' +
+  'tuition campus dormitory seminar thesis midterm question rainy golden bronze copper snowflake treasure ' +
+  'madam rotor civic radar deed solos tenet stats minim sagas redder racecar reviver anna eve bob peep toot mom wow nun sis gig pup tat tit aha sos boob ' +
+  'dough cookie pastry icing frosting scone brioche fluffy delicious timer ' +
+  'audience script props costume makeup ballet musical director rehearsal tragedy monologue dialogue character acting theater theatre lights megaphone ' +
+  'lodge alpine oxygen zigzag waterfall cascade marmot chamois ibex condor elk moose hare ' +
+  'croissant pancake chickpea taco pesto marinara alfredo risotto paella tapas kebab shawarma brunch supper dessert appetizer feast banquet buffet cookbook wok skillet griddle ladle spatula tongs colander strainer peeler grater zester beater foil scrub rinse fizz gleam glint shimmer glitter twinkle flicker midnight afternoon breakfast sundae scoop cider ' +
+  'workshop nails grind weld mold clang vise clamp sharpen temper quench sparks furnace';
 
 export const THEMES = {
   everyday: 'sun rise morning coffee bread house garden street window table chair clock book pen paper water light night sleep dream smile laugh friend family home work school shop',
@@ -228,6 +247,14 @@ export const THEMES = {
   jungle: 'jungle monkey parrot jaguar vine canopy toucan python orchid gorilla leopard panther cheetah hyena sloth tapir macaw anaconda boa cobra chameleon foliage bamboo fern moss swamp marsh lagoon monsoon humid tribal safari trek liana kapok mahogany teak hibiscus',
   volcano: 'volcano eruption magma lava ash crater basalt obsidian pumice sulfur ember flame blaze molten smolder smoke fume vent fissure tremor seismic tectonic mantle crust igneous granite marble caldera geyser fumarole ashfall scoria tuff andesite rhyolite dacite',
   sky: 'sky cloud rainbow aurora eclipse comet meteor star moon sun breeze gust zephyr cirrus cumulus stratus nimbus thunder lightning sunset sunrise twilight dusk dawn horizon zenith altitude ozone vapor mist fog haze halo corona solar lunar stellar cosmic nebula galaxy quasar pulsar rocket shuttle orbit satellite',
+  farm: 'farm barn wheat corn hay tractor harvest chicken cow pig sheep goat horse field crop soil seed plow fence farmer market apple pumpkin potato carrot onion cabbage lettuce tomato garden mill kale silo pasture orchard',
+  circus: 'circus clown acrobat juggler tent ring lion tiger elephant horse monkey bear dance music laugh fun show star stage crowd balloon magic trick rope fire wheel trapeze carousel magician puppet jester tumbler aerialist ferris midway booth taffy fudge',
+  market: 'market shop stall price money coin buy sell trade goods fruit apple bread cheese flower vendor basket bag food spice honey jam cake pie bargain haggle peddler customer butcher florist jeweler produce organic retail discount coupon receipt shopper grocer deli bakery cafe bistro',
+  harbor: 'harbor ship boat sail sea dock pier anchor rope tide sailor captain crew port cargo island buoy marina jetty wharf rudder mast rigging lookout gull tern albatross seal crab clam oyster mussel scallop urchin anemone lobster shrimp squid sailboat ferry yacht canoe kayak compass',
+  bakery: 'bakery bread cake pie oven flour butter sugar yeast dough crust muffin cookie pastry baker icing frosting croissant scone brioche bagel brownie cupcake pudding custard sorbet gelato donut waffle pancake syrup jam jelly apron recipe kitchen spoon bowl plate cup',
+  theater: 'stage actor drama comedy curtain spotlight audience ticket script scene props costume makeup ballet opera musical director rehearsal applause encore balcony orchestra tragedy monologue dialogue character writer theater theatre lights megaphone acting show play role cast crew set sound speaker backstage',
+  mountain: 'peak summit ridge slope cliff rock snow ice glacier avalanche trail hike climb camp lodge alpine meadow valley canyon gorge river lake forest pine eagle goat bear frost cold wind cloud storm altitude oxygen backpack boots rope map compass zigzag boulder granite marble quartz crystal waterfall cascade',
+  workshop: 'workshop hammer anvil forge fire steel iron metal tool wrench pliers chisel drill saw nails screw bolt hinge latch lever pulley chain bellows kiln tongs grind weld spark smoke heat glow ember furnace craft build mold clang bench vise clamp',
   mixed: 'sunrise kitchen animal space sport music ocean school weather garden travel word letter forge fire gold chain score level play game fun',
 };
 
@@ -250,5 +277,9 @@ export const MASTER_WORDS = {
   jungle: 'JAGUAR',
   volcano: 'ERUPTION',
   sky: 'RAINBOW',
+  farm: 'HARVEST',
+  circus: 'ACROBAT',
+  market: 'MERCHANT',
+  harbor: 'ANCHOR',
   mixed: 'LEXIFORGE',
 };

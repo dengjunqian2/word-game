@@ -21,65 +21,73 @@ function buildWord(round, word) {
 
 /**
  * Set `engine` to the named scene and return the screen to draw.
- * play: mid-round, level 16 Desert, chain of 5 with 4 LINKs and 1 LOOP
- *   (ELSE starts and ends with the anchor E), LINK CHAIN x4, furnace 80%,
- *   EYE being built — a LOOP in progress (starts and ends with E).
- * howto: the how-to-play screen (now documents LINK, LOOP and LINK CHAIN).
- * molten: molten mode, golden tiles, chain of 8 — 7 LINKs and 1 LOOP (TENT),
- *   LINK CHAIN x7, TEST being built (LINK + LOOP).
- * end: level 20 Grand Forge complete, WORDSMITH forged as the Master Word,
- *   9 LINKs, 1 LOOP (NEON), longest link chain x5.
+ * play: mid-round, level 25 Bakery, chain of 5 with 4 LINKs and 1 MIRROR
+ *   (TENET, a LOOP MIRROR — starts and ends with the anchor T), LINK CHAIN
+ *   x4, furnace 80%, MADAM being built — a LOOP + MIRROR in progress
+ *   (starts and ends with the anchor M, reads the same both ways).
+ * howto: the how-to-play screen (now documents LINK, LOOP, LINK CHAIN,
+ *   DOUBLE, MIRROR and Daily Forge).
+ * molten: molten mode, golden tiles, chain of 10 — 7 LINKs, 1 LOOP (TENT),
+ *   1 DOUBLE (BUTTER, TT in gold) and 1 MIRROR (NOON), LINK CHAIN x7,
+ *   CIVIC being built (a MIRROR in progress).
+ * end: level 28 Grand Forge complete, WORDSMITH forged as the Master Word,
+ *   9 LINKs, 1 LOOP (NEON), 1 DOUBLE (LETTER), 1 MIRROR (MADAM), longest
+ *   link chain x5.
  */
 export function stageShot(name, engine) {
   if (name === 'howto') {
     return { screen: SCREEN_HOWTO };
   }
   if (name === 'end') {
-    startRound(engine, 'campaign', 19);
+    startRound(engine, 'campaign', 27);
     const round = engine.round;
-    round.chain = ['WORD', 'DRAGON', 'NIGHT', 'TIGER', 'RAIN', 'NEON', 'TREE', 'EMBER', 'REDWOOD', 'DAWN', 'RAINBOW', 'WORDSMITH'];
+    round.chain = ['WORD', 'DRAGON', 'NIGHT', 'TIGER', 'RAIN', 'NEON', 'LETTER', 'EMBER', 'MADAM', 'REDWOOD', 'DAWN', 'RAINBOW', 'WORDSMITH'];
     round.timeLeft = 41;
     round.over = true;
     round.won = true;
     engine.score = 1240;
-    engine.stats.forged = 12;
+    engine.stats.forged = 13;
     engine.stats.links = 9;
     engine.stats.loops = 1;
+    engine.stats.doubles = 1;
+    engine.stats.mirrors = 1;
     engine.stats.maxChainCombo = 5;
     engine.stats.bestWord = 'WORDSMITH';
     engine.stats.bestWordScore = 603;
     engine.stats.themeWords = 1;
     engine.stats.misses = 1;
-    engine.newBadges = ['grand-smith', 'legend', 'link-smith', 'loop-smith'];
+    engine.newBadges = ['grand-smith', 'legend', 'link-smith', 'loop-smith', 'twin-smith', 'mirror-smith'];
     return { screen: SCREEN_LEVEL_DONE };
   }
   if (name === 'molten') {
     startRound(engine, 'campaign', 3);
     const round = engine.round;
-    round.chain = ['CAT', 'TIGER', 'RAIN', 'NIGHT', 'TIDE', 'EARTH', 'HEAT', 'TENT'];
-    round.anchor = 'T';
+    round.chain = ['CAT', 'TIGER', 'RAIN', 'NIGHT', 'TIDE', 'EARTH', 'HEAT', 'TENT', 'BUTTER', 'NOON'];
+    round.anchor = 'R';
     round.heat = 0;
     round.moltenLeft = 18;
     round.streak = 8;
-    round.chainCombo = 7;
+    round.chainCombo = 0;
     round.timeLeft = 72;
     engine.score = 212;
-    engine.stats.forged = 8;
+    engine.stats.forged = 10;
     engine.stats.links = 7;
     engine.stats.loops = 1;
+    engine.stats.doubles = 1;
+    engine.stats.mirrors = 1;
     engine.stats.maxChainCombo = 7;
     engine.stats.themeWords = 1;
-    setRack(round, 'TESTABCDX');
-    buildWord(round, 'TEST');
-    engine.message = 'TENT forged! +10';
+    setRack(round, 'CIVICXQZJ');
+    buildWord(round, 'CIVIC');
+    engine.message = 'NOON forged! — MIRROR ×1.5';
     engine.messageKind = 'good';
     return { screen: SCREEN_PLAY };
   }
   // Default: play.
-  startRound(engine, 'campaign', 15);
+  startRound(engine, 'campaign', 24);
   const round = engine.round;
-  round.chain = ['SAND', 'DUNE', 'ELM', 'MAPLE', 'ELSE'];
-  round.anchor = 'E';
+  round.chain = ['BREAD', 'DOUGH', 'HONEY', 'YEAST', 'TENET'];
+  round.anchor = 'M';
   round.heat = 80;
   round.streak = 5;
   round.chainCombo = 4;
@@ -88,11 +96,13 @@ export function stageShot(name, engine) {
   engine.stats.forged = 5;
   engine.stats.links = 4;
   engine.stats.loops = 1;
+  engine.stats.doubles = 0;
+  engine.stats.mirrors = 1;
   engine.stats.maxChainCombo = 4;
-  engine.stats.themeWords = 2;
-  setRack(round, 'EYEWODENX');
-  buildWord(round, 'EYE');
-  engine.message = 'ELSE forged! +12';
+  engine.stats.themeWords = 4;
+  setRack(round, 'MADAMXQZJ');
+  buildWord(round, 'MADAM');
+  engine.message = 'TENET forged! LOOP + MIRROR';
   engine.messageKind = 'good';
   return { screen: SCREEN_PLAY };
 }

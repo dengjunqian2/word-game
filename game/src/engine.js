@@ -1,8 +1,8 @@
 // The game engine: state, validation, scoring, furnace, chain, badges,
 // level/round flow and persistence. No drawing here — render.js draws it.
 import {
-  BADGES, BLITZ_SECONDS, CHAIN_CAP, CHAIN_STEP, HEAT_PER_WORD, HINTS_PER_ROUND, LENGTH_BONUS_PER_LETTER,
-  LEVELS, LINK_MULTIPLIER, LOOP_MULTIPLIER, MASTER_BONUS, MAX_WORD, MIN_WORD, MOLTEN_BONUS_SECONDS, MOLTEN_MAX_SECONDS,
+  BADGES, BLITZ_SECONDS, CHAIN_CAP, CHAIN_STEP, DAILY_GOAL, DAILY_MASTERS, DAILY_SECONDS, DOUBLE_MULTIPLIER, HEAT_PER_WORD, HINTS_PER_ROUND, LENGTH_BONUS_PER_LETTER,
+  LEVELS, LINK_MULTIPLIER, LOOP_MULTIPLIER, MASTER_BONUS, MAX_WORD, MIN_WORD, MIRROR_MULTIPLIER, MOLTEN_BONUS_SECONDS, MOLTEN_MAX_SECONDS,
   MOLTEN_MULTIPLIER, MOLTEN_SECONDS, REDRAW_COST, REDRAW_TILES, HINT_COST,
   STREAK_CAP, STREAK_STEP, THEME_MULTIPLIER, ZEN_GOAL,
 } from './config.js';
@@ -24,7 +24,7 @@ const STORE_KEY = 'lexiforge-save-v1';
 export function loadSave() {
   try {
     const raw = localStorage.getItem(STORE_KEY);
-    if (!raw) return { best: {}, unlocked: 1, badges: [], blitzBest: 0, zenBest: 0 };
+    if (!raw) return { best: {}, unlocked: 1, badges: [], blitzBest: 0, zenBest: 0, daily: {} };
     const save = JSON.parse(raw);
     return {
       best: save.best || {},
@@ -32,9 +32,10 @@ export function loadSave() {
       badges: save.badges || [],
       blitzBest: save.blitzBest || 0,
       zenBest: save.zenBest || 0,
+      daily: save.daily || {},
     };
   } catch {
-    return { best: {}, unlocked: 1, badges: [], blitzBest: 0, zenBest: 0 };
+    return { best: {}, unlocked: 1, badges: [], blitzBest: 0, zenBest: 0, daily: {} };
   }
 }
 
@@ -73,7 +74,7 @@ export function makeEngine(seed) {
     // Level select selection.
     levelChoice: 0,
     // How-to page scroll is fixed; nothing to track.
-    stats: { forged: 0, bestWord: '', bestWordScore: 0, themeWords: 0, links: 0, loops: 0, maxChainCombo: 0, moltenCount: 0, misses: 0, consecMisses: 0, moltenWords: 0, startTime: 0, lastForgeAt: 0, forgeTimes: [] },
+    stats: { forged: 0, bestWord: '', bestWordScore: 0, themeWords: 0, links: 0, loops: 0, doubles: 0, mirrors: 0, maxChainCombo: 0, moltenCount: 0, misses: 0, consecMisses: 0, moltenWords: 0, startTime: 0, lastForgeAt: 0, forgeTimes: [] },
   };
 
   for (let i = 0; i < 26; i += 1) {
@@ -82,7 +83,22 @@ export function makeEngine(seed) {
   return engine;
 }
 
-/** Start a round: campaign level, blitz or zen. */
+/** Daily Forge puzzle for today: the date, a seed from it, and the day's master word. */
+export function dailyInfo() {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = now.getMonth() + 1;
+  const day = now.getDate();
+  const start = new Date(year, 0, 0);
+  const doy = Math.floor((now - start) / 86400000);
+  return {
+    dateStr: `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`,
+    seed: year * 10000 + month * 100 + day,
+    master: DAILY_MASTERS[doy % DAILY_MASTERS.length],
+  };
+}
+
+/** Start a round: campaign level, blitz, zen or daily. */
 export function startRound(engine, mode, levelIndex) {
   const rng = engine.rng;
   engine.mode = mode;
@@ -91,21 +107,26 @@ export function startRound(engine, mode, levelIndex) {
   engine.floats = [];
   engine.message = '';
   engine.newBadges = [];
-  engine.stats = { forged: 0, bestWord: '', bestWordScore: 0, themeWords: 0, links: 0, loops: 0, maxChainCombo: 0, moltenCount: 0, misses: 0, consecMisses: 0, moltenWords: 0, startTime: 0, lastForgeAt: 0, forgeTimes: [] };
+  engine.stats = { forged: 0, bestWord: '', bestWordScore: 0, themeWords: 0, links: 0, loops: 0, doubles: 0, mirrors: 0, maxChainCombo: 0, moltenCount: 0, misses: 0, consecMisses: 0, moltenWords: 0, startTime: 0, lastForgeAt: 0, forgeTimes: [] };
 
   const level = mode === 'campaign' ? LEVELS[levelIndex] : null;
-  const master = level ? level.master : '';
+  const daily = mode === 'daily' ? dailyInfo() : null;
+  const master = level ? level.master : daily ? daily.master : '';
   const themeKey = level ? level.theme : 'mixed';
   const themeSet = new Set((THEMES[themeKey] || '').split(' ').filter(Boolean).map((w) => w.toUpperCase()));
-  const goal = mode === 'campaign' ? level.goal : mode === 'zen' ? ZEN_GOAL : Infinity;
-  const seconds = mode === 'campaign' ? level.seconds : mode === 'blitz' ? BLITZ_SECONDS : Infinity;
+  const goal = mode === 'campaign' ? level.goal : mode === 'zen' ? ZEN_GOAL : mode === 'daily' ? DAILY_GOAL : Infinity;
+  const seconds = mode === 'campaign' ? level.seconds : mode === 'blitz' ? BLITZ_SECONDS : mode === 'daily' ? DAILY_SECONDS : Infinity;
 
-  // The first rack holds the master word's letters in campaign; any rack in blitz/zen.
-  const rack = mode === 'campaign' ? dealMasterRack(rng, master) : dealRack(rng, '');
-  // The anchor starts as the master word's first letter in campaign, else random.
-  const anchor = mode === 'campaign' ? master[0] : rack[rng.int(rack.length)].letter;
-  ensureAnchor(rack, anchor, rng);
-  ensureForgeable(rack, anchor, rng);
+  // Daily rounds are seeded by the date, so every player gets the same
+  // puzzle on the same day. The first rack holds the master word's
+  // letters in campaign and daily; any rack in blitz/zen.
+  const roundRng = daily ? makeRng(daily.seed) : rng;
+  const rack = mode === 'campaign' || mode === 'daily' ? dealMasterRack(roundRng, master) : dealRack(roundRng, '');
+  // The anchor starts as the master word's first letter in campaign and
+  // daily, else random.
+  const anchor = mode === 'campaign' || mode === 'daily' ? master[0] : rack[roundRng.int(rack.length)].letter;
+  ensureAnchor(rack, anchor, roundRng);
+  ensureForgeable(rack, anchor, roundRng);
 
   engine.round = {
     mode,
@@ -119,6 +140,7 @@ export function startRound(engine, mode, levelIndex) {
     totalSeconds: seconds,
     rack,
     anchor,
+    dateStr: daily ? daily.dateStr : '',
     word: [], // rack indices of the current word, in order
     chain: [], // forged words this round
     heat: 0,
@@ -240,14 +262,22 @@ export function forgeWord(engine) {
   if (!isMaster && !DICTIONARY.has(word.toLowerCase())) return fail('Not a word');
   if (round.chain.includes(word)) return fail('Already forged this round');
 
-  // Score: letter values, length bonus, streak, theme, link, loop, chain, molten.
+  // Score: letter values, length bonus, streak, theme, link, loop, double,
+  // mirror, chain, molten.
   // A linked word starts with the anchor — the chain played deliberately.
   // A LOOP word starts AND ends with the anchor: double points, and the
-  // anchor stays put for the next word. LINKs in a row build a chain:
-  // each one in a row adds 10%, up to +50%; a non-LINK forge breaks it.
+  // anchor stays put for the next word. A DOUBLE word carries a doubled
+  // letter (LETTER, COFFEE, APPLE): twin letters pay 25% extra. A MIRROR
+  // word reads the same forwards and backwards (LEVEL, NOON, MADAM): a
+  // palindrome pays 50% extra, on top of anything else it is — a LOOP that
+  // is also a MIRROR is the richest single word in the game. LINKs in
+  // a row build a chain: each one in a row adds 10%, up to +50%; a
+  // non-LINK forge breaks it.
   const isTheme = round.themeSet.has(word);
   const isLink = word[0] === round.anchor;
   const isLoop = isLink && word[word.length - 1] === round.anchor;
+  const isDouble = /(.)\1/.test(word);
+  const isMirror = word === word.split('').reverse().join('');
   const newCombo = isLink ? (round.chainCombo || 0) + 1 : 0;
   const comboMult = isLink ? Math.min(1 + CHAIN_STEP * (newCombo - 1), CHAIN_CAP) : 1;
   let points = baseScore(word);
@@ -257,6 +287,8 @@ export function forgeWord(engine) {
   if (isTheme) points *= THEME_MULTIPLIER;
   if (isLink) points *= LINK_MULTIPLIER;
   if (isLoop) points *= LOOP_MULTIPLIER;
+  if (isDouble) points *= DOUBLE_MULTIPLIER;
+  if (isMirror) points *= MIRROR_MULTIPLIER;
   points *= comboMult;
   if (round.moltenLeft > 0) points *= MOLTEN_MULTIPLIER;
   points = Math.round(points);
@@ -274,9 +306,20 @@ export function forgeWord(engine) {
     grantBadge(engine, 'loop-smith');
     if (round.moltenLeft > 0) grantBadge(engine, 'molten-loop');
   }
+  if (isDouble) {
+    stats.doubles += 1;
+    if (stats.doubles === 1) grantBadge(engine, 'twin-smith');
+    if (stats.doubles === 3) grantBadge(engine, 'double-trouble');
+  }
+  if (isMirror) {
+    stats.mirrors += 1;
+    if (stats.mirrors === 1) grantBadge(engine, 'mirror-smith');
+    if (stats.mirrors === 3) grantBadge(engine, 'hall-of-mirrors');
+  }
   round.chainCombo = newCombo;
   if (newCombo > stats.maxChainCombo) stats.maxChainCombo = newCombo;
   if (newCombo === 5) grantBadge(engine, 'chain-reaction');
+  if (newCombo === 8) grantBadge(engine, 'chain-master');
   if (stats.forged === 15) grantBadge(engine, 'marathon');
   if (points > stats.bestWordScore) { stats.bestWordScore = points; stats.bestWord = word; }
   if (word.length >= MAX_WORD) grantBadge(engine, 'big-word');
@@ -288,6 +331,7 @@ export function forgeWord(engine) {
   if (stats.forged === 10) grantBadge(engine, 'chain-10');
   if (stats.forged === 12) grantBadge(engine, 'hoarder');
   if (stats.themeWords === 3) grantBadge(engine, 'theme-hunter');
+  if (stats.themeWords === 5) grantBadge(engine, 'collector');
   if (stats.consecMisses >= 2) grantBadge(engine, 'comeback');
   stats.consecMisses = 0;
   // Speedy: 3 words within the first 20 seconds of the round.
@@ -299,6 +343,8 @@ export function forgeWord(engine) {
   if (isTheme) tags.push('THEME!');
   if (isLoop) tags.push('LOOP!');
   else if (isLink) tags.push('LINK!');
+  if (isMirror) tags.push('MIRROR!');
+  if (isDouble) tags.push('DOUBLE!');
   if (newCombo >= 2) tags.push(`CHAIN x${newCombo}`);
   if (round.moltenLeft > 0) tags.push('MOLTEN x2');
   if (streakMult > 1.01) tags.push(`STREAK x${Math.min(streakMult, STREAK_CAP).toFixed(1)}`);
@@ -369,6 +415,9 @@ export function endRound(engine, won) {
     if (engine.score > engine.save.blitzBest) engine.save.blitzBest = engine.score;
   } else if (engine.mode === 'zen') {
     if (engine.score > engine.save.zenBest) engine.save.zenBest = engine.score;
+  } else if (engine.mode === 'daily') {
+    const d = round.dateStr;
+    if (d && engine.score > (engine.save.daily[d] || 0)) engine.save.daily[d] = engine.score;
   }
   saveSave(engine.save);
 

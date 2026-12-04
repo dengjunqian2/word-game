@@ -6,7 +6,7 @@ import { makeAudio } from './audio.js';
 import {
   SCREEN_CAMPAIGN_DONE, SCREEN_HOWTO, SCREEN_LEVELS, SCREEN_LEVEL_DONE,
   SCREEN_PAUSE, SCREEN_PLAY, SCREEN_ROUND_OVER, SCREEN_TITLE,
-  currentWord, forgeWord, makeEngine, pickTile,
+  currentWord, dailyInfo, forgeWord, makeEngine, pickTile,
   redrawTiles, shuffleRack, startRound, tick, toLevels, toTitle, unpickLast,
   useHint,
 } from './engine.js';
@@ -26,7 +26,7 @@ const input = makeInput(canvas);
 const audio = makeAudio();
 // Test hook: the play-test reads the rack, anchor, content counts and
 // engine functions through this handle.
-window.__lexiforge = { engine, LEVELS, BADGES, DICTIONARY, startRound, forgeWord };
+window.__lexiforge = { engine, LEVELS, BADGES, DICTIONARY, startRound, forgeWord, dailyInfo };
 
 let lastStatus = '';
 function announce(text) {
@@ -83,8 +83,8 @@ function handleKeys() {
   }
 
   if (screen === SCREEN_TITLE) {
-    if (take('ArrowUp')) { engine.titleChoice = (engine.titleChoice + 3) % 4; audio.click(); }
-    if (take('ArrowDown')) { engine.titleChoice = (engine.titleChoice + 1) % 4; audio.click(); }
+    if (take('ArrowUp')) { engine.titleChoice = (engine.titleChoice + 4) % 5; audio.click(); }
+    if (take('ArrowDown')) { engine.titleChoice = (engine.titleChoice + 1) % 5; audio.click(); }
     if (take('Enter')) doTitleChoice();
     return;
   }
@@ -96,8 +96,8 @@ function handleKeys() {
     if (take('Escape')) { engine.screen = SCREEN_TITLE; audio.click(); }
     if (take('ArrowLeft')) { engine.levelChoice = Math.max(0, engine.levelChoice - 1); audio.click(); }
     if (take('ArrowRight')) { engine.levelChoice = Math.min(LEVELS.length - 1, engine.levelChoice + 1); audio.click(); }
-    if (take('ArrowUp')) { engine.levelChoice = Math.max(0, engine.levelChoice - 5); audio.click(); }
-    if (take('ArrowDown')) { engine.levelChoice = Math.min(LEVELS.length - 1, engine.levelChoice + 5); audio.click(); }
+    if (take('ArrowUp')) { engine.levelChoice = Math.max(0, engine.levelChoice - 7); audio.click(); }
+    if (take('ArrowDown')) { engine.levelChoice = Math.min(LEVELS.length - 1, engine.levelChoice + 7); audio.click(); }
     if (take('Enter')) openLevel(engine.levelChoice);
     return;
   }
@@ -150,6 +150,7 @@ function handleClicks() {
   if (action === 'menu-campaign') { toLevels(engine); return; }
   if (action === 'menu-blitz') { startRound(engine, 'blitz', 0); return; }
   if (action === 'menu-zen') { startRound(engine, 'zen', 0); return; }
+  if (action === 'menu-daily') { startRound(engine, 'daily', -1); return; }
   if (action === 'menu-howto') { engine.screen = SCREEN_HOWTO; return; }
   if (action === 'howto-back' || action === 'levels-back') { engine.screen = SCREEN_TITLE; return; }
   if (action.startsWith('level-')) { openLevel(Number(action.slice(6))); return; }
@@ -181,6 +182,7 @@ function doTitleChoice() {
   if (choice === 0) toLevels(engine);
   else if (choice === 1) startRound(engine, 'blitz', 0);
   else if (choice === 2) startRound(engine, 'zen', 0);
+  else if (choice === 3) startRound(engine, 'daily', -1);
   else engine.screen = SCREEN_HOWTO;
 }
 

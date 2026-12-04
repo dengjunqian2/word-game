@@ -120,7 +120,7 @@ export function drawFrame(ctx, engine) {
 // ---- Title screen ----
 function drawTitle(ctx, engine) {
   drawFrame(ctx, engine);
-  drawAnvil(ctx, W / 2, 640, 1.6, 0.9);
+  drawAnvil(ctx, W / 2, 700, 1.2, 0.9);
   const g = ctx.createLinearGradient(W / 2 - 320, 0, W / 2 + 320, 0);
   g.addColorStop(0, COLORS.gold);
   g.addColorStop(0.5, COLORS.ember);
@@ -133,21 +133,22 @@ function drawTitle(ctx, engine) {
   text(ctx, 'Every word must carry the Anchor — and hands its last letter on to the next word.', W / 2, 248, 17, COLORS.dim, 'center');
 
   const items = [
-    { label: 'CAMPAIGN', sub: '20 themed levels — forge the goal before time runs out', action: 'menu-campaign' },
+    { label: 'CAMPAIGN', sub: '28 themed levels — forge the goal before time runs out', action: 'menu-campaign' },
     { label: 'BLITZ', sub: '90 seconds, endless rack — how much can you forge?', action: 'menu-blitz' },
     { label: 'ZEN', sub: 'No timer — forge 15 words at your own pace', action: 'menu-zen' },
+    { label: 'DAILY FORGE', sub: "Today's puzzle — one master word, same for everyone", action: 'menu-daily' },
     { label: 'HOW TO PLAY', sub: 'Rules, controls and scoring', action: 'menu-howto' },
   ];
   items.forEach((item, i) => {
-    const y = 300 + i * 74;
+    const y = 292 + i * 64;
     const hot = engine.titleChoice === i;
     button(ctx, W / 2 - 300, y, 600, 60, item.label, item.sub, { hot, action: item.action, size: 22 });
   });
 
   const save = engine.save;
-  const best = Math.max(0, ...Object.values(save.best), save.blitzBest, save.zenBest);
-  text(ctx, `Best score ${best}   ·   Badges ${save.badges.length} / ${BADGES.length}   ·   Levels unlocked ${save.unlocked} / ${LEVELS.length}`, W / 2, 620, 16, COLORS.dim, 'center');
-  text(ctx, 'ENTER start   ·   ↑ ↓ choose   ·   Ctrl+M mute', W / 2, 760, 15, COLORS.faint, 'center');
+  const best = Math.max(0, ...Object.values(save.best), save.blitzBest, save.zenBest, ...Object.values(save.daily || {}));
+  text(ctx, `Best score ${best}   ·   Badges ${save.badges.length} / ${BADGES.length}   ·   Levels unlocked ${save.unlocked} / ${LEVELS.length}`, W / 2, 630, 16, COLORS.dim, 'center');
+  text(ctx, 'ENTER start   ·   ↑ ↓ choose   ·   Ctrl+M mute', W / 2, 765, 15, COLORS.faint, 'center');
 }
 
 // ---- How to play ----
@@ -167,20 +168,25 @@ function drawHowto(ctx, engine) {
     '  A LOOP also counts as a LINK, and it keeps the anchor — the next word starts from the same letter.',
     '• LINK CHAIN — LINKs in a row build a chain: each one in a row adds +10%, up to +50%.',
     '  A word that is not a LINK, or a miss, breaks the chain.',
+    '• DOUBLE — a word with a doubled letter (LETTER, COFFEE, APPLE) pays +25%.',
+    '  Twin letters are everywhere — spot them in your rack and cash them in.',
+    '• MIRROR — a word that reads the same forwards and backwards (LEVEL, NOON, MADAM) pays ×1.5.',
+    '  Palindromes are rare — the rack rarely hides one, so spotting it is a find.',
     '',
     'THE FURNACE — every forged word adds heat. At full heat the forge goes MOLTEN for 20 seconds:',
     'all points double and tiles glow gold. Forging while molten adds +5 seconds.',
     '',
     'SCORING — letters pay their value (rare letters pay more); longer words pay more;',
     'a streak of good forges raises your multiplier up to ×2.0; a theme word pays +50%; a LINK pays +50%;',
-    'a LOOP pays ×2; the level’s Master Word pays +500 and finishes the level at once.',
+    'a LOOP pays ×2; a DOUBLE pays +25%; a MIRROR pays ×1.5; the level’s Master Word pays +500 and finishes the level at once.',
     '',
     'CONTROLS — type or click tiles to build · ENTER forge · BACKSPACE undo a letter',
     'Ctrl+S shuffle (free) · Ctrl+N new letters (−15 pts, breaks streak) · Ctrl+H hint (−10 pts, 3 per round)',
     'Esc pause · Ctrl+M mute · click a word tile to undo a letter · CLEAR empties the word',
+    'DAILY FORGE — one puzzle a day, the same master word for everyone. Come back tomorrow for a new one.',
   ];
   lines.forEach((line, i) => {
-    text(ctx, line, 90, 176 + i * 23, line.startsWith('•') || line.startsWith('THE') || line.startsWith('SCORING') || line.startsWith('CONTROLS') ? 18 : 17, line === '' ? COLORS.ink : COLORS.ink, 'left', line.startsWith('•') || line.startsWith('THE') || line.startsWith('SCORING') || line.startsWith('CONTROLS') ? 'bold' : '');
+    text(ctx, line, 90, 170 + i * 19, line.startsWith('•') || line.startsWith('THE') || line.startsWith('SCORING') || line.startsWith('CONTROLS') || line.startsWith('DAILY') ? 18 : 17, line === '' ? COLORS.ink : COLORS.ink, 'left', line.startsWith('•') || line.startsWith('THE') || line.startsWith('SCORING') || line.startsWith('CONTROLS') || line.startsWith('DAILY') ? 'bold' : '');
   });
 
   // The example chain, drawn as tiles.
@@ -207,10 +213,10 @@ function drawLevels(ctx, engine) {
   drawFrame(ctx, engine);
   text(ctx, 'CHOOSE A LEVEL', W / 2, 80, 40, COLORS.gold, 'center', 'bold', 'Georgia, serif');
   text(ctx, 'Forge the goal words before time runs out — or forge the Master Word to finish at once.', W / 2, 112, 17, COLORS.dim, 'center');
-  const cols = 5;
-  const cw = 228;
+  const cols = 7;
+  const cw = 160;
   const ch = 130;
-  const gapX = 16;
+  const gapX = 12;
   const gapY = 14;
   const x0 = (W - (cols * cw + (cols - 1) * gapX)) / 2;
   const y0 = 140;
@@ -228,11 +234,11 @@ function drawLevels(ctx, engine) {
     ctx.strokeStyle = hot ? COLORS.gold : COLORS.panelEdge;
     ctx.lineWidth = hot ? 3 : 1.5;
     ctx.stroke();
-    text(ctx, `${i + 1}. ${level.name}`, x + 18, y + 28, 19, locked ? COLORS.faint : COLORS.ink, 'left', 'bold');
-    text(ctx, locked ? 'Locked — finish the level before it' : `Theme: ${level.theme}`, x + 18, y + 50, 13, COLORS.dim, 'left');
-    text(ctx, `Goal ${level.goal} words · ${fmtTime(level.seconds)}`, x + 18, y + 70, 14, locked ? COLORS.faint : COLORS.ink, 'left');
-    text(ctx, `Master: ${level.hint} (${level.master.length})`, x + 18, y + 92, 14, locked ? COLORS.faint : COLORS.gold, 'left');
-    text(ctx, best > 0 ? `Best ${best}` : 'Not played yet', x + 18, y + 112, 13, COLORS.dim, 'left');
+    text(ctx, `${i + 1}. ${level.name}`, x + 14, y + 26, 15, locked ? COLORS.faint : COLORS.ink, 'left', 'bold');
+    text(ctx, locked ? 'Locked' : `Theme: ${level.theme}`, x + 14, y + 48, 12, COLORS.dim, 'left');
+    text(ctx, `Goal ${level.goal} · ${fmtTime(level.seconds)}`, x + 14, y + 68, 13, locked ? COLORS.faint : COLORS.ink, 'left');
+    text(ctx, level.hint, x + 14, y + 90, 13, locked ? COLORS.faint : COLORS.gold, 'left');
+    text(ctx, best > 0 ? `Best ${best}` : 'Not played yet', x + 14, y + 110, 12, COLORS.dim, 'left');
     rects.push({ x, y, w: cw, h: ch, action: `level-${i}` });
   });
   button(ctx, W / 2 - 130, 730, 260, 44, 'BACK  (ESC)', '', { action: 'levels-back', size: 18 });
@@ -245,11 +251,11 @@ function drawPlay(ctx, engine) {
   drawFrame(ctx, engine);
 
   // Header: level/theme, score, timer, goal.
-  const levelName = round.mode === 'campaign' ? `LEVEL ${round.levelIndex + 1} — ${round.level.name}` : round.mode === 'blitz' ? 'BLITZ' : 'ZEN';
+  const levelName = round.mode === 'campaign' ? `LEVEL ${round.levelIndex + 1} — ${round.level.name}` : round.mode === 'blitz' ? 'BLITZ' : round.mode === 'daily' ? `DAILY FORGE — ${round.dateStr}` : 'ZEN';
   text(ctx, levelName, 40, 44, 22, COLORS.ink, 'left', 'bold');
-  text(ctx, round.mode === 'campaign' ? `Theme: ${round.level.theme}` : round.mode === 'blitz' ? 'Score attack — 90 seconds' : 'Forge 15 words, no timer', 40, 68, 15, COLORS.dim, 'left');
+  text(ctx, round.mode === 'campaign' ? `Theme: ${round.level.theme}` : round.mode === 'blitz' ? 'Score attack — 90 seconds' : round.mode === 'daily' ? "Today's puzzle — same for everyone" : 'Forge 15 words, no timer', 40, 68, 15, COLORS.dim, 'left');
   text(ctx, `SCORE ${engine.score}`, W / 2, 46, 30, molten ? COLORS.molten : COLORS.gold, 'center', 'bold');
-  const best = engine.mode === 'campaign' ? (engine.save.best[engine.levelIndex] || 0) : engine.mode === 'blitz' ? engine.save.blitzBest : engine.save.zenBest;
+  const best = engine.mode === 'campaign' ? (engine.save.best[engine.levelIndex] || 0) : engine.mode === 'blitz' ? engine.save.blitzBest : engine.mode === 'daily' ? (engine.save.daily[engine.round.dateStr] || 0) : engine.save.zenBest;
   text(ctx, `Best ${best}`, W / 2, 70, 14, COLORS.dim, 'center');
   const timeText = fmtTime(round.timeLeft);
   const lowTime = Number.isFinite(round.timeLeft) && round.timeLeft <= 10;
@@ -296,9 +302,11 @@ function drawPlay(ctx, engine) {
     const preview = previewScore(engine, word);
     const isLink = word[0] === round.anchor;
     const isLoop = isLink && word[word.length - 1] === round.anchor;
+    const isDouble = /(.)\1/.test(word);
+    const isMirror = word === word.split('').reverse().join('');
     const chainNext = isLink ? (round.chainCombo || 0) + 1 : 0;
-    const suffix = (isLoop ? '  ·  LOOP!' : isLink ? '  ·  LINK!' : '') + (chainNext >= 2 ? `  ·  CHAIN x${chainNext}` : '');
-    text(ctx, `worth ~${preview} pts${suffix}`, 170, 236, 16, isLink ? COLORS.gold : COLORS.dim, 'left');
+    const suffix = (isLoop ? '  ·  LOOP!' : isLink ? '  ·  LINK!' : '') + (isDouble ? '  ·  DOUBLE!' : '') + (isMirror ? '  ·  MIRROR!' : '') + (chainNext >= 2 ? `  ·  CHAIN x${chainNext}` : '');
+    text(ctx, `worth ~${preview} pts${suffix}`, 170, 236, 16, isLink || isDouble || isMirror ? COLORS.gold : COLORS.dim, 'left');
   }
   // Message line: feedback on the last forge or miss.
   if (engine.message) {
@@ -381,9 +389,17 @@ function drawPlay(ctx, engine) {
       x += ctx.measureText(ch).width + 1;
     }
     // A word that starts with the anchor it was handed is a LINK — mark it;
-    // one that also ends with it is a LOOP and keeps the anchor.
-    if (isLoopWord) text(ctx, 'LOOP', x + 10, y, 13, COLORS.gold, 'left', 'bold');
-    else if (isLinkWord) text(ctx, 'LINK', x + 10, y, 13, COLORS.gold, 'left', 'bold');
+    // one that also ends with it is a LOOP and keeps the anchor. A word
+    // with a doubled letter is a DOUBLE — mark that too. A word that reads
+    // the same forwards and backwards is a MIRROR — mark that as well.
+    const isDoubleWord = /(.)\1/.test(w);
+    const isMirrorWord = w === w.split('').reverse().join('');
+    let tag = '';
+    if (isLoopWord) tag = 'LOOP';
+    else if (isLinkWord) tag = 'LINK';
+    if (isDoubleWord) tag = tag ? `${tag} DOUBLE` : 'DOUBLE';
+    if (isMirrorWord) tag = tag ? `${tag} MIRROR` : 'MIRROR';
+    if (tag) text(ctx, tag, x + 10, y, 13, COLORS.gold, 'left', 'bold');
     text(ctx, `+${wordScore(engine, w)}`, px + pw - 24, y, 15, COLORS.dim, 'right');
   });
   if (round.chain.length === 0) text(ctx, 'Forge your first word to start the chain.', px + 24, 168, 15, COLORS.faint, 'left');
@@ -434,6 +450,8 @@ function previewScore(engine, word) {
   const isLink = word[0] === round.anchor;
   if (isLink) pts *= 1.5;
   if (isLink && word[word.length - 1] === round.anchor) pts *= 2;
+  if (/(.)\1/.test(word)) pts *= 1.25;
+  if (word === word.split('').reverse().join('')) pts *= 1.5;
   if (isLink) pts *= Math.min(1 + 0.1 * (round.chainCombo || 0), 1.5);
   if (round.moltenLeft > 0) pts *= 2;
   return Math.round(pts);
@@ -467,11 +485,11 @@ function drawStats(ctx, engine, title, lines, buttons) {
 
 function drawLevelDone(ctx, engine) {
   const s = engine.stats;
-  const modeName = engine.mode === 'campaign' ? `LEVEL ${engine.levelIndex + 1} — ${engine.round.level.name}` : engine.mode === 'zen' ? 'ZEN ROUND' : 'BLITZ';
+  const modeName = engine.mode === 'campaign' ? `LEVEL ${engine.levelIndex + 1} — ${engine.round.level.name}` : engine.mode === 'zen' ? 'ZEN ROUND' : engine.mode === 'daily' ? 'DAILY FORGE' : 'BLITZ';
   drawStats(ctx, engine, `${modeName} COMPLETE!`, [
     `Score ${engine.score}`,
     `Words forged ${s.forged} · Best word ${s.bestWord || '—'} (+${s.bestWordScore})`,
-    `Theme words ${s.themeWords} · Linked words ${s.links} · Loops ${s.loops} · Misses ${s.misses}`,
+    `Theme words ${s.themeWords} · Linked words ${s.links} · Loops ${s.loops} · Doubles ${s.doubles} · Mirrors ${s.mirrors} · Misses ${s.misses}`,
     `Longest link chain ×${s.maxChainCombo}`,
     engine.mode === 'campaign' ? `Time left ${fmtTime(engine.round.timeLeft)}` : '',
   ].filter(Boolean), engine.mode === 'campaign' && engine.levelIndex < LEVELS.length - 1
@@ -485,7 +503,7 @@ function drawRoundOver(ctx, engine) {
   drawStats(ctx, engine, 'TIME UP!', [
     `Score ${engine.score}`,
     `Words forged ${s.forged} of ${goal === Infinity ? '∞' : goal} · Best word ${s.bestWord || '—'} (+${s.bestWordScore})`,
-    `Theme words ${s.themeWords} · Linked words ${s.links} · Loops ${s.loops} · Misses ${s.misses}`,
+    `Theme words ${s.themeWords} · Linked words ${s.links} · Loops ${s.loops} · Doubles ${s.doubles} · Mirrors ${s.mirrors} · Misses ${s.misses}`,
     `Longest link chain ×${s.maxChainCombo}`,
     'The goal was close — forge faster, or use a hint.',
   ], [{ label: 'TRY AGAIN', action: 'replay' }, { label: 'LEVELS', action: 'to-levels' }, { label: 'TITLE', action: 'to-title' }]);
