@@ -131,7 +131,7 @@ function drawTitle(ctx, engine) {
   text(ctx, 'Every word must carry the Anchor — and hands its last letter on to the next word.', W / 2, 248, 17, COLORS.dim, 'center');
 
   const items = [
-    { label: 'CAMPAIGN', sub: '208 themed levels — forge the goal before time runs out', action: 'menu-campaign' },
+    { label: 'CAMPAIGN', sub: '212 themed levels — forge the goal before time runs out', action: 'menu-campaign' },
     { label: 'BLITZ', sub: '90 seconds, endless rack — how much can you forge?', action: 'menu-blitz' },
     { label: 'ZEN', sub: 'No timer — forge 15 words at your own pace', action: 'menu-zen' },
     { label: 'DAILY FORGE', sub: "Today's puzzle — one master word, same for everyone", action: 'menu-daily' },
@@ -206,6 +206,7 @@ function drawHowto(ctx, engine) {
     '• BAKER — first and last letters exactly thirteen steps apart (BINGO, JIGSAW, HAIKU) pays ×1.5; a baker’s dozen.',
     '• FORTNIGHT — first and last letters exactly fourteen steps apart (FORECAST, SHORE, SLOPE) pays ×1.5; a fortnight is fourteen nights.',
     '• QUARTER — first and last letters exactly fifteen steps apart (EXPORT, TABLE, TWICE) pays ×1.5; a quarter-hour is fifteen minutes.',
+    '• SWEET — first and last letters exactly sixteen steps apart (BOTHER, DIRECT, DRIFT) pays ×1.5.',
     '• TROUGH — a word whose letters fall, rise, fall, then rise again (BASKET, MARKET, TRAVEL, HARVEST) pays ×1.5; two valleys in one word.',
     '• CREST — a word whose letters rise, fall, rise, then fall again (CUSTOM, EMBARK, ORANGE, DRAGON) pays ×1.5; two peaks in one word.',
     '• RAVINE — a word whose letters fall, rise, fall, rise, then fall again (LEXIFORGE, MISTAKE, TSUNAMI, VINTAGE) pays ×1.5; two valleys in one word.',
@@ -215,13 +216,13 @@ function drawHowto(ctx, engine) {
     'a streak of good forges raises your multiplier up to ×2.0; a theme word pays +50%; a LINK pays +50%;',
     'a LOOP pays ×2; a DOUBLE pays +25%; MIRROR, ECHO, ANAGRAM, LADDER, NEST, FUSE, STAIR, SLIDE, PEAK, VALLEY, WAVE, WEAVE, DUET, UNISON each pay ×1.5;',
     'TWIN, DRY, QUINTET, CLUSTER, CHOIR, BOOKEND, TAIL, SANDWICH, EDGE, GAP, BRIDGE, TRIO, STUMBLE, DIP, QUAD, SPAN, LEAP, VAULT each pay ×1.5;',
-    'TROUGH, CREST, RAVINE, RANGE, STRIDE, BOUND, REACH, STRETCH, DECADE, ELEVEN, DOZEN, BAKER, FORTNIGHT, QUARTER each pay ×1.5; Master Word +500, ends the level.',
+    'TROUGH, CREST, RAVINE, RANGE, STRIDE, BOUND, REACH, STRETCH, DECADE, ELEVEN, DOZEN, BAKER, FORTNIGHT, QUARTER, SWEET each pay ×1.5; Master Word +500, ends the level.',
     'CONTROLS — type or click tiles to build · ENTER forge · BACKSPACE undo a letter',
     'Ctrl+S shuffle · Ctrl+N new letters (−15 pts, breaks streak) · Ctrl+H hint (−10 pts, 3 per round) · Esc pause · Ctrl+M mute · click a tile to undo · CLEAR empties the word',
     'DAILY FORGE — one puzzle a day, the same master word for everyone. Come back tomorrow for a new one.',
   ];
   lines.forEach((line, i) => {
-    text(ctx, line, 90, 138 + i * 9.5, line.startsWith('•') || line.startsWith('THE') || line.startsWith('SCORING') || line.startsWith('CONTROLS') || line.startsWith('DAILY') ? 13 : 12, line === '' ? COLORS.ink : COLORS.ink, 'left', line.startsWith('•') || line.startsWith('THE') || line.startsWith('SCORING') || line.startsWith('CONTROLS') || line.startsWith('DAILY') ? 'bold' : '');
+    text(ctx, line, 90, 130 + i * 9.5, line.startsWith('•') || line.startsWith('THE') || line.startsWith('SCORING') || line.startsWith('CONTROLS') || line.startsWith('DAILY') ? 13 : 12, line === '' ? COLORS.ink : COLORS.ink, 'left', line.startsWith('•') || line.startsWith('THE') || line.startsWith('SCORING') || line.startsWith('CONTROLS') || line.startsWith('DAILY') ? 'bold' : '');
   });
 
 
@@ -250,7 +251,7 @@ function drawLevels(ctx, engine) {
   text(ctx, 'Forge the goal words before time runs out — or forge the Master Word to finish at once.', W / 2, 88, 17, COLORS.dim, 'center');
   const cols = 10;
   const cw = 118;
-  const ch = 30;
+  const ch = 28; // 22 rows for 212 levels: last row bottoms 710, 26px clear of BACK (736); was 30 (21 rows for 208)
   const gapX = 6;
   const gapY = 0;
   const x0 = (W - (cols * cw + (cols - 1) * gapX)) / 2;
@@ -269,11 +270,11 @@ function drawLevels(ctx, engine) {
     ctx.strokeStyle = hot ? COLORS.gold : COLORS.panelEdge;
     ctx.lineWidth = hot ? 3 : 1.5;
     ctx.stroke();
-    text(ctx, `${i + 1}. ${level.name}`, x + 14, y + 6, 11, locked ? COLORS.faint : COLORS.ink, 'left', 'bold');
-    text(ctx, locked ? 'Locked' : `Theme: ${level.theme}`, x + 14, y + 11, 9, COLORS.dim, 'left');
-    text(ctx, `Goal ${level.goal} · ${fmtTime(level.seconds)}`, x + 14, y + 16, 10, locked ? COLORS.faint : COLORS.ink, 'left');
-    text(ctx, masterHint(level.master), x + 14, y + 21, 9, locked ? COLORS.faint : COLORS.gold, 'left');
-    text(ctx, best > 0 ? `Best ${best}` : 'Not played yet', x + 14, y + 26, 9, COLORS.dim, 'left');
+    text(ctx, `${i + 1}. ${level.name}`, x + 14, y + 5, 11, locked ? COLORS.faint : COLORS.ink, 'left', 'bold');
+    text(ctx, locked ? 'Locked' : `Theme: ${level.theme}`, x + 14, y + 10, 9, COLORS.dim, 'left');
+    text(ctx, `Goal ${level.goal} · ${fmtTime(level.seconds)}`, x + 14, y + 15, 10, locked ? COLORS.faint : COLORS.ink, 'left');
+    text(ctx, masterHint(level.master), x + 14, y + 20, 9, locked ? COLORS.faint : COLORS.gold, 'left');
+    text(ctx, best > 0 ? `Best ${best}` : 'Not played yet', x + 14, y + 25, 9, COLORS.dim, 'left');
     rects.push({ x, y, w: cw, h: ch, action: `level-${i}` });
   });
   button(ctx, W / 2 - 130, 736, 260, 44, 'BACK  (ESC)', '', { action: 'levels-back', size: 18 });
@@ -571,7 +572,7 @@ function drawStats(ctx, engine, title, lines, buttons) {
   drawFrame(ctx, engine);
   text(ctx, title, W / 2, 130, 44, COLORS.gold, 'center', 'bold', 'Georgia, serif');
   lines.forEach((line, i) => {
-    text(ctx, line, W / 2, 200 + i * 28, i >= 2 ? 13 : 20, i === 0 ? COLORS.ink : COLORS.dim, 'center', i === 0 ? 'bold' : '');
+    text(ctx, line, W / 2, 200 + i * 28, i >= 2 ? 12 : 20, i === 0 ? COLORS.ink : COLORS.dim, 'center', i === 0 ? 'bold' : '');
   });
   let badgeRows = 0;
   if (engine.newBadges.length > 0) {
@@ -605,8 +606,8 @@ function drawStats(ctx, engine, title, lines, buttons) {
 function statLines(s) {
   return [
     `Theme ${s.themeWords} · Links ${s.links} · Loops ${s.loops} · Doubles ${s.doubles} · Mirrors ${s.mirrors} · Unisons ${s.unisons} · Twins ${s.twins} · Quintets ${s.quintets} · Clusters ${s.clusters} · Choirs ${s.choirs} · Crests ${s.crests} · Ravines ${s.ravines} · Ranges ${s.ranges} · Misses ${s.misses} · Ladders ${s.ladders} · Dozens ${s.dozens} · Fuses ${s.fuses}`,
-    `Fortnights ${s.fortnights} · Quarters ${s.quarters} · Bakers ${s.bakers} · Bookends ${s.bookends} · Tails ${s.tails} · Sandwiches ${s.sandwiches} · Edges ${s.edges} · Gaps ${s.gaps} · Bridges ${s.bridges} · Trios ${s.trios} · Stumbles ${s.stumbles} · Dips ${s.dips} · Quads ${s.quads} · Spans ${s.spans} · Leaps ${s.leaps} · Vaults ${s.vaults} · Troughs ${s.troughs}`,
-    `Stairs ${s.stairs} · Slides ${s.slides} · Peaks ${s.peaks} · Valleys ${s.valleys} · Waves ${s.waves} · Weaves ${s.weaves} · Duets ${s.duets} · Echoes ${s.echoes} · Anagrams ${s.anagrams} · Strides ${s.strides} · Bounds ${s.bounds} · Reaches ${s.reaches} · Stretches ${s.stretches} · Decades ${s.decades} · Elevens ${s.elevens} · Drys ${s.drys} · Nests ${s.nests}`,
+    `Fortnights ${s.fortnights} · Quarters ${s.quarters} · Sweets ${s.sweets} · Bakers ${s.bakers} · Bookends ${s.bookends} · Tails ${s.tails} · Sandwiches ${s.sandwiches} · Edges ${s.edges} · Gaps ${s.gaps} · Bridges ${s.bridges} · Trios ${s.trios} · Stumbles ${s.stumbles} · Dips ${s.dips} · Quads ${s.quads} · Spans ${s.spans} · Leaps ${s.leaps} · Vaults ${s.vaults}`,
+    `Stairs ${s.stairs} · Slides ${s.slides} · Peaks ${s.peaks} · Valleys ${s.valleys} · Waves ${s.waves} · Weaves ${s.weaves} · Duets ${s.duets} · Echoes ${s.echoes} · Anagrams ${s.anagrams} · Strides ${s.strides} · Bounds ${s.bounds} · Reaches ${s.reaches} · Stretches ${s.stretches} · Decades ${s.decades} · Elevens ${s.elevens} · Drys ${s.drys} · Nests ${s.nests} · Troughs ${s.troughs}`,
   ];
 }
 
