@@ -18,31 +18,30 @@ export function isSlideWord(word) {
   return word === [...word].sort().reverse().join('');
 }
 
-export function isPeakWord(word) {
+// PEAK/VALLEY share one scan: a single interior extremum (a max for
+// PEAK, a min for VALLEY), approached and left monotonically, with a
+// strict step on both sides. (Dossier lever: the two near-identical
+// loops.)
+function extremum(word, high) {
   if (word.length < 3) return false;
   const letters = [...word];
-  const max = Math.max(...letters.map((c) => c.charCodeAt(0)));
-  const p = letters.findIndex((c) => c.charCodeAt(0) === max);
+  const codes = letters.map((c) => c.charCodeAt(0));
+  const ext = high ? Math.max(...codes) : Math.min(...codes);
+  const p = codes.findIndex((c) => c === ext);
   if (p === 0 || p === letters.length - 1) return false;
-  for (let i = 1; i <= p; i += 1) if (letters[i] < letters[i - 1]) return false;
-  for (let i = p + 1; i < letters.length; i += 1) if (letters[i] > letters[i - 1]) return false;
-  const rose = letters.slice(1, p + 1).some((c, i) => c > letters[i]);
-  const fell = letters.slice(p + 1).some((c, i) => c < letters[p + i]);
-  return rose && fell;
+  const up = high ? 1 : -1;
+  for (let i = 1; i <= p; i += 1) if (Math.sign(codes[i] - codes[i - 1]) === -up) return false;
+  for (let i = p + 1; i < letters.length; i += 1) if (Math.sign(codes[i] - codes[i - 1]) === up) return false;
+  const toward = codes.slice(1, p + 1).some((c, i) => Math.sign(c - codes[i]) === up);
+  const away = codes.slice(p + 1).some((c, i) => Math.sign(c - codes[p + i]) === -up);
+  return toward && away;
 }
 
-export function isValleyWord(word) {
-  if (word.length < 3) return false;
-  const letters = [...word];
-  const min = Math.min(...letters.map((c) => c.charCodeAt(0)));
-  const p = letters.findIndex((c) => c.charCodeAt(0) === min);
-  if (p === 0 || p === letters.length - 1) return false;
-  for (let i = 1; i <= p; i += 1) if (letters[i] > letters[i - 1]) return false;
-  for (let i = p + 1; i < letters.length; i += 1) if (letters[i] < letters[i - 1]) return false;
-  const fell = letters.slice(1, p + 1).some((c, i) => c < letters[i]);
-  const rose = letters.slice(p + 1).some((c, i) => c > letters[p + i]);
-  return fell && rose;
-}
+// PEAK — the letters rise to a high point, then fall (BOOK, MOON, APPLE,
+// COOKIE). VALLEY — the letters fall to a low point, then rise (CAT, BAG,
+// WET, SAW).
+export const isPeakWord = (w) => extremum(w, true);
+export const isValleyWord = (w) => extremum(w, false);
 
 export function isWaveWord(word) {
   if (word.length < 3) return false;
@@ -138,8 +137,9 @@ export const isQuadWord = (w) => repeatGap(w, 4);
 // VAULT 5 (BOXING, MASTER, WINTER) / STRIDE 6 (FESTIVAL, THORN, LUMBER) /
 // BOUND 7 (NUTMEG, ROSEMARY, ANGELFISH) / REACH 8 (MACHINE, STICK,
 // STOCK) / STRETCH 9 (BRICK, THINK, PRICEY) / DECADE 10 (DESIGN, RADISH,
-// BENGAL) — with BOOKEND 0, the eleven ways a word's ends can relate,
-// all paying. (Dossier lever: ten near-identical one-liners share one.)
+// BENGAL) / ELEVEN 11 (PRICE, PRIDE, PICTURE) — with BOOKEND 0, the
+// twelve ways a word's ends can relate, all paying. (Dossier lever:
+// eleven near-identical one-liners share one.)
 function posDiff(word, n) {
   return word.length >= 3 && Math.abs(word.charCodeAt(0) - word.charCodeAt(word.length - 1)) === n;
 }
@@ -153,53 +153,38 @@ export const isBoundWord = (w) => posDiff(w, 7);
 export const isReachWord = (w) => posDiff(w, 8);
 export const isStretchWord = (w) => posDiff(w, 9);
 export const isDecadeWord = (w) => posDiff(w, 10);
+export const isElevenWord = (w) => posDiff(w, 11);
 
 
 
-// STUMBLE — exactly one adjacent descent, with a strict ascent on both
-// sides of the dip: the letters climb, dip once, then climb again
-// (BLACK, BLADE, BLOCK). Pairs with STAIR as the climb with one wrong step.
-export function isStumbleWord(word) {
+// STUMBLE/DIP share one scan: exactly one wrong step (a descent for
+// STUMBLE, an ascent for DIP) with a strict step the other way on both
+// sides of it. (Dossier lever: the two near-identical loops.)
+function oneWrongStep(word, wrong) {
   if (word.length < 3) return false;
   const letters = [...word];
-  let dip = -1;
+  let bad = -1;
   for (let i = 0; i + 1 < letters.length; i += 1) {
-    if (letters[i] > letters[i + 1]) {
-      if (dip !== -1) return false;
-      dip = i;
+    const d = Math.sign(letters[i + 1].charCodeAt(0) - letters[i].charCodeAt(0));
+    if (d === wrong) {
+      if (bad !== -1) return false;
+      bad = i;
     }
   }
-  if (dip === -1) return false;
+  if (bad === -1) return false;
   let before = false;
-  for (let i = 0; i < dip; i += 1) if (letters[i] < letters[i + 1]) before = true;
+  for (let i = 0; i < bad; i += 1) if (Math.sign(letters[i + 1].charCodeAt(0) - letters[i].charCodeAt(0)) === -wrong) before = true;
   let after = false;
-  for (let i = dip + 1; i + 1 < letters.length; i += 1) if (letters[i] < letters[i + 1]) after = true;
+  for (let i = bad + 1; i + 1 < letters.length; i += 1) if (Math.sign(letters[i + 1].charCodeAt(0) - letters[i].charCodeAt(0)) === -wrong) after = true;
   return before && after;
 }
 
-// DIP — exactly one adjacent ascent, with a strict descent on both sides
-// of the rise: the letters fall, step up once, then fall again (CAVE,
-// PLANE, WRITE). Pairs with STUMBLE as the fall with one wrong step; the
-// slope family is now complete: climb (STAIR), fall (SLIDE), climb-then-
-// fall (PEAK), fall-then-climb (VALLEY), zigzag (WAVE), climb with one
-// wrong step (STUMBLE), fall with one wrong step (DIP).
-export function isDipWord(word) {
-  if (word.length < 3) return false;
-  const letters = [...word];
-  let rise = -1;
-  for (let i = 0; i + 1 < letters.length; i += 1) {
-    if (letters[i] < letters[i + 1]) {
-      if (rise !== -1) return false;
-      rise = i;
-    }
-  }
-  if (rise === -1) return false;
-  let before = false;
-  for (let i = 0; i < rise; i += 1) if (letters[i] > letters[i + 1]) before = true;
-  let after = false;
-  for (let i = rise + 1; i + 1 < letters.length; i += 1) if (letters[i] > letters[i + 1]) after = true;
-  return before && after;
-}
+// STUMBLE — the letters climb, dip once, then climb again (BLACK, BLADE,
+// BLOCK). Pairs with STAIR as the climb with one wrong step.
+// DIP — the letters fall, step up once, then fall again (CAVE, PLANE,
+// WRITE). Pairs with STUMBLE as the fall with one wrong step.
+export const isStumbleWord = (w) => oneWrongStep(w, -1);
+export const isDipWord = (w) => oneWrongStep(w, 1);
 
 
 
@@ -274,44 +259,11 @@ export function isTroughWord(word) {
 
 // The intrinsic (no-earlier-word) mechanic tags, in display order, shared by
 // the preview line and the chain panel so the two can never drift apart.
+// One table drives the tags, in the same display order as the old
+// forty ifs (dossier lever: the repeated `if (isXWord(word))` lines).
+const TAGFNS = [[isDoubleWord, 'DOUBLE'], [isMirrorWord, 'MIRROR'], [isStairWord, 'STAIR'], [isSlideWord, 'SLIDE'], [isPeakWord, 'PEAK'], [isValleyWord, 'VALLEY'], [isWaveWord, 'WAVE'], [isWeaveWord, 'WEAVE'], [isDuetWord, 'DUET'], [isUnisonWord, 'UNISON'], [isTwinWord, 'TWIN'], [isDryWord, 'DRY'], [isQuintetWord, 'QUINTET'], [isClusterWord, 'CLUSTER'], [isChoirWord, 'CHOIR'], [isBookendWord, 'BOOKEND'], [isTailWord, 'TAIL'], [isSandwichWord, 'SANDWICH'], [isEdgeWord, 'EDGE'], [isGapWord, 'GAP'], [isBridgeWord, 'BRIDGE'], [isTrioWord, 'TRIO'], [isStumbleWord, 'STUMBLE'], [isDipWord, 'DIP'], [isQuadWord, 'QUAD'], [isSpanWord, 'SPAN'], [isLeapWord, 'LEAP'], [isVaultWord, 'VAULT'], [isTroughWord, 'TROUGH'], [isCrestWord, 'CREST'], [isRavineWord, 'RAVINE'], [isRangeWord, 'RANGE'], [isStrideWord, 'STRIDE'], [isBoundWord, 'BOUND'], [isReachWord, 'REACH'], [isStretchWord, 'STRETCH'], [isDecadeWord, 'DECADE'], [isElevenWord, 'ELEVEN']];
 export function intrinsicTags(word) {
   const tags = [];
-  if (isDoubleWord(word)) tags.push('DOUBLE');
-  if (isMirrorWord(word)) tags.push('MIRROR');
-  if (isStairWord(word)) tags.push('STAIR');
-  if (isSlideWord(word)) tags.push('SLIDE');
-  if (isPeakWord(word)) tags.push('PEAK');
-  if (isValleyWord(word)) tags.push('VALLEY');
-  if (isWaveWord(word)) tags.push('WAVE');
-  if (isWeaveWord(word)) tags.push('WEAVE');
-  if (isDuetWord(word)) tags.push('DUET');
-  if (isUnisonWord(word)) tags.push('UNISON');
-  if (isTwinWord(word)) tags.push('TWIN');
-  if (isDryWord(word)) tags.push('DRY');
-  if (isQuintetWord(word)) tags.push('QUINTET');
-  if (isClusterWord(word)) tags.push('CLUSTER');
-  if (isChoirWord(word)) tags.push('CHOIR');
-  if (isBookendWord(word)) tags.push('BOOKEND');
-  if (isTailWord(word)) tags.push('TAIL');
-  if (isSandwichWord(word)) tags.push('SANDWICH');
-  if (isEdgeWord(word)) tags.push('EDGE');
-  if (isGapWord(word)) tags.push('GAP');
-  if (isBridgeWord(word)) tags.push('BRIDGE');
-  if (isTrioWord(word)) tags.push('TRIO');
-  if (isStumbleWord(word)) tags.push('STUMBLE');
-  if (isDipWord(word)) tags.push('DIP');
-  if (isQuadWord(word)) tags.push('QUAD');
-  if (isSpanWord(word)) tags.push('SPAN');
-  if (isLeapWord(word)) tags.push('LEAP');
-  if (isVaultWord(word)) tags.push('VAULT');
-  if (isTroughWord(word)) tags.push('TROUGH');
-  if (isCrestWord(word)) tags.push('CREST');
-  if (isRavineWord(word)) tags.push('RAVINE');
-  if (isRangeWord(word)) tags.push('RANGE');
-  if (isStrideWord(word)) tags.push('STRIDE');
-  if (isBoundWord(word)) tags.push('BOUND');
-  if (isReachWord(word)) tags.push('REACH');
-  if (isStretchWord(word)) tags.push('STRETCH');
-  if (isDecadeWord(word)) tags.push('DECADE');
+  for (const [fn, name] of TAGFNS) if (fn(word)) tags.push(name);
   return tags;
 }
