@@ -142,7 +142,7 @@ function check(name, ok, extra = '') {
   check('quit to title from pause', (await state()).includes('title'));
 
   // Blitz mode: click the BLITZ menu row on the title screen.
-  await page.mouse.click(640, 404);
+  await page.mouse.click(640, 386);
   await sleep(300);
   check('blitz starts', (await state()).includes('Score 0'));
 
@@ -151,11 +151,12 @@ function check(name, ok, extra = '') {
   await sleep(200);
   await page.mouse.click(855, 446);
   await sleep(300);
-  await page.mouse.click(640, 478);
+  await page.mouse.click(640, 450);
   await sleep(300);
   check('zen starts', (await state()).includes('Score 0'));
 
-  // v3 content: 20 levels, 20 badges, 3,097-word dictionary, JAGUAR/WORDSMITH finale.
+  // v5 content: 28 levels, 26 badges, 3,541-word dictionary, Workshop/Bakery/
+  // Theater/Mountain, WORDSMITH finale at level 28.
   const content = await page.evaluate(() => {
     const h = window.__lexiforge;
     return {
@@ -165,17 +166,39 @@ function check(name, ok, extra = '') {
       level13: h.LEVELS[12].name,
       level16: h.LEVELS[15].name,
       level17: h.LEVELS[16].name,
+      level20: h.LEVELS[19].name,
       level20master: h.LEVELS[19].master,
+      level23: h.LEVELS[22].name,
+      level24: h.LEVELS[23].name,
+      level24master: h.LEVELS[23].master,
+      level25: h.LEVELS[24].name,
+      level25master: h.LEVELS[24].master,
+      level26: h.LEVELS[25].name,
+      level26master: h.LEVELS[25].master,
+      level27: h.LEVELS[26].name,
+      level27master: h.LEVELS[26].master,
+      level28master: h.LEVELS[27].master,
     };
   });
   console.log('content:', JSON.stringify(content));
-  check('20 levels', content.levels === 20, 'got ' + content.levels);
-  check('20 badges', content.badges === 20, 'got ' + content.badges);
-  check('3,097-word dictionary', content.dict === 3097, 'got ' + content.dict);
+  check('28 levels', content.levels === 28, 'got ' + content.levels);
+  check('26 badges', content.badges === 26, 'got ' + content.badges);
+  check('3,541-word dictionary', content.dict === 3541, 'got ' + content.dict);
   check('level 13 is Forest', content.level13 === 'Forest', content.level13);
   check('level 16 is Desert', content.level16 === 'Desert', content.level16);
   check('level 17 is Jungle', content.level17 === 'Jungle', content.level17);
-  check('level 20 master is WORDSMITH', content.level20master === 'WORDSMITH', content.level20master);
+  check('level 20 is Farm', content.level20 === 'Farm', content.level20);
+  check('level 20 master is HARVEST', content.level20master === 'HARVEST', content.level20master);
+  check('level 23 is Harbor', content.level23 === 'Harbor', content.level23);
+  check('level 24 is Workshop', content.level24 === 'Workshop', content.level24);
+  check('level 24 master is HAMMER', content.level24master === 'HAMMER', content.level24master);
+  check('level 25 is Bakery', content.level25 === 'Bakery', content.level25);
+  check('level 25 master is CROISSANT', content.level25master === 'CROISSANT', content.level25master);
+  check('level 26 is Theater', content.level26 === 'Theater', content.level26);
+  check('level 26 master is SPOTLIGHT', content.level26master === 'SPOTLIGHT', content.level26master);
+  check('level 27 is Mountain', content.level27 === 'Mountain', content.level27);
+  check('level 27 master is AVALANCHE', content.level27master === 'AVALANCHE', content.level27master);
+  check('level 28 master is WORDSMITH', content.level28master === 'WORDSMITH', content.level28master);
 
   // LINK test: fresh Kitchen round (anchor S, rack holds SAUCEPAN letters).
   // SAUCE starts with the anchor and is a theme word: 7 base x1.3 length
@@ -197,7 +220,8 @@ function check(name, ok, extra = '') {
   check('link counted in stats', links === 1, 'links=' + links);
 
   // LOOP test: School round (level 8), anchor L. LEVEL starts AND ends with
-  // the anchor: 8 base x1.3 length x1.5 link x2 loop = 31 points, and the
+  // the anchor, and reads the same backwards — a LOOP and a MIRROR at once:
+  // 8 base x1.3 length x1.5 link x2 loop x1.5 mirror = 47 points, and the
   // anchor stays L after the forge.
   await page.evaluate(() => {
     const h = window.__lexiforge;
@@ -214,12 +238,14 @@ function check(name, ok, extra = '') {
   await page.keyboard.press('Enter');
   await sleep(300);
   const loopState = await state();
-  check('LOOP word pays double (score 31)', loopState.includes('Score 31') && loopState.includes('LEVEL forged!'), loopState);
+  check('LOOP + MIRROR word pays both (score 47)', loopState.includes('Score 47') && loopState.includes('LEVEL forged!'), loopState);
   const loopInfo = await page.evaluate(() => {
     const e = window.__lexiforge.engine;
-    return { loops: e.stats.loops, anchor: e.round.anchor, combo: e.round.chainCombo };
+    return { loops: e.stats.loops, mirrors: e.stats.mirrors, anchor: e.round.anchor, combo: e.round.chainCombo, badge: e.save.badges.includes('mirror-smith') };
   });
   check('loop counted in stats', loopInfo.loops === 1, 'loops=' + loopInfo.loops);
+  check('mirror counted in stats', loopInfo.mirrors === 1, 'mirrors=' + loopInfo.mirrors);
+  check('Mirror Smith badge granted', loopInfo.badge, 'mirror-smith=' + loopInfo.badge);
   check('LOOP keeps the anchor L', loopInfo.anchor === 'L', 'anchor=' + loopInfo.anchor);
   check('LOOP starts the chain (combo 1)', loopInfo.combo === 1, 'combo=' + loopInfo.combo);
 
@@ -235,7 +261,7 @@ function check(name, ok, extra = '') {
   await page.keyboard.press('Enter');
   await sleep(300);
   const chainState = await state();
-  check('second LINK pays the chain bonus (score 39)', chainState.includes('Score 39') && chainState.includes('LION forged!'), chainState);
+  check('second LINK pays the chain bonus (score 55)', chainState.includes('Score 55') && chainState.includes('LION forged!'), chainState);
   const chainInfo = await page.evaluate(() => {
     const e = window.__lexiforge.engine;
     return { links: e.stats.links, combo: e.round.chainCombo, maxCombo: e.stats.maxChainCombo };
@@ -256,9 +282,118 @@ function check(name, ok, extra = '') {
   await page.keyboard.press('Enter');
   await sleep(300);
   const resetState = await state();
-  check('non-LINK forge pays no chain bonus (score 43)', resetState.includes('Score 43') && resetState.includes('SUN forged!'), resetState);
+  check('non-LINK forge pays no chain bonus (score 59)', resetState.includes('Score 59') && resetState.includes('SUN forged!'), resetState);
   const resetCombo = await page.evaluate(() => window.__lexiforge.engine.round.chainCombo);
   check('chain resets to 0', resetCombo === 0, 'combo=' + resetCombo);
+
+  // DOUBLE test: a word with a doubled letter pays +25%.
+  // LETTER in a fresh School round (anchor L): 6 base x1.45 length x1.5 link
+  // x1.25 double = 16 points.
+  await page.evaluate(() => {
+    const h = window.__lexiforge;
+    h.startRound(h.engine, 'campaign', 7);
+    const e = h.engine;
+    e.round.rack = 'LETTERXQZ'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(300);
+  for (const ch of 'LETTER') await page.keyboard.press(ch);
+  await sleep(200);
+  const letterState = await state();
+  check('LETTER builds from the rack', letterState.includes('Word LETTER'), letterState);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  const doubleState = await state();
+  check('DOUBLE word pays +25% (score 16)', doubleState.includes('Score 16') && doubleState.includes('LETTER forged!'), doubleState);
+  const doubleInfo = await page.evaluate(() => {
+    const e = window.__lexiforge.engine;
+    return { doubles: e.stats.doubles, badge: e.save.badges.includes('twin-smith') };
+  });
+  check('double counted in stats', doubleInfo.doubles === 1, 'doubles=' + doubleInfo.doubles);
+  check('Twin Smith badge granted', doubleInfo.badge, 'twin-smith=' + doubleInfo.badge);
+
+  // DOUBLE + LOOP + MIRROR together: NOON starts AND ends with the anchor N,
+  // doubles the O, and reads the same backwards: 4 base x1.15 length x1.5
+  // link x2 loop x1.25 double x1.5 mirror = 26.
+  await page.evaluate(() => {
+    const h = window.__lexiforge;
+    h.startRound(h.engine, 'campaign', 7);
+    const e = h.engine;
+    e.round.anchor = 'N';
+    e.round.rack = 'NOONXQZJK'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(300);
+  for (const ch of 'NOON') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  const noonState = await state();
+  check('LOOP + DOUBLE + MIRROR word pays all three (score 26)', noonState.includes('Score 26') && noonState.includes('NOON forged!'), noonState);
+  const noonInfo = await page.evaluate(() => {
+    const e = window.__lexiforge.engine;
+    return { loops: e.stats.loops, doubles: e.stats.doubles, mirrors: e.stats.mirrors, anchor: e.round.anchor };
+  });
+  check('LOOP + DOUBLE + MIRROR counted', noonInfo.loops === 1 && noonInfo.doubles === 1 && noonInfo.mirrors === 1, JSON.stringify(noonInfo));
+  check('LOOP keeps the anchor N', noonInfo.anchor === 'N', 'anchor=' + noonInfo.anchor);
+
+  // MIRROR on its own: RADAR is a palindrome but starts and ends with R,
+  // not the anchor A — so it is a MIRROR and nothing else: 6 base x1.3
+  // length x1.5 mirror = 12.
+  await page.evaluate(() => {
+    const h = window.__lexiforge;
+    h.startRound(h.engine, 'campaign', 7);
+    const e = h.engine;
+    e.round.anchor = 'A';
+    e.round.rack = 'RADARXQZJ'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(300);
+  for (const ch of 'RADAR') await page.keyboard.press(ch);
+  await sleep(200);
+  const radarState = await state();
+  check('RADAR builds from the rack', radarState.includes('Word RADAR'), radarState);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  const mirrorState = await state();
+  check('MIRROR-only word pays ×1.5 (score 12)', mirrorState.includes('Score 12') && mirrorState.includes('RADAR forged!'), mirrorState);
+  const mirrorInfo = await page.evaluate(() => {
+    const e = window.__lexiforge.engine;
+    return { mirrors: e.stats.mirrors, loops: e.stats.loops, doubles: e.stats.doubles };
+  });
+  check('MIRROR counted, and it is not a LOOP or DOUBLE', mirrorInfo.mirrors === 1 && mirrorInfo.loops === 0 && mirrorInfo.doubles === 0, JSON.stringify(mirrorInfo));
+
+  // Daily Forge: quit to title, click the DAILY FORGE row. The puzzle is
+  // seeded by the date: the same master word for everyone today, goal 8.
+  await page.keyboard.press('Escape');
+  await sleep(200);
+  await page.mouse.click(855, 446);
+  await sleep(300);
+  await page.mouse.click(640, 514);
+  await sleep(300);
+  const dailyState = await state();
+  check('daily forge starts', dailyState.includes('Score 0'), dailyState);
+  const dailyInfo = await page.evaluate(() => {
+    const e = window.__lexiforge.engine;
+    return { mode: e.mode, master: e.round.master, goal: e.round.goal, dateStr: e.round.dateStr };
+  });
+  console.log('daily:', JSON.stringify(dailyInfo));
+  check('daily mode is daily', dailyInfo.mode === 'daily', dailyInfo.mode);
+  check('daily master is one of the fourteen', ['EMBER', 'FORGE', 'ANVIL', 'FLAME', 'STEEL', 'CROWN', 'SILVER', 'GOLD', 'PEARL', 'RUBY', 'COPPER', 'BRONZE', 'CRYSTAL', 'MARBLE'].includes(dailyInfo.master), dailyInfo.master);
+  check('daily goal is 8', dailyInfo.goal === 8, 'goal=' + dailyInfo.goal);
+  check('daily date looks like a date', /^\d{4}-\d{2}-\d{2}$/.test(dailyInfo.dateStr), dailyInfo.dateStr);
+
+  // The daily rack holds the master word's letters: forge it, the round ends.
+  const dailyMaster = dailyInfo.master;
+  for (const ch of dailyMaster) await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(400);
+  const dailyDone = await state();
+  check('daily master word ends the round', dailyDone.includes('level-done'), dailyDone);
+  const dailyScore = await page.evaluate(() => {
+    const e = window.__lexiforge.engine;
+    return { score: e.score, best: e.save.daily[e.round.dateStr] || 0 };
+  });
+  check('daily master pays the +500 bonus', dailyScore.score >= 500, 'score=' + dailyScore.score);
+  check('daily best recorded', dailyScore.best > 0, 'dailyBest=' + dailyScore.best);
 
   // Errors?
   check('no console/page/request errors', errors.length === 0, errors.join(' | ').slice(0, 500));
