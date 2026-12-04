@@ -35,8 +35,9 @@ hiding a little extra: spot the double and cash it in.
 
 A word that reads the same forwards and backwards — LEVEL, NOON, MADAM —
 is a **MIRROR** (×1.5). Palindromes are rare, so spotting one is a find,
-and a MIRROR stacks with everything: a LOOP that is also a MIRROR is the
-richest single word in the game.
+and a MIRROR stacks with everything: a LOOP that is also a MIRROR is one
+of the richest single words in the game — only a LOOP that is also a NEST
+and a FUSE pays more.
 
 A word that is the reverse of a word you already forged this round — LIVE,
 then EVIL — is an **ECHO** (×1.5). The mirror's twin: the reverse is
@@ -64,6 +65,18 @@ A NEST is always longer than the word it swallows, so it can never be a
 LADDER, an ANAGRAM or an ECHO — it stacks with all of them, and with a
 MIRROR too (TENET swallows TEN and reads the same both ways).
 
+A word that is exactly two words you already forged this round joined
+together — SUN, then SHINE, then SUNSHINE; HORSE, then SEA, then
+SEAHORSE — is a **FUSE** (×1.5). Two words welded into one: the forge
+fuses its own pieces. A FUSE is always a NEST too (it swallows both of
+its parts), so it pays the NEST bonus and the FUSE bonus together — and
+it stacks with a LINK and a LOOP as well: TENANT is a LOOP, a NEST and a
+FUSE at once, and pays 70 points. A FUSE can never be a LADDER, an
+ANAGRAM or an ECHO (fusing two words makes a longer word, never a
+same-length rearrangement or reverse), and it needs both parts forged
+first — FIREFLY after only FIRE is a NEST, not a FUSE, until FLY is
+forged too.
+
 ## The furnace
 
 Every forged word adds heat. At full heat the forge goes **MOLTEN** for
@@ -75,25 +88,26 @@ adds +5 seconds.
 Letters pay their value (rare letters pay more); longer words pay more;
 a streak of good forges raises your multiplier up to ×2.0; a theme word
 pays +50%; a LINK pays +50%; a LOOP pays ×2; a DOUBLE pays +25%; a MIRROR
-pays ×1.5; an ECHO pays ×1.5; an ANAGRAM pays ×1.5; a LADDER pays ×1.5; a NEST pays ×1.5; LINKs in a row build a chain (+10% each, up to +50%); the level's
+pays ×1.5; an ECHO pays ×1.5; an ANAGRAM pays ×1.5; a LADDER pays ×1.5; a NEST pays ×1.5; a FUSE pays ×1.5 (and always pays the NEST bonus too); LINKs in a row build a chain (+10% each, up to +50%); the level's
 **Master Word** pays +500 and finishes the level at once.
 
 ## Modes
 
-- **Campaign** — 44 themed levels (First Light, Kitchen, Animals, Space,
+- **Campaign** — 48 themed levels (First Light, Kitchen, Animals, Space,
   Sports, Music, Ocean, School, Weather, Garden, Travel, Master Forge,
   Forest, Winter, Castle, Desert, Jungle, Volcano, Summit, Farm, Circus,
   Market, Harbor, Workshop, Bakery, Theater, Mountain, Library, River,
   Island, Village, Meadow, Observatory, Vineyard, Lighthouse, Foundry,
-  Orchard, Museum, Aurora, Canyon, Safari, Glacier, Comet, Grand Forge).
+  Orchard, Museum, Aurora, Canyon, Safari, Glacier, Comet, Beach,
+  Rainforest, Arctic, Spaceport, Grand Forge).
   Forge the goal words before time runs out, or forge the Master Word.
 - **Blitz** — 90 seconds, endless rack, score attack.
 - **Zen** — no timer, forge 15 words at your own pace.
 - **Daily Forge** — one puzzle a day: the same master word for everyone,
-  a fresh rack seeded by the date, rotating through 42 forge words.
+  a fresh rack seeded by the date, rotating through 49 forge words.
   Come back tomorrow for a new one.
 
-34 badges to earn, best scores and unlocked levels saved in the browser.
+36 badges to earn, best scores and unlocked levels saved in the browser.
 
 ## Controls
 
