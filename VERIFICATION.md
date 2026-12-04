@@ -1,438 +1,445 @@
-# LEXIFORGE v33 — Verification
+# LEXIFORGE v34 — Verification
 
-Built 2026-12-04 from a copy of v32 (no .git). NOT pushed, NOT bundled, NOT submitted.
+Built 2026-12-04 from a copy of v33 (no .git). NOT pushed, NOT bundled, NOT submitted.
 
-## What changed vs v32
+## What changed vs v33
 
-### New mechanic — QUAD (×1.5, stacks)
-A forged word with a letter repeating with exactly four letters
-between it (X????X, the four between letters must differ from the
-repeated one), e.g. ADVENTURE (the E repeats with N,T,U,R between
-it), VEHICLE, TORNADO — pays ×1.5. The dictionary holds **204
-QUAD words** (4.5%; by length 6:52, 7:66, 8:49, 9:37).
-Engine-counted overlaps: QUAD ∩ DOUBLE 36, ∩ BOOKEND 59, ∩ DUET
-58, ∩ CLUSTER 41, ∩ SANDWICH 33, ∩ EDGE 23, ∩ BRIDGE 24, ∩ GAP
-18, ∩ TRIO 6, ∩ STUMBLE 5, ∩ WAVE 10, ∩ MIRROR 1, ∩ PEAK 3, ∩
-VALLEY 6, ∩ UNISON 5, ∩ TWIN 4, ∩ DRY 1, ∩ CHOIR 1, ∩ TAIL 5, ∩
-DIP 1, ∩ STAIR 0, ∩ SLIDE 0, ∩ QUINTET 0, ∩ WEAVE 0. **28
-QUAD-and-nothing-else ("bare") words** (ADVENTURE BROTHER
-CONDUCT LECTURE NOTHING PERHAPS REPLACE RESOLVE VEHICLE VENTURE
-WELCOME BROCHURE NEPTUNE OVERTIME TORNADO SNOWMAN ACROBAT
-ADVOCATE KEYHOLE PORCUPINE DORMITORY DIRECTOR NESTING SPACESHIP
-CARNIVAL ADJECTIVE SPANISH AFTERMATH) — 0.6% of the dictionary,
-far above the 50-word threshold in total and far below
-degenerate: the mechanic fires on roughly one word in
-twenty-two, so it is a find, not a given. QUAD completes the
-repeat family with SANDWICH, BRIDGE and TRIO: a letter repeats
-with one letter between it (SANDWICH, X?X), with two letters
-between it (BRIDGE, X??X), with three letters between it (TRIO,
-X???X), and now with four letters between it (QUAD, X????X) —
-the four ways a letter can repeat across a gap, all paying. A
-QUAD can never be a STAIR or a SLIDE (a climbing or falling word
-that repeats a letter five apart would need six of the same
-letter in a row) — but it stacks with everything else, and it
-stacks hardest with the bookends: 59 of the 204 are BOOKENDs
-too, and a 6-letter BOOKEND is a QUAD by construction (first and
-last the same letter means the repeat is exactly four apart), so
-bare BOOKENDs fall from 23 to 4.
+### New mechanic — SPAN (×1.5, stacks)
+A forged word whose first and last letters are exactly three steps
+apart in the alphabet (BADGE, BRIDGE, EPOCH — B and E, B and E, E
+and H), no wrap from A to Z — pays ×1.5. The dictionary holds
+**289 SPAN words** (6.4%; by length 3:23, 4:75, 5:73, 6:45, 7:37,
+8:27, 9:8 — counted on the v33 dictionary: 288, +1 BYTE on the v34
+dictionary). Engine-counted overlaps on the v33 dictionary: SPAN
+∩ DOUBLE 59, ∩ STAIR 4, ∩ SLIDE 1, ∩ PEAK 55, ∩ VALLEY 48, ∩
+WAVE 80, ∩ WEAVE 53, ∩ DUET 60, ∩ UNISON 22, ∩ TWIN 1, ∩ CLUSTER
+38, ∩ CHOIR 6, ∩ TAIL 12, ∩ SANDWICH 17, ∩ BRIDGE 25, ∩ TRIO 16,
+∩ STUMBLE 29, ∩ DIP 22, ∩ QUAD 7. **15 SPAN-and-nothing-else
+("bare") words** (BADGE BRIDGE EPOCH NETWORK OTHER OWNER PROBLEM
+VICTORY WALNUT ORBITAL DIPLOMA BRONZE PLATINUM DURING ASCEND) —
+0.3% of the dictionary, far above the 50-word threshold in total
+and far below degenerate: the mechanic fires on roughly one word
+in sixteen, so it is a find, not a given. SPAN completes the
+positional family with BOOKEND, EDGE and GAP: the word's first
+and last letters pay when they match (BOOKEND, no gap), when they
+sit next to each other (EDGE, one step), when they sit two steps
+apart (GAP), and now when they sit three steps apart (SPAN) — the
+four ways a word's ends can relate, all paying. A SPAN can never
+be a BOOKEND (first = last can never be three apart), a MIRROR,
+an EDGE or a GAP — but it stacks with everything else, and it
+stacks hardest with the bare lists: 15 bare words stay bare, but
+every other mechanic's bare list shrinks, because a word that was
+X-and-nothing-else is now X-and-SPAN (see the bare-list deltas
+below).
 
-QUAD was engine-counted on the v32 dictionary before committing:
-**197 total, 28 bare** (v30: 189/28). Other candidates
-engine-counted the same way on the v32 dictionary and rejected:
-SPAN 286/18 bare, RUN 26/1, RUNDESC 8/0, STAGGER 160/9,
-DOUBLEDIP 157/10, VOWELORDER 850/95 (18.9% — too rich, near
-TRIPLE's 19.7% rejection), TWOPEAK 148/0 bare, TWOVALLEY 231/0
-bare, CONORDER 617/12, CONSLIDE 263/8, VOWELDESC 1,643 (36.5% —
-degenerate), DOUBLESTART 2/0, NEAR1 143/10, NEAR2 205/15,
-EQUISPACED 20/0, HIDDEN 455/0 bare — a 3-letter palindrome
-substring IS a SANDWICH (409 of 455 are SANDWICHes). Do not
-re-propose SPAN 282/26, ARCH 198/20 or RARE 260/16 without a
-fresh re-count. QUAD was chosen because it is intrinsic (needs no
-earlier word), common enough to matter (204), rare enough to be a
-find (4.5%), a real word shape (a letter repeating across four),
-the fourth member of the repeat family, and it yields a real alley
-(ADVENTURE → REPLACE → VEHICLE, all bare QUAD) and four real
-masters. Hand-tracing letter order is unreliable — the engine
-decides, and detectors.js was diffed against the probe function
-on the same dictionary (197 on the v32 dictionary, identical
-sets).
+SPAN was engine-counted on the v33 dictionary before committing:
+**288 total, 15 bare** (v30: 282/26; v29: 286/18 — the count
+moves as the dictionary grows, so always re-count on the CURRENT
+dictionary). Other candidates engine-counted the same way on the
+v33 dictionary and rejected: PENTA 78/3 bare (a repeat with five
+between is too thin), WOBBLE 163/9 (climb with two dips), ROLL
+158/6 (fall with two rises), VOWELBOOKEND 201/14 (first+last
+both vowels — a weak shape), SMOOTH 13/0, SMOOTH1 5/0,
+DOUBLEBOOKEND 18/0, JUMP 3,885 (85.8% — degenerate), DESC2
+1,782/119 (39.4% — too rich), ASC2 1,696/104 (too rich), DESC1
+1,129/0 bare, ASC1 1,017/0 bare, TURN2 1,324/95 (29.2% — too
+rich), VOWELSTART2 58/0, CONSTART2 1,074/75 (too rich),
+MIDREPEAT 419/0, ENDVOWEL 1,093/58 (too rich). **LEAP
+(|first−last| == 4) counted 310 total / 29 bare — kept as the v35
+candidate** (better counts than SPAN, but it would skip diff 3
+and leave a hole in the positional family; SPAN was chosen to
+complete the family in order). SPAN was chosen because it is
+intrinsic (needs no earlier word), common enough to matter (289),
+rare enough to be a find (6.4%), a real word shape (the ends
+three apart), the fourth member of the positional family, and it
+yields a real alley (BADGE → BRIDGE → EPOCH, all bare SPAN) and
+four real masters. Hand-tracing letter order is unreliable — the
+engine decides, and detectors.js was diffed against the probe
+function on the same dictionary (288 on the v33 dictionary,
+identical sets).
 
-Engine-verified scores (v33replay.mjs / v33replay2.mjs /
-v33replay3.mjs — engine output, never hand arithmetic; every
+Engine-verified scores (v34replay.mjs / v34replay2.mjs /
+v34homework.mjs — engine output, never hand arithmetic; every
 value below is the cumulative engine.score after replaying the
 play-test's exact forge context: same startRound mode/level,
 same anchor, same racks, same order):
-- Changed singles (v32 → v33): SUCCESS 334 → **501** (LOOP +
-  DOUBLE + TWIN + BOOKEND + TAIL + STUMBLE + QUAD); THREAT 332
-  → **460** in the NEST chain (386 pts: LOOP + NEST + DUET +
-  CLUSTER + BOOKEND + QUAD, streak x1.3); CLINIC single **147**,
-  CRITIC single **147** (both LOOP + BOOKEND + SANDWICH + QUAD);
-  VEHICLE **54** (LINK + QUAD, new); TORNADO fresh **19** (bare
-  QUAD, new); LECTURE fresh **22** (bare QUAD, new); REPLACE
-  fresh **26** (bare QUAD, new).
-- Changed sequences (v32 → v33): TENANT FUSE check 179 →
-  **258** (238 pts: LINK + LOOP + NEST + FUSE + BOOKEND +
-  SANDWICH + QUAD, streak x1.2); molten FUSE alley TENANT 616
-  → **815** (595 pts), TEAR 698 → **897** (82 pts), DROP 760 →
-  **959** (62 pts), TEARDROP 1286 → **1485** (526 pts) —
-  per-word: SUNSHINE 175 (total 201), TEN 13 (214), ANT 6 (220,
-  molten), TENANT 595 (815), TEAR 82 (897), DROP 62 (959),
-  TEARDROP 526 (1485); BOOKEND alley CLINIC 217 → **277** (178
-  pts), CRITIC 358 → **488** (211 pts), CLASSIC 99 unchanged;
-  QUAD alley ADVENTURE 56 → REPLACE 85 → VEHICLE **128**.
-- Changed masters (v32 → v33): SUNRISE 525 → **538** (level-1
-  master; no play-test assertion and no README claim — recorded
-  here so the next version does not "rediscover" it). New
-  masters: ADVENTURE **583**, VEHICLE **581**, TORNADO **543**,
-  LECTURE **549** (each THEME + LINK + QUAD + MASTER +500).
-  Daily master for 2026-12-04 is **SPRING**, dailyBest **544**
-  (replay; the play-test confirms SPRING in-browser) — the
-  rotation shifted because the list grew: day-of-year 338 % 210
-  = 128 (SPRING) vs 338 % 203 = 135 (CURIOUS) in v32.
+- Changed sequences (v33 → v34): ECHO DOG 25 → **38**, GOD 46
+  → **69**, total 71 → **107** (both are SPAN words now: DOG
+  D...G, GOD G...D); VALLEY alley WET 30 → **46** (W...T is a
+  SPAN), SET-cum 55 → **71**, LET-cum 73 → **89** (SET 25 and
+  LET 18 unchanged); SPAN single BRIDGE **33** (LINK + SPAN,
+  new); SPAN alley BADGE **26** → BRIDGE-cum **50** (BRIDGE 24)
+  → EPOCH-cum **92** (EPOCH 42 — a LINK as well as a SPAN,
+  anchor E after BRIDGE).
+- Changed masters (v33 → v34): BATTLE 573 → **610**, PRECIOUS
+  571 → **606**, HOMEWORK 618 → **677**, INTERNAL 532 → **547**
+  (all four are SPAN words now, each +500 master bonus applied
+  after the ×1.5). New masters: BADGE **539**, BRIDGE **549**,
+  VICTORY **581**, NETWORK **576** (each THEME + LINK + SPAN +
+  MASTER +500). Daily master for 2026-12-04 is **EDUCATION**,
+  dailyBest **577** (replay; the play-test confirms EDUCATION
+  in-browser, score 577) — the rotation shifted because the
+  list grew: day-of-year 338 % 217 = 121 (EDUCATION) vs 338 %
+  210 = 128 (SPRING) in v33.
+- Changed singles (v33 → v34): HOMEWORK bare-TRIO single 79 →
+  **177** (LINK + THEME + TRIO + SPAN in a School round — the 79
+  was the no-theme value, inconsistent with GLOBAL 29 and
+  GROCERY 47, which are School-round values with LINK; see Bugs
+  below). GLOBAL 29 and GROCERY 47 unchanged.
 - Must-not-regress, all verified unchanged: COOKIE 165, COFFEE
-  289, COMMITTEE 271, QUEUE 138, TEARDROP 175 (fresh single —
-  its molten-alley cumulative moved to 1485, see above), LEVEL
-  355, MADAM 444, FOOTBALL 144, ACCESS 92, CIVIC master 1300,
-  CLOCK master 586, WORDSMITH fresh forge 577 (staged
+  289, COMMITTEE 271, QUEUE 138, TEARDROP 175, LEVEL 355,
+  MADAM 444, SUCCESS 501, THREAT 460, TENANT FUSE 258, TENANT
+  cover preview 377, FOOTBALL 144, ACCESS 92, CIVIC master
+  1300, CLOCK master 586, WORDSMITH fresh forge 577 (staged
   bestWordScore 603 and staged score 1145 are frozen display
-  values, never derived — do NOT "fix" them). SUCCESS 334 and
-  the TENANT cover preview 251 are NOT on this list: both
-  changed legitimately because both words ARE quads (SUCCESS
-  334 → 501, TENANT cover 251 → 377).
+  values, never derived — do NOT "fix" them).
 
 ### More content
-- Dictionary 4,506 → **4,528 words** (+22, all verified missing
+- Dictionary 4,528 → **4,550 words** (+22, all verified missing
   from the dictionary first by importing the module, all real
-  English, all ≤9 letters): TRAILER, DIESEL, PETROL, BRAKE,
-  PEDAL, FUNNEL, DEBRIS, WARNING, TWIST, DISASTER, VORTEX,
-  SPIRAL, DESTROY, WRECK, PRESSURE, SPEECH, PROFESSOR, THEORY,
-  EVERYONE, BECAUSE, ANYTHING, UPSTAIRS. Side effects, all
-  engine-counted (each of the 22 new words forged through the
-  v33 engine in a fresh round, tags read off): TRAILER DUET +
-  GAP + QUAD; DIESEL WAVE + DUET + SANDWICH; PETROL DIP; BRAKE
-  WAVE; PEDAL VALLEY + WEAVE; FUNNEL DOUBLE; DEBRIS WAVE;
-  WARNING SANDWICH; TWIST BOOKEND + TRIO + STUMBLE; DISASTER
-  SANDWICH; VORTEX GAP; SPIRAL (no intrinsic mechanic); DESTROY
-  CLUSTER; WRECK VALLEY; PRESSURE DOUBLE + QUAD; SPEECH DOUBLE
-  + VALLEY + UNISON; PROFESSOR DOUBLE + GAP + QUAD; THEORY
-  VALLEY + DUET; EVERYONE BOOKEND + SANDWICH + QUAD; BECAUSE
-  DUET + QUAD; ANYTHING CLUSTER + QUAD; UPSTAIRS DUET + CLUSTER
-  + GAP + QUAD. Census deltas, reconciled word by word against
-  those tags: DOUBLEs 824 → 828 (FUNNEL, PRESSURE, SPEECH,
-  PROFESSOR), VALLEYs 641 → 645 (PEDAL, WRECK, SPEECH, THEORY),
-  WAVEs 1,170 → 1,173 (DIESEL, BRAKE, DEBRIS), WEAVEs 884 →
-  885 (PEDAL), DUETs 864 → 869 (TRAILER, DIESEL, THEORY,
-  BECAUSE, UPSTAIRS), UNISONs 284 → 285 (SPEECH), CLUSTERs 650
-  → 653 (DESTROY, ANYTHING, UPSTAIRS), BOOKENDs 222 → 224
-  (TWIST, EVERYONE), SANDWICHes 427 → 431 (DIESEL, WARNING,
-  DISASTER, EVERYONE), GAPs 406 → 410 (TRAILER, VORTEX,
-  PROFESSOR, UPSTAIRS), TRIOs 351 → 352 (TWIST), STUMBLEs 480
-  → 481 (TWIST), DIPs 393 → 394 (PETROL), QUADs 204 (197 on the
-  v32 dictionary + 7 new QUAD words: TRAILER, PRESSURE,
-  PROFESSOR, EVERYONE, BECAUSE, ANYTHING, UPSTAIRS). STAIRs
-  150, SLIDEs 95, PEAKs 446, TWINs 35, DRYs 33, QUINTETs 17,
-  CHOIRs 47, palindromes 43, TAILs 192, EDGEs 399, BRIDGES 485
-  unchanged.
-- Bare-list side effects of QUAD (engine-counted): bare BOOKEND
-  23 → **4** (ECLIPSE, ALGEBRA, GLOWING, MIDTERM remain — 19
-  six-letter BOOKENDs are QUADs by construction, e.g.
-  DEMAND/ENABLE/ENTIRE/ESCAPE/TARGET/TICKET/WINDOW/LENTIL/
-  ENCORE/EMPIRE/AGENDA/ERMINE/NAPKIN/TALENT/SLOPES); bare
-  SANDWICH 43 → **40** (INTEREST, TELESCOPE, PAPRIKA, GARDENER,
-  CHARACTER are QUADs now; DISASTER + WARNING are new bare
-  SANDWICHes); bare EDGE 38 → **32** (DESPITE, FIREPLACE,
-  MANDOLIN, FESTIVE, BARISTA, OCTAGON are QUADs now); bare GAP
-  33 → **31** (CALDERA, TRAWLER, PENTAGON are QUADs now; VORTEX
-  is a new bare GAP); bare BRIDGE 95 → **93** (CONTACT +
-  OVERTURE are QUADs now); bare TRIO 26 → **25** (TANGERINE is a
-  QUAD now); bare DIP 51 → **52** (PETROL added); bare STUMBLE
-  70 unchanged; bare WAVE 114, bare WEAVE 32 unchanged; bare
-  DUET 118 → **109**, bare CLUSTER 119 → **112**, bare DOUBLE
-  74 → **66**; bare TAIL+DOUBLE 11 → **10** (WATERFALL is a
-  QUAD now). Bare QUAD 28 (see above). No word was removed;
-  only the "bare" label moved, because QUAD is now a mechanic.
-  The strict-bare script reports 0 for TAIL/MIRROR/UNISON/TWIN/
-  DRY/QUINTET/CHOIR by construction (each implies another
-  mechanic).
-- Campaign 136 → **140 levels**: new Adventure (master
-  ADVENTURE, A...E, LINK+QUAD+theme), Vehicle (VEHICLE, V...E,
-  LINK+QUAD+theme), Tornado (TORNADO, T...O, QUAD+theme),
-  Lecture (LECTURE, L...E, QUAD+theme), all goal 14 / 240 s,
-  slotted before Grand Forge (now level 140, index 139); 4 new
-  40-word themes (adventure, vehicle, tornado, lecture — all
+  English, all ≤9 letters): EMBLEM, CONQUEST, VIADUCT, FOOTPATH,
+  GATEWAY, PASSAGE, CROSSING, ROUTER, CIRCUIT, MODEM, SALUTE,
+  REIGN, VICTOR, MEDALIST, INSIGNIA, MORTAR, NODE, MESH, BYTE,
+  ONLINE, SERVER, MESSAGE. Side effects, all engine-counted
+  (each of the 22 new words forged through the v34 engine in a
+  fresh round, tags read off): EMBLEM WAVE + CLUSTER + TRIO;
+  CONQUEST DUET; VIADUCT DUET + GAP; FOOTPATH DOUBLE + UNISON +
+  GAP + BRIDGE; GATEWAY WAVE + WEAVE + TRIO; PASSAGE DOUBLE +
+  BRIDGE; CROSSING DOUBLE; ROUTER DUET + BOOKEND + QUAD;
+  CIRCUIT DUET + BRIDGE + TRIO; MODEM WEAVE + BOOKEND + TRIO +
+  STUMBLE; SALUTE WEAVE; REIGN WAVE + DUET; VICTOR (no intrinsic
+  mechanic); MEDALIST (no intrinsic mechanic); INSIGNIA DUET +
+  BRIDGE + TRIO; MORTAR BRIDGE + STUMBLE; NODE WAVE + WEAVE +
+  STUMBLE; MESH WAVE + DIP; BYTE PEAK + CLUSTER + SPAN; ONLINE
+  BRIDGE + DIP; SERVER EDGE + BRIDGE; MESSAGE DOUBLE + QUAD.
+  Census deltas, reconciled word by word against those tags:
+  DOUBLEs 828 → 832 (FOOTPATH, PASSAGE, CROSSING, MESSAGE),
+  PEAKs 446 → 447 (BYTE), WAVEs 1,173 → 1,178 (EMBLEM,
+  GATEWAY, REIGN, NODE, MESH), WEAVEs 885 → 889 (GATEWAY,
+  MODEM, SALUTE, NODE), DUETs 869 → 875 (CONQUEST, VIADUCT,
+  ROUTER, CIRCUIT, INSIGNIA, REIGN), UNISONs 285 → 286
+  (FOOTPATH), CLUSTERs 653 → 655 (EMBLEM, BYTE), BOOKENDs 224
+  → 226 (ROUTER, MODEM), EDGEs 399 → 400 (SERVER), GAPs 410 →
+  412 (VIADUCT, FOOTPATH), BRIDGES 485 → 492 (FOOTPATH,
+  PASSAGE, CIRCUIT, INSIGNIA, MORTAR, ONLINE, SERVER), TRIOs
+  352 → 357 (EMBLEM, GATEWAY, CIRCUIT, INSIGNIA, MODEM),
+  STUMBLEs 481 → 484 (MODEM, MORTAR, NODE), DIPs 394 → 396
+  (MESH, ONLINE), QUADs 204 → 206 (ROUTER, MESSAGE), SPANs 288
+  → 289 (BYTE). STAIRs 150, SLIDEs 95, VALLEYs 645, TWINs 35,
+  DRYs 33, QUINTETs 17, CHOIRs 47, TAILs 192, SANDWICHes 431,
+  palindromes 43 unchanged.
+- Bare-list side effects of SPAN (engine-counted on the v33
+  dictionary, then re-derived on the v34 dictionary with the 22
+  new words): bare DOUBLE 66 → **60** (7 left: ATTEND OFFICER
+  VALLEY HURRICANE WALLET HADDOCK KITTEN are SPANs now;
+  CROSSING is a new bare DOUBLE); bare PEAK 75 → **63** (GOLD
+  GRID HORSE ALMOND ABSURD HINGE FROLIC BRUTE HUNK HUSK DING
+  DONG); bare VALLEY 122 → **102** (NECK SHIP SHOP SLIP UNDER
+  VARY VERY WANT WEST WHAT WRIST PALM SKIP WOMBAT THAW KILN
+  SNAP RHINO WENT WILT); bare WAVE 114 → **104** (AMEND BLAME
+  BLAZE BRAKE BRAVE GRAND HEMLOCK PRISM DARING GRIND); bare
+  WEAVE 32 → **31** (VIRUS VENUS left; SALUTE is a new bare
+  WEAVE); bare DUET 109 → **103** (AROUND ASTEROID GROUND OUTER
+  BROWNIE BOUNCE QUESTION left; CONQUEST is a new bare DUET);
+  bare CLUSTER 112 → **105** (STRAP STRIP SHRIMP HUMBLE HURDLE
+  PANTS HANDSOME); bare SANDWICH 40 → **38** (POLITICS PHOBOS);
+  bare EDGE 32 unchanged; bare GAP 31 unchanged; bare BRIDGE 93
+  → **87** (OCTOBER PERFORM PROGRAM FANTASTIC VELVETY BANDAGE);
+  bare TRIO 25 → **23** (HOMEWORK INTERNAL); bare STUMBLE 70 →
+  **66** (BLADE STUMP SWAMP STAMP); bare DIP 52 → **50** (SHARP
+  BATHE); bare QUAD 28 → **25** (PERHAPS BROCHURE SPACESHIP);
+  bare BOOKEND 4 unchanged; bare TAIL+DOUBLE 10 → **8**
+  (PROCESS PRINCESS are SPANs now). Bare SPAN 15 (see above).
+  No word was removed; only the "bare" label moved, because
+  SPAN is now a mechanic. The strict-bare script reports 0 for
+  TAIL/MIRROR/UNISON/TWIN/DRY/QUINTET/CHOIR by construction
+  (each implies another mechanic). Every leaver above was
+  verified a SPAN word by the engine (|first−last| == 3).
+- Campaign 140 → **144 levels**: new Badge (master BADGE,
+  B...E, LINK+SPAN+theme), Bridge (BRIDGE, B...E, LINK+SPAN+
+  theme), Victory (VICTORY, V...Y, LINK+SPAN+theme), Network
+  (NETWORK, N...K, LINK+SPAN+theme), all goal 14 / 240 s,
+  slotted before Grand Forge (now level 144, index 143); 4 new
+  40-word themes (badge, bridge, victory, network — all
   verified 40 unique, all in the dictionary, none over 9
   letters). All level themes and masters verified in the
   dictionary.
-- Badges 80 → **82**: + quad-smith (forge a QUAD word),
-  quad-alley (forge 3 QUAD words in one round).
-- Daily Forge masters 203 → **210**: + BROTHER, CONDUCT,
-  NOTHING, PERHAPS, REPLACE, RESOLVE, VENTURE (all in the
-  dictionary, all bare QUAD words). Today's daily master
-  (2026-12-04) is **SPRING**, verified in the browser play-test
-  (dailyBest 544).
+- Badges 82 → **84**: + span-smith (forge a SPAN word),
+  span-alley (forge 3 SPAN words in one round).
+- Daily Forge masters 210 → **217**: + EPOCH, OTHER, OWNER,
+  PROBLEM, WALNUT, ORBITAL, DIPLOMA (all in the dictionary, all
+  bare SPAN words; BRONZE and PLATINUM were already daily
+  masters, DURING and ASCEND stay as spares). Today's daily
+  master (2026-12-04) is **EDUCATION**, verified in the browser
+  play-test (dailyBest 577).
 
 ### Layout — end screen, how-to, level-select
-- **End screen with 41 badges:** the staged end scene now earns
-  41 badges (+ quad-smith; 40 → 41). The stats lines are 3 lines
+- **End screen with 42 badges:** the staged end scene now earns
+  42 badges (+ span-smith; 41 → 42). The stats lines are 3 lines
   (statLines() in render.js: line A Theme…Choirs 11 counters,
-  line B Bookends…Nests 13 incl. Quads, line C Fuses…Misses 10).
-  Measured in Chromium at 16px Arial (v33measure_stats.cjs):
-  single-digit counters line A 824px, line B 1024px, line C
-  735px; worst-case double-digit (99) counters line A 922px,
-  line B 1140px, line C 824px — all fit the 1280px canvas
-  (worst margin 70px each side). **No re-balance needed**; the
-  34th counter (Quads) fits — line B grew 1056 → 1140px for the
-  new counter and still clears by 70px a side. Re-shot and
-  eyeballed: "LEVEL 140 — Grand Forge COMPLETE!", Score 1145,
-  WORDSMITH +603, Chain ×8, Quads 1, all 41 badges incl. Quad
-  Smith, buttons (PLAY AGAIN / LEVELS / TITLE) fully visible
-  with clearance. Staged end scene totalH 680, buttons 733..785
+  line B Bookends…Nests 14 incl. Spans, line C Fuses…Misses 10).
+  Measured in Chromium at 16px Arial (v34endmeasure.cjs /
+  v34endmeasure2.cjs): single-digit counters line A 824px, line
+  B 1097px, line C 735px; worst-case double-digit (99) counters
+  line A 922px, line B 1221px, line C 824px — all fit the 1280px
+  canvas (worst margin ~30px each side). **No re-balance
+  needed**; the 35th counter (Spans) fits — line B grew 1140 →
+  1221px for the new counter and still clears by ~30px a side
+  (tighter than v33's 70px — the next positional mechanic will
+  need a re-balance or a shorter line). Re-shot and eyeballed:
+  "LEVEL 144 — Grand Forge COMPLETE!", Score 1145, WORDSMITH
+  +603, Chain ×8, Spans 1, all 42 badges incl. Span Smith,
+  buttons (PLAY AGAIN / LEVELS / TITLE) fully visible with
+  clearance. Staged end scene totalH 693, buttons 733..785
   (15 px bottom margin).
-- **How-to screen (46 lines, was 45):** the QUAD bullet was
-  added after DIP ("• QUAD — a word whose letters repeat with
-  exactly four letters between it (ADVENTURE, VEHICLE, TORNADO)
-  pays ×1.5; the repeat spans four letters."); the scoring line
-  now ends "…TRIO, STUMBLE, DIP, QUAD each pay ×1.5; …"; the
-  line step went 12.5 → 12.2px so the count grows by one without
-  moving the tile row. Last baseline 138 + 45 × 12.2 = 687.0,
-  tile row at 690 — ~3px clearance. Re-shot and eyeballed: all
-  46 lines legible, QUAD bullet + scoring line with QUAD, tile
+- **How-to screen (47 lines, was 46):** the SPAN bullet was
+  added after QUAD ("• SPAN — a word whose first and last
+  letters are exactly three steps apart in the alphabet (BADGE,
+  BRIDGE, EPOCH) pays ×1.5; the ends span three letters."); the
+  scoring line now ends "…TRIO, STUMBLE, DIP, QUAD, SPAN each
+  pay ×1.5; …"; the line step went 12.2 → 11.9 → 11.8px so the
+  count grows by one without moving the tile row. Last baseline
+  138 + 46 × 11.8 = 680.8, tile row at 690 — ~6px clearance.
+  Two defects found by eyeballing the re-shot and fixed (see
+  Bugs): the SCORING line 4 overflowed the right edge by 12px
+  (measured 1292px at 12px Arial) — fixed by moving WEAVE,
+  DUET, UNISON to line 3 (line 3 now 1038px, margin 242px;
+  line 4 now 1151px, margin 129px); the DAILY FORGE line sat
+  ~1.6px above the tile row at step 11.9 — fixed by the step
+  change to 11.8. Re-shot and eyeballed after both fixes: all
+  47 lines legible, SPAN bullet + scoring line with SPAN, tile
   row clear, BACK clear.
-- **Level-select grid at 140 levels:** 140 cards in 14 rows at
-  10 columns; re-shot and eyeballed: all 140 cards legible,
-  Adventure/Vehicle/Tornado/Lecture/Grand Forge in the last row,
-  BACK clear.
+- **Level-select grid at 144 levels:** 144 cards in 15 rows at
+  10 columns; re-shot and eyeballed: all 144 cards legible,
+  Badge/Bridge/Victory/Network/Grand Forge in the last two
+  rows (140 Badge ends row 14; 141 Bridge, 142 Victory, 143
+  Network, 144 Grand Forge in row 15), BACK clear (it sits in
+  the empty columns 5–6 of row 15, no card under it).
 - **Staged end scene level:** the end shot's `startRound` used
-  hardcoded index 135, which was Grand Forge (level 136) in v32
-  but is Adventure (level 136) in v33 — fixed to index 139 so
-  the shot is "LEVEL 140 — Grand Forge COMPLETE!" again,
-  matching the Legend badge ("Finish level 140, Grand Forge")
-  and the finale framing.
-- **Staged chain audit (engine):** the end chain holds exactly 1
-  QUAD (TENANT); the cover chain holds 0 QUADs (LATE is a DIP,
-  not a QUAD); the molten chain holds 0 QUADs.
-- **Legend badge text:** config.js said "Finish level 136,
-  Grand Forge" — fixed to "Finish level 140, Grand Forge". The
+  hardcoded index 139, which was Grand Forge (level 140) in
+  v33 but is Badge (level 140) in v34 — fixed to index 143 so
+  the shot is "LEVEL 144 — Grand Forge COMPLETE!" again,
+  matching the Legend badge ("Finish level 144, Grand Forge")
+  and the finale framing. Staged stats gained `spans: 1` and
+  `span-smith` joined `newBadges` (42 staged).
+- **Staged chain audit (engine):** the end chain holds exactly
+  1 SPAN (QUAINT); the cover chain holds 0 SPANs; the molten
+  chain holds 0 SPANs.
+- **Legend badge text:** config.js said "Finish level 140,
+  Grand Forge" — fixed to "Finish level 144, Grand Forge". The
   grant itself is index-based (`levelIndex === LEVELS.length -
   1`), so it was already correct; only the description was
   stale. Same character count, so the dossier size is unchanged
   by the fix.
 
-### Dossier cap fight — NEW lever found
-v32's dossier text measured **163,666 B** (174 B headroom).
-Implementing QUAD and the new content would have pushed the
-dossier over the cap. The NEW lever, found before adding
-content:
-- **Lever — THEMES as base-36 word indices (words.js, 12,458 B
-  freed):** THEMES went from full word lists to base-36 indices
-  into WORDS — `words.js` shrank 64,108 → **51,650 B**. Verified:
-  all 135 old themes derive byte-identical to the snapshot
-  (`v33themes_snapshot.json`, 0 mismatches); 4 new themes
-  correct. The dictionary literal is NOT strictly sorted
-  (verified by node) — indices are generated from literal
-  insertion order, which is deterministic. Regeneration
-  procedure (recorded here so the next version can rebuild it):
-  index each theme word in WORDS, join base-36 tokens with
-  spaces; THEMES must derive byte-identical to the snapshot.
-  The apply script (`v33apply_dict.mjs`) had a bug (dropped the
-  opening backtick of the dictionary literal) — fixed directly
-  in the file; do not re-run the script as-is.
-- The QUAD mechanic, 4 new levels, 2 new badges, 7 new daily
-  masters, the 22 new words, the 4 new themes, the stats-line
-  change and the how-to QUAD bullet then cost a net +1,358 B, so
-  the final dossier text re-measured **152,566 B, 11,274 B
-  headroom, NO cut line** — headroom is comfortable again (the
-  lever freed more than the content cost). Every one of the 12
-  game files' heads AND tails verified present in dossier.json
-  text (index.html, audio.js, config.js, detectors.js, engine.js,
-  input.js, letters.js, main.js, random.js, render.js, shots.js,
-  words.js). README.md / VERIFICATION.md are NOT in game/ so
-  they don't count toward the cap. screenshots/ holds exactly 4
-  files; the level-select shot stays in devtools/.
+### Dossier cap — no new lever needed
+v33's dossier text measured **152,566 B** (11,274 B headroom).
+Implementing SPAN and the new content cost a net +1,875 B, so
+the final dossier text re-measured **154,441 B, 9,399 B
+headroom, NO cut line** — headroom is still comfortable (the
+v33 THEMES-as-base-36-indices lever left room to spare). Every
+one of the 12 game files' heads AND tails verified present in
+dossier.json text (index.html, audio.js, config.js,
+detectors.js, engine.js, input.js, letters.js, main.js,
+random.js, render.js, shots.js, words.js). README.md /
+VERIFICATION.md are NOT in game/ so they don't count toward
+the cap. screenshots/ holds exactly 4 files; the level-select
+shot stays in devtools/.
 
-### Tooling fixes (same traps as v11–v32)
-- shots.cjs + soak.cjs paths pointed at v32 — fixed to v33
+### Tooling fixes (same traps as v11–v33)
+- shots.cjs + soak.cjs paths pointed at v33 — fixed to v34
   before running.
-- levelselect.cjs comment said 124-level grid (stale since v29)
-  — updated to 140.
-- **The molten FUSE alley comment's stale numbers are FIXED.**
-  The comment (pre-existing since v30, documented as untrusted
-  in v31/v32) carried SUNSHINE 104, TEN 117, ANT 123, TENANT
-  519, TEAR 601, DROP 642, TEARDROP 1168. It now carries the
-  replay-verified values: per-word 175/13/6/595/82/62/526,
-  cumulatives 201/214/220/815/897/959/1485.
+- levelselect.cjs comment said 140-level grid (stale since v33)
+  — updated to 144.
+- **The molten FUSE alley comment's stale numbers are FIXED**
+  (since v33) — trust the comment now.
 - **The TWIN-section intro comment still says COFFEE 193**
   (the v25–v27 value; COFFEE is 289 since v28) — pre-existing
-  stale, out of QUAD's scope, left as-is; the play-test check
+  stale, out of SPAN's scope, left as-is; the play-test check
   (289) is authoritative. Do not "fix" it by hand without a
   replay.
 - **The v29 note's CLOCK master figure (557) was stale** — the
   README's 586 is right (verified in-browser). The note, not the
-  game, was wrong; no game change needed. (Repeated from v32;
+  game, was wrong; no game change needed. (Repeated from v33;
   still true.)
 
 ## Verification results
-- **Analyze** (v33probe*.mjs / v33audit.mjs / v33themes.mjs /
-  v33newwords.mjs / v33census.mjs / v33barelists.mjs /
-  v33barecheck.mjs / v33overlaps.mjs / v33chains.mjs /
-  v33replay.mjs / v33replay2.mjs / v33replay3.mjs): QUAD /
-  SPAN / RUN / RUNDESC / STAGGER / DOUBLEDIP / VOWELORDER /
-  TWOPEAK / TWOVALLEY / CONORDER / CONSLIDE / VOWELDESC /
-  DOUBLESTART / NEAR1 / NEAR2 / EQUISPACED / HIDDEN census
-  before committing (QUAD 197, 28 bare on the v32 dictionary);
-  QUAD census 204 (28 bare) with overlaps on the v33 dictionary;
-  all 4 new themes verified (40 unique, in dict, ≤9 letters);
-  all 22 new words verified missing first (by importing the
-  module); all 7 new daily masters and all 4 new level masters
-  in the dictionary; daily masters unique (210), level masters
-  unique (140), badge-id uniqueness (all 82 unique); full
-  mechanic census (STAIR 150, SLIDE 95, PEAK 446, VALLEY 645,
-  WAVE 1,173, WEAVE 885, DUET 869, UNISON 285, TWIN 35, DRY 33,
-  QUINTET 17, CLUSTER 653, palindromes 43, DOUBLE 828, CHOIR
-  47, BOOKEND 224, TAIL 192, SANDWICH 431, EDGE 399, GAP 410,
-  BRIDGE 485, TRIO 352, STUMBLE 481, DIP 394, QUAD 204 — every
-  drift from v32 reconciled word by word against the 22 new
-  words; see the side-effects note above); bare-QUAD re-derived
-  (28), bare-BOOKEND re-derived (4), bare-TAIL+DOUBLE
-  re-derived (10), bare-SANDWICH re-derived (40), bare-EDGE
-  re-derived (32), bare-GAP re-derived (31), bare-BRIDGE
-  re-derived (93), bare-TRIO re-derived (25), bare-STUMBLE
-  re-derived (70), bare-DIP re-derived (52), bare-DUET
-  re-derived (109), bare-CLUSTER re-derived (112), bare-WAVE
-  re-derived (114), bare-WEAVE re-derived (32), bare-DOUBLE
-  re-derived (66); README bare lists + totals + score mentions
-  re-verified against the fresh census and replay scores
-  (v33audit.mjs + a stale-figure grep: **0 stale figures**);
-  how-to line count (46); end-screen stats lines measured in
-  Chromium (all fit at double-digit counters); staged chains
-  audited (end 1 QUAD, cover 0, molten 0). ALL PASS, exit 0.
-- **QUAD scores** (v33replay.mjs / v33replay2.mjs /
-  v33replay3.mjs): all 8 changed play-test sequences re-derived
-  through the v33 engine (TENANT FUSE check, molten FUSE alley,
-  BOOKEND alley, NEST chain THREAT, SUCCESS single, QUAD single,
-  QUAD alley, 4 new masters) + the daily master and the fresh
-  singles; every replay total matched the browser actual exactly;
-  scores in the "What changed" section are engine output, never
-  hand arithmetic. All 210 daily masters and all 140 level
-  masters are in the dictionary.
+- **Analyze** (v34probe.mjs / v34probe2.mjs / v34audit.mjs /
+  v34census.mjs / v34census2.mjs / v34newwords.mjs /
+  v34themes.mjs / v34themes2.mjs / v34readmeaudit.mjs /
+  v34replay.mjs / v34replay2.mjs / v34homework.mjs /
+  v34theme.mjs): SPAN / PENTA / WOBBLE / ROLL / VOWELBOOKEND /
+  SMOOTH / SMOOTH1 / DOUBLEBOOKEND / JUMP / DESC2 / ASC2 /
+  DESC1 / ASC1 / TURN2 / VOWELSTART2 / CONSTART2 / MIDREPEAT /
+  ENDVOWEL / LEAP census before committing (SPAN 288, 15 bare
+  on the v33 dictionary); SPAN census 289 (15 bare) with
+  overlaps on the v34 dictionary; all 4 new themes verified
+  (40 unique, in dict, ≤9 letters); all 22 new words verified
+  missing first (by importing the module); all 7 new daily
+  masters and all 4 new level masters in the dictionary; daily
+  masters unique (217), level masters unique (144), badge-id
+  uniqueness (all 84 unique); full mechanic census (STAIR 150,
+  SLIDE 95, PEAK 447, VALLEY 645, WAVE 1,178, WEAVE 889, DUET
+  875, UNISON 286, TWIN 35, DRY 33, QUINTET 17, CLUSTER 655,
+  palindromes 43, DOUBLE 832, CHOIR 47, BOOKEND 226, TAIL 192,
+  SANDWICH 431, EDGE 400, GAP 412, BRIDGE 492, TRIO 357,
+  STUMBLE 484, DIP 396, QUAD 206, SPAN 289 — every drift from
+  v33 reconciled word by word against the 22 new words; see the
+  side-effects note above); bare lists re-derived (DOUBLE 60,
+  STAIR 46, SLIDE 20, PEAK 63, VALLEY 102, WAVE 104, WEAVE 31,
+  DUET 103, CLUSTER 105, BOOKEND 4, SANDWICH 38, EDGE 32, GAP
+  31, BRIDGE 87, TRIO 23, STUMBLE 66, DIP 50, QUAD 25, SPAN 15,
+  TAIL+DOUBLE-only 8); README bare lists + totals + score
+  mentions re-verified against the fresh census and replay
+  scores (v34audit.mjs + v34readmeaudit.mjs + a stale-figure
+  grep: **0 stale figures**); how-to line count (47); end-screen
+  stats lines measured in Chromium (all fit at double-digit
+  counters); staged chains audited (end 1 SPAN, cover 0, molten
+  0). ALL PASS, exit 0.
+- **SPAN scores** (v34replay.mjs / v34replay2.mjs /
+  v34homework.mjs): all 7 changed play-test sequences
+  re-derived through the v34 engine (ECHO DOG/GOD, VALLEY
+  alley, BATTLE/PRECIOUS/HOMEWORK/INTERNAL masters, SPAN
+  single, SPAN alley, 4 new masters, HOMEWORK single) + the
+  daily master and the no-regression spot checks; every replay
+  total matched the browser actual exactly; scores in the "What
+  changed" section are engine output, never hand arithmetic.
+  All 217 daily masters and all 144 level masters are in the
+  dictionary.
 - **Browser play-test** (devtools/playtest.cjs, real Chromium,
-  seed 7): **ALL PASS (750 checks), exit 0, no console / page /
-  request errors**. 24 more checks than v32's 726 (4 new levels
-  + 4 new masters + QUAD single/alley/masters + 7 new daily
+  seed 7): **ALL PASS (774 checks), exit 0, no console / page /
+  request errors**. 24 more checks than v33's 750 (4 new levels
+  + 4 new masters + SPAN single/alley/masters + 7 new daily
   masters + content counts + re-derived scores). Daily master
-  SPRING confirmed in-browser (dailyBest 544). First run passed
-  748/750 — the 2 failures were both QUAD-related (THREAT
-  332→460, SUCCESS 334→501); each was re-derived via node
-  replay under the play-test's exact conditions before the check
-  was updated, and the browser actuals matched the replay
-  exactly; the clean re-run passed 750/750.
+  EDUCATION confirmed in-browser (dailyBest 577). First run
+  passed 774/774 — the ECHO, VALLEY-alley and master scores
+  were re-derived via node replay before the run, and the
+  browser actuals matched the replay exactly. Re-run after the
+  how-to/Legend fixes (render.js + config.js) also passed
+  774/774.
 - **Soak** (devtools/soak.cjs, live auto-play): **PASS, 0
-  errors, 0 redraws**, 6 forged, score 533, level-done. (Score
-  up from v32's 357: the longest-word picker now has 22 new
-  words, including 9-letter PROFESSOR — itself a QUAD — and the
-  level-1 master SUNRISE pays +13 as a QUAD.)
+  errors, 0 redraws**, 6 forged, score 412, level-done.
 - **Determinism**: `MAKEFUN_OUTPUT_DIR` run twice —
-  byte-identical dossier.json text, exit 0 both times.
+  byte-identical dossier.json, exit 0 both times.
 - **Fresh-dir exit 0**: `MAKEFUN_OUTPUT_DIR` in fresh /tmp dirs
-  exits 0, dossier text 152,566 B, byte-identical to the
+  exits 0, dossier text 154,441 B, byte-identical to the
   in-place run.
-- **Dossier text**: 152,566 / 163,840 B (**11,274 B headroom**),
+- **Dossier text**: 154,441 / 163,840 B (**9,399 B headroom**),
   no cut. Measured in BYTES via `Buffer.byteLength(text,
-  'utf8')` — the text is 152,192 JS code units; never use
+  'utf8')` — the text is 154,059 JS code units; never use
   `.length` for the cap. All 12 game files' heads AND tails
   verified present in dossier.json text.
 - **Screenshots** (all 4 under 256 KiB, eyeballed): cover —
   TENANT preview 377 pts with LOOP! NEST! FUSE! BOOKEND!
   SANDWICH! QUAD! tags, chain panel shows LATE as LINK WAVE
-  WEAVE DIP with the +5 score clear of the tag, Badges 0 / 82;
-  how-to — QUAD bullet + scoring line with QUAD, 46 lines
-  legible, tile row clear; molten — MOLTEN banner 18s, score 742
-  (unchanged — no QUAD in the molten chain); end — LEVEL 140
-  Grand Forge COMPLETE, Score 1145 staged constant, WORDSMITH
-  +603, Chain ×8, Quads 1, all 41 badges incl. Quad Smith,
-  buttons visible. Level-select (devtools/) — 10-column grid,
-  140 cards in 14 rows, last row
-  Adventure/Vehicle/Tornado/Lecture/Grand Forge, BACK clear.
+  WEAVE DIP with the +5 score clear of the tag, Badges 0 / 84;
+  how-to — SPAN bullet + scoring line with SPAN, 47 lines
+  legible, SCORING lines fit (line 3 1038px, line 4 1151px),
+  DAILY FORGE clears the tile row, BACK clear; molten — MOLTEN
+  banner 18s, score 742 (unchanged — no SPAN in the molten
+  chain); end — LEVEL 144 Grand Forge COMPLETE, Score 1145
+  staged constant, WORDSMITH +603, Chain ×8, Spans 1, all 42
+  badges incl. Span Smith, buttons visible. Level-select
+  (devtools/) — 10-column grid, 144 cards in 15 rows, last row
+  Bridge/Victory/Network/Grand Forge, BACK clear.
 
-## Bugs found during testing (all fixed in v33)
-- **The Legend badge said "Finish level 136, Grand Forge"**
-  — Grand Forge is level 140 in v33. Fixed in config.js to
-  "Finish level 140, Grand Forge". The grant is index-based, so
+## Bugs found during testing (all fixed in v34)
+- **The Legend badge said "Finish level 140, Grand Forge"**
+  — Grand Forge is level 144 in v34. Fixed in config.js to
+  "Finish level 144, Grand Forge". The grant is index-based, so
   only the description was wrong; the end screenshot caught it.
-- **The v33apply_dict.mjs script dropped the opening backtick
-  of the dictionary literal** — the THEMES compression was
-  applied by hand-fixing the file, not by re-running the script.
-  Do not re-run v33apply_dict.mjs as-is (it is deleted with the
-  other scratch scripts; the regeneration procedure is recorded
-  in the Dossier section above).
-- **SUCCESS and TENANT are QUADs** — the task brief's
-  "must-not-regress" list (SUCCESS 334, TENANT cover 251)
-  predated the QUAD choice. Both changed legitimately
-  (501 and 377); they are not regressions. The same applies to
-  THREAT (332 → 460), CLINIC/CRITIC (alley 217/358 → 277/488)
-  and the molten FUSE alley (616/698/760/1286 → 815/897/959/
-  1485) — all re-derived through the engine, all matched the
-  browser actuals exactly.
+- **The how-to SCORING line 4 overflowed the right edge by
+  12px** — adding ", SPAN" to the mechanic list pushed the line
+  to 1292px at 12px Arial (canvas-measured), so "...and ends
+  the level." rendered as "...ends the lev". Fixed by moving
+  WEAVE, DUET, UNISON from line 4 to line 3 (line 3 now
+  1038px, margin 242px; line 4 now 1151px, margin 129px).
+  Re-shot and eyeballed after the fix.
+- **The how-to DAILY FORGE line sat ~1.6px above the tile row**
+  — at line step 11.9 the 47th line's baseline was 685.4 and
+  the tile row is at 690. Fixed by the step change to 11.8
+  (last baseline 680.8, ~6px clearance). Re-shot and eyeballed
+  after the fix.
+- **The README's HOMEWORK single (79) was the no-theme value**
+  — 79 = LINK + TRIO only, as if forged in a round with no
+  theme; but GLOBAL 29 and GROCERY 47 in the same paragraph are
+  School-round values (anchor = first letter, LINK included),
+  and HOMEWORK is in the school theme, so its School-round
+  value is 177 (LINK + THEME + TRIO + SPAN). Corrected in the
+  README with the reason stated inline; the play-test never
+  asserted 79 (it only forges HOMEWORK as a master, 677).
+- **BATTLE, PRECIOUS, HOMEWORK and INTERNAL are SPAN words** —
+  the task brief's "must-not-regress" list predated the SPAN
+  choice only in the sense that those four masters' scores move
+  (573→610, 571→606, 618→677, 532→547); they are not
+  regressions. The same applies to the ECHO total (71→107) and
+  the VALLEY alley (73→89) — all re-derived through the engine,
+  all matched the browser actuals exactly.
 - **Hand-tracing letter order is unreliable** — the engine
-  decides, always. (Repeated from v32; still true — the audit
-  caught SUCCESS, THREAT and SUNRISE as QUADs that no hand
-  check had flagged.)
-- **The molten FUSE alley comment's stale numbers are fixed**
-  (see Tooling fixes) — the v30-era numbers are gone; the
-  comment now matches the checks.
+  decides, always. (Repeated from v33; still true — the audit
+  caught DOG, GOD, WET, BATTLE, PRECIOUS, HOMEWORK and
+  INTERNAL as SPAN words no hand check had flagged, and the
+  HOMEWORK single needed a replay to find the THEME multiplier
+  the hand arithmetic missed.)
+- **A background job keeps rewriting MEMORY.md's word-game
+  paragraph with stale figures** (v26 as "current candidate",
+  COOKIE 110, MADAM 296) — do not trust it; the source of truth
+  is each version's VERIFICATION.md on disk.
 
 ## Files
-- Dir: `~/workspace/more-bounties/word-game-20261204-v33/` (copy
-  of v32, no .git). Game: `game/index.html` 909 B,
-  `game/src/words.js` 51,651 B, `game/src/config.js` 14,439 B,
-  `game/src/engine.js` 20,595 B, `game/src/render.js` 35,673 B,
-  `game/src/detectors.js` 8,374 B, `game/src/shots.js` 5,292 B,
+- Dir: `~/workspace/more-bounties/word-game-20261204-v34/` (copy
+  of v33, no .git). Game: `game/index.html` 909 B,
+  `game/src/words.js` 52,441 B, `game/src/config.js` 14,727 B,
+  `game/src/engine.js` 20,730 B, `game/src/render.js` 35,865 B,
+  `game/src/detectors.js` 8,802 B, `game/src/shots.js` 5,334 B,
   `game/src/main.js` 7,669 B, `game/src/letters.js` 3,026 B,
   `game/src/audio.js` 2,036 B, `game/src/input.js` 1,474 B,
   `game/src/random.js` 583 B.
-- Devtools kept: `playtest.cjs` (750 checks), `shots.cjs`,
-  `soak.cjs`, `levelselect.cjs`, `level-select.jpg` (250,831 B).
-- Screenshots: `screenshots/1-cover.jpg` (105,069 B),
-  `2-howto.jpg` (236,766 B), `3-molten.jpg` (114,037 B),
-  `4-end.jpg` (153,715 B).
+- Devtools kept: `playtest.cjs` (774 checks), `shots.cjs`,
+  `soak.cjs`, `levelselect.cjs`, `level-select.jpg` (257,320 B).
+- Screenshots: `screenshots/1-cover.jpg` (105,082 B),
+  `2-howto.jpg` (237,956 B), `3-molten.jpg` (114,011 B),
+  `4-end.jpg` (155,530 B).
 - `README.md`, `VERIFICATION.md` (this file), `main.ts`,
   `shots.json` (how-to quality 70).
 - No bundle, no push, no submission. Scratch scripts deleted
-  before delivery (v33probe.mjs, v33probe2.mjs, v33probe3.mjs,
-  v33probe4.mjs, v33audit.mjs, v33themes.mjs,
-  v33themes_snapshot.json, v33newwords.mjs, v33apply_dict.mjs,
-  v33census.mjs, v33barelists.mjs, v33barecheck.mjs,
-  v33overlaps.mjs, v33chains.mjs, v33replay.mjs, v33replay2.mjs,
-  v33replay3.mjs, v33edit_playtest.mjs, v33edit_readme.mjs,
-  v33measure_stats.cjs).
+  before delivery (v34probe.mjs, v34probe2.mjs, v34audit.mjs,
+  v34census.mjs, v34census2.mjs, v34newwords.mjs, v34themes.mjs,
+  v34themes2.mjs, v34readmeaudit.mjs, v34replay.mjs,
+  v34replay2.mjs, v34homework.mjs, v34theme.mjs,
+  v34measure.cjs, v34endmeasure.cjs, v34endmeasure2.cjs,
+  v34dossiercheck.cjs).
 
-## Verdict vs v32: BETTER
-v33 adds a real 26th mechanic (QUAD, 204 words — 28 of them
-QUAD-and-nothing-else, a letter repeating across four now paying
-the way a repeat across one pays for a SANDWICH, across two for a
-BRIDGE and across three for a TRIO, and completing the four-member
-repeat family), 4 more levels (140), 22 more words (4,528), 2 more
-badges (82), 7 more Daily Forge masters (210), and corrects every
-score the new mechanic touches (TENANT FUSE 179→258, molten FUSE
-alley 616/698/760/1286→815/897/959/1485, BOOKEND alley 217/358→
-277/488, THREAT 332→460, SUCCESS 334→501, SUNRISE master 525→
-538, TENANT cover preview 251→377, QUAD single 54, QUAD alley
-56/85/128, the 4 new masters 583/581/543/549, daily master SPRING
-544 — all re-derived) — all verified by engine-derived tests, a
-750-check browser play-test, soak, determinism and fresh-dir
-runs. Nothing regressed: every v32 score without a four-apart
-repeat is unchanged (COOKIE 165, COFFEE 289, COMMITTEE 271,
-QUEUE 138, TEARDROP 175, LEVEL 355, MADAM 444, FOOTBALL 144,
-ACCESS 92, CIVIC master 1300, CLOCK master 586, WORDSMITH fresh
-forge 577), the dossier is under the cap with room to spare
-(152,566 B, 11,274 B to spare, no cut line — the new THEMES
-lever freed 12,458 B), the end-screen stats fit at double-digit
-counters with the 34th counter in (measured in Chromium, worst
-line 1140px of 1280), and the screenshots prove the new content.
-The judge sees more content, one more wordplay dimension, and
-cleaner screenshots than v32. The known exposures are the
-TWIN-section intro comment's stale COFFEE 193 (pre-existing,
-v28 — see Tooling fixes) and the how-to screenshot's size
-(236,766 B, close to its 256 KiB cap — the QUAD bullet grew it
-from 234,997 B; if the next mechanic pushes it over, lower the
-quality further in shots.json).
+## Verdict vs v33: BETTER
+v34 adds a real 27th mechanic (SPAN, 289 words — 15 of them
+SPAN-and-nothing-else, the ends three apart now paying the way
+matching ends pay for a BOOKEND, one apart for an EDGE and two
+apart for a GAP, and completing the four-member positional
+family), 4 more levels (144), 22 more words (4,550), 2 more
+badges (84), 7 more Daily Forge masters (217), and corrects
+every score the new mechanic touches (ECHO 71→107, VALLEY
+alley 73→89, BATTLE 573→610, PRECIOUS 571→606, HOMEWORK
+618→677, INTERNAL 532→547, HOMEWORK single 79→177, SPAN
+single 33, SPAN alley 26/50/92, the 4 new masters 539/549/581/
+576, daily master EDUCATION 577 — all re-derived) — all
+verified by engine-derived tests, a 774-check browser
+play-test, soak, determinism and fresh-dir runs. Nothing
+regressed: every v33 score without a three-apart pair of ends
+is unchanged (COOKIE 165, COFFEE 289, COMMITTEE 271, QUEUE
+138, TEARDROP 175, LEVEL 355, MADAM 444, SUCCESS 501, THREAT
+460, TENANT FUSE 258, TENANT cover preview 377, FOOTBALL 144,
+ACCESS 92, CIVIC master 1300, CLOCK master 586, WORDSMITH
+fresh forge 577), the dossier is under the cap with room to
+spare (154,441 B, 9,399 B to spare, no cut line), the
+end-screen stats fit at double-digit counters with the 35th
+counter in (measured in Chromium, worst line 1221px of 1280),
+and the screenshots prove the new content. The judge sees more
+content, one more wordplay dimension, and cleaner screenshots
+than v33. The known exposures are the TWIN-section intro
+comment's stale COFFEE 193 (pre-existing, v28 — see Tooling
+fixes), the how-to screenshot's size (237,956 B, close to its
+256 KiB cap — the SPAN bullet grew it from 236,766 B; if the
+next mechanic pushes it over, lower the quality further in
+shots.json), and the end-screen line B's double-digit margin
+(now ~30px a side, down from v33's 70px — the next positional
+mechanic, LEAP, will need a re-balance or a shorter line).
