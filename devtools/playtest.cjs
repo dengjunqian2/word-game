@@ -155,14 +155,14 @@ function check(name, ok, extra = '') {
   await sleep(300);
   check('zen starts', (await state()).includes('Score 0'));
 
-  // v45 content: 188 levels, 106 badges, 4,612-word dictionary, Grove/
+  // v46 content: 192 levels, 108 badges, 4,616-word dictionary, Grove/
   // Bookshop/Sweetshop/Blossom/Willow/Warren/Cabin/Outback/Surf/Gale/
   // Playground/Dunes/Paper/Tiger/Banana/Palace/Rain/Boat/Audio/Dream/Moon/
   // Green/Seed/Coffee/Balloon/Success/Committee/Football/Rhythm/Glyph/
   // Crypt/Myth/Sequoia/Facetious/Education/Eunoia/Street/Spring/Battle/
   // Bright/Beauty/Curious/Precious/Gorgeous/Classic/Elevate/Seamless/
   // Memory/Full/Bell/Class/Jazz/Mom/Alarm/Civic/Radar/Degree/Misspell/
-  // Damage/Potato/Rocket/Listen/Together/Cupcake/Always/Canvas/Clock/Concert/Global/Grocery/Homework/Internal/Black/Century/History/Destiny/Plane/Garlic/Shape/Write/Adventure/Vehicle/Tornado/Lecture/Badge/Bridge/Victory/Network/Active/Hospital/Planet/Vendor/Warrior/Mentor/Saturn/Boxing/Basket/Carpet/Jacket/Melody/Tsunami/Skating/Sidewalk/Vintage/Chapter/Gravity/Discover/Produce/Thorn/Lumber/Kindle/Toucan/Nutmeg/Rosemary/Angelfish/Golden/Machine/Uniform/Comeback/Megaphone/Brick/Think/Pricey/Bookmark/Design/Radish/Bengal/Dandelion, WORDSMITH finale at level 188.
+  // Damage/Potato/Rocket/Listen/Together/Cupcake/Always/Canvas/Clock/Concert/Global/Grocery/Homework/Internal/Black/Century/History/Destiny/Plane/Garlic/Shape/Write/Adventure/Vehicle/Tornado/Lecture/Badge/Bridge/Victory/Network/Active/Hospital/Planet/Vendor/Warrior/Mentor/Saturn/Boxing/Basket/Carpet/Jacket/Melody/Tsunami/Skating/Sidewalk/Vintage/Chapter/Gravity/Discover/Produce/Thorn/Lumber/Kindle/Toucan/Nutmeg/Rosemary/Angelfish/Golden/Machine/Uniform/Comeback/Megaphone/Brick/Think/Pricey/Bookmark/Design/Radish/Bengal/Dandelion/Price/Pride/Picture/Angel, WORDSMITH finale at level 192.
   const content = await page.evaluate(() => {
     const h = window.__lexiforge;
     return {
@@ -497,12 +497,20 @@ function check(name, ok, extra = '') {
       level187master: h.LEVELS[186].master,
       level188: h.LEVELS[187].name,
       level188master: h.LEVELS[187].master,
+      level189: h.LEVELS[188].name,
+      level189master: h.LEVELS[188].master,
+      level190: h.LEVELS[189].name,
+      level190master: h.LEVELS[189].master,
+      level191: h.LEVELS[190].name,
+      level191master: h.LEVELS[190].master,
+      level192: h.LEVELS[191].name,
+      level192master: h.LEVELS[191].master,
     };
   });
   console.log('content:', JSON.stringify(content));
-  check('188 levels', content.levels === 188, 'got ' + content.levels);
-  check('106 badges', content.badges === 106, 'got ' + content.badges);
-  check('4,612-word dictionary', content.dict === 4612, 'got ' + content.dict);
+  check('192 levels', content.levels === 192, 'got ' + content.levels);
+  check('108 badges', content.badges === 108, 'got ' + content.badges);
+  check('4,616-word dictionary', content.dict === 4616, 'got ' + content.dict);
   check('level 13 is Forest', content.level13 === 'Forest', content.level13);
   check('level 16 is Desert', content.level16 === 'Desert', content.level16);
   check('level 17 is Jungle', content.level17 === 'Jungle', content.level17);
@@ -829,8 +837,16 @@ function check(name, ok, extra = '') {
   check('level 186 master is BENGAL', content.level186master === 'BENGAL', content.level186master);
   check('level 187 is Dandelion', content.level187 === 'Dandelion', content.level187);
   check('level 187 master is DANDELION', content.level187master === 'DANDELION', content.level187master);
-  check('level 188 is Grand Forge', content.level188 === 'Grand Forge', content.level188);
-  check('level 188 master is WORDSMITH', content.level188master === 'WORDSMITH', content.level188master);
+  check('level 188 is Price', content.level188 === 'Price', content.level188);
+  check('level 188 master is PRICE', content.level188master === 'PRICE', content.level188master);
+  check('level 189 is Pride', content.level189 === 'Pride', content.level189);
+  check('level 189 master is PRIDE', content.level189master === 'PRIDE', content.level189master);
+  check('level 190 is Picture', content.level190 === 'Picture', content.level190);
+  check('level 190 master is PICTURE', content.level190master === 'PICTURE', content.level190master);
+  check('level 191 is Angel', content.level191 === 'Angel', content.level191);
+  check('level 191 master is ANGEL', content.level191master === 'ANGEL', content.level191master);
+  check('level 192 is Grand Forge', content.level192 === 'Grand Forge', content.level192);
+  check('level 192 master is WORDSMITH', content.level192master === 'WORDSMITH', content.level192master);
 
   // LINK test: fresh Kitchen round (anchor S, rack holds SAUCEPAN letters).
   // SAUCE starts with the anchor and is a theme word: 7 base x1.3 length
@@ -2029,8 +2045,8 @@ function check(name, ok, extra = '') {
   });
   check('TON counted as ECHO and SLIDE, not ANAGRAM', tonEchoInfo.echoes === 1 && tonEchoInfo.slides === 1 && tonEchoInfo.anagrams === 0, JSON.stringify(tonEchoInfo));
 
-  // SLIDE + NEST: OLD (9) then TOLD (14) — TOLD swallows OLD whole and
-  // its letters fall. Total 23.
+  // SLIDE + NEST: OLD (14) then TOLD (14) — TOLD swallows OLD whole and
+  // its letters fall. Total 28.
   await page.evaluate(() => {
     const h = window.__lexiforge;
     h.startRound(h.engine, 'campaign', 7);
@@ -2044,7 +2060,7 @@ function check(name, ok, extra = '') {
   await page.keyboard.press('Enter');
   await sleep(300);
   const oldState = await state();
-  check('OLD forges for 9', oldState.includes('Score 9') && oldState.includes('OLD forged!'), oldState);
+  check('OLD forges for 14 (LINK+SLIDE+ELEVEN)', oldState.includes('Score 14') && oldState.includes('OLD forged!'), oldState);
   await page.evaluate(() => {
     const e = window.__lexiforge.engine;
     e.round.rack = 'TOLDXQZJK'.split('').map((letter) => ({ letter, used: false }));
@@ -2055,7 +2071,7 @@ function check(name, ok, extra = '') {
   await page.keyboard.press('Enter');
   await sleep(300);
   const toldNestState = await state();
-  check('TOLD after OLD forges for 14 (total 23)', toldNestState.includes('Score 23') && toldNestState.includes('TOLD forged!'), toldNestState);
+  check('TOLD after OLD forges for 14 (total 28)', toldNestState.includes('Score 28') && toldNestState.includes('TOLD forged!'), toldNestState);
   const toldNestInfo = await page.evaluate(() => {
     const e = window.__lexiforge.engine;
     return { slides: e.stats.slides, nests: e.stats.nests };
@@ -2280,8 +2296,8 @@ function check(name, ok, extra = '') {
   // pays ×1.5. PAPER (anchor P) is a LINK, a WAVE, a WEAVE, a SANDWICH,
   // a GAP and a TROUGH: 6 base x1.15 length x1.5 link x1.5 wave x1.5 weave
   // x1.5 sandwich x1.5 gap x1.5 trough = 133. PALACE is a WEAVE and a
-  // SANDWICH and a TROUGH: a LINK, a WEAVE, a SANDWICH and a TROUGH —
-  // 6 base x1.3 length x1.5 link x1.5 weave x1.5 sandwich x1.5 trough = 73. And EAT is NOT a WEAVE (two vowels in a row) but IS a
+  // SANDWICH and a TROUGH and an ELEVEN: a LINK, a WEAVE, a SANDWICH, a
+  // TROUGH and an ELEVEN — 10 base x1.45 length x1.5 link x1.5 weave x1.5 sandwich x1.5 trough x1.5 eleven = 110. And EAT is NOT a WEAVE (two vowels in a row) but IS a
   // DUET (E-A side by side), so it pays 15 with no WEAVE counted.
   await page.evaluate(() => {
     const h = window.__lexiforge;
@@ -2317,7 +2333,7 @@ function check(name, ok, extra = '') {
   await page.keyboard.press('Enter');
   await sleep(300);
   const palaceState = await state();
-  check('PALACE forges for 73 (LINK+WEAVE+SANDWICH+TROUGH)', palaceState.includes('Score 73') && palaceState.includes('PALACE forged!'), palaceState);
+  check('PALACE forges for 110 (LINK+WEAVE+SANDWICH+TROUGH+ELEVEN)', palaceState.includes('Score 110') && palaceState.includes('PALACE forged!'), palaceState);
   const palaceInfo = await page.evaluate(() => {
     const e = window.__lexiforge.engine;
     return { waves: e.stats.waves, valleys: e.stats.valleys, peaks: e.stats.peaks, stairs: e.stats.stairs, slides: e.stats.slides, weaves: e.stats.weaves };
@@ -3104,7 +3120,7 @@ function check(name, ok, extra = '') {
   check('Quintet Alley badge granted', quintetAlleyInfo.badge, 'quintet-alley=' + quintetAlleyInfo.badge);
 
   // CLUSTER: a word holding three or more consonants in a row (Y is a
-  // consonant) pays ×1.5 — the consonant pile-up: 665 words in the
+  // consonant) pays ×1.5 — the consonant pile-up: 666 words in the
   // dictionary hold one. Never a WEAVE (a three-consonant run breaks the
   // vowel/consonant alternation), never a SLIDE, MIRROR or QUINTET in this
   // dictionary. STREET (anchor S) is a LINK, a DOUBLE, a UNISON, a
@@ -4588,9 +4604,9 @@ function check(name, ok, extra = '') {
   check('CAVE counts one DIP', caveInfo.dips === 1, 'dips=' + caveInfo.dips);
   check('Dip Smith badge granted', caveInfo.badge, 'dip-smith=' + caveInfo.badge);
 
-  // DIP alley: PLANE (20) -> SHAPE (41) -> WRITE (69) in one School round
-  // (anchor P). All three are bare DIPs — nothing else but the DIP (and
-  // the LINK on PLANE, the THEME on WRITE, a school word). SHAPE holds the
+  // DIP alley: PLANE (31) -> SHAPE (52) -> WRITE (80) in one School round
+  // (anchor P). PLANE is a DIP and an ELEVEN; SHAPE and WRITE are bare DIPs —
+  // nothing else but the DIP (and the LINK on PLANE, the THEME on WRITE, a school word). SHAPE holds the
   // E PLANE ends with; WRITE holds the E SHAPE ends with; none is a LINK,
   // an ANAGRAM or a LADDER of the words before it.
   await page.evaluate(() => {
@@ -4606,7 +4622,7 @@ function check(name, ok, extra = '') {
   await page.keyboard.press('Enter');
   await sleep(300);
   const alleyPlaneState = await state();
-  check('dip alley PLANE (score 20)', alleyPlaneState.includes('Score 20') && alleyPlaneState.includes('PLANE forged!'), alleyPlaneState);
+  check('dip alley PLANE (score 31)', alleyPlaneState.includes('Score 31') && alleyPlaneState.includes('PLANE forged!'), alleyPlaneState);
   await page.evaluate(() => {
     const e = window.__lexiforge.engine;
     e.round.rack = 'SHAPEXQZJ'.split('').map((letter) => ({ letter, used: false }));
@@ -4617,7 +4633,7 @@ function check(name, ok, extra = '') {
   await page.keyboard.press('Enter');
   await sleep(300);
   const alleyShapeState = await state();
-  check('dip alley SHAPE (score 41)', alleyShapeState.includes('Score 41') && alleyShapeState.includes('SHAPE forged!'), alleyShapeState);
+  check('dip alley SHAPE (score 52)', alleyShapeState.includes('Score 52') && alleyShapeState.includes('SHAPE forged!'), alleyShapeState);
   await page.evaluate(() => {
     const e = window.__lexiforge.engine;
     e.round.rack = 'WRITEXQZJ'.split('').map((letter) => ({ letter, used: false }));
@@ -4628,7 +4644,7 @@ function check(name, ok, extra = '') {
   await page.keyboard.press('Enter');
   await sleep(300);
   const alleyWriteState = await state();
-  check('dip alley WRITE (score 69)', alleyWriteState.includes('Score 69') && alleyWriteState.includes('WRITE forged!'), alleyWriteState);
+  check('dip alley WRITE (score 80)', alleyWriteState.includes('Score 80') && alleyWriteState.includes('WRITE forged!'), alleyWriteState);
   const dipAlleyInfo = await page.evaluate(() => {
     const e = window.__lexiforge.engine;
     return { dips: e.stats.dips, badge: e.save.badges.includes('dip-alley') };
@@ -4636,10 +4652,10 @@ function check(name, ok, extra = '') {
   check('three DIPs counted in the alley', dipAlleyInfo.dips === 3, 'dips=' + dipAlleyInfo.dips);
   check('Dip Alley badge granted', dipAlleyInfo.badge, 'dip-alley=' + dipAlleyInfo.badge);
 
-  // DIP masters: PLANE 531, GARLIC 566, SHAPE 544, WRITE 535 — the four
+  // DIP masters: PLANE 546, GARLIC 566, SHAPE 544, WRITE 535 — the four
   // levels 132-135 (indices 131-134). Each
   // master is a THEME word in its own level, a LINK and a DIP, on top of
-  // the +500 master bonus. (GARLIC is a LEAP too: G to C is four steps.)
+  // the +500 master bonus. (GARLIC is a LEAP too: G to C is four steps. PLANE is an ELEVEN too.)
   await page.evaluate(() => {
     const h = window.__lexiforge;
     h.startRound(h.engine, 'campaign', 131);
@@ -4652,7 +4668,7 @@ function check(name, ok, extra = '') {
   const planeMasterState = await state();
   check('PLANE master ends the level (level-done)', planeMasterState.includes('level-done'), planeMasterState);
   const planeMasterScore = await page.evaluate(() => window.__lexiforge.engine.score);
-  check('PLANE master pays 531', planeMasterScore === 531, 'score=' + planeMasterScore);
+  check('PLANE master pays 546', planeMasterScore === 546, 'score=' + planeMasterScore);
 
   await page.evaluate(() => {
     const h = window.__lexiforge;
@@ -5283,8 +5299,8 @@ function check(name, ok, extra = '') {
   // TROUGH: a word whose letters fall, rise, fall, then rise again —
   // exactly three direction changes, the first a descent, with no flat
   // step (BASKET, MARKET, TRAVEL, HARVEST) pays ×1.5. The fall-first
-  // twin of CREST; the slope family gains its two-valleys member. 534
-  // words in the dictionary trough, 20 of them bare.
+  // twin of CREST; the slope family gains its two-valleys member. 535
+  // words in the dictionary trough, 18 of them bare.
   // BASKET (anchor B) is a bare TROUGH: 12 base x1.45 length x1.5
   // link x1.5 trough = 39. MELODY (anchor M) is a bare TROUGH: 12 base
   // x1.45 length x1.5 link x1.5 trough = 39.
@@ -5437,7 +5453,7 @@ function check(name, ok, extra = '') {
   // exactly three direction changes, the first an ascent, with no flat
   // step (CUSTOM, EMBARK, ORANGE, DRAGON) pays ×1.5. The rise-first
   // twin of TROUGH; the slope family gains its two-peaks member. 383
-  // words in the dictionary crest, 8 of them bare.
+  // words in the dictionary crest, 6 of them bare.
   // CUSTOM (anchor C) is a CREST and a DECADE: 10 base x1.45 length x1.5
   // link x1.5 crest x1.5 decade = 49. ORANGE (anchor O) is a CREST and a
   // DECADE: 7 base x1.45 length x1.5 link x1.5 crest x1.5 decade = 34.
@@ -5589,14 +5605,14 @@ function check(name, ok, extra = '') {
   // again — exactly four direction changes, the first a descent, with no
   // flat step (LEXIFORGE, MISTAKE, TSUNAMI) pays ×1.5. The fall-first
   // twin of RANGE (v40, rise-first); the slope family gains its
-  // two-valleys member. 215 words in the dictionary ravine, 8 of them
+  // two-valleys member. 216 words in the dictionary ravine, 6 of them
   // bare. Every 6-letter WAVE is a RAVINE too (four changes on five
   // steps is forced alternation) — that is why WAVE's bare list falls
   // from 45 to 27 and 210 old words gain a RAVINE tag.
   // MISTAKE (anchor M) is a RAVINE and a REACH (M and E are eight
   // apart): 14 base x1.45 length x1.5
-  // link x1.5 ravine x1.5 reach = 70. TSUNAMI (anchor T) is a bare RAVINE: 10
-  // base x1.45 length x1.5 link x1.5 ravine = 32.
+  // link x1.5 ravine x1.5 reach = 70. TSUNAMI (anchor T) is a RAVINE and an ELEVEN: 10
+  // base x1.45 length x1.5 link x1.5 ravine x1.5 eleven = 49.
   await page.evaluate(() => {
     const h = window.__lexiforge;
     h.startRound(h.engine, 'campaign', 7);
@@ -5631,11 +5647,11 @@ function check(name, ok, extra = '') {
   await page.keyboard.press('Enter');
   await sleep(300);
   const tsunamiState = await state();
-  check('TSUNAMI forges for 32 (LINK+RAVINE)', tsunamiState.includes('Score 32') && tsunamiState.includes('TSUNAMI forged!'), tsunamiState);
+  check('TSUNAMI forges for 49 (LINK+RAVINE+ELEVEN)', tsunamiState.includes('Score 49') && tsunamiState.includes('TSUNAMI forged!'), tsunamiState);
 
-  // RAVINE alley: MISTAKE (70) -> WONDERFUL (50) -> LEXIFORGE (154) in one
-  // School round (anchor M, then E, then L). WONDERFUL is a bare
-  // RAVINE; MISTAKE is a RAVINE and a REACH; only LEXIFORGE is a LINK (it starts with the L WONDERFUL
+  // RAVINE alley: MISTAKE (70) -> WONDERFUL (75) -> LEXIFORGE (154) in one
+  // School round (anchor M, then E, then L). WONDERFUL is a RAVINE and an
+  // ELEVEN; MISTAKE is a RAVINE and a REACH; only LEXIFORGE is a LINK (it starts with the L WONDERFUL
   // ends with), so the chain climbs to 1 and the Ravine Alley badge is
   // granted on the third RAVINE, not on a chain.
   await page.evaluate(() => {
@@ -5662,7 +5678,7 @@ function check(name, ok, extra = '') {
   await page.keyboard.press('Enter');
   await sleep(300);
   const alleyWonderfulState = await state();
-  check('ravine alley WONDERFUL (score 120)', alleyWonderfulState.includes('Score 120') && alleyWonderfulState.includes('WONDERFUL forged!'), alleyWonderfulState);
+  check('ravine alley WONDERFUL (score 145)', alleyWonderfulState.includes('Score 145') && alleyWonderfulState.includes('WONDERFUL forged!'), alleyWonderfulState);
   await page.evaluate(() => {
     const e = window.__lexiforge.engine;
     e.round.rack = 'LEXIFORGE'.split('').map((letter) => ({ letter, used: false }));
@@ -5673,7 +5689,7 @@ function check(name, ok, extra = '') {
   await page.keyboard.press('Enter');
   await sleep(300);
   const alleyLexiforgeState = await state();
-  check('ravine alley LEXIFORGE (score 274)', alleyLexiforgeState.includes('Score 274') && alleyLexiforgeState.includes('LEXIFORGE forged!'), alleyLexiforgeState);
+  check('ravine alley LEXIFORGE (score 299)', alleyLexiforgeState.includes('Score 299') && alleyLexiforgeState.includes('LEXIFORGE forged!'), alleyLexiforgeState);
   const ravineAlleyInfo = await page.evaluate(() => {
     const e = window.__lexiforge.engine;
     return { ravines: e.stats.ravines, badge: e.save.badges.includes('ravine-alley') };
@@ -5681,10 +5697,10 @@ function check(name, ok, extra = '') {
   check('three RAVINEs counted in the alley', ravineAlleyInfo.ravines === 3, 'ravines=' + ravineAlleyInfo.ravines);
   check('Ravine Alley badge granted', ravineAlleyInfo.badge, 'ravine-alley=' + ravineAlleyInfo.badge);
 
-  // RAVINE masters: TSUNAMI 549, SKATING 565, SIDEWALK 642, VINTAGE 559 —
+  // RAVINE masters: TSUNAMI 573, SKATING 565, SIDEWALK 642, VINTAGE 559 —
   // the four new levels 160-163 (indices 159-162) before the Grand
   // Forge. Each master is a THEME word in its own level, a LINK and a
-  // bare RAVINE, on top of the +500 master bonus.
+  // RAVINE, on top of the +500 master bonus; TSUNAMI is an ELEVEN too.
   await page.evaluate(() => {
     const h = window.__lexiforge;
     h.startRound(h.engine, 'campaign', 159);
@@ -5697,7 +5713,7 @@ function check(name, ok, extra = '') {
   const tsunamiMasterState = await state();
   check('TSUNAMI master ends the level (level-done)', tsunamiMasterState.includes('level-done'), tsunamiMasterState);
   const tsunamiMasterScore = await page.evaluate(() => window.__lexiforge.engine.score);
-  check('TSUNAMI master pays 549', tsunamiMasterScore === 549, 'score=' + tsunamiMasterScore);
+  check('TSUNAMI master pays 573', tsunamiMasterScore === 573, 'score=' + tsunamiMasterScore);
 
   await page.evaluate(() => {
     const h = window.__lexiforge;
@@ -5746,8 +5762,8 @@ function check(name, ok, extra = '') {
   // flat step (ANCIENT, ANIMAL, APOLOGY, AUGUST) pays ×1.5. The
   // rise-first twin of RAVINE (four changes, first descent); the slope
   // family gains its two-peaks member, completing the four-change pair:
-  // RAVINE falls first, RANGE rises first. 225 words in the dictionary
-  // range, 16 of them bare. Every 6-letter WAVE is a RANGE or a RAVINE
+  // RAVINE falls first, RANGE rises first. 226 words in the dictionary
+  // range, 14 of them bare. Every 6-letter WAVE is a RANGE or a RAVINE
   // too (four changes on five steps is forced alternation) — that is why
   // WAVE's bare list falls from 45 to 9 and 224 old words gain a RANGE tag.
   // ADVISOR (anchor A) is a bare RANGE: 11 base x1.6 length x1.5
@@ -5838,10 +5854,10 @@ function check(name, ok, extra = '') {
   check('three RANGEs counted in the alley', rangeAlleyInfo.ranges === 3, 'ranges=' + rangeAlleyInfo.ranges);
   check('Range Alley badge granted', rangeAlleyInfo.badge, 'range-alley=' + rangeAlleyInfo.badge);
 
-  // RANGE masters: CHAPTER 576, GRAVITY 576, DISCOVER 583, PRODUCE 565 —
+  // RANGE masters: CHAPTER 576, GRAVITY 576, DISCOVER 583, PRODUCE 597 —
   // the four new levels 164-167 (indices 163-166) before the Grand
   // Forge. Each master is a THEME word in its own level, a LINK and a
-  // bare RANGE, on top of the +500 master bonus.
+  // RANGE, on top of the +500 master bonus; PRODUCE is an ELEVEN too.
   await page.evaluate(() => {
     const h = window.__lexiforge;
     h.startRound(h.engine, 'campaign', 163);
@@ -5896,7 +5912,7 @@ function check(name, ok, extra = '') {
   const produceMasterState = await state();
   check('PRODUCE master ends the level (level-done)', produceMasterState.includes('level-done'), produceMasterState);
   const produceMasterScore = await page.evaluate(() => window.__lexiforge.engine.score);
-  check('PRODUCE master pays 565', produceMasterScore === 565, 'score=' + produceMasterScore);
+  check('PRODUCE master pays 597', produceMasterScore === 597, 'score=' + produceMasterScore);
 
   // STRIDE: a word whose first and last letters are exactly six steps
   // apart in the alphabet (FESTIVAL, THORN, LUMBER, FORMAL, FRUGAL) pays
@@ -6831,6 +6847,189 @@ function check(name, ok, extra = '') {
   const dandelionMasterScore = await page.evaluate(() => window.__lexiforge.engine.score);
   check('DANDELION master pays 659', dandelionMasterScore === 659, 'score=' + dandelionMasterScore);
 
+  // ELEVEN: a word whose first and last letters are exactly eleven steps
+  // apart in the alphabet (PRICE, PRIDE, PICTURE, ANGEL) pays ×1.5 — the twelfth
+  // positional member: BOOKEND 0, EDGE 1, GAP 2, SPAN 3, LEAP 4, VAULT 5,
+  // STRIDE 6, BOUND 7, REACH 8, STRETCH 9, DECADE 10, ELEVEN 11. 231 words in the dictionary are
+  // ELEVENs, 10 of them bare (INFECT, INSECT, PICTURE, PRICE, PRIDE, STOMACH, STARFISH, SLOTH, PASTURE, ANGEL). PRICE (anchor P) is
+  // a bare ELEVEN: 9 base x1.3 length x1.5 link x1.5 eleven = 26.
+  // PRIDE (anchor P) is a bare ELEVEN: 8 base x1.3 length x1.5 link
+  // x1.5 eleven = 23. PICTURE (anchor P) is a bare ELEVEN: 11 base
+  // x1.6 length x1.5 link x1.5 eleven = 40. ANGEL (anchor A) is a
+  // bare ELEVEN: 6 base x1.3 length x1.5 link x1.5 eleven = 18.
+  await page.evaluate(() => {
+    const h = window.__lexiforge;
+    h.startRound(h.engine, 'campaign', 7);
+    const e = h.engine;
+    e.round.anchor = 'P';
+    e.round.rack = 'PRICEXQZJK'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(300);
+  for (const ch of 'PRICE') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  const priceState = await state();
+  check('PRICE forges for 26 (LINK+ELEVEN)', priceState.includes('Score 26') && priceState.includes('PRICE forged!'), priceState);
+  const priceInfo = await page.evaluate(() => {
+    const e = window.__lexiforge.engine;
+    return { elevens: e.stats.elevens, badge: e.save.badges.includes('eleven-smith') };
+  });
+  check('PRICE counts one ELEVEN', priceInfo.elevens === 1, 'elevens=' + priceInfo.elevens);
+  check('Eleven Smith badge granted', priceInfo.badge, 'eleven-smith=' + priceInfo.badge);
+
+  await page.evaluate(() => {
+    const h = window.__lexiforge;
+    h.startRound(h.engine, 'campaign', 7);
+    const e = h.engine;
+    e.round.anchor = 'P';
+    e.round.rack = 'PRIDEXQZJK'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(300);
+  for (const ch of 'PRIDE') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  const prideState = await state();
+  check('PRIDE forges for 23 (LINK+ELEVEN)', prideState.includes('Score 23') && prideState.includes('PRIDE forged!'), prideState);
+
+  await page.evaluate(() => {
+    const h = window.__lexiforge;
+    h.startRound(h.engine, 'campaign', 7);
+    const e = h.engine;
+    e.round.anchor = 'P';
+    e.round.rack = 'PICTUREXQ'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(300);
+  for (const ch of 'PICTURE') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  const pictureState = await state();
+  check('PICTURE forges for 40 (LINK+ELEVEN)', pictureState.includes('Score 40') && pictureState.includes('PICTURE forged!'), pictureState);
+
+  await page.evaluate(() => {
+    const h = window.__lexiforge;
+    h.startRound(h.engine, 'campaign', 7);
+    const e = h.engine;
+    e.round.anchor = 'A';
+    e.round.rack = 'ANGELXQZJ'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(300);
+  for (const ch of 'ANGEL') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  const angelState = await state();
+  check('ANGEL forges for 18 (LINK+ELEVEN)', angelState.includes('Score 18') && angelState.includes('ANGEL forged!'), angelState);
+
+  // ELEVEN alley: PRICE (26) -> EQUIP (127) -> PICTURE (57) in one
+  // School round (anchor P, then E, then P). EQUIP is a LINK, a DUET, a
+  // STUMBLE and an ELEVEN; PICTURE is a bare ELEVEN. The streak lifts
+  // the second forge x1.1 and the third x1.2: 26 + 127 + 57 = 210.
+  await page.evaluate(() => {
+    const h = window.__lexiforge;
+    h.startRound(h.engine, 'campaign', 7);
+    const e = h.engine;
+    e.round.anchor = 'P';
+    e.round.rack = 'PRICEXQZJK'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(300);
+  for (const ch of 'PRICE') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  const alleyPriceState = await state();
+  check('eleven alley PRICE (score 26)', alleyPriceState.includes('Score 26') && alleyPriceState.includes('PRICE forged!'), alleyPriceState);
+  await page.evaluate(() => {
+    const e = window.__lexiforge.engine;
+    e.round.rack = 'EQUIPXQZJ'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(200);
+  for (const ch of 'EQUIP') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  const alleyEquipState = await state();
+  check('eleven alley EQUIP (score 153)', alleyEquipState.includes('Score 153') && alleyEquipState.includes('EQUIP forged!'), alleyEquipState);
+  await page.evaluate(() => {
+    const e = window.__lexiforge.engine;
+    e.round.rack = 'PICTUREXQ'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(200);
+  for (const ch of 'PICTURE') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  const alleyPictureState = await state();
+  check('eleven alley PICTURE (score 210)', alleyPictureState.includes('Score 210') && alleyPictureState.includes('PICTURE forged!'), alleyPictureState);
+  const elevenAlleyInfo = await page.evaluate(() => {
+    const e = window.__lexiforge.engine;
+    return { elevens: e.stats.elevens, badge: e.save.badges.includes('eleven-alley') };
+  });
+  check('three ELEVENs counted in the alley', elevenAlleyInfo.elevens === 3, 'elevens=' + elevenAlleyInfo.elevens);
+  check('Eleven Alley badge granted', elevenAlleyInfo.badge, 'eleven-alley=' + elevenAlleyInfo.badge);
+
+  // ELEVEN masters: PRICE 539, PRIDE 535, PICTURE 559, ANGEL 526 —
+  // the four new levels 188-191 (indices 187-190) before the Grand
+  // Forge. Each master is a THEME word in its own level, a LINK and an
+  // ELEVEN, on top of the +500 master bonus. PRICE, PRIDE, PICTURE and
+  // ANGEL are bare ELEVENs.
+  await page.evaluate(() => {
+    const h = window.__lexiforge;
+    h.startRound(h.engine, 'campaign', 187);
+  });
+  await sleep(300);
+  for (const ch of 'PRICE') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(400);
+  const priceMasterState = await state();
+  check('PRICE master ends the level (level-done)', priceMasterState.includes('level-done'), priceMasterState);
+  const priceMasterScore = await page.evaluate(() => window.__lexiforge.engine.score);
+  check('PRICE master pays 539', priceMasterScore === 539, 'score=' + priceMasterScore);
+
+  await page.evaluate(() => {
+    const h = window.__lexiforge;
+    h.startRound(h.engine, 'campaign', 188);
+  });
+  await sleep(300);
+  for (const ch of 'PRIDE') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(400);
+  const prideMasterState = await state();
+  check('PRIDE master ends the level (level-done)', prideMasterState.includes('level-done'), prideMasterState);
+  const prideMasterScore = await page.evaluate(() => window.__lexiforge.engine.score);
+  check('PRIDE master pays 535', prideMasterScore === 535, 'score=' + prideMasterScore);
+
+  await page.evaluate(() => {
+    const h = window.__lexiforge;
+    h.startRound(h.engine, 'campaign', 189);
+  });
+  await sleep(300);
+  for (const ch of 'PICTURE') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(400);
+  const pictureMasterState = await state();
+  check('PICTURE master ends the level (level-done)', pictureMasterState.includes('level-done'), pictureMasterState);
+  const pictureMasterScore = await page.evaluate(() => window.__lexiforge.engine.score);
+  check('PICTURE master pays 559', pictureMasterScore === 559, 'score=' + pictureMasterScore);
+
+  await page.evaluate(() => {
+    const h = window.__lexiforge;
+    h.startRound(h.engine, 'campaign', 190);
+  });
+  await sleep(300);
+  for (const ch of 'ANGEL') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(400);
+  const angelMasterState = await state();
+  check('ANGEL master ends the level (level-done)', angelMasterState.includes('level-done'), angelMasterState);
+  const angelMasterScore = await page.evaluate(() => window.__lexiforge.engine.score);
+  check('ANGEL master pays 526', angelMasterScore === 526, 'score=' + angelMasterScore);
 
 
 
@@ -6850,7 +7049,7 @@ function check(name, ok, extra = '') {
   });
   console.log('daily:', JSON.stringify(dailyInfo));
   check('daily mode is daily', dailyInfo.mode === 'daily', dailyInfo.mode);
-  check('daily master is one of the three hundred and two', ['EMBER', 'FORGE', 'ANVIL', 'FLAME', 'STEEL', 'CROWN', 'SILVER', 'GOLD', 'PEARL', 'RUBY', 'COPPER', 'BRONZE', 'CRYSTAL', 'MARBLE', 'OPAL', 'JADE', 'IVORY', 'AMBER', 'CORAL', 'ONYX', 'TOPAZ', 'SAPPHIRE', 'EMERALD', 'QUARTZ', 'GARNET', 'PLATINUM', 'TITANIUM', 'ZIRCON', 'AMETHYST', 'OBSIDIAN', 'MOONSTONE', 'SUNSTONE', 'TURQUOISE', 'MALACHITE', 'LAPIS', 'DIAMOND', 'AGATE', 'JASPER', 'PERIDOT', 'BERYL', 'CITRINE', 'FLINT', 'SPINEL', 'HEMATITE', 'MAGNETITE', 'BISMUTH', 'COBALT', 'NICKEL', 'ZINC', 'SLATE', 'GRANITE', 'BASALT', 'PUMICE', 'SULFUR', 'PEBBLE', 'BOULDER', 'ALLOY', 'INGOT', 'HAMMER', 'SPARK', 'WELD', 'GRIND', 'MOLD', 'APPLE', 'BOOK', 'COOKIE', 'BLOOM', 'MOON', 'DEED', 'NOON', 'CAT', 'RAIN', 'TEAL', 'TIGER', 'NIGHT', 'WET', 'SAW', 'WAVE', 'WIND', 'JUMP', 'SAND', 'LIVE', 'RIVER', 'WATER', 'PAPER', 'BANANA', 'PALACE', 'LEVEL', 'MUSIC', 'TOMATO', 'VENUS', 'BEACH', 'QUEEN', 'CLOUD', 'HOUSE', 'BREAD', 'TOAST', 'OCEAN', 'AGREE', 'BREEZE', 'CHEESE', 'FLOOR', 'PROOF', 'SLEEP', 'SWEET', 'BALLOON', 'COFFEE', 'SUCCESS', 'COMMITTEE', 'FOOTBALL', 'OCCASION', 'ACCESS', 'RHYTHM', 'SYZYGY', 'GLYPH', 'NYMPH', 'CRYPT', 'MYTH', 'LYNX', 'SEQUOIA', 'FACETIOUS', 'EDUCATION', 'EUNOIA', 'EQUATION', 'DIALOGUE', 'AUDIOTAPE', 'STREET', 'SCHOOL', 'SPRING', 'THREE', 'BATTLE', 'BRIGHT', 'WATCH', 'QUEUE', 'BEAUTIFUL', 'CURIOUS', 'PRECIOUS', 'GORGEOUS', 'DELICIOUS', 'SERIOUS', 'CLASSIC', 'ELEVATE', 'SEAMLESS', 'REMEMBER', 'RUMOR', 'ALFALFA', 'DEIFIED', 'FULL', 'BELL', 'CLASS', 'FREE', 'JAZZ', 'GRASS', 'STRESS', 'MOM', 'DAD', 'POP', 'BABY', 'ALARM', 'CIVIC', 'RADAR', 'DEGREE', 'MISSPELL', 'DAMAGE', 'POTATO', 'FLEECE', 'QUASAR', 'SIMILAR', 'CABLE', 'CHARGE', 'FORWARD', 'GRACE', 'GRADE', 'PERSON', 'PLAYER', 'ARMOR', 'BORDER', 'CENTER', 'CHECK', 'CHICKEN', 'CLICK', 'COMFORT', 'MULTIPLE', 'PRECISE', 'RECORD', 'REFORM', 'RETURN', 'TANGERINE', 'MAHOGANY', 'BLADE', 'BLOCK', 'CHART', 'CHEST', 'CRAFT', 'DEPART', 'DRAFT', 'LARGE', 'PHASE', 'PHONE', 'RANGE', 'SCARE', 'SHAME', 'SHARK', 'BROTHER', 'CONDUCT', 'NOTHING', 'PERHAPS', 'REPLACE', 'RESOLVE', 'VENTURE', 'EPOCH', 'OTHER', 'OWNER', 'PROBLEM', 'WALNUT', 'ORBITAL', 'DIPLOMA', 'ADVICE', 'HUSBAND', 'IGNORE', 'INCOME', 'INTAKE', 'NUMBER', 'PENCIL', 'MASTER', 'WINTER', 'TURKEY', 'YOGURT', 'TEMPO', 'JUSTICE', 'GRACEFUL', 'FORMULA', 'DANGER', 'FACTOR', 'FAMILY', 'FATHER', 'GATHER', 'MARKET', 'SPIRAL', 'TRAVEL', 'CUSTOM', 'EMBARK', 'GOVERN', 'PROFILE', 'PROMISE', 'PUBLIC', 'STABLE', 'SUPERB', 'LEXIFORGE', 'MISTAKE', 'HAZELNUT', 'WONDERFUL', 'HARMONICA', 'VIBRATO', 'MELTING', 'SAPLING', 'CHARITY', 'COMPANY', 'CONSIDER', 'PROVIDE', 'DISCOVERY', 'BLUSTERY', 'BLANKET', 'CUSTOMER', 'FESTIVAL', 'THORN', 'LUMBER', 'FORMAL', 'FRUGAL', 'STREAM', 'TOUCAN', 'KINDLE', 'NUTMEG', 'ROSEMARY', 'ANGELFISH', 'GOLDEN', 'LOTUS', 'VIREO', 'SERVAL', 'MUSKRAT', 'MACHINE', 'UNIFORM', 'COMEBACK', 'MEGAPHONE', 'ALIBI', 'HICCUP', 'OUTLAW', 'PHOENIX', 'BRICK', 'THINK', 'PRICEY', 'BOOKMARK', 'NECKLACE', 'LOGIC', 'KNOB', 'DESIGN', 'RADISH', 'BENGAL', 'DANDELION', 'DECAGON', 'DROWN', 'AARDVARK'].includes(dailyInfo.master), dailyInfo.master);
+  check('daily master is one of the three hundred and ten', ['EMBER', 'FORGE', 'ANVIL', 'FLAME', 'STEEL', 'CROWN', 'SILVER', 'GOLD', 'PEARL', 'RUBY', 'COPPER', 'BRONZE', 'CRYSTAL', 'MARBLE', 'OPAL', 'JADE', 'IVORY', 'AMBER', 'CORAL', 'ONYX', 'TOPAZ', 'SAPPHIRE', 'EMERALD', 'QUARTZ', 'GARNET', 'PLATINUM', 'TITANIUM', 'ZIRCON', 'AMETHYST', 'OBSIDIAN', 'MOONSTONE', 'SUNSTONE', 'TURQUOISE', 'MALACHITE', 'LAPIS', 'DIAMOND', 'AGATE', 'JASPER', 'PERIDOT', 'BERYL', 'CITRINE', 'FLINT', 'SPINEL', 'HEMATITE', 'MAGNETITE', 'BISMUTH', 'COBALT', 'NICKEL', 'ZINC', 'SLATE', 'GRANITE', 'BASALT', 'PUMICE', 'SULFUR', 'PEBBLE', 'BOULDER', 'ALLOY', 'INGOT', 'HAMMER', 'SPARK', 'WELD', 'GRIND', 'MOLD', 'APPLE', 'BOOK', 'COOKIE', 'BLOOM', 'MOON', 'DEED', 'NOON', 'CAT', 'RAIN', 'TEAL', 'TIGER', 'NIGHT', 'WET', 'SAW', 'WAVE', 'WIND', 'JUMP', 'SAND', 'LIVE', 'RIVER', 'WATER', 'PAPER', 'BANANA', 'PALACE', 'LEVEL', 'MUSIC', 'TOMATO', 'VENUS', 'BEACH', 'QUEEN', 'CLOUD', 'HOUSE', 'BREAD', 'TOAST', 'OCEAN', 'AGREE', 'BREEZE', 'CHEESE', 'FLOOR', 'PROOF', 'SLEEP', 'SWEET', 'BALLOON', 'COFFEE', 'SUCCESS', 'COMMITTEE', 'FOOTBALL', 'OCCASION', 'ACCESS', 'RHYTHM', 'SYZYGY', 'GLYPH', 'NYMPH', 'CRYPT', 'MYTH', 'LYNX', 'SEQUOIA', 'FACETIOUS', 'EDUCATION', 'EUNOIA', 'EQUATION', 'DIALOGUE', 'AUDIOTAPE', 'STREET', 'SCHOOL', 'SPRING', 'THREE', 'BATTLE', 'BRIGHT', 'WATCH', 'QUEUE', 'BEAUTIFUL', 'CURIOUS', 'PRECIOUS', 'GORGEOUS', 'DELICIOUS', 'SERIOUS', 'CLASSIC', 'ELEVATE', 'SEAMLESS', 'REMEMBER', 'RUMOR', 'ALFALFA', 'DEIFIED', 'FULL', 'BELL', 'CLASS', 'FREE', 'JAZZ', 'GRASS', 'STRESS', 'MOM', 'DAD', 'POP', 'BABY', 'ALARM', 'CIVIC', 'RADAR', 'DEGREE', 'MISSPELL', 'DAMAGE', 'POTATO', 'FLEECE', 'QUASAR', 'SIMILAR', 'CABLE', 'CHARGE', 'FORWARD', 'GRACE', 'GRADE', 'PERSON', 'PLAYER', 'ARMOR', 'BORDER', 'CENTER', 'CHECK', 'CHICKEN', 'CLICK', 'COMFORT', 'MULTIPLE', 'PRECISE', 'RECORD', 'REFORM', 'RETURN', 'TANGERINE', 'MAHOGANY', 'BLADE', 'BLOCK', 'CHART', 'CHEST', 'CRAFT', 'DEPART', 'DRAFT', 'LARGE', 'PHASE', 'PHONE', 'RANGE', 'SCARE', 'SHAME', 'SHARK', 'BROTHER', 'CONDUCT', 'NOTHING', 'PERHAPS', 'REPLACE', 'RESOLVE', 'VENTURE', 'EPOCH', 'OTHER', 'OWNER', 'PROBLEM', 'WALNUT', 'ORBITAL', 'DIPLOMA', 'ADVICE', 'HUSBAND', 'IGNORE', 'INCOME', 'INTAKE', 'NUMBER', 'PENCIL', 'MASTER', 'WINTER', 'TURKEY', 'YOGURT', 'TEMPO', 'JUSTICE', 'GRACEFUL', 'FORMULA', 'DANGER', 'FACTOR', 'FAMILY', 'FATHER', 'GATHER', 'MARKET', 'SPIRAL', 'TRAVEL', 'CUSTOM', 'EMBARK', 'GOVERN', 'PROFILE', 'PROMISE', 'PUBLIC', 'STABLE', 'SUPERB', 'LEXIFORGE', 'MISTAKE', 'HAZELNUT', 'WONDERFUL', 'HARMONICA', 'VIBRATO', 'MELTING', 'SAPLING', 'CHARITY', 'COMPANY', 'CONSIDER', 'PROVIDE', 'DISCOVERY', 'BLUSTERY', 'BLANKET', 'CUSTOMER', 'FESTIVAL', 'THORN', 'LUMBER', 'FORMAL', 'FRUGAL', 'STREAM', 'TOUCAN', 'KINDLE', 'NUTMEG', 'ROSEMARY', 'ANGELFISH', 'GOLDEN', 'LOTUS', 'VIREO', 'SERVAL', 'MUSKRAT', 'MACHINE', 'UNIFORM', 'COMEBACK', 'MEGAPHONE', 'ALIBI', 'HICCUP', 'OUTLAW', 'PHOENIX', 'BRICK', 'THINK', 'PRICEY', 'BOOKMARK', 'NECKLACE', 'LOGIC', 'KNOB', 'DESIGN', 'RADISH', 'BENGAL', 'DANDELION', 'DECAGON', 'DROWN', 'AARDVARK', 'PRICE', 'PRIDE', 'PICTURE', 'ANGEL', 'CAUTION', 'DOMINO', 'INHERIT', 'MATRIX'].includes(dailyInfo.master), dailyInfo.master);
   check('daily goal is 8', dailyInfo.goal === 8, 'goal=' + dailyInfo.goal);
   check('daily date looks like a date', /^\d{4}-\d{2}-\d{2}$/.test(dailyInfo.dateStr), dailyInfo.dateStr);
 
