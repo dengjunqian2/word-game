@@ -146,7 +146,7 @@ else: CAT is a VALLEY and a WEAVE at once (17 points before the WEAVE,
 25 with it); MADAM is a LOOP, a MIRROR, a WAVE and a WEAVE at once
 (88 points before the WEAVE, 132 with it). Like the other slope words
 it needs no earlier word, so it can fire on the very first forge of a
-round. 840 words in the dictionary weave — the most common letter
+round. 843 words in the dictionary weave — the most common letter
 pattern in English, and the one the slope family was missing: every
 word's letters now pay for their shape AND their sound.
 
@@ -157,10 +157,25 @@ vowel (OO in MOON, EE in SEED) is not a duet — the two vowels must be
 different. A DUET never collides with a WEAVE (a WEAVE never puts two
 vowels side by side), but it stacks with everything else: RAIN is a
 VALLEY and a DUET at once; BOAT is a WAVE and a DUET at once; COOKIE
-is a PEAK and a DUET at once. 779 words in the dictionary hold a duet
+is a PEAK, a DUET and a UNISON at once (110 points). 780 words in the
+dictionary hold a duet
 — the sound of a word now pays alongside its shape: vowel pairs are
 the most singable sound in English, and spotting one in your rack is
 a find.
+
+A word with a **doubled vowel** — MOON, SEED, BOOK, COOKIE, GREEN —
+is a **UNISON** (×1.5). The twin a DUET excludes: the same vowel
+twice side by side, singing in unison, never two different vowels.
+A UNISON is always a DOUBLE too (the doubled letter), and it is
+never a WAVE or a WEAVE (a doubled vowel is a flat step, and two
+vowels side by side break the alternation) — but it stacks with
+everything else: NOON is a LOOP, a MIRROR, a PEAK and a UNISON at
+once (58 points); DEED is a LOOP, a MIRROR, a DOUBLE, a PEAK and a
+UNISON at once (87 points); COOKIE is a LINK, a DOUBLE, a PEAK, a
+DUET and a UNISON at once — five mechanics on one word, 110 points.
+258 words in the dictionary hold a unison, and the doubled vowel is
+the most visible sound in English: two of the same letter, side by
+side, is the first thing an eye catches on the rack.
 
 ## The furnace
 
@@ -173,12 +188,12 @@ adds +5 seconds.
 Letters pay their value (rare letters pay more); longer words pay more;
 a streak of good forges raises your multiplier up to ×2.0; a theme word
 pays +50%; a LINK pays +50%; a LOOP pays ×2; a DOUBLE pays +25%; a MIRROR
-pays ×1.5; an ECHO pays ×1.5; an ANAGRAM pays ×1.5; a LADDER pays ×1.5; a NEST pays ×1.5; a FUSE pays ×1.5 (and always pays the NEST bonus too); a STAIR pays ×1.5; a SLIDE pays ×1.5; a PEAK pays ×1.5; a VALLEY pays ×1.5; a WAVE pays ×1.5; a WEAVE pays ×1.5; a DUET pays ×1.5; LINKs in a row build a chain (+10% each, up to +50%); the level's
+pays ×1.5; an ECHO pays ×1.5; an ANAGRAM pays ×1.5; a LADDER pays ×1.5; a NEST pays ×1.5; a FUSE pays ×1.5 (and always pays the NEST bonus too); a STAIR pays ×1.5; a SLIDE pays ×1.5; a PEAK pays ×1.5; a VALLEY pays ×1.5; a WAVE pays ×1.5; a WEAVE pays ×1.5; a DUET pays ×1.5; a UNISON pays ×1.5; LINKs in a row build a chain (+10% each, up to +50%); the level's
 **Master Word** pays +500 and finishes the level at once.
 
 ## Modes
 
-- **Campaign** — 76 themed levels (First Light, Kitchen, Animals, Space,
+- **Campaign** — 80 themed levels (First Light, Kitchen, Animals, Space,
   Sports, Music, Ocean, School, Weather, Garden, Travel, Master Forge,
   Forest, Winter, Castle, Desert, Jungle, Volcano, Summit, Farm, Circus,
   Market, Harbor, Workshop, Bakery, Theater, Mountain, Library, River,
@@ -187,15 +202,16 @@ pays ×1.5; an ECHO pays ×1.5; an ANAGRAM pays ×1.5; a LADDER pays ×1.5; a NE
   Rainforest, Arctic, Spaceport, Zoo, Cavern, Prairie, Lagoon, Festival,
   Swamp, Tundra, Reef, Grove, Bookshop, Sweetshop, Blossom, Willow,
   Warren, Cabin, Outback, Surf, Gale, Playground, Dunes, Paper, Tiger,
-  Banana, Palace, Rain, Boat, Audio, Dream, Grand Forge).
+  Banana, Palace, Rain, Boat, Audio, Dream, Moon, Green, Seed,
+  Coffee, Grand Forge).
   Forge the goal words before time runs out, or forge the Master Word.
 - **Blitz** — 90 seconds, endless rack, score attack.
 - **Zen** — no timer, forge 15 words at your own pace.
 - **Daily Forge** — one puzzle a day: the same master word for everyone,
-  a fresh rack seeded by the date, rotating through 98 forge words.
+  a fresh rack seeded by the date, rotating through 105 forge words.
   Come back tomorrow for a new one.
 
-50 badges to earn, best scores and unlocked levels saved in the browser.
+52 badges to earn, best scores and unlocked levels saved in the browser.
 
 ## Controls
 
