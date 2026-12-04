@@ -122,6 +122,22 @@ forge of a round. VALLEY completes the slope quartet: STAIR climbs,
 SLIDE falls, PEAK climbs then falls, VALLEY falls then climbs — the
 shape of every word on the rack now pays.
 
+A word whose letters zigzag up and down the alphabet at every step —
+WAVE, WIND, JUMP, SAND — is a **WAVE** (×1.5). Each step reverses
+direction: down, up, down, up, never two steps the same way, never a
+flat step — so a WAVE is never a DOUBLE (a doubled letter is a flat
+step). For three letters a WAVE is a PEAK or a VALLEY; for four or more
+letters it is new territory — two or more turns, so it can never be a
+STAIR, a SLIDE, a PEAK or a VALLEY — but it stacks with everything
+else: MADAM is a LOOP, a MIRROR and a WAVE at once (59 points before
+the WAVE, 88 with it); LEVEL is a LOOP, a MIRROR and a WAVE at once
+(47 points before, 70 with it). Like the other slope words it needs no
+earlier word, so it can fire on the very first forge of a round. WAVE
+completes the slope family: STAIR climbs (0 turns, up), SLIDE falls
+(0 turns, down), PEAK climbs then falls (1 turn), VALLEY falls then
+climbs (1 turn), WAVE zigzags (2+ turns) — every shape a word's letters
+can take now pays.
+
 ## The furnace
 
 Every forged word adds heat. At full heat the forge goes **MOLTEN** for
@@ -133,12 +149,12 @@ adds +5 seconds.
 Letters pay their value (rare letters pay more); longer words pay more;
 a streak of good forges raises your multiplier up to ×2.0; a theme word
 pays +50%; a LINK pays +50%; a LOOP pays ×2; a DOUBLE pays +25%; a MIRROR
-pays ×1.5; an ECHO pays ×1.5; an ANAGRAM pays ×1.5; a LADDER pays ×1.5; a NEST pays ×1.5; a FUSE pays ×1.5 (and always pays the NEST bonus too); a STAIR pays ×1.5; a SLIDE pays ×1.5; a PEAK pays ×1.5; a VALLEY pays ×1.5; LINKs in a row build a chain (+10% each, up to +50%); the level's
+pays ×1.5; an ECHO pays ×1.5; an ANAGRAM pays ×1.5; a LADDER pays ×1.5; a NEST pays ×1.5; a FUSE pays ×1.5 (and always pays the NEST bonus too); a STAIR pays ×1.5; a SLIDE pays ×1.5; a PEAK pays ×1.5; a VALLEY pays ×1.5; a WAVE pays ×1.5; LINKs in a row build a chain (+10% each, up to +50%); the level's
 **Master Word** pays +500 and finishes the level at once.
 
 ## Modes
 
-- **Campaign** — 64 themed levels (First Light, Kitchen, Animals, Space,
+- **Campaign** — 68 themed levels (First Light, Kitchen, Animals, Space,
   Sports, Music, Ocean, School, Weather, Garden, Travel, Master Forge,
   Forest, Winter, Castle, Desert, Jungle, Volcano, Summit, Farm, Circus,
   Market, Harbor, Workshop, Bakery, Theater, Mountain, Library, River,
@@ -146,15 +162,15 @@ pays ×1.5; an ECHO pays ×1.5; an ANAGRAM pays ×1.5; a LADDER pays ×1.5; a NE
   Orchard, Museum, Aurora, Canyon, Safari, Glacier, Comet, Beach,
   Rainforest, Arctic, Spaceport, Zoo, Cavern, Prairie, Lagoon, Festival,
   Swamp, Tundra, Reef, Grove, Bookshop, Sweetshop, Blossom, Willow,
-  Warren, Cabin, Outback, Grand Forge).
+  Warren, Cabin, Outback, Surf, Gale, Playground, Dunes, Grand Forge).
   Forge the goal words before time runs out, or forge the Master Word.
 - **Blitz** — 90 seconds, endless rack, score attack.
 - **Zen** — no timer, forge 15 words at your own pace.
 - **Daily Forge** — one puzzle a day: the same master word for everyone,
-  a fresh rack seeded by the date, rotating through 77 forge words.
+  a fresh rack seeded by the date, rotating through 84 forge words.
   Come back tomorrow for a new one.
 
-44 badges to earn, best scores and unlocked levels saved in the browser.
+46 badges to earn, best scores and unlocked levels saved in the browser.
 
 ## Controls
 
