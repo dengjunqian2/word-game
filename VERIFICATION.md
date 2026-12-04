@@ -1,137 +1,118 @@
-# LEXIFORGE v42 — Verification
+# LEXIFORGE v43 — Verification
 
-## What changed
+## Summary
+- **Mechanic: REACH** (|first−last| == 8, no A/Z wrap, ×1.5, stacks) — the 9th positional member: BOOKEND 0 / EDGE 1 / GAP 2 / SPAN 3 / LEAP 4 / VAULT 5 / STRIDE 6 / BOUND 7 / REACH 8.
+- **Dictionary 4,604 words (+4):** ALIBI, HICCUP, OUTLAW, PHOENIX — appended at the end of the literal, verified missing first, real English, ≤9 letters. All four are REACH words. (MACHINE / STICK / STOCK / UNIFORM / COMEBACK / MEGAPHONE were already in the v42 dictionary — they are the 6 bare REACHs, four of them now campaign masters.)
+- **Campaign 180 levels (+4):** Machine / Uniform / Comeback / Megaphone (masters 576 / 565 / 618 / 609; Grand Forge = level 180). **Badges 102 (+2):** reach-smith, reach-alley. **Daily Forge masters 288 (+8):** the 4 bare REACH masters + ALIBI / HICCUP / OUTLAW / PHOENIX. All 288 unique and in the dictionary (verified by config check).
+- **REACH: 219 words, 6 bare** (MACHINE, STICK, STOCK, UNIFORM, COMEBACK, MEGAPHONE).
+- **Candidate counted first, then picked:** DIFF8 (positional diff 8): 215 words, 6 bare. GAP5 (X?????X, 5-gap repeat): 81 words, 2 bare (COMEBACK, STARFISH) — too thin, rejected. Neither candidate swallows any existing mechanic whole. (Probe lesson, re-learned: the dictionary literal is lowercase and detectors expect UPPERCASE — the first probe run without uppercasing gave garbage DRY/CLUSTER overlaps; fixed by uppercasing first, as in v23.)
+- **Verdict: BETTER than v42** (see changed scores below; no regressions — every changed score is a REACH gain or its knock-on).
 
-- **New mechanic: BOUND (×1.5, stacks, intrinsic).** A word whose first and last letters are exactly seven steps apart in the alphabet, no A/Z wrap (NUTMEG, ROSEMARY, ANGELFISH, GOLDEN). Eighth member of the positional family: BOOKEND (0 apart) / EDGE (1) / GAP (2) / SPAN (3) / LEAP (4) / VAULT (5) / STRIDE (6) / BOUND (7).
-- **Dictionary 4,600 words (+4):** LOTUS, VIREO, SERVAL, MUSKRAT — appended at the end of the literal, verified missing first, real English, ≤9 letters. All four are BOUND words. (NUTMEG / ROSEMARY / ANGELFISH / GOLDEN were already in the v41 dictionary — they are the 4 bare BOUNDs, now campaign masters.)
-- **Campaign 176 levels (+4):** Nutmeg / Rosemary / Angelfish / Golden (masters NUTMEG 544, ROSEMARY 577, ANGELFISH 603, GOLDEN 539 — each THEME+LINK+BOUND+500, engine-replayed). Grand Forge = level 176 / index 175. 176 unique masters of 176, 176 unique level names, all masters in the dictionary.
-- **Badges 100 (+2):** bound-smith, bound-alley.
-- **Daily Forge masters 280 (+8).** The 8: the 4 bare BOUNDs NUTMEG / ROSEMARY / ANGELFISH / GOLDEN + LOTUS / VIREO / SERVAL / MUSKRAT. All 280 unique and in the dictionary (verified by config check). Daily master 2026-12-04: HAMMER (doy 338 % 280 = 58), dailyBest 535 ([MASTER LINK DOUBLE], engine-replayed and play-test-confirmed).
-- **Level-select grid re-compacted for 176 levels.** At v40 geometry (y0 98, card 36) the 18th row would bottom at 763, 27px under the BACK button (y=736). Fixed in `game/src/render.js`: title 66→62, subtitle 92→88, y0 98→94, card height 36→34 — last row (row 17, levels 171–176) now bottoms at 723, 13px clear of the BACK button. All 176 cards visible (eyeballed in the re-shot level-select screenshot). The card text layout is unchanged from v40/v41 (same line offsets — the faint overlap of the theme line behind the goal line at zoom is pre-existing, verified identical to v41's screenshot).
-- **End-screen stat font 16→15px for lines 2–3** (`game/src/render.js` drawStats: `i >= 2 ? 15 : 20`), to make room for the new "· Bounds N" counter on line C. See End screen for the measured widths.
-- **Compression lever:** shared `slopeScan()` in `game/src/detectors.js` — RAVINE / RANGE / CREST / TROUGH each ran their own copy of the direction-change loop; they now share one. Deep-compare verified: all 11 slope detectors (STAIR/SLIDE/PEAK/VALLEY/WAVE/STUMBLE/DIP/TROUGH/CREST/RAVINE/RANGE) give byte-identical outputs on all 4,596 shared words vs the v41 detectors. detectors.js 13,758 → 13,589 B net (the BOUND detector is also in the file). No other lever was needed: the dossier landed at 163,495 B (345 B headroom) with no cut notice.
+## Census (engine-counted, v43 vs v42)
 
-## Census (engine-counted, v42 dictionary)
-
-| mechanic | v42 total | v42 bare | v41 total | v41 bare |
+| mechanic | v43 total | v43 bare | v42 total | v42 bare |
 |---|---|---|---|---|
-| DOUBLE | 838 | 45 | 838 | 46 |
+| DOUBLE | 839 | 42 | 838 | 45 |
 | MIRROR | 43 | 0 | 43 | 0 |
-| STAIR | 150 | 44 | 150 | 46 |
+| STAIR | 150 | 42 | 150 | 44 |
 | SLIDE | 95 | 20 | 95 | 20 |
-| PEAK | 449 | 33 | 448 | 41 |
-| VALLEY | 648 | 46 | 648 | 58 |
-| WAVE | 1,192 | 9 | 1,191 | 9 |
-| WEAVE | 903 | 14 | 902 | 14 |
-| DUET | 881 | 38 | 880 | 42 |
+| PEAK | 449 | 30 | 449 | 33 |
+| VALLEY | 648 | 36 | 648 | 46 |
+| WAVE | 1,193 | 9 | 1,192 | 9 |
+| WEAVE | 904 | 13 | 903 | 14 |
+| DUET | 883 | 33 | 881 | 38 |
 | UNISON | 288 | 0 | 288 | 0 |
 | TWIN | 35 | 0 | 35 | 0 |
 | DRY | 34 | 0 | 34 | 0 |
 | QUINTET | 17 | 0 | 17 | 0 |
-| CLUSTER | 664 | 36 | 663 | 41 |
+| CLUSTER | 664 | 34 | 664 | 36 |
 | CHOIR | 47 | 0 | 47 | 0 |
 | BOOKEND | 228 | 0 | 228 | 0 |
 | TAIL | 193 | 0 | 193 | 0 |
-| SANDWICH | 438 | 8 | 438 | 9 |
+| SANDWICH | 439 | 8 | 438 | 8 |
 | EDGE | 403 | 8 | 403 | 8 |
 | GAP | 415 | 6 | 415 | 6 |
-| BRIDGE | 497 | 29 | 497 | 31 |
-| TRIO | 360 | 7 | 360 | 7 |
-| STUMBLE | 488 | 61 | 488 | 62 |
-| DIP | 397 | 47 | 397 | 48 |
-| QUAD | 210 | 6 | 210 | 8 |
+| BRIDGE | 497 | 27 | 497 | 29 |
+| TRIO | 360 | 6 | 360 | 7 |
+| STUMBLE | 488 | 61 | 488 | 61 |
+| DIP | 397 | 43 | 397 | 47 |
+| QUAD | 210 | 6 | 210 | 6 |
 | SPAN | 289 | 5 | 289 | 5 |
 | LEAP | 319 | 8 | 319 | 8 |
 | VAULT | 272 | 7 | 272 | 7 |
-| TROUGH | 533 | 26 | 531 | 35 |
-| CREST | 380 | 15 | 380 | 17 |
-| RAVINE | 215 | 10 | 215 | 13 |
-| RANGE | 225 | 16 | 224 | 16 |
+| TROUGH | 533 | 22 | 533 | 26 |
+| CREST | 380 | 14 | 380 | 15 |
+| RAVINE | 215 | 8 | 215 | 10 |
+| RANGE | 225 | 16 | 225 | 16 |
 | STRIDE | 235 | 6 | 235 | 6 |
-| BOUND | 216 | 4 | — | — |
+| BOUND | 216 | 4 | 216 | 4 |
+| REACH | 219 | 6 | — | — |
 
-- BOOKEND 228 / 43 palindromes / 185 non-palindromes. TAIL 193 (by length 3:12, 4:61, 5:45, 6:14, 7:23, 8:29, 9:9; by ending L:80, S:66, E:18, F:15, O:6, Z:5, D:2, G:1).
-- BOUND by length: 3:11, 4:68, 5:51, 6:35, 7:22, 8:21, 9:8. Overlaps (BOUND ∩ tag): DOUBLE 51, WAVE 50, VALLEY 47, DUET 42, WEAVE 35, TROUGH 29, CLUSTER 28, TAIL 23, PEAK 22, DIP 22, STUMBLE 21, UNISON 15, BRIDGE 13, QUAD 11, SANDWICH 10, CREST 9, RAVINE 7, STAIR 5, SLIDE 5, RANGE 3, TWIN 1, CHOIR 1; zero with MIRROR / DRY / QUINTET / BOOKEND / EDGE / GAP / SPAN / LEAP / VAULT / STRIDE.
-- Full-dictionary forge diff (v42 engine vs a BOUND-disabled copy, neutral setup, anchor = word's last letter): **exactly 216 words changed scores** — the BOUND set, no other word changed.
-- Bare-list leavers v41→v42 (words that gained BOUND and left a bare list): DOUBLE 46→45 (1: LACROSSE), STAIR 46→44 (2: FILM, MOST), PEAK 41→33 (8: DESK, FIRM, FORM, FROM, GOWN, DUSK, DUNK, LOTS), VALLEY 58→46 (12: LENS, MELT, RELY, ROCK, THEM, URBAN, WRAP, MINT, MIST, PLOW, MAST, WHIP), DUET 42→38 (4: STEAL, ZEALOUS, KNEAD, GLEAN), CLUSTER 41→36 (5: OSTRICH, LYRICS, RUGBY, MERCHANT, LIGHTS), SANDWICH 9→8 (1: MOMENT), BRIDGE 31→29 (2: LICENSE, LADLE), STUMBLE 62→61 (1: MODEST), DIP 48→47 (1: LARGE), QUAD 8→6 (2: LECTURE, AFTERMATH), TROUGH 35→26 (9: GARDEN, MARKET, SPIRAL, SHOVEL, MAGNET, SIGNAL, SPINEL, SNORKEL, MEDALIST), CREST 17→15 (2: GOVERN, ABOLISH), RAVINE 13→10 (3: LEXIFORGE, HARMONICA, VIBRATO). No leavers elsewhere. TAIL+DOUBLE-only shrank 6→4 (SNOWBALL, SNOWFALL left — both are BOUND words; MADNESS left that list in v41, not here).
-- Total changes v41→v42 (all from the 4 new words): PEAK 448→449 (LOTUS), WAVE 1,191→1,192 (VIREO), WEAVE 902→903 (LOTUS), DUET 880→881 (VIREO), CLUSTER 663→664 (MUSKRAT), TROUGH 531→533 (VIREO, SERVAL), RANGE 224→225 (MUSKRAT). New-word census: LOTUS is PEAK+WEAVE+BOUND, VIREO is WAVE+DUET+TROUGH+BOUND, SERVAL is TROUGH+BOUND, MUSKRAT is CLUSTER+RANGE+BOUND.
+- TAIL 193 (by length 3:12, 4:61, 5:45, 6:14, 7:23, 8:29, 9:9; by ending L:80, S:66, E:18, F:15, O:6, Z:5, D:2, G:1). REACH by length: 3:14, 4:55, 5:55, 6:40, 7:25, 8:20, 9:10.
+- Only census deltas vs v42 are the four new words (DOUBLE 838→839 HICCUP, WAVE 1,192→1,193 PHOENIX, WEAVE 903→904 ALIBI, DUET 881→883 OUTLAW + PHOENIX, SANDWICH 438→439 ALIBI) plus REACH itself (219). No existing mechanic lost a word to REACH — REACH only ever ADDS a tag.
+- Bare-list leavers v42→v43 (words that gained REACH and left a bare list — all engine-verified as REACH words): DOUBLE 45→42 (3: TUNNEL, ZIPPER, MASSIVE), STAIR 44→42 (2: LOST, ELM), PEAK 33→30 (3: LORD, PUSH, CORK), VALLEY 46→36 (10: HELP, LAST, LEFT, LIFT, LIST, SICK, SNACK, SOCK, GECKO, TRIBAL), WEAVE 14→13 (1: MINUTE), DUET 38→33 (5: JUNIOR, STEAK, MAIZE, FRACTION, MAGPIE), CLUSTER 36→34 (2: PUNCH, MANTLE), BRIDGE 29→27 (2: CHECK, CLICK), TRIO 7→6 (1: MULTIPLE), DIP 47→43 (4: SHARK, SPARK, MAPLE, PLUSH), TROUGH 26→22 (4: TRAVEL, JASPER, TROWEL, TROPICAL), CREST 15→14 (1: CHIPMUNK), RAVINE 10→8 (2: MISTAKE, SIDEWALK). No leavers elsewhere. TAIL+DOUBLE-only shrank 4→3 (DISPELL left — it is a REACH word; COMPASS, BADNESS, GLADNESS remain).
 
-## Changed scores (all engine-replayed, seed 7, play-test conditions)
+## Changed scores (before → after, all engine-verified)
+- REACH singles (LINK+REACH, School round, anchor = first letter): MACHINE 50, STICK 32, STOCK 32, UNIFORM 43, COMEBACK 79, MEGAPHONE 73. Neutral singles (no LINK): MACHINE 34, STICK 21, STOCK 21, UNIFORM 29, COMEBACK 53, MEGAPHONE 48.
+- REACH alley: MACHINE 50 → ELM 20 → MEGAPHONE 105, total 175. ELM is LINK+STAIR+REACH; none of the three is a School theme word, so no THEME bonus leaks into the alley.
+- New masters: MACHINE 576, UNIFORM 565, COMEBACK 618, MEGAPHONE 609 (all THEME+LINK+REACH + 500).
+- Older scores that gained REACH (all re-derived via node replay under the play-test's exact conditions, each matching the browser actuals exactly): LEAD 19→29; DEAD combo total 304→314 (DEAD's own 285 unchanged — knock-on of LEAD); PEAK alley COOK own 58→87, total 195→224; VALLEY alley LET own 18→27, total 89→98; CLOCK master 586→628; TROUGH alley TROPICAL own 57→86, cumulative 96→125, LAWYER cumulative 181→210 (LAWYER's own 85 unchanged — knock-on of TROPICAL); CHIPMUNK master 624→686; MISTAKE single 47→70; RAVINE alley MISTAKE 70, WONDERFUL cumulative 97→120 (own 50 unchanged), LEXIFORGE cumulative 251→274 (own 154 unchanged); SIDEWALK master 595→642.
+- Full-dictionary forge diff: exactly the 219 REACH words changed scores (215 old + 4 new), nothing else. Verified by node replay (neutral setup, anchor = last letter, empty theme set, fresh chain/streak): baseline replay-v43-baseline.json vs post-mechanic replay-v43-mechanic.json.
+- Must-not-regress (all verified identical): COOKIE 165, COFFEE 289, COMMITTEE 271, QUEUE 207, TEARDROP 175, SUCCESS 501, ACCESS 92, LEVEL 533, MADAM 666, THREAT 654, TRYST 355, SAUCE 69, WORDSMITH fresh forge 577, CIVIC master 1300, RAINBOW master 646, RHYTHM master 921, ADVENTURE master 688, BOXING master 617, ACTIVE 54 / master 581, FACETIOUS 202 / master 803, SPRING 66 / master 566, VEHICLE 81 / master 622, DAMAGE master 665, POTATO 797, NETWORK master 613, INTERNAL master 571, HOSPITAL master 615, FOOTBALL 216 (single) / master 824, FULL 51 / master 576, JUMP master 631, TEN 23, LETTER 37, STUDY total 104, TRAIN alley 59, CREST alley 151, TENANT chain 385, TON/NOT 43. (TAIL alley: v42 total 252, unchanged. NOTE: CLOCK master 586 is NO LONGER in this list — CLOCK is a REACH word, 586→628 is a real gain, not a regression. The v42 brief's must-not-regress list is wrong for CLOCK in v43. The TROUGH alley total 181 is superseded by the REACH gain, now 210.)
 
-- BOUND singles: NUTMEG 29 [LINK BOUND], ROSEMARY 51 [LINK BOUND], ANGELFISH 68 [LINK BOUND], GOLDEN 26 [LINK BOUND].
-- BOUND alley: ANGELFISH 68 → HYDRA 143 → AFTERMATH 157, total 368, 3 bounds, bound-alley badge granted. HYDRA is LINK+WAVE+CLUSTER+CREST+BOUND; AFTERMATH is LINK+QUAD+BOUND; only ANGELFISH is bare.
-- Stacking: LATE 23→35 [LINK WAVE WEAVE DIP BOUND], LACE total 49→73 [LINK VALLEY WEAVE BOUND], LAKE total 105→157 [LINK WAVE WEAVE DIP BOUND], LANE total 135→202 [LINK WAVE WEAVE DIP BOUND], GREEN 33→49 [LINK DOUBLE UNISON STUMBLE BOUND].
-- TAIL alley: FULL 51 → LULL 159 → LESS 42, total 252 (was 51/159/28, total 238). LESS is LINK+DOUBLE+VALLEY+TAIL+BOUND.
-- RAVINE alley: LEXIFORGE 103→154, total 200→251. LEXIFORGE is RAVINE+BOUND.
-- Masters changed: LECTURE 549→573 [MASTER THEME LINK QUAD BOUND].
-- New masters: NUTMEG 544, ROSEMARY 577, ANGELFISH 603, GOLDEN 539.
-- Must-not-regress (all verified identical): COOKIE 165, COFFEE 289, COMMITTEE 271, QUEUE 207, TEARDROP 175, SUCCESS 501, ACCESS 92, LEVEL 533, MADAM 666, THREAT 654, TRYST 355, SAUCE 69, WORDSMITH fresh forge 577, CIVIC master 1300, CLOCK master 586, RAINBOW master 646, RHYTHM master 921, ADVENTURE master 688, BOXING master 617, ACTIVE 54 / master 581, FACETIOUS 202 / master 803, SPRING 66 / master 566, VEHICLE 81 / master 622, DAMAGE master 665, POTATO 797, NETWORK master 613, INTERNAL master 571, HOSPITAL master 615, FOOTBALL 216 (single) / master 824, FULL 51 / master 576, JUMP master 631, TEN 23, LETTER 37, STUDY total 104, TRAIN alley 59, TROUGH alley 181, CREST alley 151, TENANT chain 385, TON/NOT 43. (TAIL alley: v41 total 238 → v42 total 252, see above.)
-- Neutral-setup controls (v42 engine vs BOUND-disabled copy, anchor = last letter, no theme): COOKIE 110, COFFEE 193, COMMITTEE 180, QUEUE 138, TEARDROP 97, SUCCESS 501, FOOTBALL 144, ACCESS 61, LEVEL 533, MADAM 666, THREAT 297, TRYST 355, SAUCE 31, WORDSMITH 51 — all identical. (Neutral values are NOT play-test absolutes; play-test absolutes were verified separately by the browser play-test.)
-- **Correction to v41's VERIFICATION.md (verified against the v41 engine): its neutral list says "FOOTBALL 96" — that is wrong. The v41 engine's neutral FOOTBALL is 144 (96 is the no-STRIDE value, i.e. the STRIDE-disabled copy's score).** The v42 neutral list above carries the correct 144.
+## Compression lever
+- **Multiplier table-drive** (done BEFORE the new mechanic landed): the 43 one-line `export const X_MULTIPLIER = v;` exports in config.js replaced by a single `MULTIPLIERS` object (THEME 1.5, LINK 1.5, LOOP 2, DOUBLE 1.25, all others 1.5, MOLTEN 2); engine.js imports `MULTIPLIERS` only and the scoring loop uses `MULTIPLIERS[k]` with string keys. **Verified: 0 forge diffs across all 4,600 words** (replay-v43.mjs neutral setup, baseline vs post-lever replay JSONs). No `_MULTIPLIER` references remain anywhere in the dir. **Dossier: 163,495 → 161,638 B (headroom 345 B → 2,202 B).**
+- NOTE for the push verification: config.js no longer has individual `X_MULTIPLIER = 1.5` lines — the new mechanic's multiplier is `REACH: 1.5` inside the MULTIPLIERS table; the push check must look for that instead.
 
-## Levers
+## Gates
+- **Play-test: 1,014 / 1,014 ALL PASS** (run 2 on final code; run 1 was 1,001 PASS + 13 FAIL — all 13 real REACH gains or their knock-ons, each re-derived via node replay under the play-test's exact conditions before updating the check).
+- **Soak: PASS** (score 319, forged 6, chain 6, redraws 0, no errors).
+- **Determinism: byte-identical** (dossier sha256 930bd24a727aa29aa7e7c45d4ac358d869326c0412e2fd63c298b7ec8ca73cb2, 3 runs).
+- **Fresh-dir: exit 0** (dossier built from a clean copy, text 163,105 B, sha identical to the main build).
+- **Dossier: 163,105 / 163,840 B (735 B headroom, bytes)** — all 12 game files' heads AND tails present (verified against the dossier text; the 8 root files — README, LICENSE, VERIFICATION, main.ts, serve.ts, shots.json, word-game-spec.txt, vendor — are not part of the dossier text by design, same as v42).
+- **End-screen:** LEVEL 180, 44 staged badges (counted from the list, not claimed); stat lines re-balanced (Misses moved to line A, Fuses to line B, Reaches added to line C); worst stat-line margin **41.5px/side on line A at double-digit counters** (B 42.5, C 70.3 — measured in the browser with canvas measureText at 15px Arial, the exact font drawStats uses for lines[2..4]; staged single-digit margins A 99.8 / B 105.0 / C 128.7, cross-checked against the screenshot pixels within ~1px).
+- **Level-select:** 180 levels, 18 rows, grid UNCHANGED from v42 (title 62, y0 94, card 34; last row bottoms 723, 13px clear of BACK — eyeballed).
+- **Screenshots:** cover 107,825 B, how-to 253,466 B, molten 115,691 B, end 164,982 B (all < 256 KiB); level-select.jpg re-shot.
+- **Daily master (run date, VM clock Dec 4): GRANITE, dailyBest 543.**
 
-- Shared `slopeScan()` in `game/src/detectors.js` (see "What changed"): RAVINE / RANGE / CREST / TROUGH shared one direction-change loop instead of four copies. Deep-compare verified — all 11 slope detectors byte-identical on all 4,596 shared words vs v41. detectors.js 13,758 → 13,589 B net.
-- No other lever was needed. The dossier landed at 163,495 B (345 B headroom) with no cut notice and all 12 game files' heads AND tails present in the dossier text.
+## Themes
+- New theme entries (base-36 3-char tokens into WORDS, master-first, validated all words in the dictionary): machine (21 words), uniform (20), comeback (20), megaphone (19). All four decode byte-identically to the word lists; every theme word is in the dictionary. ('factory' was NOT in the dictionary — replaced with 'workshop' in the machine theme.)
 
-## End screen
+## Bugs found and fixed
+1. **Probe uppercase trap (process, caught before building):** the first DIFF8 probe ran on the lowercase dictionary literal and reported all 215 DIFF8 words as DRY/CLUSTER — detectors expect UPPERCASE. Fixed by uppercasing first (v23 lesson, re-learned); the corrected probe gave DIFF8 215 / GAP5 81.
+2. **Census-script uppercase trap (same root cause):** the first census run reported WEAVE 0 / DUET 0 / DRY 4,604 — fixed the same way; the corrected census is the table above.
+3. **Masters-script off-by-one (my script, not the game):** the four new levels are indices 175–178, not 176–179 (Grand Forge is index 179). The first run failed with "Needs the anchor U" (it hit the Uniform level while forging MACHINE); fixed the indices, masters replayed cleanly.
+4. **Alley forged in a master round (my script, not the game):** forging MACHINE in its own level ends the round, so the alley can't continue there. Fixed by forging the alley in a non-master round (campaign 7, anchor overridden), exactly like v42's BOUND alley.
+5. **EXAM theme leak (alley choice, caught by engine audit):** the first REACH alley draft used EXAM as the middle word — EXAM is a School theme word, so it picked up a THEME bonus (206). Replaced with ELM (LINK+STAIR+REACH, no School theme membership) — clean alley 50 → 20 → 105 = 175.
+6. **VM clock is UTC (not a bug, noted):** the browser and node share the VM clock (Dec 4 UTC = Dec 5 CST). The daily master at build time is GRANITE (doy 338 % 288 = 50), dailyBest 543 — recorded as of the run date.
 
-- LEVEL 176, Score 1145, 44 staged badges (counted from the list, not claimed; 0 BOUND — the staged list is the frozen historical list, same as v41's 0 STRIDE).
-- Staged stats: Bounds 0; Strides 3 (NIGHT, LETTER, TEN — engine-audited); Troughs 3 (MADAM, TRYST, TENANT); Vaults / Crests / Ravines / Ranges 0.
-- Stat lines, 15px Arial for lines 2–3 (16px in v41) centered at 640 (measured in the browser with canvas measureText):
-  - A (Theme): staged 1007.8px / two-digit 1116.3px — margin 81.9px/side (was 1075.0/1190.7 at 16px in v41).
-  - B (Bookends): staged 1003.2px / two-digit 1120.0px — margin 80.0px/side (was 1070.1/1194.7 at 16px in v41).
-  - C (Fuses): staged 1076.8px / two-digit 1201.9px — margin 39.0px/side (was 1066.8/1191.3 at 16px in v41 — gained "· Bounds 0", now the worst line).
-  - Score line: staged 104.5px; Words-forged line: staged 547.6px / two-digit 558.7px (both 20px, trivial).
-- All lines fit at double-digit counters with margin. No re-balance needed — but the worst margin (39.0px/side on line C) is thinner than v41's 42.6px; the next mechanic will likely need a re-balance or a shorter line.
+## Exposures
+- Dossier headroom 735 B after the lever (was 345 B in v42; the lever freed 1,857 B, the REACH work added back ~1,467 B); the next version will need another lever.
+- How-to screenshot 253,466 B — only 8,678 B under the 256 KiB cap (quality already 70 in shots.json since v31).
+- End-screen stat-line margins at double-digit counters: A 41.5 / B 42.5 / C 70.3 px/side (re-balanced this version; line A is now the tightest — it was line C at 39.0px/side in v42).
+- Pre-existing, NOT fixed (deferred per the brief): how-to leading tight (13px text on 10.2px step); TWIN-section intro comment still says COFFEE 193 (stale since v25; play-test 289 is authoritative); INTERNAL is not a theme word in its own level (pre-existing quirk).
+- The v39-era RAVINE intro comment in playtest.cjs said "214 words, 14 bare" (stale since v39) — fixed to "215 words, 8 bare" in v43.
 
-## How-to and screenshots
+## Count audit (README/VERIFICATION corrections)
+- EDGE paragraph now says "eleven ways" (BOOKEND + TAIL + SANDWICH + positional 0–8 = 3 + 8); the five positional paragraphs (GAP/SPAN/LEAP/VAULT/STRIDE/BOUND) now say "the nine ways" (was "the eight ways"); the REACH paragraph states "the nine ways". All re-derived from the v43 engine census.
+- CANVAS 554→581 fix (found by the v40 bundle agent, fixed in v41): CANVAS master is 581, engine-verified against the v43 engine — unchanged. ALWAYS 588, CLOCK 586→628 (CLOCK gained REACH — see changed scores), CONCERT 559 engine-verified against the v43 engine — unchanged. The other "554" in the README is VENTURE's master score — correct, left alone.
+- **QUAD masters correction (from the v42 bundle agent, applied in v43):** the QUAD masters line reads "VENTURE, VEHICLE, TORNADO and LECTURE (554, 622, 597 and 573 points)" — VENTURE 554 is the Adventure-level master; ADVENTURE 688 is the Travel master. The v41 prompt's "ADVENTURE (688)" in that line was wrong. Verified in the v43 README: the QUAD paragraph says VENTURE 554; the two "ADVENTURE (688 points as the Travel master)" mentions (LEAP and CREST paragraphs) are correct uses and were left alone.
+- **FOOTBALL neutral:** v41's VERIFICATION.md neutral list "FOOTBALL 96" is WRONG — verified against the v43 engine: neutral FOOTBALL is 144 (96 is the no-STRIDE value). Not repeated anywhere in v43.
+- **TAIL+DOUBLE-only 4→3:** DISPELL left (it is a REACH word); COMPASS, BADNESS, GLADNESS remain.
 
-- How-to: 56 lines (was 55), step 10.0 (unchanged). BOUND bullet added ("a word whose first and last letters are exactly seven steps apart in the alphabet (NUTMEG, ROSEMARY, ANGELFISH) pays ×1.5; the ends bound seven letters"); scoring line now ends "…a STRIDE pays ×1.5; a BOUND pays ×1.5; LINKs in a row…". All 56 lines fit (eyeballed in the re-shot screenshot; the last text line sits just above the chain tiles).
-- Screenshots (all < 256 KiB): 1-cover.jpg 107,349 B, 2-howto.jpg 250,702 B, 3-molten.jpg 115,264 B, 4-end.jpg 164,240 B.
-- Level-select: 176 cards, all visible; last row (171 Toucan, 172 Nutmeg, 173 Rosemary, 174 Angelfish, 175 Golden, 176 Grand Forge) bottoms at 723, 13px clear of the BACK button (verified by reading the re-shot screenshot + the zoomed bottom crop).
-- Cover: TENANT 565 pts, all 7 tags visible (LOOP! · NEST! · FUSE! · BOOKEND! · SANDWICH! · QUAD! · TROUGH!); chain panel shows LATE "LINK WAVE WEAVE DIP BOUND" (new BOUND tag) and NIGHT "LINK VALLEY CLUSTER STRIDE"; "Badges 0 / 100".
+## Session IDs (for future bundle briefs)
+- v3 = 52c325fc-fd44-4fda-a33e-7b9dbe6ce4cf, v8 = 95b1de3a-37a6-4f5e-9541-3e69a4b2097a (corrected).
+- v42 builder session (continuation) = 8957901f-68b3-4253-bc67-bec9f74131b5.
+- v43 builder session = ee07c56d-494e-447b-9ae9-5f1ef50ad0bf.
 
-## Verification runs
-
-- **Play-test: 985/985 ALL PASS** (run 2, on the final code; 958 v41 checks + 27 new: 8 new-level checks, 2 BOUND singles + bound count + bound-smith badge, ROSEMARY/ANGELFISH/GOLDEN singles, 3 alley scores + bound count + bound-alley badge, 8 master checks). Exit 0, no console/page/request errors. Daily master HAMMER, dailyBest 535.
-  - Run 1: 977 PASS, 8 FAIL — all 8 were real BOUND gains, each re-derived via node replay under the play-test's exact conditions before updating the check: LATE 23→35, LACE total 49→73, LAKE total 105→157, LANE total 135→202, GREEN 33→49, TAIL alley LESS total 238→252, LECTURE master 549→573, RAVINE alley LEXIFORGE total 200→251.
-  - Run 2: 985/985 ALL PASS.
-- **Soak: PASS** — score 356, forged 6, chain 6, redraws 0, no errors.
-- **Determinism: PASS** — three main.ts runs on the final code produce byte-identical dossier.json (sha256 684ea4a992eaa1e2ec5042c691dd201b157c1e706e8b83c32c8bc99ac2d80098). (An earlier set of runs hashed 6a66537b… — that was before the screenshots were re-shot; the dossier.json embeds screenshot metadata, so re-shooting changed the file hash while the dossier text stayed 163,495 B.)
-- **Fresh-dir: exit 0** — dossier 163,495 B, same as in-place.
-- **Dossier: 163,495 / 163,840 B (345 B headroom, bytes via Buffer.byteLength).** All 12 game files' heads AND tails present in the dossier text (index.html + 11 files in game/src/). No cut notice.
-
-## Count audit (README / VERIFICATION cross-checks)
-
-- EDGE paragraph now says "ten ways a word's edges can relate" (was "nine ways" in v41 — BOUND is the 10th: BOOKEND + TAIL + SANDWICH + positional 0–7 = 3 + 7). The five positional-family paragraphs (GAP / SPAN / LEAP / VAULT / STRIDE) say "the eight ways" (positional family diff 0–7 = 8 — correct, do NOT change to nine). All verified by reading the README lines.
-- CANVAS 554→581 fix (found by the v40 bundle agent, fixed in v41): CANVAS master is 581, engine-verified against the v42 engine — unchanged. ALWAYS 588, CLOCK 586, CONCERT 559 engine-verified against the v42 engine — all unchanged. The other "554" in the README is VENTURE's master score — correct, left alone.
-- README census figures re-derived from the v42 engine census (this file's table), not copied from v41: WEAVE 903, DUET 881, CLUSTER 664, TROUGH 533 / 26 bare, RANGE 225, EDGE 403, GAP 415, STUMBLE 488, BOOKEND 228 / 43 palindromes / 185 non-palindromes, TAIL 193, BRIDGE bare 29, STUMBLE bare 61, DIP bare 47, QUAD bare 6, CREST bare 15, RAVINE bare 10, TAIL+DOUBLE-only 4 (COMPASS, DISPELL, BADNESS, GLADNESS).
-- README bounty link is a real Markdown link (`See [the bounty page](https://make.fun/bounty/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01).`) — verified, never revert to plain text.
-- FOOTBALL neutral-value correction (see Changed scores): v41's VERIFICATION.md "FOOTBALL 96" is wrong; the v41 engine's neutral FOOTBALL is 144.
-
-## Bugs found + fixed
-
-1. **Level-select grid overflow at 176 levels (REAL, found by geometry check before running).** At v40 geometry (y0 98, card 36) the 18th row would bottom at 763, 27px under the BACK button — the last row (171–176) would be hidden. Fixed in `game/src/render.js`: title 66→62, subtitle 92→88, y0 98→94, card 36→34; last row now bottoms at 723, 13px clear. Verified by eyeballing the re-shot level-select screenshot (all 176 cards visible, last row clear of BACK).
-2. **Tooling paths pointed at v41 (found by the first builder, fixed before running).** `devtools/shots.cjs` ROOT and `devtools/soak.cjs` words.js path still pointed at the v41 dir; `devtools/levelselect.cjs` comment still said "168-level". All fixed to v42 / "176-level".
-3. **Stale dossier.json in out/ (found by the heads-and-tails check).** The out/dossier.json on disk was generated before the render.js grid edit, so render.js's new content diverged from it (head and tail matched, full content did not). Regenerated with the current code — all 12 files now fully present, sha256 matches the determinism runs.
-4. **Audit-script tag lists were wrong (found by engine cross-check, audit only — no game code affected).** The first builder's audit script reported HYDRA as WAVE+WEAVE+QUINTET+DUET+BOUND and AFTERMATH as DOUBLE+QUAD+BOUND. The engine's `intrinsicTags` says HYDRA is WAVE+CLUSTER+CREST+BOUND and AFTERMATH is QUAD+BOUND (DOUBLE needs an *adjacent* doubled letter — AFTERMATH's repeats are separated; HYDRA has one vowel, so it can never be a QUINTET). All tag claims in this file come from the engine's `intrinsicTags`, not from the audit script. The audit script's counts (census totals, bare lists, forge diff) were re-verified independently and are correct.
-5. **Stale server on port 8081 (recurring).** A python http.server from an earlier session held 8081; killed by PID (not `pkill -f`, which SIGTERMs the exec shell itself — v41 lesson). Fresh server started, curl-verified "176 themed levels" + BOUND_MULTIPLIER before the play-test.
-6. **README bare-list audit (found by engine audit, fixed in README only).** PEAK bare 41→33, VALLEY bare 58→46, DUET bare 42→38, CLUSTER bare 41→36, SANDWICH bare 9→8, BRIDGE bare 31→29, STUMBLE bare 62→61, DIP bare 48→47, QUAD bare 8→6, TROUGH bare 35→26, CREST bare 17→15, RAVINE bare 13→10, TAIL+DOUBLE-only 6→4 (SNOWBALL, SNOWFALL left). All leavers engine-verified as BOUND words.
-
-## Known issues / exposures
-
-- **How-to leading (pre-existing, NOT a v42 regression).** 13px text on a 10.0px step means descenders occasionally touch the next line's caps on zoom. A real fix needs a layout change and is deferred to a later version. The text remains readable and the play-test passes.
-- **TWIN-section intro comment still says COFFEE 193 (pre-existing, stale since v25).** Play-test 289 is authoritative; left as-is.
-- **INTERNAL is not a theme word in its own level** (the 'internal' theme does not contain 'internal') — pre-existing quirk; its master score 571 comes from LINK only.
-- **How-to screenshot 250,702 B** — only 11,442 B under the 256 KiB cap; the next mechanic's bullet will need a quality check (lower quality in shots.json if needed).
-- **Dossier headroom 345 B** — the next mechanic will need another compression lever first.
-- **End-screen line C margin 39.0px/side at double-digit counters** — fits, but thinner than v41's 42.6px; the next mechanic will likely need a re-balance or a shorter line.
-- **README bounty link** is a real Markdown link (`See [the bounty page](https://make.fun/bounty/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01).`) — verified, never revert to plain text.
-- **Session IDs for the bundle brief (standing correction):** v3 = 52c325fc-fd44-4fda-a33e-7b9dbe6ce4cf (no hyphen in the last segment) and v8 = 95b1de3a-37a6-4f5e-9541-3e69a4b2097a (trailing "a"). The v39/v40/v41 usage files already carry the real IDs; use the real IDs in any future session list.
-
-## Files
-
-- `~/workspace/more-bounties/word-game-20261204-v42/` — game, devtools (playtest.cjs, shots.cjs, soak.cjs, levelselect.cjs), README.md, VERIFICATION.md (this file).
-- Screenshots in `screenshots/` (4 files, max 4). Level-select capture in `devtools/level-select.jpg`.
-- Session: 8957901f-68b3-4253-bc67-bec9f74131b5.
+## Files changed
+- game/src/config.js (MULTIPLIERS table-drive; REACH: 1.5; 4 new LEVELS_RAW rows; legend badge 180; reach-smith/reach-alley badges; DAILY_MASTERS +8; MODES.campaign.desc '180 themed levels')
+- game/src/detectors.js (isReachWord + intrinsicTags entry)
+- game/src/engine.js (reaches: 0 in freshStats; isReach scoring + table entry; badgeRows; tags)
+- game/src/words.js (4 new words; 4 new THEMES entries)
+- game/src/render.js (how-to REACH bullet; scoring line +REACH; statLines re-balance; title menu '180 themed levels')
+- game/src/shots.js (end scene index 175→179; staged reaches: 0)
+- devtools/playtest.cjs (v43 content block; 21 new REACH checks; 13 updated expectations, all re-derived)
+- devtools/shots.cjs, devtools/soak.cjs, devtools/levelselect.cjs (v43 paths / 180-level comment)
+- README.md (REACH paragraph; counts 180/102/288; family paragraphs nine/eleven ways; bare-list leavers; changed master scores)
+- shots.json (unchanged — quality 70 for how-to already)
