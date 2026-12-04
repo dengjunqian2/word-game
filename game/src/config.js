@@ -44,7 +44,7 @@ export const MULTIPLIERS = {
   TAIL: 1.5, SANDWICH: 1.5, EDGE: 1.5, GAP: 1.5, BRIDGE: 1.5, TRIO: 1.5,
   STUMBLE: 1.5, DIP: 1.5, QUAD: 1.5, SPAN: 1.5, LEAP: 1.5, VAULT: 1.5,
   TROUGH: 1.5, CREST: 1.5, RAVINE: 1.5, RANGE: 1.5, STRIDE: 1.5, BOUND: 1.5,
-  MOLTEN: 2, REACH: 1.5, STRETCH: 1.5, DECADE: 1.5, ELEVEN: 1.5,
+  MOLTEN: 2, REACH: 1.5, STRETCH: 1.5, DECADE: 1.5, ELEVEN: 1.5, DOZEN: 1.5,
 };
 export const CHAIN_STEP = 0.1;
 export const CHAIN_CAP = 1.5;
@@ -84,7 +84,7 @@ const BADGES_RAW = [
   ['molten-keeper', 'Go molten twice in one round'],
   ['hoarder', 'Forge 12 words in one round'],
   ['grand-smith', 'Forge the WORDSMITH Master Word'],
-  ['legend', 'Finish level 192, Grand Forge'],
+  ['legend', 'Finish level 196, Grand Forge'],
   ['loop-smith'],
   ['chain-reaction', 'Forge 5 LINKs in a row'],
   ['molten-loop', 'Forge a LOOP while molten'],
@@ -175,6 +175,8 @@ const BADGES_RAW = [
   ['decade-alley'],
   ['eleven-smith'],
   ['eleven-alley'],
+  ['dozen-smith'],
+  ['dozen-alley'],
   ['chain-master', 'Reach a link chain of 8 in one round'],
   ['collector', 'Forge 5 theme words in one round'],
 ];
@@ -196,231 +198,232 @@ const badgeDesc = (id) => {
 export const BADGES = BADGES_RAW.map(([id, desc]) => ({ id, name: badgeName(id), desc: desc || badgeDesc(id) }));
 
 
-// Levels as compact rows: [name, theme?, master, goal?, seconds?] — the theme
-// is omitted when it is the lowercase level name. Mapped to objects below so
-// the rest of the game reads level.name / .theme / .master / .goal / .seconds
-// unchanged. (Dossier lever: the object keys repeated 112 times cost ~4 KB
-// of dossier text.)
-const LEVELS_RAW = [
-  ['First Light', 'everyday', 'SUNRISE', 6, 150],
-  ['Kitchen', 'SAUCEPAN', 7, 150],
-  ['Animals', 'ELEPHANT', 7, 150],
-  ['Space', 'TELESCOPE', 7, 150],
-  ['Sports', 'CHAMPION', 8, 150],
-  ['Music', 'HARMONY', 8, 150],
-  ['Ocean', 'DOLPHIN', 8, 150],
-  ['School', 'LIBRARY', 8, 150],
-  ['Weather', 'THUNDER', 9, 150],
-  ['Garden', 'BUTTERFLY', 9, 150],
-  ['Travel', 'ADVENTURE', 9, 150],
-  ['Master Forge', 'mixed', 'LEXIFORGE', 10, 180],
-  ['Forest', 'REDWOOD', 10, 180],
-  ['Winter', 'SNOWFLAKE', 10, 180],
-  ['Castle', 'TREASURE', 11, 180],
-  ['Desert', 'MIRAGE', 11, 180],
-  ['Jungle', 'JAGUAR', 11, 180],
-  ['Volcano', 'ERUPTION', 12, 210],
-  ['Summit', 'sky', 'RAINBOW', 12, 210],
-  ['Farm', 'HARVEST', 12, 210],
-  ['Circus', 'ACROBAT', 12, 210],
-  ['Market', 'MERCHANT', 12, 210],
-  ['Harbor', 'ANCHOR', 12, 210],
-  ['Workshop', 'HAMMER', 12, 210],
-  ['Bakery', 'CROISSANT', 12, 210],
-  ['Theater', 'SPOTLIGHT', 12, 210],
-  ['Mountain', 'AVALANCHE', 12, 210],
-  ['Library', 'BOOKWORM', 12, 210],
-  ['River', 'WATERFALL', 12, 210],
-  ['Island', 'PARADISE', 12, 210],
-  ['Village', 'COTTAGE', 12, 210],
-  ['Meadow', 'BUTTERCUP', 13, 240],
-  ['Observatory', 'STARGAZER', 13, 240],
-  ['Vineyard', 'GRAPEVINE', 13, 240],
-  ['Lighthouse', 'LANTERN', 13, 240],
-  ['Foundry', 'FOUNDRY', 13, 240],
-  ['Orchard', 'ORCHARD', 13, 240],
-  ['Museum', 'MUSEUM', 13, 240],
-  ['Aurora', 'AURORA', 13, 240],
-  ['Canyon', 'CANYON', 13, 240],
-  ['Safari', 'SAFARI', 13, 240],
-  ['Glacier', 'GLACIER', 13, 240],
-  ['Comet', 'COMET'],
-  ['Beach', 'SEASHELL'],
-  ['Rainforest', 'PARROT'],
-  ['Arctic', 'PENGUIN'],
-  ['Spaceport', 'STARSHIP'],
-  ['Zoo', 'GIRAFFE'],
-  ['Cavern', 'CRYSTAL'],
-  ['Prairie', 'SUNFLOWER'],
-  ['Lagoon', 'MERMAID'],
-  ['Festival', 'FIREWORK'],
-  ['Swamp', 'CROCODILE'],
-  ['Tundra', 'WALRUS'],
-  ['Reef', 'OCTOPUS'],
-  ['Grove', 'APPLE'],
-  ['Bookshop', 'BOOK'],
-  ['Sweetshop', 'sweets', 'COOKIE'],
-  ['Blossom', 'BLOOM'],
-  ['Willow', 'WILLOW'],
-  ['Warren', 'RABBIT'],
-  ['Cabin', 'CABIN'],
-  ['Outback', 'WOMBAT'],
-  ['Surf', 'WAVE'],
-  ['Gale', 'WIND'],
-  ['Playground', 'play', 'JUMP'],
-  ['Dunes', 'SAND'],
-  ['Paper', 'PAPER'],
-  ['Tiger', 'TIGER'],
-  ['Banana', 'BANANA'],
-  ['Palace', 'PALACE'],
-  ['Rain', 'RAIN'],
-  ['Boat', 'BOAT'],
-  ['Audio', 'AUDIO'],
-  ['Dream', 'DREAM'],
-  ['Moon', 'MOON'],
-  ['Green', 'GREEN'],
-  ['Seed', 'SEED'],
-  ['Coffee', 'COFFEE'],
-  ['Balloon', 'BALLOON'],
-  ['Success', 'SUCCESS'],
-  ['Committee', 'COMMITTEE'],
-  ['Football', 'FOOTBALL'],
-  ['Rhythm', 'RHYTHM'],
-  ['Glyph', 'GLYPH'],
-  ['Crypt', 'CRYPT'],
-  ['Myth', 'MYTH'],
-  ['Sequoia', 'SEQUOIA'],
-  ['Facetious', 'FACETIOUS'],
-  ['Education', 'EDUCATION'],
-  ['Eunoia', 'EUNOIA'],
-  ['Street', 'STREET'],
-  ['Spring', 'SPRING'],
-  ['Battle', 'BATTLE'],
-  ['Bright', 'BRIGHT'],
-  ['Beauty', 'BEAUTIFUL'],
-  ['Curious', 'CURIOUS'],
-  ['Precious', 'PRECIOUS'],
-  ['Gorgeous', 'GORGEOUS'],
-  ['Classic', 'CLASSIC'],
-  ['Elevate', 'ELEVATE'],
-  ['Seamless', 'SEAMLESS'],
-  ['Memory', 'REMEMBER'],
-  ['Full', 'FULL'],
-  ['Bell', 'BELL'],
-  ['Class', 'CLASS'],
-  ['Jazz', 'JAZZ'],
-  ['Mom', 'MOM'],
-  ['Alarm', 'ALARM'],
-  ['Civic', 'CIVIC'],
-  ['Radar', 'RADAR'],
-  ['Degree', 'DEGREE'],
-  ['Misspell', 'spell', 'MISSPELL'],
-  ['Damage', 'DAMAGE'],
-  ['Potato', 'POTATO'],
-  ['Rocket', 'ROCKET'],
-  ['Listen', 'LISTEN'],
-  ['Together', 'TOGETHER'],
-  ['Cupcake', 'CUPCAKE'],
-  ['Always', 'ALWAYS'],
-  ['Canvas', 'CANVAS'],
-  ['Clock', 'CLOCK'],
-  ['Concert', 'CONCERT'],
-  ['Global', 'GLOBAL'],
-  ['Grocery', 'GROCERY'],
-  ['Homework', 'HOMEWORK'],
-  ['Internal', 'INTERNAL'],
-  ['Black', 'BLACK'],
-  ['Century', 'CENTURY'],
-  ['History', 'HISTORY'],
-  ['Destiny', 'DESTINY'],
-  ['Plane', 'PLANE'],
-  ['Garlic', 'GARLIC'],
-  ['Shape', 'SHAPE'],
-  ['Write', 'WRITE'],
-  ['Adventure', 'VENTURE'],
-  ['Vehicle', 'VEHICLE'],
-  ['Tornado', 'TORNADO'],
-  ['Lecture', 'LECTURE'],
-  ['Badge', 'BADGE'],
-  ['Bridge', 'BRIDGE'],
-  ['Victory', 'VICTORY'],
-  ['Network', 'NETWORK'],
-  ['Active', 'ACTIVE'],
-  ['Hospital', 'HOSPITAL'],
-  ['Planet', 'PLANET'],
-  ['Vendor', 'VENDOR'],
-  ['Warrior', 'WARRIOR'],
-  ['Mentor', 'MENTOR'],
-  ['Saturn', 'SATURN'],
-  ['Boxing', 'BOXING'],
-  ['Basket', 'BASKET'],
-  ['Carpet', 'CARPET'],
-  ['Jacket', 'JACKET'],
-  ['Melody', 'MELODY'],
-  ['Dragon', 'DRAGON'],
-  ['Chipmunk', 'CHIPMUNK'],
-  ['Surfing', 'SURFING'],
-  ['Orange', 'ORANGE'],
-  ['Tsunami', 'TSUNAMI'],
-  ['Skating', 'SKATING'],
-  ['Sidewalk', 'SIDEWALK'],
-  ['Vintage', 'VINTAGE'],
-  ['Chapter', 'CHAPTER'],
-  ['Gravity', 'GRAVITY'],
-  ['Discover', 'DISCOVER'],
-  ['Produce', 'PRODUCE'],
-  ['Thorn', 'THORN'],
-  ['Lumber', 'LUMBER'],
-  ['Kindle', 'KINDLE'],
-  ['Toucan', 'TOUCAN'],
-  ['Nutmeg', 'NUTMEG'],
-  ['Rosemary', 'ROSEMARY'],
-  ['Angelfish', 'ANGELFISH'],
-  ['Golden', 'GOLDEN'],
-  ['Machine', 'MACHINE'],
-  ['Uniform', 'UNIFORM'],
-  ['Comeback', 'COMEBACK'],
-  ['Megaphone', 'MEGAPHONE'],
-  ['Brick', 'BRICK'],
-  ['Think', 'THINK'],
-  ['Pricey', 'PRICEY'],
-  ['Bookmark', 'BOOKMARK'],
-  ['Design', 'DESIGN'],
-  ['Radish', 'RADISH'],
-  ['Bengal', 'BENGAL'],
-  ['Dandelion', 'DANDELION'],
-  ['Price', 'PRICE'],
-  ['Pride', 'PRIDE'],
-  ['Picture', 'PICTURE'],
-  ['Angel', 'ANGEL'],
-  ['Grand Forge', 'mixed', 'WORDSMITH', 12, 210],
-];
+// Levels as one pipe string, one row per line: name|theme?|master|goal?|seconds? —
+// the theme is omitted when it is the lowercase level name. (Dossier lever:
+// the 192 array rows cost ~2 KB of dossier text; the string form is ~1.8 KB
+// smaller and the parser below reproduces the mapped objects exactly.)
+const LEVELS_STR = `
+First Light|everyday|SUNRISE|6|150
+Kitchen|SAUCEPAN|7|150
+Animals|ELEPHANT|7|150
+Space|TELESCOPE|7|150
+Sports|CHAMPION|8|150
+Music|HARMONY|8|150
+Ocean|DOLPHIN|8|150
+School|LIBRARY|8|150
+Weather|THUNDER|9|150
+Garden|BUTTERFLY|9|150
+Travel|ADVENTURE|9|150
+Master Forge|mixed|LEXIFORGE|10|180
+Forest|REDWOOD|10|180
+Winter|SNOWFLAKE|10|180
+Castle|TREASURE|11|180
+Desert|MIRAGE|11|180
+Jungle|JAGUAR|11|180
+Volcano|ERUPTION|12|210
+Summit|sky|RAINBOW|12|210
+Farm|HARVEST|12|210
+Circus|ACROBAT|12|210
+Market|MERCHANT|12|210
+Harbor|ANCHOR|12|210
+Workshop|HAMMER|12|210
+Bakery|CROISSANT|12|210
+Theater|SPOTLIGHT|12|210
+Mountain|AVALANCHE|12|210
+Library|BOOKWORM|12|210
+River|WATERFALL|12|210
+Island|PARADISE|12|210
+Village|COTTAGE|12|210
+Meadow|BUTTERCUP|13|240
+Observatory|STARGAZER|13|240
+Vineyard|GRAPEVINE|13|240
+Lighthouse|LANTERN|13|240
+Foundry|FOUNDRY|13|240
+Orchard|ORCHARD|13|240
+Museum|MUSEUM|13|240
+Aurora|AURORA|13|240
+Canyon|CANYON|13|240
+Safari|SAFARI|13|240
+Glacier|GLACIER|13|240
+Comet|COMET
+Beach|SEASHELL
+Rainforest|PARROT
+Arctic|PENGUIN
+Spaceport|STARSHIP
+Zoo|GIRAFFE
+Cavern|CRYSTAL
+Prairie|SUNFLOWER
+Lagoon|MERMAID
+Festival|FIREWORK
+Swamp|CROCODILE
+Tundra|WALRUS
+Reef|OCTOPUS
+Grove|APPLE
+Bookshop|BOOK
+Sweetshop|sweets|COOKIE
+Blossom|BLOOM
+Willow|WILLOW
+Warren|RABBIT
+Cabin|CABIN
+Outback|WOMBAT
+Surf|WAVE
+Gale|WIND
+Playground|play|JUMP
+Dunes|SAND
+Paper|PAPER
+Tiger|TIGER
+Banana|BANANA
+Palace|PALACE
+Rain|RAIN
+Boat|BOAT
+Audio|AUDIO
+Dream|DREAM
+Moon|MOON
+Green|GREEN
+Seed|SEED
+Coffee|COFFEE
+Balloon|BALLOON
+Success|SUCCESS
+Committee|COMMITTEE
+Football|FOOTBALL
+Rhythm|RHYTHM
+Glyph|GLYPH
+Crypt|CRYPT
+Myth|MYTH
+Sequoia|SEQUOIA
+Facetious|FACETIOUS
+Education|EDUCATION
+Eunoia|EUNOIA
+Street|STREET
+Spring|SPRING
+Battle|BATTLE
+Bright|BRIGHT
+Beauty|BEAUTIFUL
+Curious|CURIOUS
+Precious|PRECIOUS
+Gorgeous|GORGEOUS
+Classic|CLASSIC
+Elevate|ELEVATE
+Seamless|SEAMLESS
+Memory|REMEMBER
+Full|FULL
+Bell|BELL
+Class|CLASS
+Jazz|JAZZ
+Mom|MOM
+Alarm|ALARM
+Civic|CIVIC
+Radar|RADAR
+Degree|DEGREE
+Misspell|spell|MISSPELL
+Damage|DAMAGE
+Potato|POTATO
+Rocket|ROCKET
+Listen|LISTEN
+Together|TOGETHER
+Cupcake|CUPCAKE
+Always|ALWAYS
+Canvas|CANVAS
+Clock|CLOCK
+Concert|CONCERT
+Global|GLOBAL
+Grocery|GROCERY
+Homework|HOMEWORK
+Internal|INTERNAL
+Black|BLACK
+Century|CENTURY
+History|HISTORY
+Destiny|DESTINY
+Plane|PLANE
+Garlic|GARLIC
+Shape|SHAPE
+Write|WRITE
+Adventure|VENTURE
+Vehicle|VEHICLE
+Tornado|TORNADO
+Lecture|LECTURE
+Badge|BADGE
+Bridge|BRIDGE
+Victory|VICTORY
+Network|NETWORK
+Active|ACTIVE
+Hospital|HOSPITAL
+Planet|PLANET
+Vendor|VENDOR
+Warrior|WARRIOR
+Mentor|MENTOR
+Saturn|SATURN
+Boxing|BOXING
+Basket|BASKET
+Carpet|CARPET
+Jacket|JACKET
+Melody|MELODY
+Dragon|DRAGON
+Chipmunk|CHIPMUNK
+Surfing|SURFING
+Orange|ORANGE
+Tsunami|TSUNAMI
+Skating|SKATING
+Sidewalk|SIDEWALK
+Vintage|VINTAGE
+Chapter|CHAPTER
+Gravity|GRAVITY
+Discover|DISCOVER
+Produce|PRODUCE
+Thorn|THORN
+Lumber|LUMBER
+Kindle|KINDLE
+Toucan|TOUCAN
+Nutmeg|NUTMEG
+Rosemary|ROSEMARY
+Angelfish|ANGELFISH
+Golden|GOLDEN
+Machine|MACHINE
+Uniform|UNIFORM
+Comeback|COMEBACK
+Megaphone|MEGAPHONE
+Brick|BRICK
+Think|THINK
+Pricey|PRICEY
+Bookmark|BOOKMARK
+Design|DESIGN
+Radish|RADISH
+Bengal|BENGAL
+Dandelion|DANDELION
+Price|PRICE
+Pride|PRIDE
+Picture|PICTURE
+Angel|ANGEL
+Broken|BROKEN
+Finger|FINGER
+Honest|HONEST
+Monkey|MONKEY
+Grand Forge|mixed|WORDSMITH|12|210
+`;
 
-// Rows carry the theme only when it differs from the lowercase level name;
-// otherwise the theme defaults to it ('Kitchen' -> 'kitchen'). A row's
-// second element is the master when it is all-uppercase, the theme when it
-// is lowercase — masters are always uppercase, themes always lowercase.
-// (Dossier lever: the repeated themes cost ~1.3 KB of dossier text.)
-export const LEVELS = LEVELS_RAW.map((row) => {
-  const name = row[0];
+// A field is the theme when it is lowercase, the master when it is all-uppercase —
+// masters are always uppercase, themes always lowercase.
+export const LEVELS = LEVELS_STR.split('\n').filter(Boolean).map((line) => {
+  const f = line.split('|');
+  const name = f[0];
   let i = 1;
   let theme = name.toLowerCase();
-  if (!/^[A-Z]+$/.test(row[i])) { theme = row[i]; i += 1; }
-  const master = row[i]; i += 1;
-  const goal = row[i] ?? 14; i += 1;
-  const seconds = row[i] ?? 240;
+  if (!/^[A-Z]+$/.test(f[i])) { theme = f[i]; i += 1; }
+  const master = f[i]; i += 1;
+  const goal = f[i] === undefined ? 14 : +f[i]; i += 1;
+  const seconds = f[i] === undefined ? 240 : +f[i];
   return { name, theme, goal, seconds, master };
 });
 
 export const MODES = {
-  campaign: { name: 'Campaign', desc: '192 themed levels — forge the goal words before time runs out' },
+  campaign: { name: 'Campaign', desc: '196 themed levels — forge the goal words before time runs out' },
   blitz: { name: 'Blitz', desc: '90 seconds, endless rack — how much can you forge?' },
   zen: { name: 'Zen', desc: 'No timer — forge 15 words at your own pace' },
   daily: { name: 'Daily Forge', desc: "Today's puzzle — one master word, same for everyone" },
 };
 
 
-export const DAILY_MASTERS = 'EMBER FORGE ANVIL FLAME STEEL CROWN SILVER GOLD PEARL RUBY COPPER BRONZE CRYSTAL MARBLE OPAL JADE IVORY AMBER CORAL ONYX TOPAZ SAPPHIRE EMERALD QUARTZ GARNET PLATINUM TITANIUM ZIRCON AMETHYST OBSIDIAN MOONSTONE SUNSTONE TURQUOISE MALACHITE LAPIS DIAMOND AGATE JASPER PERIDOT BERYL CITRINE FLINT SPINEL HEMATITE MAGNETITE BISMUTH COBALT NICKEL ZINC SLATE GRANITE BASALT PUMICE SULFUR PEBBLE BOULDER ALLOY INGOT HAMMER SPARK WELD GRIND MOLD APPLE BOOK COOKIE BLOOM MOON DEED NOON CAT RAIN TEAL TIGER NIGHT WET SAW WAVE WIND JUMP SAND LIVE RIVER WATER PAPER BANANA PALACE LEVEL MUSIC TOMATO VENUS BEACH QUEEN CLOUD HOUSE BREAD TOAST OCEAN AGREE BREEZE CHEESE FLOOR PROOF SLEEP SWEET BALLOON COFFEE SUCCESS COMMITTEE FOOTBALL OCCASION ACCESS RHYTHM SYZYGY GLYPH NYMPH CRYPT MYTH LYNX SEQUOIA FACETIOUS EDUCATION EUNOIA EQUATION DIALOGUE AUDIOTAPE STREET SCHOOL SPRING THREE BATTLE BRIGHT WATCH QUEUE BEAUTIFUL CURIOUS PRECIOUS GORGEOUS DELICIOUS SERIOUS CLASSIC ELEVATE SEAMLESS REMEMBER RUMOR ALFALFA DEIFIED FULL BELL CLASS FREE JAZZ GRASS STRESS MOM DAD POP BABY ALARM CIVIC RADAR DEGREE MISSPELL DAMAGE POTATO FLEECE QUASAR SIMILAR CABLE CHARGE FORWARD GRACE GRADE PERSON PLAYER ARMOR BORDER CENTER CHECK CHICKEN CLICK COMFORT MULTIPLE PRECISE RECORD REFORM RETURN TANGERINE MAHOGANY BLADE BLOCK CHART CHEST CRAFT DEPART DRAFT LARGE PHASE PHONE RANGE SCARE SHAME SHARK BROTHER CONDUCT NOTHING PERHAPS REPLACE RESOLVE VENTURE EPOCH OTHER OWNER PROBLEM WALNUT ORBITAL DIPLOMA ADVICE HUSBAND IGNORE INCOME INTAKE NUMBER PENCIL MASTER WINTER TURKEY YOGURT TEMPO JUSTICE GRACEFUL FORMULA DANGER FACTOR FAMILY FATHER GATHER MARKET SPIRAL TRAVEL CUSTOM EMBARK GOVERN PROFILE PROMISE PUBLIC STABLE SUPERB LEXIFORGE MISTAKE HAZELNUT WONDERFUL HARMONICA VIBRATO MELTING SAPLING CHARITY COMPANY CONSIDER PROVIDE DISCOVERY BLUSTERY BLANKET CUSTOMER FESTIVAL THORN LUMBER FORMAL FRUGAL STREAM TOUCAN KINDLE NUTMEG ROSEMARY ANGELFISH GOLDEN LOTUS VIREO SERVAL MUSKRAT MACHINE UNIFORM COMEBACK MEGAPHONE ALIBI HICCUP OUTLAW PHOENIX BRICK THINK PRICEY BOOKMARK NECKLACE LOGIC KNOB DESIGN RADISH BENGAL DANDELION DECAGON DROWN AARDVARK PRICE PRIDE PICTURE ANGEL CAUTION DOMINO INHERIT MATRIX'.split(' ');
+export const DAILY_MASTERS = 'EMBER FORGE ANVIL FLAME STEEL CROWN SILVER GOLD PEARL RUBY COPPER BRONZE CRYSTAL MARBLE OPAL JADE IVORY AMBER CORAL ONYX TOPAZ SAPPHIRE EMERALD QUARTZ GARNET PLATINUM TITANIUM ZIRCON AMETHYST OBSIDIAN MOONSTONE SUNSTONE TURQUOISE MALACHITE LAPIS DIAMOND AGATE JASPER PERIDOT BERYL CITRINE FLINT SPINEL HEMATITE MAGNETITE BISMUTH COBALT NICKEL ZINC SLATE GRANITE BASALT PUMICE SULFUR PEBBLE BOULDER ALLOY INGOT HAMMER SPARK WELD GRIND MOLD APPLE BOOK COOKIE BLOOM MOON DEED NOON CAT RAIN TEAL TIGER NIGHT WET SAW WAVE WIND JUMP SAND LIVE RIVER WATER PAPER BANANA PALACE LEVEL MUSIC TOMATO VENUS BEACH QUEEN CLOUD HOUSE BREAD TOAST OCEAN AGREE BREEZE CHEESE FLOOR PROOF SLEEP SWEET BALLOON COFFEE SUCCESS COMMITTEE FOOTBALL OCCASION ACCESS RHYTHM SYZYGY GLYPH NYMPH CRYPT MYTH LYNX SEQUOIA FACETIOUS EDUCATION EUNOIA EQUATION DIALOGUE AUDIOTAPE STREET SCHOOL SPRING THREE BATTLE BRIGHT WATCH QUEUE BEAUTIFUL CURIOUS PRECIOUS GORGEOUS DELICIOUS SERIOUS CLASSIC ELEVATE SEAMLESS REMEMBER RUMOR ALFALFA DEIFIED FULL BELL CLASS FREE JAZZ GRASS STRESS MOM DAD POP BABY ALARM CIVIC RADAR DEGREE MISSPELL DAMAGE POTATO FLEECE QUASAR SIMILAR CABLE CHARGE FORWARD GRACE GRADE PERSON PLAYER ARMOR BORDER CENTER CHECK CHICKEN CLICK COMFORT MULTIPLE PRECISE RECORD REFORM RETURN TANGERINE MAHOGANY BLADE BLOCK CHART CHEST CRAFT DEPART DRAFT LARGE PHASE PHONE RANGE SCARE SHAME SHARK BROTHER CONDUCT NOTHING PERHAPS REPLACE RESOLVE VENTURE EPOCH OTHER OWNER PROBLEM WALNUT ORBITAL DIPLOMA ADVICE HUSBAND IGNORE INCOME INTAKE NUMBER PENCIL MASTER WINTER TURKEY YOGURT TEMPO JUSTICE GRACEFUL FORMULA DANGER FACTOR FAMILY FATHER GATHER MARKET SPIRAL TRAVEL CUSTOM EMBARK GOVERN PROFILE PROMISE PUBLIC STABLE SUPERB LEXIFORGE MISTAKE HAZELNUT WONDERFUL HARMONICA VIBRATO MELTING SAPLING CHARITY COMPANY CONSIDER PROVIDE DISCOVERY BLUSTERY BLANKET CUSTOMER FESTIVAL THORN LUMBER FORMAL FRUGAL STREAM TOUCAN KINDLE NUTMEG ROSEMARY ANGELFISH GOLDEN LOTUS VIREO SERVAL MUSKRAT MACHINE UNIFORM COMEBACK MEGAPHONE ALIBI HICCUP OUTLAW PHOENIX BRICK THINK PRICEY BOOKMARK NECKLACE LOGIC KNOB DESIGN RADISH BENGAL DANDELION DECAGON DROWN AARDVARK PRICE PRIDE PICTURE ANGEL CAUTION DOMINO INHERIT MATRIX BROKEN FINGER HONEST MONKEY BECKON FOSTER LATEX SOMETHING'.split(' ');
 export const DAILY_GOAL = 8;
 export const DAILY_SECONDS = 150;
 
