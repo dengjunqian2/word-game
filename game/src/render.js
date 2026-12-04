@@ -131,7 +131,7 @@ function drawTitle(ctx, engine) {
   text(ctx, 'Every word must carry the Anchor — and hands its last letter on to the next word.', W / 2, 248, 17, COLORS.dim, 'center');
 
   const items = [
-    { label: 'CAMPAIGN', sub: '212 themed levels — forge the goal before time runs out', action: 'menu-campaign' },
+    { label: 'CAMPAIGN', sub: '216 themed levels — forge the goal before time runs out', action: 'menu-campaign' },
     { label: 'BLITZ', sub: '90 seconds, endless rack — how much can you forge?', action: 'menu-blitz' },
     { label: 'ZEN', sub: 'No timer — forge 15 words at your own pace', action: 'menu-zen' },
     { label: 'DAILY FORGE', sub: "Today's puzzle — one master word, same for everyone", action: 'menu-daily' },
@@ -149,6 +149,19 @@ function drawTitle(ctx, engine) {
   text(ctx, 'ENTER start   ·   ↑ ↓ choose   ·   Ctrl+M mute', W / 2, 765, 15, COLORS.faint, 'center');
 }
 
+
+// (Dossier lever v52: the 10 long-form positional bullets SPAN..DOZEN and the
+// 5 short-form bullets BAKER..SEVENTEEN are table-driven; the shared generator
+// reproduces each line verbatim. The long-form flavour tails ("; the ends span
+// three letters." etc.) were dropped — they only restated the mechanic name,
+// and dropping them also buys how-to JPEG bytes.)
+const POSNUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen'];
+const POSA = [['SPAN', 3, 'BADGE, BRIDGE, EPOCH'], ['LEAP', 4, 'ACTIVE, PARENT, PLANET'], ['VAULT', 5, 'BOXING, MASTER, WINTER'], ['STRIDE', 6, 'FESTIVAL, THORN, LUMBER'], ['BOUND', 7, 'NUTMEG, ROSEMARY, ANGELFISH'], ['REACH', 8, 'MACHINE, STICK, STOCK'], ['STRETCH', 9, 'BRICK, THINK, PRICEY'], ['DECADE', 10, 'DESIGN, RADISH, BENGAL'], ['ELEVEN', 11, 'PRICE, PRIDE, PICTURE'], ['DOZEN', 12, 'BROKEN, FINGER, HONEST']];
+const POSB = [['BAKER', 13, 'BINGO, JIGSAW, HAIKU', '; a baker’s dozen'], ['FORTNIGHT', 14, 'FORECAST, SHORE, SLOPE', '; a fortnight is fourteen nights'], ['QUARTER', 15, 'EXPORT, TABLE, TWICE', '; a quarter-hour is fifteen minutes'], ['SWEET', 16, 'BOTHER, DIRECT, DRIFT', ''], ['SEVENTEEN', 17, 'ANGER, CREDIT, TRAGIC', '']];
+export const posLines = () => [
+  ...POSA.map(([n, d, ex]) => `• ${n} — a word whose first and last letters are exactly ${POSNUM[d]} steps apart in the alphabet (${ex}) pays ×1.5.`),
+  ...POSB.map(([n, d, ex, t]) => `• ${n} — first and last letters exactly ${POSNUM[d]} steps apart (${ex}) pays ×1.5${t}.`),
+];
 
 function drawHowto(ctx, engine) {
   drawFrame(ctx, engine);
@@ -193,20 +206,7 @@ function drawHowto(ctx, engine) {
     '• STUMBLE — a word whose letters climb, dip once, then climb again (BLACK, BLADE, BLOCK) pays ×1.5; one wrong step on the way up.',
     '• DIP — a word whose letters fall, step up once, then fall again (CAVE, PLANE, WRITE) pays ×1.5; one wrong step on the way down.',
     '• QUAD — a word where a letter repeats with exactly four letters between (ADVENTURE, VEHICLE, TORNADO) pays ×1.5; the repeat spans four letters.',
-    '• SPAN — a word whose first and last letters are exactly three steps apart in the alphabet (BADGE, BRIDGE, EPOCH) pays ×1.5; the ends span three letters.',
-    '• LEAP — a word whose first and last letters are exactly four steps apart in the alphabet (ACTIVE, PARENT, PLANET) pays ×1.5; the ends leap four letters.',
-    '• VAULT — a word whose first and last letters are exactly five steps apart in the alphabet (BOXING, MASTER, WINTER) pays ×1.5; the ends vault five letters.',
-    '• STRIDE — a word whose first and last letters are exactly six steps apart in the alphabet (FESTIVAL, THORN, LUMBER) pays ×1.5; the ends stride six letters.',
-    '• BOUND — a word whose first and last letters are exactly seven steps apart in the alphabet (NUTMEG, ROSEMARY, ANGELFISH) pays ×1.5; the ends bound seven letters.',
-    '• REACH — a word whose first and last letters are exactly eight steps apart in the alphabet (MACHINE, STICK, STOCK) pays ×1.5; the ends reach eight letters.',
-    '• STRETCH — a word whose first and last letters are exactly nine steps apart in the alphabet (BRICK, THINK, PRICEY) pays ×1.5; the ends stretch nine letters.',
-    '• DECADE — a word whose first and last letters are exactly ten steps apart in the alphabet (DESIGN, RADISH, BENGAL) pays ×1.5; the ends span a decade of letters.',
-    '• ELEVEN — a word whose first and last letters are exactly eleven steps apart in the alphabet (PRICE, PRIDE, PICTURE) pays ×1.5; the ends span eleven letters.',
-    '• DOZEN — a word whose first and last letters are exactly twelve steps apart in the alphabet (BROKEN, FINGER, HONEST) pays ×1.5; the ends span a dozen letters.',
-    '• BAKER — first and last letters exactly thirteen steps apart (BINGO, JIGSAW, HAIKU) pays ×1.5; a baker’s dozen.',
-    '• FORTNIGHT — first and last letters exactly fourteen steps apart (FORECAST, SHORE, SLOPE) pays ×1.5; a fortnight is fourteen nights.',
-    '• QUARTER — first and last letters exactly fifteen steps apart (EXPORT, TABLE, TWICE) pays ×1.5; a quarter-hour is fifteen minutes.',
-    '• SWEET — first and last letters exactly sixteen steps apart (BOTHER, DIRECT, DRIFT) pays ×1.5.',
+    ...posLines(),
     '• TROUGH — a word whose letters fall, rise, fall, then rise again (BASKET, MARKET, TRAVEL, HARVEST) pays ×1.5; two valleys in one word.',
     '• CREST — a word whose letters rise, fall, rise, then fall again (CUSTOM, EMBARK, ORANGE, DRAGON) pays ×1.5; two peaks in one word.',
     '• RAVINE — a word whose letters fall, rise, fall, rise, then fall again (LEXIFORGE, MISTAKE, TSUNAMI, VINTAGE) pays ×1.5; two valleys in one word.',
@@ -216,7 +216,7 @@ function drawHowto(ctx, engine) {
     'a streak of good forges raises your multiplier up to ×2.0; a theme word pays +50%; a LINK pays +50%;',
     'a LOOP pays ×2; a DOUBLE pays +25%; MIRROR, ECHO, ANAGRAM, LADDER, NEST, FUSE, STAIR, SLIDE, PEAK, VALLEY, WAVE, WEAVE, DUET, UNISON each pay ×1.5;',
     'TWIN, DRY, QUINTET, CLUSTER, CHOIR, BOOKEND, TAIL, SANDWICH, EDGE, GAP, BRIDGE, TRIO, STUMBLE, DIP, QUAD, SPAN, LEAP, VAULT each pay ×1.5;',
-    'TROUGH, CREST, RAVINE, RANGE, STRIDE, BOUND, REACH, STRETCH, DECADE, ELEVEN, DOZEN, BAKER, FORTNIGHT, QUARTER, SWEET each pay ×1.5; Master Word +500, ends the level.',
+    'TROUGH, CREST, RAVINE, RANGE, STRIDE, BOUND, REACH, STRETCH, DECADE, ELEVEN, DOZEN, BAKER, FORTNIGHT, QUARTER, SWEET, SEVENTEEN each pay ×1.5; Master Word +500, ends the level.',
     'CONTROLS — type or click tiles to build · ENTER forge · BACKSPACE undo a letter',
     'Ctrl+S shuffle · Ctrl+N new letters (−15 pts, breaks streak) · Ctrl+H hint (−10 pts, 3 per round) · Esc pause · Ctrl+M mute · click a tile to undo · CLEAR empties the word',
     'DAILY FORGE — one puzzle a day, the same master word for everyone. Come back tomorrow for a new one.',
@@ -251,7 +251,7 @@ function drawLevels(ctx, engine) {
   text(ctx, 'Forge the goal words before time runs out — or forge the Master Word to finish at once.', W / 2, 88, 17, COLORS.dim, 'center');
   const cols = 10;
   const cw = 118;
-  const ch = 28; // 22 rows for 212 levels: last row bottoms 710, 26px clear of BACK (736); was 30 (21 rows for 208)
+  const ch = 28; // 22 rows for 216 levels: last row bottoms 710, 26px clear of BACK (736); was 30 (21 rows for 208)
   const gapX = 6;
   const gapY = 0;
   const x0 = (W - (cols * cw + (cols - 1) * gapX)) / 2;
@@ -606,7 +606,7 @@ function drawStats(ctx, engine, title, lines, buttons) {
 function statLines(s) {
   return [
     `Theme ${s.themeWords} · Links ${s.links} · Loops ${s.loops} · Doubles ${s.doubles} · Mirrors ${s.mirrors} · Unisons ${s.unisons} · Twins ${s.twins} · Quintets ${s.quintets} · Clusters ${s.clusters} · Choirs ${s.choirs} · Crests ${s.crests} · Ravines ${s.ravines} · Ranges ${s.ranges} · Misses ${s.misses} · Ladders ${s.ladders} · Dozens ${s.dozens} · Fuses ${s.fuses}`,
-    `Fortnights ${s.fortnights} · Quarters ${s.quarters} · Sweets ${s.sweets} · Bakers ${s.bakers} · Bookends ${s.bookends} · Tails ${s.tails} · Sandwiches ${s.sandwiches} · Edges ${s.edges} · Gaps ${s.gaps} · Bridges ${s.bridges} · Trios ${s.trios} · Stumbles ${s.stumbles} · Dips ${s.dips} · Quads ${s.quads} · Spans ${s.spans} · Leaps ${s.leaps} · Vaults ${s.vaults}`,
+    `Fortnights ${s.fortnights} · Quarters ${s.quarters} · Sweets ${s.sweets} · Seventeens ${s.seventeens} · Bakers ${s.bakers} · Bookends ${s.bookends} · Tails ${s.tails} · Sandwiches ${s.sandwiches} · Edges ${s.edges} · Gaps ${s.gaps} · Bridges ${s.bridges} · Trios ${s.trios} · Stumbles ${s.stumbles} · Dips ${s.dips} · Quads ${s.quads} · Spans ${s.spans} · Leaps ${s.leaps} · Vaults ${s.vaults}`,
     `Stairs ${s.stairs} · Slides ${s.slides} · Peaks ${s.peaks} · Valleys ${s.valleys} · Waves ${s.waves} · Weaves ${s.weaves} · Duets ${s.duets} · Echoes ${s.echoes} · Anagrams ${s.anagrams} · Strides ${s.strides} · Bounds ${s.bounds} · Reaches ${s.reaches} · Stretches ${s.stretches} · Decades ${s.decades} · Elevens ${s.elevens} · Drys ${s.drys} · Nests ${s.nests} · Troughs ${s.troughs}`,
   ];
 }
