@@ -230,6 +230,33 @@ export function isStrideWord(word) {
   return word.length >= 3 && Math.abs(word.charCodeAt(0) - word.charCodeAt(word.length - 1)) === 6;
 }
 
+// Shared slope scan for the four multi-change slope detectors: [first
+// direction, direction-change count], or null on a flat step. (Dossier
+// lever: RAVINE/RANGE/CREST/TROUGH duplicated this loop, ~1.6 KB.)
+function slopeScan(word) {
+  const letters = [...word];
+  let prevDir = 0;
+  let firstDir = 0;
+  let changes = 0;
+  for (let i = 1; i < letters.length; i += 1) {
+    const d = Math.sign(letters[i].charCodeAt(0) - letters[i - 1].charCodeAt(0));
+    if (d === 0) return null;
+    if (firstDir === 0) firstDir = d;
+    else if (d !== prevDir) changes += 1;
+    prevDir = d;
+  }
+  return [firstDir, changes];
+}
+
+// BOUND — first and last letters exactly seven apart in the alphabet
+// (NUTMEG, ROSEMARY, ANGELFISH, GOLDEN), no A/Z wrap. Extends the
+// positional family with BOOKEND (0 apart), EDGE (1), GAP (2), SPAN (3),
+// LEAP (4), VAULT (5) and STRIDE (6): the eight ways a word's ends can
+// relate, all paying.
+export function isBoundWord(word) {
+  return word.length >= 3 && Math.abs(word.charCodeAt(0) - word.charCodeAt(word.length - 1)) === 7;
+}
+
 // RAVINE — letters fall, rise, fall, rise, then fall again: exactly four
 // direction changes, the first a descent, with no flat step (LEXIFORGE,
 // MISTAKE, TSUNAMI). The fall-first twin of RANGE (rise-first, v40); the
@@ -237,18 +264,8 @@ export function isStrideWord(word) {
 // a RAVINE (four changes on five steps is forced alternation).
 export function isRavineWord(word) {
   if (word.length < 6) return false;
-  const letters = [...word];
-  let prevDir = 0;
-  let firstDir = 0;
-  let changes = 0;
-  for (let i = 1; i < letters.length; i += 1) {
-    const d = Math.sign(letters[i].charCodeAt(0) - letters[i - 1].charCodeAt(0));
-    if (d === 0) return false;
-    if (firstDir === 0) firstDir = d;
-    else if (d !== prevDir) changes += 1;
-    prevDir = d;
-  }
-  return firstDir === -1 && changes === 4;
+  const s = slopeScan(word);
+  return !!s && s[0] === -1 && s[1] === 4;
 }
 
 // RANGE — letters rise, fall, rise, fall, then rise again: exactly four
@@ -260,18 +277,8 @@ export function isRavineWord(word) {
 // forced alternation) — the rise-first half are RANGEs.
 export function isRangeWord(word) {
   if (word.length < 6) return false;
-  const letters = [...word];
-  let prevDir = 0;
-  let firstDir = 0;
-  let changes = 0;
-  for (let i = 1; i < letters.length; i += 1) {
-    const d = Math.sign(letters[i].charCodeAt(0) - letters[i - 1].charCodeAt(0));
-    if (d === 0) return false;
-    if (firstDir === 0) firstDir = d;
-    else if (d !== prevDir) changes += 1;
-    prevDir = d;
-  }
-  return firstDir === 1 && changes === 4;
+  const s = slopeScan(word);
+  return !!s && s[0] === 1 && s[1] === 4;
 }
 
 // TROUGH — letters fall, rise, fall, then rise again: exactly three
@@ -285,34 +292,14 @@ export function isRangeWord(word) {
 // three-change pair: TROUGH falls first, CREST rises first.
 export function isCrestWord(word) {
   if (word.length < 5) return false;
-  const letters = [...word];
-  let prevDir = 0;
-  let firstDir = 0;
-  let changes = 0;
-  for (let i = 1; i < letters.length; i += 1) {
-    const d = Math.sign(letters[i].charCodeAt(0) - letters[i - 1].charCodeAt(0));
-    if (d === 0) return false;
-    if (firstDir === 0) firstDir = d;
-    else if (d !== prevDir) changes += 1;
-    prevDir = d;
-  }
-  return firstDir === 1 && changes === 3;
+  const s = slopeScan(word);
+  return !!s && s[0] === 1 && s[1] === 3;
 }
 
 export function isTroughWord(word) {
   if (word.length < 5) return false;
-  const letters = [...word];
-  let prevDir = 0;
-  let firstDir = 0;
-  let changes = 0;
-  for (let i = 1; i < letters.length; i += 1) {
-    const d = Math.sign(letters[i].charCodeAt(0) - letters[i - 1].charCodeAt(0));
-    if (d === 0) return false;
-    if (firstDir === 0) firstDir = d;
-    else if (d !== prevDir) changes += 1;
-    prevDir = d;
-  }
-  return firstDir === -1 && changes === 3;
+  const s = slopeScan(word);
+  return !!s && s[0] === -1 && s[1] === 3;
 }
 
 // The intrinsic (no-earlier-word) mechanic tags, in display order, shared by
@@ -352,5 +339,6 @@ export function intrinsicTags(word) {
   if (isRavineWord(word)) tags.push('RAVINE');
   if (isRangeWord(word)) tags.push('RANGE');
   if (isStrideWord(word)) tags.push('STRIDE');
+  if (isBoundWord(word)) tags.push('BOUND');
   return tags;
 }
