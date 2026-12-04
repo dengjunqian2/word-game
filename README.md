@@ -157,7 +157,7 @@ vowel (OO in MOON, EE in SEED) is not a duet — the two vowels must be
 different. A DUET never collides with a WEAVE (a WEAVE never puts two
 vowels side by side), but it stacks with everything else: RAIN is a
 VALLEY and a DUET at once; BOAT is a WAVE and a DUET at once; COOKIE
-is a PEAK, a DUET and a UNISON at once (110 points). 787 words in the
+is a PEAK, a DUET and a UNISON at once (110 points). 803 words in the
 dictionary hold a duet
 — the sound of a word now pays alongside its shape: vowel pairs are
 the most singable sound in English, and spotting one in your rack is
@@ -206,6 +206,18 @@ and a DRY at once), 76 points for three DRYs in one round. Only 32
 words in the dictionary hold no vowels, so spotting one is a find —
 and the one that pays for a word with no sound in it at all.
 
+A word holding **all five vowels** — SEQUOIA, FACETIOUS, EDUCATION —
+is a **QUINTET** (×1.5). A, E, I, O, U all in one word: the rarest
+sound on the rack. In this dictionary no QUINTET is a WEAVE, a UNISON, a
+TWIN or a DRY — but it stacks with everything else: EDUCATION is a
+LINK, a DUET and a QUINTET at once (77 points); SEQUOIA is a LINK, a
+DUET and a QUINTET at once (86 points); EULOGIA is a LINK, a WAVE, a
+DUET and a QUINTET at once (65 points). The alley runs EDUCATION (77)
+into EUNOIA (22) into FACETIOUS (72), 171 points for three QUINTETs
+in one round. Only 17 words in the dictionary hold all five vowels, so
+spotting one is the rarest find on the rack — and the one that pays for
+the whole alphabet in a single word.
+
 ## The furnace
 
 Every forged word adds heat. At full heat the forge goes **MOLTEN** for
@@ -217,12 +229,12 @@ adds +5 seconds.
 Letters pay their value (rare letters pay more); longer words pay more;
 a streak of good forges raises your multiplier up to ×2.0; a theme word
 pays +50%; a LINK pays +50%; a LOOP pays ×2; a DOUBLE pays +25%; a MIRROR
-pays ×1.5; an ECHO pays ×1.5; an ANAGRAM pays ×1.5; a LADDER pays ×1.5; a NEST pays ×1.5; a FUSE pays ×1.5 (and always pays the NEST bonus too); a STAIR pays ×1.5; a SLIDE pays ×1.5; a PEAK pays ×1.5; a VALLEY pays ×1.5; a WAVE pays ×1.5; a WEAVE pays ×1.5; a DUET pays ×1.5; a UNISON pays ×1.5; a TWIN pays ×1.5; a DRY pays ×1.5; LINKs in a row build a chain (+10% each, up to +50%); the level's
+pays ×1.5; an ECHO pays ×1.5; an ANAGRAM pays ×1.5; a LADDER pays ×1.5; a NEST pays ×1.5; a FUSE pays ×1.5 (and always pays the NEST bonus too); a STAIR pays ×1.5; a SLIDE pays ×1.5; a PEAK pays ×1.5; a VALLEY pays ×1.5; a WAVE pays ×1.5; a WEAVE pays ×1.5; a DUET pays ×1.5; a UNISON pays ×1.5; a TWIN pays ×1.5; a DRY pays ×1.5; a QUINTET pays ×1.5; LINKs in a row build a chain (+10% each, up to +50%); the level's
 **Master Word** pays +500 and finishes the level at once.
 
 ## Modes
 
-- **Campaign** — 88 themed levels (First Light, Kitchen, Animals, Space,
+- **Campaign** — 92 themed levels (First Light, Kitchen, Animals, Space,
   Sports, Music, Ocean, School, Weather, Garden, Travel, Master Forge,
   Forest, Winter, Castle, Desert, Jungle, Volcano, Summit, Farm, Circus,
   Market, Harbor, Workshop, Bakery, Theater, Mountain, Library, River,
@@ -233,15 +245,15 @@ pays ×1.5; an ECHO pays ×1.5; an ANAGRAM pays ×1.5; a LADDER pays ×1.5; a NE
   Warren, Cabin, Outback, Surf, Gale, Playground, Dunes, Paper, Tiger,
   Banana, Palace, Rain, Boat, Audio, Dream, Moon, Green, Seed,
   Coffee, Balloon, Success, Committee, Football, Rhythm, Glyph, Crypt,
-  Myth, Grand Forge).
+  Myth, Sequoia, Facetious, Education, Eunoia, Grand Forge).
   Forge the goal words before time runs out, or forge the Master Word.
 - **Blitz** — 90 seconds, endless rack, score attack.
 - **Zen** — no timer, forge 15 words at your own pace.
 - **Daily Forge** — one puzzle a day: the same master word for everyone,
-  a fresh rack seeded by the date, rotating through 119 forge words.
+  a fresh rack seeded by the date, rotating through 126 forge words.
   Come back tomorrow for a new one.
 
-56 badges to earn, best scores and unlocked levels saved in the browser.
+58 badges to earn, best scores and unlocked levels saved in the browser.
 
 ## Controls
 
