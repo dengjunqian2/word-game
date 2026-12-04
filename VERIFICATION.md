@@ -1,159 +1,110 @@
-# Verification record — LEXIFORGE v8
+# LEXIFORGE v9 — verification
 
-v8 iterates v7 (36 levels, 30 badges, 3,640-word dictionary, ANAGRAM +
-Daily Forge, play-test 107/107). Same game, same twist — the Anchor Chain —
-made deeper again, with an eighth layer of wordplay, four more levels, and
-more content. Built from a copy of the v7 dir (no .git copied); v7's files
-are untouched.
+Built 2026-12-04. v9 of the word game (make.fun bounty
+"Build a Word Game People Want to Play", $100 pool, deadline Dec 7 04:00
+Beijing). v9 iterates v8: a new mechanic (NEST), four new levels, 29 new
+dictionary words, two new badges, seven more Daily Forge masters.
 
-## What changed vs v7
+## What changed vs v8
 
-**New mechanic — LADDER.** A forged word that differs from a word already
-forged this round by exactly one letter (CAT, then COT, then CUT) pays
-×1.5 (LADDER_MULTIPLIER 1.5). It is the word ladder, Lewis Carroll's
-classic: change one letter at a time and climb. It stacks with everything:
-a LINK that is also a LADDER is a rich word, and a LOOP that is also a
-LADDER (DEAD after LEAD) is richer still. A LADDER can never be an ECHO
-(a reverse differs in an even number of letters) or an ANAGRAM (changing
-one letter changes the letter set), so the three never collide — the
-engine does not need precedence between them. Visible everywhere: the
-word-value preview shows `worth ~X pts · LADDER!`, the floating score
-shows the LADDER! tag, the chain panel marks LADDER (and `LINK LADDER`
-combos), the how-to screen documents it, and the end screens report
-`Ladders N`. LADDER stacks with everything: LACE pays 11 as LADDER on
-its own, LAKE 17, LANE 9, and DEAD pays 38 as LINK + LOOP + LADDER.
+- **New mechanic — NEST (×1.5, stacks):** a forged word that swallows a
+  word already forged this round whole (a proper substring) pays ×1.5. It
+  never collides with LADDER, ANAGRAM or ECHO: a NEST is strictly longer
+  than the word it swallows, a LADDER is the same length, an ANAGRAM is the
+  same length, an ECHO is the reverse. It stacks with LINK, LOOP, DOUBLE,
+  MIRROR and the LINK CHAIN. Examples: EAT → BEAT → GREAT → THREAT
+  (5 / 16 / 30 / 106); EAT → TREAT is LINK + LOOP + NEST (40); TEN →
+  TENET is MIRROR + NEST (21).
+- **Content:** dictionary 3,671 → 3,700 words (29 added: nesting, greatest,
+  beaten, eaten, hearty, restart, artist, keyboard, firefly, dragonfly,
+  speedboat, houseboat, helper, cooker, sweeper, cleaner, football, beryl,
+  citrine, spinel, rhino, hippo, antelope, baboon, acacia, baobab, jeep,
+  berg, streak); campaign 40 → 44 levels — new Canyon (master CANYON),
+  Safari (SAFARI), Glacier (GLACIER), Comet (COMET), slotted before Grand
+  Forge, which is now level 44; 4 new 40-word theme lists (canyon, safari,
+  glacier, comet); badges 32 → 34 (Nest Smith, Nest Alley); Daily Forge
+  masters 35 → 42 (+ DIAMOND, AGATE, JASPER, PERIDOT, BERYL, CITRINE,
+  FLINT — a six-week rotation).
+- **Counts:** anagram groups 196 (423 words, unchanged); reverse pairs 46
+  (unchanged); palindromes 36 (unchanged); words with a one-letter
+  neighbour 1,660 → 1,665; words swallowing another dictionary word
+  1,687 → 1,706.
+- **UI:** word-value preview and chain panel show the NEST tag; end screens
+  list "Nests N"; how-to gains a NEST paragraph and the scoring line; the
+  level-select grid reflowed to 6 rows × 8 columns; end screens split the
+  badge list into two columns past eight badges (see bugs fixed).
+- **README:** NEST paragraph, 44 levels / 34 badges, 42 daily masters,
+  scoring line, badges + bounty link unchanged.
 
-**More content.**
-- Dictionary 3,640 → **3,671 words** (+31, validated by importing the
-  module itself: 3,671 tokens, 0 duplicates, every word 3–9 letters,
-  every theme word in the dictionary, every master word in the
-  dictionary). Anagram groups 196 (423 words in groups — SEAM joined
-  SAME's group), 36 palindromes and 46 reverse pairs unchanged.
-  1,660 of the 3,671 words have a one-letter neighbour in the dictionary,
-  so LADDERs fire constantly in real play. New words added deliberately:
-  9 ladder words (LACE, SEAM, COT, COP, HOG, BUST, PEER, WEED, ELEVATE),
-  3 daily masters (AMETHYST, MOONSTONE, SUNSTONE), 1 master (FOUNDRY)
-  and 18 theme words (INGOT, CRUCIBLE, GRAFT, JUICY, STATUE, FOSSIL,
-  RELIC, ROMAN, GREEK, SCROLL, BEAD, DINOSAUR, ARCTIC, BOREALIS,
-  AUSTRALIS, PLASMA, RIBBON, VIOLET).
-- Campaign 36 → **40 levels**: new Foundry (master FOUNDRY), Orchard
-  (master ORCHARD), Museum (master MUSEUM) and Aurora (master AURORA),
-  slotted before Grand Forge so WORDSMITH stays the finale at level 40.
-  Four new theme lists (foundry 40, orchard 40, museum 40, aurora 40
-  words), all verified in the dictionary. New levels ask for 13 words in
-  240 s — a gentle rise at the end of the campaign.
-- Badges 30 → **32**: Ladder Smith (forge a LADDER word), Ladder Alley
-  (3 LADDER words in one round). Legend now means finishing level 40.
-- Daily Forge masters 28 → **35** (adds AMETHYST, OBSIDIAN, MOONSTONE,
-  SUNSTONE, TURQUOISE, MALACHITE, LAPIS) — a five-week rotation.
-- Level select stays a 5×8 grid (40 levels now fill it exactly);
-  keyboard up/down still moves by 8. Title and campaign screens count
-  from LEVELS.length, no hard-coded 36.
-- How-to screen reflowed: line spacing 16 → 15 px, so the new LADDER
-  section fits without colliding with the example chain tiles; the
-  SCORING line now lists all eight multipliers.
+## Bugs found and fixed during v9 verification
 
-**Real bugs found and fixed during v8.**
-- My own DEAD test arithmetic was wrong (19 instead of 38): I forgot
-  DEAD starts AND ends with the anchor D, so it is a LOOP as well as a
-  LINK and a LADDER. The engine was right at 38 (total 47); the draft
-  was fixed, and the test now asserts LINK + LOOP + LADDER together.
-  Lesson: when a test word starts and ends with the anchor, it is a
-  LOOP — check the first and last letters, not just the mechanic under
-  test.
-- My staged cover chain was anchor-consistent but my stats were not:
-  LATE is an ANAGRAM of TEAL (same letters), so the chain panel tagged
-  it LINK ANAGRAM while my staged stats claimed 0 anagrams. Caught by
-  eyeballing the screenshot. Fixed the staged stats (anagrams 1) and the
-  record. Lesson: **a staged chain's stats must be recomputed from the
-  engine's own rules, not from the story I meant to stage** — anagrams
-  and ladders hide in plain sight (LATE/TEAL, TELL/TEAL).
-- Same lesson, molten chain: TELL is a LADDER of TEAL (one letter off)
-  and LATE is an ANAGRAM of TEAL, so the chain holds 2 ANAGRAMs and 2
-  LADDERs, not 1 and 1. Caught by eyeballing the screenshot; staged
-  stats corrected (anagrams 2, ladders 2).
+1. **Pre-existing theme duplicates (v8):** the garden theme listed
+   'garden' twice and the travel theme listed 'travel' twice. Harmless
+   in-game (themeSet is a Set) but dead weight. Fixed: second 'garden' →
+   'sprout', second 'travel' → 'adventure' (both in the dictionary).
+2. **shots.js play scene pointed at the wrong level:** after inserting
+   four levels before Grand Forge, `startRound(engine, 'campaign', 40)`
+   is Safari, not Canyon. Fixed to index 39 (level 40 Canyon) and its
+   comment corrected.
+3. **How-to screenshot over the 256 KiB cap:** the extra NEST paragraph
+   pushed 2-howto.jpg to 265,905 B (v8's was already 245,202 B). Fixed by
+   a per-shot JPEG quality in shots.json/shots.cjs (how-to at quality 78,
+   now 211,587 B; the other three stay at 88).
+4. **End-screen buttons clipped with ten badges:** the staged Grand Forge
+   finish earns ten badges at once; one column pushed the buttons 12 px
+   past the bottom of an 800 px screen. Fixed: two-column badge layout
+   past eight badges; buttons now fully visible with room to spare.
 
-**README** updated to 40 levels / 32 badges, all 40 levels listed,
-LADDER + 35 daily masters documented.
+## Verification
 
-## Play-test (Playwright, real browser, 134/134)
+- **Headless smoke** (`/tmp/v9smoke/smoke.mjs`, Node imports the engine
+  directly): **70/70 pass.** The first run had 8 failures — all test-script
+  errors, the game was right: level indices off by one (Canyon is level 40,
+  index 39), the two theme duplicates, and THREAT/TREAT expectations that
+  forgot both are LOOPs (THREAT 76, total 106; TREAT 35, total 40). Fixed
+  the test, re-ran to 70/70. Verified numbers: EAT 5, BEAT 11 (total 16),
+  GREAT 14 (total 30), THREAT 76 (total 106); EAT 5, TREAT 35 (total 40);
+  TEN 5, TENET 16 (total 21, MIRROR + NEST); dictionary 3,700, 0 dups,
+  all 3–9 letters.
+- **Browser play-test** (`devtools/playtest.cjs`, Chromium, served by
+  `node serve.ts` on localhost:8081): **160/160 pass, 0 failures, exit 0.**
+  134 v8 regression checks + 8 new level/content checks + 18 new NEST
+  checks. No console errors, no page errors, no external requests. Daily
+  Forge today (2026-12-04) runs with master ANVIL; the daily master word
+  ends the round and pays the +500 bonus (score 516, best recorded).
+- **Soak** (`devtools/soak.cjs`, 60 s auto-play): **PASS** — 6 words forged,
+  score 143, 0 redraws, no errors.
+- **Determinism:** `MAKEFUN_OUTPUT_DIR=out node main.ts` run twice into
+  fresh dirs — byte-identical output, both exit 0. Dossier 856,401 B
+  (under the 1.5 MiB cap).
+- **Fresh-dir exit 0:** a copy of the whole tree in /tmp runs
+  `node main.ts` and exits 0.
+- **Screenshots** (`devtools/shots.cjs`, seed 7): all four staged shots
+  under 256 KiB — 1-cover.jpg 97,479 B, 2-howto.jpg 211,587 B,
+  3-molten.jpg 112,506 B, 4-end.jpg 93,547 B. Eyeballed: cover shows level
+  40 Canyon with TREAT being built ("worth ~79 pts · LOOP! · NEST! ·
+  CHAIN x7", "BEAT forged! NEST!"); how-to shows the NEST paragraph and
+  the scoring line; molten shows "ANNA" previewed as LOOP! + DOUBLE! +
+  MIRROR! at CHAIN x12; end shows LEVEL 44 Grand Forge COMPLETE, score
+  1145, "Nests 1", ten badges including Nest Smith. Title screen
+  ("44 themed levels", "Badges 0 / 34", "Levels unlocked 1 / 44") and the
+  level-select grid (6 × 8, all 44 levels, BACK button visible) also
+  eyeballed — no overflow anywhere.
 
-All 107 v7 checks still pass (title, level select, master word ends
-level, hint, SAU refused, anchor refused, normal forge, shuffle/redraw,
-pause, quit, Blitz, Zen, SAUCE LINK = 20, LINK CHAIN LION and reset SUN,
-LETTER DOUBLE = 16, NOON = 26, RADAR = 12, DOG/GOD ECHO = 22, KEEP/PEEK
-= 61, LISTEN/SILENT/ENLIST/INLETS = 13/27/43/60, DUSTY/STUDY = 47,
-daily QUARTZ) plus 27 new v8 checks:
-- 40 levels, 32 badges, 3,671-word dictionary, level 36 Foundry (master
-  FOUNDRY), level 37 Orchard (master ORCHARD), level 38 Museum (master
-  MUSEUM), level 39 Aurora (master AURORA), level 40 master WORDSMITH.
-- LADDER: fresh School round (anchor L), LATE forged for 7, LACE forged
-  for 11 (total 18), stats.ladders = 1, echoes = 0, anagrams = 0, Ladder
-  Smith badge granted, anchor moves to E; LAKE forged for 17 (total 35);
-  LANE forged for 9 (total 44), ladders = 3, Ladder Alley badge granted,
-  anchor stays E.
-- LINK + LOOP + LADDER: fresh School round (anchor L), LEAD forged for
-  9, DEAD forged for 38 (total 47), ladders = 1, links = 2, loops = 1,
-  chain combo 2, echoes = 0, anagrams = 0.
-- A reverse is not a LADDER: after GOD, ladders = 0.
-- An ANAGRAM is not a LADDER: after SILENT, ladders = 0.
-- Daily Forge: master is one of the thirty-five (today QUARTZ,
-  2026-12-04).
-- No console errors, page errors, failed or external requests.
+## Verdict vs v8
 
-## Headless smoke test (Node, no browser, 48/48)
+**Better.** v9 keeps everything v8 had (all 134 regression checks pass
+unchanged) and adds a genuinely new wordplay layer — NEST turns the chain
+itself into a resource: every word you forge becomes something a longer
+word can swallow, so the round rewards planning chains that nest (EAT →
+BEAT → GREAT → THREAT is a 106-point line a judge can follow in one
+screenshot). It also adds 4 levels, 29 words and 2 badges of content, a
+six-week Daily Forge rotation, and fixes two real v8 defects (theme
+duplicates, end-screen button clipping) plus two staging defects found
+while verifying. No mechanic, mode or level was removed; nothing regressed.
 
-Module-import validation (3,671 tokens, 0 duplicates, all 3–9 letters,
-196 anagram groups, 46 reverse pairs, 36 palindromes, all themes valid,
-all 40 masters and all 35 daily masters in the dictionary) plus exact
-engine scores: LATE 7, LACE 11 (total 18, ladders 1, Ladder Smith),
-LAKE 17 (total 35), LANE 9 (total 44, ladders 3, Ladder Alley); LEAD 9,
-DEAD 38 (total 47, LINK + LOOP + LADDER); DOG 8, GOD 14 (total 22,
-echoes 1, ladders 0); LISTEN 13, SILENT 14 (total 27, anagrams 1,
-ladders 0), ENLIST 16 (total 43), INLETS 17 (total 60, anagrams 3);
-DUSTY 18, STUDY 29 (total 47); RADAR 12 (mirror, echoes 0, ladders 0);
-LEVEL 47; NOON 26; KEEP 22, PEEK 39 (total 61).
+## Hand-in
 
-## Soak (live auto-play, no errors)
-
-60 s auto-play (longest forgeable anchor word each turn) reached level
-1's goal (6 words) with 0 redraws and no errors. Score 174,
-level-done.
-
-## Hand-in program
-
-- `MAKEFUN_OUTPUT_DIR=out node main.ts` run twice into fresh dirs writes
-  byte-identical output (dossier.json 852,048 bytes, under the 1.5 MiB
-  cap), both runs exit 0. A copy in a fresh dir also exits 0.
-- Screenshots re-staged and eyeballed — cover (level 36 Foundry, chain
-  with 6 LINKs, 1 ANAGRAM in LATE and 1 LADDER in EAT, TEAM `worth ~40
-  pts · LINK! · LADDER! · CHAIN x7`), how-to (LADDER section, no
-  overflow), molten (chain of 12 with 11 LINKs, 1 DOUBLE, 1 ECHO,
-  2 ANAGRAMs and 2 LADDERs, ANNA `worth ~155 pts · LOOP! · DOUBLE! ·
-  MIRROR! · CHAIN x12`), end (level 40 Grand Forge COMPLETE, Ladders 1,
-  9 badges incl. Ladder Smith). All 4 < 256 KiB. Title (5 menu rows,
-  Badges 0/32, Levels unlocked 1/40) and level-select (clean 5×8 grid
-  with all 40 levels, BACK clear, no overflow) captured and eyeballed
-  separately.
-
-## Still needed before signing
-
-- Push v8 to the public GitHub repo `dengjunqian2/word-game` (v7 is
-  live there).
-- Bundle this session's transcripts with the kit CLI + official check.
-- User signs the best version on his phone before **Dec 7 04:00 Beijing**.
-
-## Verdict vs v7: BETTER
-
-v8 keeps everything that made v7 work (self-contained, no network, no
-libraries, deterministic hand-in, clean play-test) and adds a genuine
-eighth layer to the wordplay: the LADDER turns every forged word into a
-standing invitation a third way — its one-letter neighbours are finds
-waiting in the rack, and 1,660 of the 3,671 dictionary words have one —
-and it stacks with LINK and LOOP for the richest single-word plays yet.
-On top of that it has 4 more levels with 4 new themes, 31 more
-dictionary words, 2 more badges, a five-week daily rotation, a reflowed
-how-to screen, and three real validation bugs fixed (one test
-arithmetic error, two staged-chain stat errors caught by eyeballing).
-Nothing regressed: same 107 v7 checks pass, soak passes, determinism
-holds.
+- `main.ts` (Node, type-stripping) copies `game/` into the output dir and
+  writes `dossier.json`; deterministic, no network, no libraries.
+- Not pushed, not bundled — the parent handles those.

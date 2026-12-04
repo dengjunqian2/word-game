@@ -57,6 +57,13 @@ LADDER can never be an ECHO (a reverse differs in an even number of
 letters) or an ANAGRAM (changing one letter changes the letter set), so
 the three never collide — and a LADDER that is also a LINK is a rich word.
 
+A word that swallows a word you already forged this round whole — EAT,
+then BEAT, GREAT or TREAT — is a **NEST** (×1.5). Longer words hide
+shorter ones inside them: spot the word inside the word and cash it in.
+A NEST is always longer than the word it swallows, so it can never be a
+LADDER, an ANAGRAM or an ECHO — it stacks with all of them, and with a
+MIRROR too (TENET swallows TEN and reads the same both ways).
+
 ## The furnace
 
 Every forged word adds heat. At full heat the forge goes **MOLTEN** for
@@ -68,25 +75,25 @@ adds +5 seconds.
 Letters pay their value (rare letters pay more); longer words pay more;
 a streak of good forges raises your multiplier up to ×2.0; a theme word
 pays +50%; a LINK pays +50%; a LOOP pays ×2; a DOUBLE pays +25%; a MIRROR
-pays ×1.5; an ECHO pays ×1.5; an ANAGRAM pays ×1.5; a LADDER pays ×1.5; LINKs in a row build a chain (+10% each, up to +50%); the level's
+pays ×1.5; an ECHO pays ×1.5; an ANAGRAM pays ×1.5; a LADDER pays ×1.5; a NEST pays ×1.5; LINKs in a row build a chain (+10% each, up to +50%); the level's
 **Master Word** pays +500 and finishes the level at once.
 
 ## Modes
 
-- **Campaign** — 40 themed levels (First Light, Kitchen, Animals, Space,
+- **Campaign** — 44 themed levels (First Light, Kitchen, Animals, Space,
   Sports, Music, Ocean, School, Weather, Garden, Travel, Master Forge,
   Forest, Winter, Castle, Desert, Jungle, Volcano, Summit, Farm, Circus,
   Market, Harbor, Workshop, Bakery, Theater, Mountain, Library, River,
   Island, Village, Meadow, Observatory, Vineyard, Lighthouse, Foundry,
-  Orchard, Museum, Aurora, Grand Forge).
+  Orchard, Museum, Aurora, Canyon, Safari, Glacier, Comet, Grand Forge).
   Forge the goal words before time runs out, or forge the Master Word.
 - **Blitz** — 90 seconds, endless rack, score attack.
 - **Zen** — no timer, forge 15 words at your own pace.
 - **Daily Forge** — one puzzle a day: the same master word for everyone,
-  a fresh rack seeded by the date, rotating through 35 forge words.
+  a fresh rack seeded by the date, rotating through 42 forge words.
   Come back tomorrow for a new one.
 
-32 badges to earn, best scores and unlocked levels saved in the browser.
+34 badges to earn, best scores and unlocked levels saved in the browser.
 
 ## Controls
 
