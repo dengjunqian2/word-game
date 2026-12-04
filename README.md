@@ -161,7 +161,7 @@ vowel (OO in MOON, EE in SEED) is not a duet — the two vowels must be
 different. A DUET never collides with a WEAVE (a WEAVE never puts two
 vowels side by side), but it stacks with everything else: RAIN is a
 VALLEY and a DUET at once; BOAT is a WAVE and a DUET at once; COOKIE
-is a PEAK, a DUET and a UNISON at once (110 points). 842 words in the
+is a LINK, a DOUBLE, a PEAK, a DUET, a UNISON and a GAP at once (165 points). 842 words in the
 dictionary hold a duet
 — the sound of a word now pays alongside its shape: vowel pairs are
 the most singable sound in English, and spotting one in your rack is
@@ -176,8 +176,8 @@ vowels side by side break the alternation) — but it stacks with
 everything else: NOON is a LOOP, a MIRROR, a PEAK, a UNISON and a
 BOOKEND at once (87 points); DEED is a LOOP, a MIRROR, a DOUBLE, a
 PEAK, a UNISON and a BOOKEND at once (131 points); COOKIE is a LINK,
-a DOUBLE, a PEAK, a DUET and a UNISON at once — five mechanics on
-one word, 110 points. 277 words in the dictionary hold a unison, and
+a DOUBLE, a PEAK, a DUET, a UNISON and a GAP at once — six mechanics on
+one word, 165 points. 277 words in the dictionary hold a unison, and
 the doubled vowel is the most visible sound in English: two of the
 same letter, side by side, is the first thing an eye catches on the
 rack.
@@ -190,10 +190,10 @@ A TWIN is always a DOUBLE too (the doubled letters), and it is
 never a WAVE or a WEAVE (a doubled letter is a flat step, and two
 same-type letters side by side break the alternation) — but it stacks
 with everything else: COFFEE is a LINK, a DOUBLE, a PEAK, a UNISON,
-a TWIN and a TAIL at once (193 points); SUCCESS is a LOOP, a
+a TWIN, a TAIL and a GAP at once (289 points); SUCCESS is a LOOP, a
 DOUBLE, a TWIN, a BOOKEND and a TAIL at once (223 points);
-COMMITTEE is a LINK, a DOUBLE, a UNISON, a TWIN and a TAIL at
-once (180 points); ACCESS is a LINK, a DOUBLE, a STAIR, a TWIN
+COMMITTEE is a LINK, a DOUBLE, a UNISON, a TWIN, a TAIL and a GAP at
+once (271 points); ACCESS is a LINK, a DOUBLE, a STAIR, a TWIN
 and a TAIL at once (92 points). The alley runs BALLOON (61) into
 GOODNESS (81 — a DOUBLE, a UNISON, a TWIN and a TAIL at once)
 into SWEETNESS (519 — a LOOP, a DOUBLE, a UNISON, a TWIN, a
@@ -256,10 +256,10 @@ too (a three-vowel run holds two different vowels side by side), and
 it never collides with a WEAVE, a CLUSTER, a DRY or a TWIN (all of
 those need consonants or a single vowel sound) — but it stacks with
 everything else: BEAUTIFUL is a LINK, a DUET and a CHOIR at once (90
-points); QUEUE is a LINK, a WAVE, a DUET and a CHOIR at once (92
+points); QUEUE is a LINK, a WAVE, a DUET, a CHOIR and a SANDWICH at once (138
 points); GORGEOUS is a LINK, a DUET and a CHOIR at once (59 points).
-The alley runs BEAUTIFUL (90) into LIAISON (69) into ANXIOUS (60),
-219 points for three CHOIRs in one round. Only 47 words in the
+The alley runs BEAUTIFUL (90) into LIAISON (103) into ANXIOUS (60),
+253 points for three CHOIRs in one round. Only 47 words in the
 dictionary hold a choir — three vowels singing together is a rare
 sound on the rack — and the one that pays for the whole vowel run in
 a single word.
@@ -360,15 +360,16 @@ DEGREE is a LINK, a DOUBLE, a PEAK, a UNISON, a TAIL and an EDGE at
 once (665 points as a level master); MISSPELL is a LINK, a DOUBLE, a
 TWIN, a CLUSTER, a TAIL and an EDGE at once (699 points as a level
 master). The alley runs START (15) into STILT (11) into SILENT (16),
-42 points for three EDGEs in one round. 389 words in the dictionary
-hold an edge — 55 of them are EDGE-and-nothing-else (ABSORB, BARISTA,
+42 points for three EDGEs in one round. 390 words in the dictionary
+hold an edge — 56 of them are EDGE-and-nothing-else (ABSORB, BARISTA,
 DESPITE, DISTANCE, EXPAND, EXTEND, FABLE, FALSE, FENCING, FESTIVE,
 FIREPLACE, FLOWING, FORCE, FORGIVE, FORTUNATE, FRAGILE, FRIDGE,
 FRIGATE, FROSTING, FURNACE, HEDGEHOG, HOTDOG, KERNEL, LIVESTOCK,
 MANDOLIN, MARGIN, MENTAL, MODERN, MORTAL, ORGAN, PESTO, PLUTO,
 SCAMPER, SECRET, SEGMENT, SENSOR, SERVANT, SHELTER, SHOWER, SILENT,
 SILVER, SINGER, SLITHER, SMOLDER, SOCKET, SORBET, SPACEPORT,
-STARGAZER, START, STILT, STUDENT, SUBJECT, SULFUR, SWIFT, THERMOS)
+STARGAZER, START, STILT, STUDENT, SUBJECT, SULFUR, SWIFT, THERMOS,
+SCARLET)
 — and the mechanic's value lives in its position: it is the only
 mechanic that looks at the two ends together without asking them to
 match, so a word you have forged a hundred times can turn out to have
@@ -384,6 +385,8 @@ CLUSTER and an EDGE at once (55 points); GLYPH is a LINK, a PEAK, a
 DRY, a CLUSTER and an EDGE at once (138 points); MOON is a LINK, a
 DOUBLE, a PEAK, a UNISON and an EDGE at once (44 points).
 
+A word whose **first and last letters are two steps apart in the alphabet** — BED, ROCKET, LISTEN — is a **GAP** (×1.5). The two ends of the word are two steps apart: B and D, R and T, L and N — one letter sits between the two ends on the alphabet, no wrap from A to Z. A GAP needs no earlier word, so it can fire on the very first forge of a round, and it stacks with everything it can meet: CABLE is a bare GAP at once (26 points); ROCKET is a LINK, a theme word and a GAP at once (559 points as a level master); LISTEN is a LINK and a GAP at once (20 points — and the ANAGRAM of SILENT, so the pair pays twice). The alley runs CABLE (26) into CHARGE (29) into ROCKET (31), 86 points for three GAPs in one round. 399 words in the dictionary hold a gap — 60 of them are GAP-and-nothing-else (CABLE, CAPTURE, CHANGE, CHARGE, CRUDE, FORWARD, GRACE, GRADE, LISTEN, PERSON, PLAYER, POWDER, PRISON, REFLECT, REGRET, REPORT, RESORT, RESPECT, RESULT, ROCKET, THUNDER, TOGETHER, CUPCAKE, JOYFUL, CARVE, GLIDE, LINDEN, TIMBER, JACKAL, CALDERA, CALCULATE, FORBID, PASTOR, PORTER, LANTERN, ROBUST, TENDER, TRACTOR, PIGPEN, TANKER, TRAWLER, VIBRANT, GLOBE, CASCADE, TEMPER, CRUCIBLE, RESTART, CITRINE, NICKEL, LICHEN, POSTER, VELVET, CRADLE, METRO, PLASTER, RACKET, CADENCE, CAPSIZE, CAPSULE, COMBINE) — and the mechanic's value lives in its position: it completes the positional family with BOOKEND, EDGE, TAIL and SANDWICH: the word's first and last letters pay when they match (BOOKEND, no gap), when they sit next to each other (EDGE, one step), and now when they sit two steps apart (GAP) — the three ways a word's ends can relate, all paying. A GAP can never be a BOOKEND (first = last can never be two apart), a MIRROR or an EDGE — but it stacks with everything else: COOKIE is a LINK, a DOUBLE, a PEAK, a DUET, a UNISON and a GAP at once (165 points); COFFEE is a LINK, a DOUBLE, a PEAK, a UNISON, a TWIN, a TAIL and a GAP at once (289 points); COMMITTEE is a LINK, a DOUBLE, a UNISON, a TWIN, a TAIL and a GAP at once (271 points).
+
 ## The furnace
 
 Every forged word adds heat. At full heat the forge goes **MOLTEN** for
@@ -395,12 +398,12 @@ adds +5 seconds.
 Letters pay their value (rare letters pay more); longer words pay more;
 a streak of good forges raises your multiplier up to ×2.0; a theme word
 pays +50%; a LINK pays +50%; a LOOP pays ×2; a DOUBLE pays +25%; a MIRROR
-pays ×1.5; an ECHO pays ×1.5; an ANAGRAM pays ×1.5; a LADDER pays ×1.5; a NEST pays ×1.5; a FUSE pays ×1.5 (and always pays the NEST bonus too); a STAIR pays ×1.5; a SLIDE pays ×1.5; a PEAK pays ×1.5; a VALLEY pays ×1.5; a WAVE pays ×1.5; a WEAVE pays ×1.5; a DUET pays ×1.5; a UNISON pays ×1.5; a TWIN pays ×1.5; a DRY pays ×1.5; a QUINTET pays ×1.5; a CLUSTER pays ×1.5; a CHOIR pays ×1.5; a BOOKEND pays ×1.5; a TAIL pays ×1.5; a SANDWICH pays ×1.5; an EDGE pays ×1.5; LINKs in a row build a chain (+10% each, up to +50%); the level's
+pays ×1.5; an ECHO pays ×1.5; an ANAGRAM pays ×1.5; a LADDER pays ×1.5; a NEST pays ×1.5; a FUSE pays ×1.5 (and always pays the NEST bonus too); a STAIR pays ×1.5; a SLIDE pays ×1.5; a PEAK pays ×1.5; a VALLEY pays ×1.5; a WAVE pays ×1.5; a WEAVE pays ×1.5; a DUET pays ×1.5; a UNISON pays ×1.5; a TWIN pays ×1.5; a DRY pays ×1.5; a QUINTET pays ×1.5; a CLUSTER pays ×1.5; a CHOIR pays ×1.5; a BOOKEND pays ×1.5; a TAIL pays ×1.5; a SANDWICH pays ×1.5; an EDGE pays ×1.5; a GAP pays ×1.5; LINKs in a row build a chain (+10% each, up to +50%); the level's
 **Master Word** pays +500 and finishes the level at once.
 
 ## Modes
 
-- **Campaign** — 116 themed levels (First Light, Kitchen, Animals, Space,
+- **Campaign** — 120 themed levels (First Light, Kitchen, Animals, Space,
   Sports, Music, Ocean, School, Weather, Garden, Travel, Master Forge,
   Forest, Winter, Castle, Desert, Jungle, Volcano, Summit, Farm, Circus,
   Market, Harbor, Workshop, Bakery, Theater, Mountain, Library, River,
@@ -414,15 +417,16 @@ pays ×1.5; an ECHO pays ×1.5; an ANAGRAM pays ×1.5; a LADDER pays ×1.5; a NE
   Myth, Sequoia, Facetious, Education, Eunoia, Street, Spring, Battle,
   Bright, Beauty, Curious, Precious, Gorgeous, Classic, Elevate,
   Seamless, Memory, Full, Bell, Class, Jazz, Mom, Alarm, Civic,
-  Radar, Degree, Misspell, Damage, Potato, Grand Forge).
+  Radar, Degree, Misspell, Damage, Potato, Rocket, Listen, Together,
+  Cupcake, Grand Forge).
   Forge the goal words before time runs out, or forge the Master Word.
 - **Blitz** — 90 seconds, endless rack, score attack.
 - **Zen** — no timer, forge 15 words at your own pace.
 - **Daily Forge** — one puzzle a day: the same master word for everyone,
-  a fresh rack seeded by the date, rotating through 168 forge words.
+  a fresh rack seeded by the date, rotating through 175 forge words.
   Come back tomorrow for a new one.
 
-70 badges to earn, best scores and unlocked levels saved in the browser.
+72 badges to earn, best scores and unlocked levels saved in the browser.
 
 ## Controls
 
