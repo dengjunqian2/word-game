@@ -221,6 +221,27 @@ export function isVaultWord(word) {
   return word.length >= 3 && Math.abs(word.charCodeAt(0) - word.charCodeAt(word.length - 1)) === 5;
 }
 
+// RAVINE — letters fall, rise, fall, rise, then fall again: exactly four
+// direction changes, the first a descent, with no flat step (LEXIFORGE,
+// MISTAKE, TSUNAMI). The fall-first twin of RANGE (rise-first, v40); the
+// slope family gains its two-valleys member. Every 6-letter WAVE is also
+// a RAVINE (four changes on five steps is forced alternation).
+export function isRavineWord(word) {
+  if (word.length < 6) return false;
+  const letters = [...word];
+  let prevDir = 0;
+  let firstDir = 0;
+  let changes = 0;
+  for (let i = 1; i < letters.length; i += 1) {
+    const d = Math.sign(letters[i].charCodeAt(0) - letters[i - 1].charCodeAt(0));
+    if (d === 0) return false;
+    if (firstDir === 0) firstDir = d;
+    else if (d !== prevDir) changes += 1;
+    prevDir = d;
+  }
+  return firstDir === -1 && changes === 4;
+}
+
 // TROUGH — letters fall, rise, fall, then rise again: exactly three
 // direction changes, the first a descent, with no flat step (BASKET,
 // MARKET, TRAVEL, HARVEST). The fall-first twin of CREST (two peaks);
@@ -296,5 +317,6 @@ export function intrinsicTags(word) {
   if (isVaultWord(word)) tags.push('VAULT');
   if (isTroughWord(word)) tags.push('TROUGH');
   if (isCrestWord(word)) tags.push('CREST');
+  if (isRavineWord(word)) tags.push('RAVINE');
   return tags;
 }
