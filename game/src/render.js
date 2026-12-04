@@ -131,7 +131,7 @@ function drawTitle(ctx, engine) {
   text(ctx, 'Every word must carry the Anchor — and hands its last letter on to the next word.', W / 2, 248, 17, COLORS.dim, 'center');
 
   const items = [
-    { label: 'CAMPAIGN', sub: '196 themed levels — forge the goal before time runs out', action: 'menu-campaign' },
+    { label: 'CAMPAIGN', sub: '200 themed levels — forge the goal before time runs out', action: 'menu-campaign' },
     { label: 'BLITZ', sub: '90 seconds, endless rack — how much can you forge?', action: 'menu-blitz' },
     { label: 'ZEN', sub: 'No timer — forge 15 words at your own pace', action: 'menu-zen' },
     { label: 'DAILY FORGE', sub: "Today's puzzle — one master word, same for everyone", action: 'menu-daily' },
@@ -159,30 +159,30 @@ function drawHowto(ctx, engine) {
     '• Every word you forge must contain the ANCHOR letter — the big gold tile.',
     '• When you forge a word, the anchor becomes that word’s LAST letter — each word hands its final letter to the next.',
     '• Example chain:  CAT  →  TIGER  →  RAIN  —  CAT ends in T, TIGER ends in R, RAIN follows.',
-    '• THE LINK — if your word STARTS with the anchor, it is a LINK and pays +50%; link words on purpose — the chain is how you score big.',
+    '• THE LINK — if your word STARTS with the anchor, it is a LINK and pays +50%; link words on purpose.',
     '• THE LOOP — if your word STARTS and ENDS with the anchor, it is a LOOP and pays ×2.',
-    '  A LOOP also counts as a LINK, and it keeps the anchor — the next word starts from the same letter.',
+    '  A LOOP also counts as a LINK, and it keeps the anchor.',
     '• LINK CHAIN — LINKs in a row build a chain: each one adds +10%, up to +50%; a non-LINK or a miss breaks it.',
     '• DOUBLE — a word with a doubled letter (LETTER, COFFEE, APPLE) pays +25%; twin letters are everywhere.',
-    '• MIRROR — a word that reads the same forwards and backwards (LEVEL, NOON, MADAM) pays ×1.5; palindromes are rare — spotting one is a find.',
-    '• ECHO — a word that is the reverse of a word you already forged this round (LIVE, then EVIL) pays ×1.5; the reverse is usually a LINK too.',
-    '• ANAGRAM — a word that rearranges a word you already forged this round (LISTEN, then SILENT) pays ×1.5; same letters, new word — every forge invites its anagrams.',
+    '• MIRROR — a word that reads the same forwards and backwards (LEVEL, NOON, MADAM) pays ×1.5; palindromes are rare.',
+    '• ECHO — a word that is the reverse of a word you already forged this round (LIVE, then EVIL) pays ×1.5.',
+    '• ANAGRAM — a word that rearranges a word you already forged this round (LISTEN, then SILENT) pays ×1.5; same letters, new word.',
     '• LADDER — a word that differs from a forged word by exactly one letter (CAT, COT, CUT) pays ×1.5; change one letter at a time — never an ECHO or an ANAGRAM.',
     '• NEST — a word that swallows a word you forged this round (EAT, then BEAT, GREAT or TREAT) pays ×1.5; spot the word inside the word — never a LADDER, ANAGRAM or ECHO.',
     '• FUSE — a word that is two words you forged this round joined together (SUN, SHINE, SUNSHINE) pays ×1.5; it also counts as a NEST, never a LADDER, ANAGRAM or ECHO.',
-    '• STAIR — a word whose letters climb in alphabetical order (BELL, BEST, FIRST, GHOST) pays ×1.5; it is never a LOOP or a MIRROR.',
-    '• SLIDE — a word whose letters fall in alphabetical order (WON, POND, ROOF, WOLF) pays ×1.5; it is never a LOOP, a MIRROR or a STAIR.',
-    '• PEAK — a word whose letters rise to a high point, then fall (BOOK, MOON, APPLE, COOKIE) pays ×1.5; it is never a STAIR or a SLIDE.',
-    '• VALLEY — a word whose letters fall to a low point, then rise (CAT, BAG, WET, SAW) pays ×1.5; it is never a STAIR, a SLIDE or a PEAK.',
-    '• WAVE — a word whose letters zigzag up and down (WAVE, WIND, JUMP, SAND) pays ×1.5; it is never a STAIR, a SLIDE or a DOUBLE.',
-    '• WEAVE — a word whose letters alternate vowel and consonant at every step (CAT, DOG, BANANA, PAPER) pays ×1.5; it is never a DOUBLE.',
+    '• STAIR — a word whose letters climb in alphabetical order (BELL, BEST, FIRST, GHOST) pays ×1.5.',
+    '• SLIDE — a word whose letters fall in alphabetical order (WON, POND, ROOF, WOLF) pays ×1.5.',
+    '• PEAK — a word whose letters rise to a high point, then fall (BOOK, MOON, APPLE, COOKIE) pays ×1.5.',
+    '• VALLEY — a word whose letters fall to a low point, then rise (CAT, BAG, WET, SAW) pays ×1.5.',
+    '• WAVE — a word whose letters zigzag up and down (WAVE, WIND, JUMP, SAND) pays ×1.5.',
+    '• WEAVE — a word whose letters alternate vowel and consonant at every step (CAT, DOG, BANANA, PAPER) pays ×1.5.',
     '• DUET — a word with two DIFFERENT vowels side by side (BEACH, RAIN, BOAT, READ, TOAD) pays ×1.5; a doubled vowel (OO, EE) is not a duet.',
-    '• UNISON — a word with a doubled vowel (MOON, SEED, BOOK, COOKIE, GREEN) pays ×1.5; the twin a DUET excludes — same vowel twice, singing in unison.',
+    '• UNISON — a word with a doubled vowel (MOON, SEED, BOOK, COOKIE, GREEN) pays ×1.5; the twin a DUET excludes.',
     '• TWIN — a word with two DIFFERENT doubled letters (BALLOON, COFFEE, SUCCESS, COMMITTEE) pays ×1.5 — two pairs, one word.',
-    '• DRY — a word with no vowels at all (CRY, DRY, RHYTHM, SYZYGY) pays ×1.5; Y is a consonant, so a word of consonants and Ys is dry.',
-    '• QUINTET — a word holding all five vowels (SEQUOIA, FACETIOUS, EDUCATION) pays ×1.5; the rarest sound on the rack.',
+    '• DRY — a word with no vowels at all (CRY, DRY, RHYTHM, SYZYGY) pays ×1.5; Y is a consonant.',
+    '• QUINTET — a word holding all five vowels (SEQUOIA, FACETIOUS, EDUCATION) pays ×1.5.',
     '• CLUSTER — a word with three or more consonants in a row (STREET, SPRING, TRYST) pays ×1.5; Y is a consonant, so TRYST counts.',
-    '• CHOIR — a word with three or more vowels in a row (BEAUTIFUL, PRECIOUS, QUEUE) pays ×1.5; three vowels singing together.',
+    '• CHOIR — a word with three or more vowels in a row (BEAUTIFUL, PRECIOUS, QUEUE) pays ×1.5.',
     '• BOOKEND — a word that starts and ends with the same letter (TENANT, CLASSIC, SUCCESS) pays ×1.5; a LOOP is always a BOOKEND too.',
     '• TAIL — a word that ends in a doubled letter (FULL, BELL, CLASS, FREE, JAZZ) pays ×1.5; the doubled letter is the word’s tail.',
     '• SANDWICH — a word with a letter wrapped around another (MOM, BABY, ALARM) pays ×1.5; the same letter on both sides of one letter.',
@@ -203,6 +203,7 @@ function drawHowto(ctx, engine) {
     '• DECADE — a word whose first and last letters are exactly ten steps apart in the alphabet (DESIGN, RADISH, BENGAL) pays ×1.5; the ends span a decade of letters.',
     '• ELEVEN — a word whose first and last letters are exactly eleven steps apart in the alphabet (PRICE, PRIDE, PICTURE) pays ×1.5; the ends span eleven letters.',
     '• DOZEN — a word whose first and last letters are exactly twelve steps apart in the alphabet (BROKEN, FINGER, HONEST) pays ×1.5; the ends span a dozen letters.',
+    '• BAKER — first and last letters exactly thirteen steps apart (BINGO, JIGSAW, HAIKU) pays ×1.5; a baker’s dozen.',
     '• TROUGH — a word whose letters fall, rise, fall, then rise again (BASKET, MARKET, TRAVEL, HARVEST) pays ×1.5; two valleys in one word.',
     '• CREST — a word whose letters rise, fall, rise, then fall again (CUSTOM, EMBARK, ORANGE, DRAGON) pays ×1.5; two peaks in one word.',
     '• RAVINE — a word whose letters fall, rise, fall, rise, then fall again (LEXIFORGE, MISTAKE, TSUNAMI, VINTAGE) pays ×1.5; two valleys in one word.',
@@ -212,7 +213,7 @@ function drawHowto(ctx, engine) {
     'a streak of good forges raises your multiplier up to ×2.0; a theme word pays +50%; a LINK pays +50%;',
     'a LOOP pays ×2; a DOUBLE pays +25%; MIRROR, ECHO, ANAGRAM, LADDER, NEST, FUSE, STAIR, SLIDE, PEAK, VALLEY, WAVE, WEAVE, DUET, UNISON each pay ×1.5;',
     'TWIN, DRY, QUINTET, CLUSTER, CHOIR, BOOKEND, TAIL, SANDWICH, EDGE, GAP, BRIDGE, TRIO, STUMBLE, DIP, QUAD, SPAN, LEAP, VAULT each pay ×1.5;',
-    'TROUGH, CREST, RAVINE, RANGE, STRIDE, BOUND, REACH, STRETCH, DECADE, ELEVEN, DOZEN each pay ×1.5; Master Word +500, ends the level.',
+    'TROUGH, CREST, RAVINE, RANGE, STRIDE, BOUND, REACH, STRETCH, DECADE, ELEVEN, DOZEN, BAKER each pay ×1.5; Master Word +500, ends the level.',
     'CONTROLS — type or click tiles to build · ENTER forge · BACKSPACE undo a letter',
     'Ctrl+S shuffle · Ctrl+N new letters (−15 pts, breaks streak) · Ctrl+H hint (−10 pts, 3 per round) · Esc pause · Ctrl+M mute · click a tile to undo · CLEAR empties the word',
     'DAILY FORGE — one puzzle a day, the same master word for everyone. Come back tomorrow for a new one.',
@@ -568,7 +569,7 @@ function drawStats(ctx, engine, title, lines, buttons) {
   drawFrame(ctx, engine);
   text(ctx, title, W / 2, 130, 44, COLORS.gold, 'center', 'bold', 'Georgia, serif');
   lines.forEach((line, i) => {
-    text(ctx, line, W / 2, 200 + i * 28, i >= 2 ? 14 : 20, i === 0 ? COLORS.ink : COLORS.dim, 'center', i === 0 ? 'bold' : '');
+    text(ctx, line, W / 2, 200 + i * 28, i >= 2 ? 13 : 20, i === 0 ? COLORS.ink : COLORS.dim, 'center', i === 0 ? 'bold' : '');
   });
   let badgeRows = 0;
   if (engine.newBadges.length > 0) {
@@ -602,7 +603,7 @@ function drawStats(ctx, engine, title, lines, buttons) {
 function statLines(s) {
   return [
     `Theme ${s.themeWords} · Links ${s.links} · Loops ${s.loops} · Doubles ${s.doubles} · Mirrors ${s.mirrors} · Unisons ${s.unisons} · Twins ${s.twins} · Quintets ${s.quintets} · Clusters ${s.clusters} · Choirs ${s.choirs} · Crests ${s.crests} · Ravines ${s.ravines} · Ranges ${s.ranges} · Misses ${s.misses} · Ladders ${s.ladders} · Dozens ${s.dozens}`,
-    `Bookends ${s.bookends} · Tails ${s.tails} · Sandwiches ${s.sandwiches} · Edges ${s.edges} · Gaps ${s.gaps} · Bridges ${s.bridges} · Trios ${s.trios} · Stumbles ${s.stumbles} · Dips ${s.dips} · Quads ${s.quads} · Spans ${s.spans} · Leaps ${s.leaps} · Vaults ${s.vaults} · Troughs ${s.troughs} · Fuses ${s.fuses} · Nests ${s.nests}`,
+    `Bakers ${s.bakers} · Bookends ${s.bookends} · Tails ${s.tails} · Sandwiches ${s.sandwiches} · Edges ${s.edges} · Gaps ${s.gaps} · Bridges ${s.bridges} · Trios ${s.trios} · Stumbles ${s.stumbles} · Dips ${s.dips} · Quads ${s.quads} · Spans ${s.spans} · Leaps ${s.leaps} · Vaults ${s.vaults} · Troughs ${s.troughs} · Fuses ${s.fuses} · Nests ${s.nests}`,
     `Stairs ${s.stairs} · Slides ${s.slides} · Peaks ${s.peaks} · Valleys ${s.valleys} · Waves ${s.waves} · Weaves ${s.weaves} · Duets ${s.duets} · Echoes ${s.echoes} · Anagrams ${s.anagrams} · Strides ${s.strides} · Bounds ${s.bounds} · Reaches ${s.reaches} · Stretches ${s.stretches} · Decades ${s.decades} · Elevens ${s.elevens} · Drys ${s.drys}`,
   ];
 }

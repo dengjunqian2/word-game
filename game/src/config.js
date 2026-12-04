@@ -44,7 +44,7 @@ export const MULTIPLIERS = {
   TAIL: 1.5, SANDWICH: 1.5, EDGE: 1.5, GAP: 1.5, BRIDGE: 1.5, TRIO: 1.5,
   STUMBLE: 1.5, DIP: 1.5, QUAD: 1.5, SPAN: 1.5, LEAP: 1.5, VAULT: 1.5,
   TROUGH: 1.5, CREST: 1.5, RAVINE: 1.5, RANGE: 1.5, STRIDE: 1.5, BOUND: 1.5,
-  MOLTEN: 2, REACH: 1.5, STRETCH: 1.5, DECADE: 1.5, ELEVEN: 1.5, DOZEN: 1.5,
+  MOLTEN: 2, REACH: 1.5, STRETCH: 1.5, DECADE: 1.5, ELEVEN: 1.5, DOZEN: 1.5, BAKER: 1.5,
 };
 export const CHAIN_STEP = 0.1;
 export const CHAIN_CAP = 1.5;
@@ -65,121 +65,125 @@ export const ZEN_GOAL = 15;
 export const BLITZ_SECONDS = 90;
 
 
-// Badges as compact rows: [id, name, desc] — mapped to objects below so the
-// rest of the game reads badge.id / .name / .desc unchanged. (Dossier lever:
-// the object keys repeated 70 times cost ~1.7 KB of dossier text.)
-const BADGES_RAW = [
-  ['first-forge', 'Forge your first word'],
-  ['chain-5', 'Forge 5 words in one round'],
-  ['chain-10', 'Forge 10 words in one round'],
-  ['molten-master', 'Forge 5 words during one molten'],
-  ['theme-hunter', 'Forge 3 theme words in one level'],
-  ['master-smith', 'Forge a Master Word'],
-  ['big-word', 'Forge a 9-letter word'],
-  ['high-roller', 'One word worth 120+ points'],
-  ['speedy', 'Forge 3 words within 20 seconds'],
-  ['comeback', 'Forge right after 2 misses'],
-  ['perfect', 'Finish a level with no misses'],
-  ['link-smith', 'Forge 3 linked words in one round'],
-  ['molten-keeper', 'Go molten twice in one round'],
-  ['hoarder', 'Forge 12 words in one round'],
-  ['grand-smith', 'Forge the WORDSMITH Master Word'],
-  ['legend', 'Finish level 196, Grand Forge'],
-  ['loop-smith'],
-  ['chain-reaction', 'Forge 5 LINKs in a row'],
-  ['molten-loop', 'Forge a LOOP while molten'],
-  ['marathon', 'Forge 15 words in one round'],
-  ['double-smith'],
-  ['double-trouble', 'Forge 3 DOUBLE words in one round'],
-  ['mirror-smith', 'Forge a palindrome word'],
-  ['hall-of-mirrors', 'Forge 3 palindrome words in one round'],
-  ['echo-smith'],
-  ['echo-chamber', 'Forge 3 ECHO words in one round'],
-  ['anagram-smith'],
-  ['anagram-alley'],
-  ['ladder-smith'],
-  ['ladder-alley'],
-  ['nest-smith'],
-  ['nest-alley'],
-  ['fuse-smith'],
-  ['fuse-alley'],
-  ['stair-smith'],
-  ['stair-alley'],
-  ['slide-smith'],
-  ['slide-alley'],
-  ['peak-smith'],
-  ['peak-alley'],
-  ['valley-smith'],
-  ['valley-alley'],
-  ['wave-smith'],
-  ['wave-alley'],
-  ['weave-smith'],
-  ['weave-alley'],
-  ['duet-smith'],
-  ['duet-alley'],
-  ['unison-smith'],
-  ['unison-alley'],
-  ['twin-smith'],
-  ['twin-alley'],
-  ['dry-smith'],
-  ['dry-alley'],
-  ['quintet-smith'],
-  ['quintet-alley'],
-  ['cluster-smith'],
-  ['cluster-alley'],
-  ['choir-smith'],
-  ['choir-alley'],
-  ['bookend-smith'],
-  ['bookend-alley'],
-  ['tail-smith'],
-  ['tail-alley'],
-  ['sandwich-smith'],
-  ['sandwich-alley'],
-  ['edge-smith'],
-  ['edge-alley'],
-  ['gap-smith'],
-  ['gap-alley'],
-  ['bridge-smith'],
-  ['bridge-alley'],
-  ['trio-smith'],
-  ['trio-alley'],
-  ['stumble-smith'],
-  ['stumble-alley'],
-  ['dip-smith'],
-  ['dip-alley'],
-  ['quad-smith'],
-  ['quad-alley'],
-  ['span-smith'],
-  ['span-alley'],
-  ['leap-smith'],
-  ['leap-alley'],
-  ['vault-smith'],
-  ['vault-alley'],
-  ['trough-smith'],
-  ['trough-alley'],
-  ['crest-smith'],
-  ['crest-alley'],
-  ['ravine-smith'],
-  ['ravine-alley'],
-  ['range-smith'],
-  ['range-alley'],
-  ['stride-smith'],
-  ['stride-alley'],
-  ['bound-smith'],
-  ['bound-alley'],
-  ['reach-smith'],
-  ['reach-alley'],
-  ['stretch-smith'],
-  ['stretch-alley'],
-  ['decade-smith'],
-  ['decade-alley'],
-  ['eleven-smith'],
-  ['eleven-alley'],
-  ['dozen-smith'],
-  ['dozen-alley'],
-  ['chain-master', 'Reach a link chain of 8 in one round'],
-  ['collector', 'Forge 5 theme words in one round'],
-];
+// Badges as one pipe string, one row per line: id|desc? — the desc is
+// omitted when it derives from the id (see badgeDesc below), and the name
+// derives from the id too (see badgeName). Mapped to objects below so the
+// rest of the game reads badge.id / .name / .desc unchanged. (Dossier
+// lever: the 110 array rows cost ~0.8 KB of dossier text; the string form
+// is that much smaller and the parser reproduces the mapped objects
+// exactly.)
+const BADGES_RAW = `first-forge|Forge your first word
+chain-5|Forge 5 words in one round
+chain-10|Forge 10 words in one round
+molten-master|Forge 5 words during one molten
+theme-hunter|Forge 3 theme words in one level
+master-smith|Forge a Master Word
+big-word|Forge a 9-letter word
+high-roller|One word worth 120+ points
+speedy|Forge 3 words within 20 seconds
+comeback|Forge right after 2 misses
+perfect|Finish a level with no misses
+link-smith|Forge 3 linked words in one round
+molten-keeper|Go molten twice in one round
+hoarder|Forge 12 words in one round
+grand-smith|Forge the WORDSMITH Master Word
+legend|Finish level 200, Grand Forge
+loop-smith
+chain-reaction|Forge 5 LINKs in a row
+molten-loop|Forge a LOOP while molten
+marathon|Forge 15 words in one round
+double-smith
+double-trouble|Forge 3 DOUBLE words in one round
+mirror-smith|Forge a palindrome word
+hall-of-mirrors|Forge 3 palindrome words in one round
+echo-smith
+echo-chamber|Forge 3 ECHO words in one round
+anagram-smith
+anagram-alley
+ladder-smith
+ladder-alley
+nest-smith
+nest-alley
+fuse-smith
+fuse-alley
+stair-smith
+stair-alley
+slide-smith
+slide-alley
+peak-smith
+peak-alley
+valley-smith
+valley-alley
+wave-smith
+wave-alley
+weave-smith
+weave-alley
+duet-smith
+duet-alley
+unison-smith
+unison-alley
+twin-smith
+twin-alley
+dry-smith
+dry-alley
+quintet-smith
+quintet-alley
+cluster-smith
+cluster-alley
+choir-smith
+choir-alley
+bookend-smith
+bookend-alley
+tail-smith
+tail-alley
+sandwich-smith
+sandwich-alley
+edge-smith
+edge-alley
+gap-smith
+gap-alley
+bridge-smith
+bridge-alley
+trio-smith
+trio-alley
+stumble-smith
+stumble-alley
+dip-smith
+dip-alley
+quad-smith
+quad-alley
+span-smith
+span-alley
+leap-smith
+leap-alley
+vault-smith
+vault-alley
+trough-smith
+trough-alley
+crest-smith
+crest-alley
+ravine-smith
+ravine-alley
+range-smith
+range-alley
+stride-smith
+stride-alley
+bound-smith
+bound-alley
+reach-smith
+reach-alley
+stretch-smith
+stretch-alley
+decade-smith
+decade-alley
+eleven-smith
+eleven-alley
+dozen-smith
+dozen-alley
+baker-smith
+baker-alley
+chain-master|Reach a link chain of 8 in one round
+collector|Forge 5 theme words in one round`.split('\n').map((r) => r.split('|'));
 
 // The name derives from the id: title-cased segments, 'of' stays lowercase,
 // and a numeric segment takes 'of' before it ('chain-5' -> 'Chain of 5',
@@ -398,6 +402,10 @@ Broken|BROKEN
 Finger|FINGER
 Honest|HONEST
 Monkey|MONKEY
+Plastic|PLASTIC
+Aspen|ASPEN
+Abdomen|ABDOMEN
+Rinse|RINSE
 Grand Forge|mixed|WORDSMITH|12|210
 `;
 
@@ -416,14 +424,14 @@ export const LEVELS = LEVELS_STR.split('\n').filter(Boolean).map((line) => {
 });
 
 export const MODES = {
-  campaign: { name: 'Campaign', desc: '196 themed levels — forge the goal words before time runs out' },
+  campaign: { name: 'Campaign', desc: '200 themed levels — forge the goal words before time runs out' },
   blitz: { name: 'Blitz', desc: '90 seconds, endless rack — how much can you forge?' },
   zen: { name: 'Zen', desc: 'No timer — forge 15 words at your own pace' },
   daily: { name: 'Daily Forge', desc: "Today's puzzle — one master word, same for everyone" },
 };
 
 
-export const DAILY_MASTERS = 'EMBER FORGE ANVIL FLAME STEEL CROWN SILVER GOLD PEARL RUBY COPPER BRONZE CRYSTAL MARBLE OPAL JADE IVORY AMBER CORAL ONYX TOPAZ SAPPHIRE EMERALD QUARTZ GARNET PLATINUM TITANIUM ZIRCON AMETHYST OBSIDIAN MOONSTONE SUNSTONE TURQUOISE MALACHITE LAPIS DIAMOND AGATE JASPER PERIDOT BERYL CITRINE FLINT SPINEL HEMATITE MAGNETITE BISMUTH COBALT NICKEL ZINC SLATE GRANITE BASALT PUMICE SULFUR PEBBLE BOULDER ALLOY INGOT HAMMER SPARK WELD GRIND MOLD APPLE BOOK COOKIE BLOOM MOON DEED NOON CAT RAIN TEAL TIGER NIGHT WET SAW WAVE WIND JUMP SAND LIVE RIVER WATER PAPER BANANA PALACE LEVEL MUSIC TOMATO VENUS BEACH QUEEN CLOUD HOUSE BREAD TOAST OCEAN AGREE BREEZE CHEESE FLOOR PROOF SLEEP SWEET BALLOON COFFEE SUCCESS COMMITTEE FOOTBALL OCCASION ACCESS RHYTHM SYZYGY GLYPH NYMPH CRYPT MYTH LYNX SEQUOIA FACETIOUS EDUCATION EUNOIA EQUATION DIALOGUE AUDIOTAPE STREET SCHOOL SPRING THREE BATTLE BRIGHT WATCH QUEUE BEAUTIFUL CURIOUS PRECIOUS GORGEOUS DELICIOUS SERIOUS CLASSIC ELEVATE SEAMLESS REMEMBER RUMOR ALFALFA DEIFIED FULL BELL CLASS FREE JAZZ GRASS STRESS MOM DAD POP BABY ALARM CIVIC RADAR DEGREE MISSPELL DAMAGE POTATO FLEECE QUASAR SIMILAR CABLE CHARGE FORWARD GRACE GRADE PERSON PLAYER ARMOR BORDER CENTER CHECK CHICKEN CLICK COMFORT MULTIPLE PRECISE RECORD REFORM RETURN TANGERINE MAHOGANY BLADE BLOCK CHART CHEST CRAFT DEPART DRAFT LARGE PHASE PHONE RANGE SCARE SHAME SHARK BROTHER CONDUCT NOTHING PERHAPS REPLACE RESOLVE VENTURE EPOCH OTHER OWNER PROBLEM WALNUT ORBITAL DIPLOMA ADVICE HUSBAND IGNORE INCOME INTAKE NUMBER PENCIL MASTER WINTER TURKEY YOGURT TEMPO JUSTICE GRACEFUL FORMULA DANGER FACTOR FAMILY FATHER GATHER MARKET SPIRAL TRAVEL CUSTOM EMBARK GOVERN PROFILE PROMISE PUBLIC STABLE SUPERB LEXIFORGE MISTAKE HAZELNUT WONDERFUL HARMONICA VIBRATO MELTING SAPLING CHARITY COMPANY CONSIDER PROVIDE DISCOVERY BLUSTERY BLANKET CUSTOMER FESTIVAL THORN LUMBER FORMAL FRUGAL STREAM TOUCAN KINDLE NUTMEG ROSEMARY ANGELFISH GOLDEN LOTUS VIREO SERVAL MUSKRAT MACHINE UNIFORM COMEBACK MEGAPHONE ALIBI HICCUP OUTLAW PHOENIX BRICK THINK PRICEY BOOKMARK NECKLACE LOGIC KNOB DESIGN RADISH BENGAL DANDELION DECAGON DROWN AARDVARK PRICE PRIDE PICTURE ANGEL CAUTION DOMINO INHERIT MATRIX BROKEN FINGER HONEST MONKEY BECKON FOSTER LATEX SOMETHING'.split(' ');
+export const DAILY_MASTERS = 'EMBER FORGE ANVIL FLAME STEEL CROWN SILVER GOLD PEARL RUBY COPPER BRONZE CRYSTAL MARBLE OPAL JADE IVORY AMBER CORAL ONYX TOPAZ SAPPHIRE EMERALD QUARTZ GARNET PLATINUM TITANIUM ZIRCON AMETHYST OBSIDIAN MOONSTONE SUNSTONE TURQUOISE MALACHITE LAPIS DIAMOND AGATE JASPER PERIDOT BERYL CITRINE FLINT SPINEL HEMATITE MAGNETITE BISMUTH COBALT NICKEL ZINC SLATE GRANITE BASALT PUMICE SULFUR PEBBLE BOULDER ALLOY INGOT HAMMER SPARK WELD GRIND MOLD APPLE BOOK COOKIE BLOOM MOON DEED NOON CAT RAIN TEAL TIGER NIGHT WET SAW WAVE WIND JUMP SAND LIVE RIVER WATER PAPER BANANA PALACE LEVEL MUSIC TOMATO VENUS BEACH QUEEN CLOUD HOUSE BREAD TOAST OCEAN AGREE BREEZE CHEESE FLOOR PROOF SLEEP SWEET BALLOON COFFEE SUCCESS COMMITTEE FOOTBALL OCCASION ACCESS RHYTHM SYZYGY GLYPH NYMPH CRYPT MYTH LYNX SEQUOIA FACETIOUS EDUCATION EUNOIA EQUATION DIALOGUE AUDIOTAPE STREET SCHOOL SPRING THREE BATTLE BRIGHT WATCH QUEUE BEAUTIFUL CURIOUS PRECIOUS GORGEOUS DELICIOUS SERIOUS CLASSIC ELEVATE SEAMLESS REMEMBER RUMOR ALFALFA DEIFIED FULL BELL CLASS FREE JAZZ GRASS STRESS MOM DAD POP BABY ALARM CIVIC RADAR DEGREE MISSPELL DAMAGE POTATO FLEECE QUASAR SIMILAR CABLE CHARGE FORWARD GRACE GRADE PERSON PLAYER ARMOR BORDER CENTER CHECK CHICKEN CLICK COMFORT MULTIPLE PRECISE RECORD REFORM RETURN TANGERINE MAHOGANY BLADE BLOCK CHART CHEST CRAFT DEPART DRAFT LARGE PHASE PHONE RANGE SCARE SHAME SHARK BROTHER CONDUCT NOTHING PERHAPS REPLACE RESOLVE VENTURE EPOCH OTHER OWNER PROBLEM WALNUT ORBITAL DIPLOMA ADVICE HUSBAND IGNORE INCOME INTAKE NUMBER PENCIL MASTER WINTER TURKEY YOGURT TEMPO JUSTICE GRACEFUL FORMULA DANGER FACTOR FAMILY FATHER GATHER MARKET SPIRAL TRAVEL CUSTOM EMBARK GOVERN PROFILE PROMISE PUBLIC STABLE SUPERB LEXIFORGE MISTAKE HAZELNUT WONDERFUL HARMONICA VIBRATO MELTING SAPLING CHARITY COMPANY CONSIDER PROVIDE DISCOVERY BLUSTERY BLANKET CUSTOMER FESTIVAL THORN LUMBER FORMAL FRUGAL STREAM TOUCAN KINDLE NUTMEG ROSEMARY ANGELFISH GOLDEN LOTUS VIREO SERVAL MUSKRAT MACHINE UNIFORM COMEBACK MEGAPHONE ALIBI HICCUP OUTLAW PHOENIX BRICK THINK PRICEY BOOKMARK NECKLACE LOGIC KNOB DESIGN RADISH BENGAL DANDELION DECAGON DROWN AARDVARK PRICE PRIDE PICTURE ANGEL CAUTION DOMINO INHERIT MATRIX BROKEN FINGER HONEST MONKEY BECKON FOSTER LATEX SOMETHING PLASTIC ASPEN ABDOMEN RINSE BINGO JIGSAW HAIKU ALIEN'.split(' ');
 export const DAILY_GOAL = 8;
 export const DAILY_SECONDS = 150;
 
