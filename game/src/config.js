@@ -64,6 +64,7 @@ export const GAP_MULTIPLIER = 1.5;
 export const BRIDGE_MULTIPLIER = 1.5;
 export const TRIO_MULTIPLIER = 1.5;
 export const STUMBLE_MULTIPLIER = 1.5;
+export const DIP_MULTIPLIER = 1.5;
 export const CHAIN_STEP = 0.1;
 export const CHAIN_CAP = 1.5;
 export const MASTER_BONUS = 500;
@@ -102,72 +103,78 @@ const BADGES_RAW = [
   ['molten-keeper', 'Molten Keeper', 'Go molten twice in one round'],
   ['hoarder', 'Hoarder', 'Forge 12 words in one round'],
   ['grand-smith', 'Grand Smith', 'Forge the WORDSMITH Master Word'],
-  ['legend', 'Legend', 'Finish level 132, Grand Forge'],
-  ['loop-smith', 'Loop Smith', 'Forge a LOOP word'],
+  ['legend', 'Legend', 'Finish level 136, Grand Forge'],
+  ['loop-smith', 'Loop Smith'],
   ['chain-reaction', 'Chain Reaction', 'Forge 5 LINKs in a row'],
   ['molten-loop', 'Molten Loop', 'Forge a LOOP while molten'],
   ['marathon', 'Marathon', 'Forge 15 words in one round'],
-  ['double-smith', 'Double Smith', 'Forge a DOUBLE word'],
+  ['double-smith', 'Double Smith'],
   ['double-trouble', 'Double Trouble', 'Forge 3 DOUBLE words in one round'],
   ['mirror-smith', 'Mirror Smith', 'Forge a palindrome word'],
   ['hall-of-mirrors', 'Hall of Mirrors', 'Forge 3 palindrome words in one round'],
-  ['echo-smith', 'Echo Smith', 'Forge an ECHO word'],
+  ['echo-smith', 'Echo Smith'],
   ['echo-chamber', 'Echo Chamber', 'Forge 3 ECHO words in one round'],
-  ['anagram-smith', 'Anagram Smith', 'Forge an ANAGRAM word'],
-  ['anagram-alley', 'Anagram Alley', 'Forge 3 ANAGRAM words in one round'],
-  ['ladder-smith', 'Ladder Smith', 'Forge a LADDER word'],
-  ['ladder-alley', 'Ladder Alley', 'Forge 3 LADDER words in one round'],
-  ['nest-smith', 'Nest Smith', 'Forge a NEST word'],
-  ['nest-alley', 'Nest Alley', 'Forge 3 NEST words in one round'],
-  ['fuse-smith', 'Fuse Smith', 'Forge a FUSE word'],
-  ['fuse-alley', 'Fuse Alley', 'Forge 3 FUSE words in one round'],
-  ['stair-smith', 'Stair Smith', 'Forge a STAIR word'],
-  ['stair-alley', 'Stair Alley', 'Forge 3 STAIR words in one round'],
-  ['slide-smith', 'Slide Smith', 'Forge a SLIDE word'],
-  ['slide-alley', 'Slide Alley', 'Forge 3 SLIDE words in one round'],
-  ['peak-smith', 'Peak Smith', 'Forge a PEAK word'],
-  ['peak-alley', 'Peak Alley', 'Forge 3 PEAK words in one round'],
-  ['valley-smith', 'Valley Smith', 'Forge a VALLEY word'],
-  ['valley-alley', 'Valley Alley', 'Forge 3 VALLEY words in one round'],
-  ['wave-smith', 'Wave Smith', 'Forge a WAVE word'],
-  ['wave-alley', 'Wave Alley', 'Forge 3 WAVE words in one round'],
-  ['weave-smith', 'Weave Smith', 'Forge a WEAVE word'],
-  ['weave-alley', 'Weave Alley', 'Forge 3 WEAVE words in one round'],
-  ['duet-smith', 'Duet Smith', 'Forge a DUET word'],
-  ['duet-alley', 'Duet Alley', 'Forge 3 DUET words in one round'],
-  ['unison-smith', 'Unison Smith', 'Forge a UNISON word'],
-  ['unison-alley', 'Unison Alley', 'Forge 3 UNISON words in one round'],
-  ['twin-smith', 'Twin Smith', 'Forge a TWIN word'],
-  ['twin-alley', 'Twin Alley', 'Forge 3 TWIN words in one round'],
-  ['dry-smith', 'Dry Smith', 'Forge a DRY word'],
-  ['dry-alley', 'Dry Alley', 'Forge 3 DRY words in one round'],
-  ['quintet-smith', 'Quintet Smith', 'Forge a QUINTET word'],
-  ['quintet-alley', 'Quintet Alley', 'Forge 3 QUINTET words in one round'],
-  ['cluster-smith', 'Cluster Smith', 'Forge a CLUSTER word'],
-  ['cluster-alley', 'Cluster Alley', 'Forge 3 CLUSTER words in one round'],
-  ['choir-smith', 'Choir Smith', 'Forge a CHOIR word'],
-  ['choir-alley', 'Choir Alley', 'Forge 3 CHOIR words in one round'],
-  ['bookend-smith', 'Bookend Smith', 'Forge a BOOKEND word'],
-  ['bookend-alley', 'Bookend Alley', 'Forge 3 BOOKEND words in one round'],
-  ['tail-smith', 'Tail Smith', 'Forge a TAIL word'],
-  ['tail-alley', 'Tail Alley', 'Forge 3 TAIL words in one round'],
-  ['sandwich-smith', 'Sandwich Smith', 'Forge a SANDWICH word'],
-  ['sandwich-alley', 'Sandwich Alley', 'Forge 3 SANDWICH words in one round'],
-  ['edge-smith', 'Edge Smith', 'Forge an EDGE word'],
-  ['edge-alley', 'Edge Alley', 'Forge 3 EDGE words in one round'],
-  ['gap-smith', 'Gap Smith', 'Forge a GAP word'],
-  ['gap-alley', 'Gap Alley', 'Forge 3 GAP words in one round'],
-  ['bridge-smith', 'Bridge Smith', 'Forge a BRIDGE word'],
-  ['bridge-alley', 'Bridge Alley', 'Forge 3 BRIDGE words in one round'],
-  ['trio-smith', 'Trio Smith', 'Forge a TRIO word'],
-  ['trio-alley', 'Trio Alley', 'Forge 3 TRIO words in one round'],
-  ['stumble-smith', 'Stumble Smith', 'Forge a STUMBLE word'],
-  ['stumble-alley', 'Stumble Alley', 'Forge 3 STUMBLE words in one round'],
+  ['anagram-smith', 'Anagram Smith'],
+  ['anagram-alley', 'Anagram Alley'],
+  ['ladder-smith', 'Ladder Smith'],
+  ['ladder-alley', 'Ladder Alley'],
+  ['nest-smith', 'Nest Smith'],
+  ['nest-alley', 'Nest Alley'],
+  ['fuse-smith', 'Fuse Smith'],
+  ['fuse-alley', 'Fuse Alley'],
+  ['stair-smith', 'Stair Smith'],
+  ['stair-alley', 'Stair Alley'],
+  ['slide-smith', 'Slide Smith'],
+  ['slide-alley', 'Slide Alley'],
+  ['peak-smith', 'Peak Smith'],
+  ['peak-alley', 'Peak Alley'],
+  ['valley-smith', 'Valley Smith'],
+  ['valley-alley', 'Valley Alley'],
+  ['wave-smith', 'Wave Smith'],
+  ['wave-alley', 'Wave Alley'],
+  ['weave-smith', 'Weave Smith'],
+  ['weave-alley', 'Weave Alley'],
+  ['duet-smith', 'Duet Smith'],
+  ['duet-alley', 'Duet Alley'],
+  ['unison-smith', 'Unison Smith'],
+  ['unison-alley', 'Unison Alley'],
+  ['twin-smith', 'Twin Smith'],
+  ['twin-alley', 'Twin Alley'],
+  ['dry-smith', 'Dry Smith'],
+  ['dry-alley', 'Dry Alley'],
+  ['quintet-smith', 'Quintet Smith'],
+  ['quintet-alley', 'Quintet Alley'],
+  ['cluster-smith', 'Cluster Smith'],
+  ['cluster-alley', 'Cluster Alley'],
+  ['choir-smith', 'Choir Smith'],
+  ['choir-alley', 'Choir Alley'],
+  ['bookend-smith', 'Bookend Smith'],
+  ['bookend-alley', 'Bookend Alley'],
+  ['tail-smith', 'Tail Smith'],
+  ['tail-alley', 'Tail Alley'],
+  ['sandwich-smith', 'Sandwich Smith'],
+  ['sandwich-alley', 'Sandwich Alley'],
+  ['edge-smith', 'Edge Smith'],
+  ['edge-alley', 'Edge Alley'],
+  ['gap-smith', 'Gap Smith'],
+  ['gap-alley', 'Gap Alley'],
+  ['bridge-smith', 'Bridge Smith'],
+  ['bridge-alley', 'Bridge Alley'],
+  ['trio-smith', 'Trio Smith'],
+  ['trio-alley', 'Trio Alley'],
+  ['stumble-smith', 'Stumble Smith'],
+  ['stumble-alley', 'Stumble Alley'],
+  ['dip-smith', 'Dip Smith'],
+  ['dip-alley', 'Dip Alley'],
   ['chain-master', 'Chain Master', 'Reach a link chain of 8 in one round'],
   ['collector', 'Collector', 'Forge 5 theme words in one round'],
 ];
 
-export const BADGES = BADGES_RAW.map(([id, name, desc]) => ({ id, name, desc }));
+const badgeDesc = (id) => {
+  const m = id.split('-')[0].toUpperCase();
+  return id.endsWith('-smith') ? `Forge a${'AEIO'.includes(m[0]) ? 'n' : ''} ${m} word` : `Forge 3 ${m} words in one round`;
+};
+export const BADGES = BADGES_RAW.map(([id, name, desc]) => ({ id, name, desc: desc || badgeDesc(id) }));
 
 
 // Levels as compact rows: [name, theme, master, goal, seconds] — mapped to
@@ -306,20 +313,24 @@ const LEVELS_RAW = [
   ['Century', 'century', 'CENTURY'],
   ['History', 'history', 'HISTORY'],
   ['Destiny', 'destiny', 'DESTINY'],
+  ['Plane', 'plane', 'PLANE'],
+  ['Garlic', 'garlic', 'GARLIC'],
+  ['Shape', 'shape', 'SHAPE'],
+  ['Write', 'write', 'WRITE'],
   ['Grand Forge', 'mixed', 'WORDSMITH', 12, 210],
 ];
 
 export const LEVELS = LEVELS_RAW.map(([name, theme, master, goal = 14, seconds = 240]) => ({ name, theme, goal, seconds, master }));
 
 export const MODES = {
-  campaign: { name: 'Campaign', desc: '132 themed levels — forge the goal words before time runs out' },
+  campaign: { name: 'Campaign', desc: '136 themed levels — forge the goal words before time runs out' },
   blitz: { name: 'Blitz', desc: '90 seconds, endless rack — how much can you forge?' },
   zen: { name: 'Zen', desc: 'No timer — forge 15 words at your own pace' },
   daily: { name: 'Daily Forge', desc: "Today's puzzle — one master word, same for everyone" },
 };
 
 
-export const DAILY_MASTERS = 'EMBER FORGE ANVIL FLAME STEEL CROWN SILVER GOLD PEARL RUBY COPPER BRONZE CRYSTAL MARBLE OPAL JADE IVORY AMBER CORAL ONYX TOPAZ SAPPHIRE EMERALD QUARTZ GARNET PLATINUM TITANIUM ZIRCON AMETHYST OBSIDIAN MOONSTONE SUNSTONE TURQUOISE MALACHITE LAPIS DIAMOND AGATE JASPER PERIDOT BERYL CITRINE FLINT SPINEL HEMATITE MAGNETITE BISMUTH COBALT NICKEL ZINC SLATE GRANITE BASALT PUMICE SULFUR PEBBLE BOULDER ALLOY INGOT HAMMER SPARK WELD GRIND MOLD APPLE BOOK COOKIE BLOOM MOON DEED NOON CAT RAIN TEAL TIGER NIGHT WET SAW WAVE WIND JUMP SAND LIVE RIVER WATER PAPER BANANA PALACE LEVEL MUSIC TOMATO VENUS BEACH QUEEN CLOUD HOUSE BREAD TOAST OCEAN AGREE BREEZE CHEESE FLOOR PROOF SLEEP SWEET BALLOON COFFEE SUCCESS COMMITTEE FOOTBALL OCCASION ACCESS RHYTHM SYZYGY GLYPH NYMPH CRYPT MYTH LYNX SEQUOIA FACETIOUS EDUCATION EUNOIA EQUATION DIALOGUE AUDIOTAPE STREET SCHOOL SPRING THREE BATTLE BRIGHT WATCH QUEUE BEAUTIFUL CURIOUS PRECIOUS GORGEOUS DELICIOUS SERIOUS CLASSIC ELEVATE SEAMLESS REMEMBER RUMOR ALFALFA DEIFIED FULL BELL CLASS FREE JAZZ GRASS STRESS MOM DAD POP BABY ALARM CIVIC RADAR DEGREE MISSPELL DAMAGE POTATO FLEECE QUASAR SIMILAR CABLE CHARGE FORWARD GRACE GRADE PERSON PLAYER ARMOR BORDER CENTER CHECK CHICKEN CLICK COMFORT MULTIPLE PRECISE RECORD REFORM RETURN TANGERINE MAHOGANY BLADE BLOCK CHART CHEST CRAFT DEPART DRAFT'.split(' ');
+export const DAILY_MASTERS = 'EMBER FORGE ANVIL FLAME STEEL CROWN SILVER GOLD PEARL RUBY COPPER BRONZE CRYSTAL MARBLE OPAL JADE IVORY AMBER CORAL ONYX TOPAZ SAPPHIRE EMERALD QUARTZ GARNET PLATINUM TITANIUM ZIRCON AMETHYST OBSIDIAN MOONSTONE SUNSTONE TURQUOISE MALACHITE LAPIS DIAMOND AGATE JASPER PERIDOT BERYL CITRINE FLINT SPINEL HEMATITE MAGNETITE BISMUTH COBALT NICKEL ZINC SLATE GRANITE BASALT PUMICE SULFUR PEBBLE BOULDER ALLOY INGOT HAMMER SPARK WELD GRIND MOLD APPLE BOOK COOKIE BLOOM MOON DEED NOON CAT RAIN TEAL TIGER NIGHT WET SAW WAVE WIND JUMP SAND LIVE RIVER WATER PAPER BANANA PALACE LEVEL MUSIC TOMATO VENUS BEACH QUEEN CLOUD HOUSE BREAD TOAST OCEAN AGREE BREEZE CHEESE FLOOR PROOF SLEEP SWEET BALLOON COFFEE SUCCESS COMMITTEE FOOTBALL OCCASION ACCESS RHYTHM SYZYGY GLYPH NYMPH CRYPT MYTH LYNX SEQUOIA FACETIOUS EDUCATION EUNOIA EQUATION DIALOGUE AUDIOTAPE STREET SCHOOL SPRING THREE BATTLE BRIGHT WATCH QUEUE BEAUTIFUL CURIOUS PRECIOUS GORGEOUS DELICIOUS SERIOUS CLASSIC ELEVATE SEAMLESS REMEMBER RUMOR ALFALFA DEIFIED FULL BELL CLASS FREE JAZZ GRASS STRESS MOM DAD POP BABY ALARM CIVIC RADAR DEGREE MISSPELL DAMAGE POTATO FLEECE QUASAR SIMILAR CABLE CHARGE FORWARD GRACE GRADE PERSON PLAYER ARMOR BORDER CENTER CHECK CHICKEN CLICK COMFORT MULTIPLE PRECISE RECORD REFORM RETURN TANGERINE MAHOGANY BLADE BLOCK CHART CHEST CRAFT DEPART DRAFT LARGE PHASE PHONE RANGE SCARE SHAME SHARK'.split(' ');
 export const DAILY_GOAL = 8;
 export const DAILY_SECONDS = 150;
 

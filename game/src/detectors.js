@@ -160,6 +160,30 @@ export function isStumbleWord(word) {
   return before && after;
 }
 
+// DIP — exactly one adjacent ascent, with a strict descent on both sides
+// of the rise: the letters fall, step up once, then fall again (CAVE,
+// PLANE, WRITE). Pairs with STUMBLE as the fall with one wrong step; the
+// slope family is now complete: climb (STAIR), fall (SLIDE), climb-then-
+// fall (PEAK), fall-then-climb (VALLEY), zigzag (WAVE), climb with one
+// wrong step (STUMBLE), fall with one wrong step (DIP).
+export function isDipWord(word) {
+  if (word.length < 3) return false;
+  const letters = [...word];
+  let rise = -1;
+  for (let i = 0; i + 1 < letters.length; i += 1) {
+    if (letters[i] < letters[i + 1]) {
+      if (rise !== -1) return false;
+      rise = i;
+    }
+  }
+  if (rise === -1) return false;
+  let before = false;
+  for (let i = 0; i < rise; i += 1) if (letters[i] > letters[i + 1]) before = true;
+  let after = false;
+  for (let i = rise + 1; i + 1 < letters.length; i += 1) if (letters[i] > letters[i + 1]) after = true;
+  return before && after;
+}
+
 // The intrinsic (no-earlier-word) mechanic tags, in display order, shared by
 // the preview line and the chain panel so the two can never drift apart.
 export function intrinsicTags(word) {
@@ -187,5 +211,6 @@ export function intrinsicTags(word) {
   if (isBridgeWord(word)) tags.push('BRIDGE');
   if (isTrioWord(word)) tags.push('TRIO');
   if (isStumbleWord(word)) tags.push('STUMBLE');
+  if (isDipWord(word)) tags.push('DIP');
   return tags;
 }
