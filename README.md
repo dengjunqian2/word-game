@@ -71,7 +71,7 @@ SEAHORSE — is a **FUSE** (×1.5). Two words welded into one: the forge
 fuses its own pieces. A FUSE is always a NEST too (it swallows both of
 its parts), so it pays the NEST bonus and the FUSE bonus together — and
 it stacks with a LINK and a LOOP as well: TENANT is a LOOP, a NEST and a
-FUSE at once, and pays 70 points. A FUSE can never be a LADDER, an
+FUSE at once, and pays 112 points in the cover scene's chain. A FUSE can never be a LADDER, an
 ANAGRAM or an ECHO (fusing two words makes a longer word, never a
 same-length rearrangement or reverse), and it needs both parts forged
 first — FIREFLY after only FIRE is a NEST, not a FUSE, until FLY is
@@ -87,6 +87,17 @@ LADDER and a STAIR. A STAIR can never be a LOOP or a MIRROR (a climbing
 word that starts and ends on the same letter can only be one letter
 repeated).
 
+A word whose letters fall in alphabetical order — WON, POND, ROOF, WOLF —
+is a **SLIDE** (×1.5). Each letter at most as high as the one before it:
+a word that slides down the alphabet. A SLIDE is the STAIR's twin and
+its mirror image: where a STAIR climbs, a SLIDE falls — and the two can
+never meet in one word. Like a STAIR it needs no earlier word, so it can
+fire on the very first forge of a round, and it stacks with everything
+it can meet: WON is a LINK and a SLIDE; TON is an ECHO and a SLIDE;
+TOLD is a NEST and a SLIDE. A SLIDE can never be a LOOP or a MIRROR (a
+falling word that starts and ends on the same letter can only be one
+letter repeated), and it can never be a STAIR.
+
 ## The furnace
 
 Every forged word adds heat. At full heat the forge goes **MOLTEN** for
@@ -98,26 +109,27 @@ adds +5 seconds.
 Letters pay their value (rare letters pay more); longer words pay more;
 a streak of good forges raises your multiplier up to ×2.0; a theme word
 pays +50%; a LINK pays +50%; a LOOP pays ×2; a DOUBLE pays +25%; a MIRROR
-pays ×1.5; an ECHO pays ×1.5; an ANAGRAM pays ×1.5; a LADDER pays ×1.5; a NEST pays ×1.5; a FUSE pays ×1.5 (and always pays the NEST bonus too); a STAIR pays ×1.5; LINKs in a row build a chain (+10% each, up to +50%); the level's
+pays ×1.5; an ECHO pays ×1.5; an ANAGRAM pays ×1.5; a LADDER pays ×1.5; a NEST pays ×1.5; a FUSE pays ×1.5 (and always pays the NEST bonus too); a STAIR pays ×1.5; a SLIDE pays ×1.5; LINKs in a row build a chain (+10% each, up to +50%); the level's
 **Master Word** pays +500 and finishes the level at once.
 
 ## Modes
 
-- **Campaign** — 52 themed levels (First Light, Kitchen, Animals, Space,
+- **Campaign** — 56 themed levels (First Light, Kitchen, Animals, Space,
   Sports, Music, Ocean, School, Weather, Garden, Travel, Master Forge,
   Forest, Winter, Castle, Desert, Jungle, Volcano, Summit, Farm, Circus,
   Market, Harbor, Workshop, Bakery, Theater, Mountain, Library, River,
   Island, Village, Meadow, Observatory, Vineyard, Lighthouse, Foundry,
   Orchard, Museum, Aurora, Canyon, Safari, Glacier, Comet, Beach,
-  Rainforest, Arctic, Spaceport, Zoo, Cavern, Prairie, Lagoon, Grand Forge).
+  Rainforest, Arctic, Spaceport, Zoo, Cavern, Prairie, Lagoon, Festival,
+  Swamp, Tundra, Reef, Grand Forge).
   Forge the goal words before time runs out, or forge the Master Word.
 - **Blitz** — 90 seconds, endless rack, score attack.
 - **Zen** — no timer, forge 15 words at your own pace.
 - **Daily Forge** — one puzzle a day: the same master word for everyone,
-  a fresh rack seeded by the date, rotating through 56 forge words.
+  a fresh rack seeded by the date, rotating through 63 forge words.
   Come back tomorrow for a new one.
 
-38 badges to earn, best scores and unlocked levels saved in the browser.
+40 badges to earn, best scores and unlocked levels saved in the browser.
 
 ## Controls
 
