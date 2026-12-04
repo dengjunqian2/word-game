@@ -157,7 +157,7 @@ vowel (OO in MOON, EE in SEED) is not a duet — the two vowels must be
 different. A DUET never collides with a WEAVE (a WEAVE never puts two
 vowels side by side), but it stacks with everything else: RAIN is a
 VALLEY and a DUET at once; BOAT is a WAVE and a DUET at once; COOKIE
-is a PEAK, a DUET and a UNISON at once (110 points). 806 words in the
+is a PEAK, a DUET and a UNISON at once (110 points). 829 words in the
 dictionary hold a duet
 — the sound of a word now pays alongside its shape: vowel pairs are
 the most singable sound in English, and spotting one in your rack is
@@ -173,7 +173,7 @@ everything else: NOON is a LOOP, a MIRROR, a PEAK and a UNISON at
 once (58 points); DEED is a LOOP, a MIRROR, a DOUBLE, a PEAK and a
 UNISON at once (87 points); COOKIE is a LINK, a DOUBLE, a PEAK, a
 DUET and a UNISON at once — five mechanics on one word, 110 points.
-268 words in the dictionary hold a unison, and the doubled vowel is
+270 words in the dictionary hold a unison, and the doubled vowel is
 the most visible sound in English: two of the same letter, side by
 side, is the first thing an eye catches on the rack.
 
@@ -230,12 +230,29 @@ is a **QUINTET** (×1.5). A, E, I, O, U all in one word: the rarest
 sound on the rack. In this dictionary no QUINTET is a WEAVE, a UNISON, a
 TWIN or a DRY — but it stacks with everything else: EDUCATION is a
 LINK, a DUET and a QUINTET at once (77 points); SEQUOIA is a LINK, a
-DUET and a QUINTET at once (86 points); EULOGIA is a LINK, a WAVE, a
-DUET and a QUINTET at once (65 points). The alley runs EDUCATION (77)
-into EUNOIA (22) into FACETIOUS (72), 171 points for three QUINTETs
-in one round. Only 17 words in the dictionary hold all five vowels, so
-spotting one is the rarest find on the rack — and the one that pays for
-the whole alphabet in a single word.
+DUET, a QUINTET and a CHOIR at once (130 points); FACETIOUS is a LINK,
+a DUET, a QUINTET and a CHOIR at once (135 points); EULOGIA is a LINK,
+a WAVE, a DUET and a QUINTET at once (65 points). The alley runs
+EDUCATION (77) into EUNOIA (32) into FACETIOUS (108), 217 points for
+three QUINTETs in one round. Only 17 words in the dictionary hold all
+five vowels, so spotting one is the rarest find on the rack — and the
+one that pays for the whole alphabet in a single word.
+
+A word with **three or more vowels in a row** — BEAUTIFUL, PRECIOUS,
+QUEUE — is a **CHOIR** (×1.5). Vowels are AEIOU; Y is a consonant, so
+a run of vowels and Ys never counts — QUEUE holds U-E-U-E, four vowels
+in a row, and BEAUTIFUL holds E-A-U, three. A CHOIR is always a DUET
+too (a three-vowel run holds two different vowels side by side), and
+it never collides with a WEAVE, a CLUSTER, a DRY or a TWIN (all of
+those need consonants or a single vowel sound) — but it stacks with
+everything else: BEAUTIFUL is a LINK, a DUET and a CHOIR at once (90
+points); QUEUE is a LINK, a WAVE, a DUET and a CHOIR at once (92
+points); GORGEOUS is a LINK, a DUET and a CHOIR at once (59 points).
+The alley runs BEAUTIFUL (90) into LIAISON (46) into ANXIOUS (60),
+196 points for three CHOIRs in one round. Only 47 words in the
+dictionary hold a choir — three vowels singing together is a rare
+sound on the rack — and the one that pays for the whole vowel run in
+a single word.
 
 ## The furnace
 
@@ -248,12 +265,12 @@ adds +5 seconds.
 Letters pay their value (rare letters pay more); longer words pay more;
 a streak of good forges raises your multiplier up to ×2.0; a theme word
 pays +50%; a LINK pays +50%; a LOOP pays ×2; a DOUBLE pays +25%; a MIRROR
-pays ×1.5; an ECHO pays ×1.5; an ANAGRAM pays ×1.5; a LADDER pays ×1.5; a NEST pays ×1.5; a FUSE pays ×1.5 (and always pays the NEST bonus too); a STAIR pays ×1.5; a SLIDE pays ×1.5; a PEAK pays ×1.5; a VALLEY pays ×1.5; a WAVE pays ×1.5; a WEAVE pays ×1.5; a DUET pays ×1.5; a UNISON pays ×1.5; a TWIN pays ×1.5; a DRY pays ×1.5; a QUINTET pays ×1.5; a CLUSTER pays ×1.5; LINKs in a row build a chain (+10% each, up to +50%); the level's
+pays ×1.5; an ECHO pays ×1.5; an ANAGRAM pays ×1.5; a LADDER pays ×1.5; a NEST pays ×1.5; a FUSE pays ×1.5 (and always pays the NEST bonus too); a STAIR pays ×1.5; a SLIDE pays ×1.5; a PEAK pays ×1.5; a VALLEY pays ×1.5; a WAVE pays ×1.5; a WEAVE pays ×1.5; a DUET pays ×1.5; a UNISON pays ×1.5; a TWIN pays ×1.5; a DRY pays ×1.5; a QUINTET pays ×1.5; a CLUSTER pays ×1.5; a CHOIR pays ×1.5; LINKs in a row build a chain (+10% each, up to +50%); the level's
 **Master Word** pays +500 and finishes the level at once.
 
 ## Modes
 
-- **Campaign** — 96 themed levels (First Light, Kitchen, Animals, Space,
+- **Campaign** — 100 themed levels (First Light, Kitchen, Animals, Space,
   Sports, Music, Ocean, School, Weather, Garden, Travel, Master Forge,
   Forest, Winter, Castle, Desert, Jungle, Volcano, Summit, Farm, Circus,
   Market, Harbor, Workshop, Bakery, Theater, Mountain, Library, River,
@@ -265,15 +282,15 @@ pays ×1.5; an ECHO pays ×1.5; an ANAGRAM pays ×1.5; a LADDER pays ×1.5; a NE
   Banana, Palace, Rain, Boat, Audio, Dream, Moon, Green, Seed,
   Coffee, Balloon, Success, Committee, Football, Rhythm, Glyph, Crypt,
   Myth, Sequoia, Facetious, Education, Eunoia, Street, Spring, Battle,
-  Bright, Grand Forge).
+  Bright, Beauty, Curious, Precious, Gorgeous, Grand Forge).
   Forge the goal words before time runs out, or forge the Master Word.
 - **Blitz** — 90 seconds, endless rack, score attack.
 - **Zen** — no timer, forge 15 words at your own pace.
 - **Daily Forge** — one puzzle a day: the same master word for everyone,
-  a fresh rack seeded by the date, rotating through 133 forge words.
+  a fresh rack seeded by the date, rotating through 140 forge words.
   Come back tomorrow for a new one.
 
-60 badges to earn, best scores and unlocked levels saved in the browser.
+62 badges to earn, best scores and unlocked levels saved in the browser.
 
 ## Controls
 
