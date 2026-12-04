@@ -197,6 +197,14 @@ export function isQuadWord(word) {
   return false;
 }
 
+// SPAN — first and last letters exactly three apart in the alphabet
+// (BADGE, BRIDGE, EPOCH), no A/Z wrap. Completes the positional family
+// with BOOKEND (0 apart), EDGE (1) and GAP (2): the four ways a word's
+// ends can relate, all paying.
+export function isSpanWord(word) {
+  return word.length >= 3 && Math.abs(word.charCodeAt(0) - word.charCodeAt(word.length - 1)) === 3;
+}
+
 // The intrinsic (no-earlier-word) mechanic tags, in display order, shared by
 // the preview line and the chain panel so the two can never drift apart.
 export function intrinsicTags(word) {
@@ -226,5 +234,6 @@ export function intrinsicTags(word) {
   if (isStumbleWord(word)) tags.push('STUMBLE');
   if (isDipWord(word)) tags.push('DIP');
   if (isQuadWord(word)) tags.push('QUAD');
+  if (isSpanWord(word)) tags.push('SPAN');
   return tags;
 }
