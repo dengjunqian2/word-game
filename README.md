@@ -143,7 +143,7 @@ is two same-type letters side by side), but it stacks with everything
 else: CAT is a VALLEY and a WEAVE at once (17 points before the WEAVE,
 25 with it); MADAM is a LOOP, a MIRROR, a WAVE, a WEAVE and a TRIO at once (88 points before the WEAVE, 132 with it — 197 with the BOOKEND, 296 with the SANDWICH, and 444 with the TRIO on top).
 Like the other slope words it needs no earlier word, so it can fire on
-the very first forge of a round. 878 words in the dictionary weave —
+the very first forge of a round. 879 words in the dictionary weave —
 the most common letter pattern in English, and the one the slope family
 was missing: every word's letters now pay for their shape AND their
 sound.
@@ -154,8 +154,8 @@ AEIOU; Y is a consonant, so AY, OY and EY do not count, and a doubled
 vowel (OO in MOON, EE in SEED) is not a duet — the two vowels must be
 different. A DUET never collides with a WEAVE (a WEAVE never puts two
 vowels side by side), but it stacks with everything else: RAIN is a
-VALLEY and a DUET at once; BOAT is a WAVE and a DUET at once; COOKIE
-is a LINK, a DOUBLE, a PEAK, a DUET, a UNISON and a GAP at once (165 points). 853 words in the dictionary hold a duet
+VALLEY and a DUET at once; BOAT is a WAVE, a DUET and a STUMBLE at once; COOKIE
+is a LINK, a DOUBLE, a PEAK, a DUET, a UNISON and a GAP at once (165 points). 860 words in the dictionary hold a duet
 — the sound of a word now pays alongside its shape: vowel pairs are
 the most singable sound in English, and spotting one in your rack is
 a find.
@@ -170,7 +170,7 @@ everything else: NOON is a LOOP, a MIRROR, a DOUBLE, a PEAK, a UNISON, a
 BOOKEND and a BRIDGE at once (131 points); DEED is a LOOP, a MIRROR, a DOUBLE, a
 PEAK, a UNISON, a BOOKEND and a BRIDGE at once (196 points); COOKIE is a LINK,
 a DOUBLE, a PEAK, a DUET, a UNISON and a GAP at once — six mechanics on
-one word, 165 points. 283 words in the dictionary hold a unison, and
+one word, 165 points. 284 words in the dictionary hold a unison, and
 the doubled vowel is the most visible sound in English: two of the
 same letter, side by side, is the first thing an eye catches on the
 rack.
@@ -183,8 +183,7 @@ A TWIN is always a DOUBLE too (the doubled letters), and it is
 never a WAVE or a WEAVE (a doubled letter is a flat step, and two
 same-type letters side by side break the alternation) — but it stacks
 with everything else: COFFEE is a LINK, a DOUBLE, a PEAK, a UNISON,
-a TWIN, a TAIL and a GAP at once (289 points); SUCCESS is a LOOP, a
-DOUBLE, a TWIN, a BOOKEND and a TAIL at once (223 points);
+a TWIN, a TAIL and a GAP at once (289 points); SUCCESS is a LOOP, a DOUBLE, a TWIN, a BOOKEND, a TAIL and a STUMBLE at once (334 points);
 COMMITTEE is a LINK, a DOUBLE, a UNISON, a TWIN, a TAIL and a GAP at
 once (271 points); ACCESS is a LINK, a DOUBLE, a STAIR, a TWIN
 and a TAIL at once (92 points). The alley runs BALLOON (61) into
@@ -215,7 +214,7 @@ collides with a WEAVE (a WEAVE never puts two consonants side by
 side) — but it stacks with everything else: STREET is a LINK, a DOUBLE, a UNISON, a CLUSTER, an EDGE and a TRIO at once (83 points); BRIGHT is a LINK
 and a CLUSTER at once (39 points); SPRING is a LINK, a WAVE and a
 CLUSTER at once (44 points). The alley runs STREET (83) into TRYST (287) into THREE (95 — a LINK, a DOUBLE, a UNISON, a CLUSTER and a TAIL at once), 465 points for three CLUSTERs in one round.
-639 words in the dictionary hold a cluster — the most common letter
+645 words in the dictionary hold a cluster — the most common letter
 pattern after the WEAVE — and every DRY word is a CLUSTER too (a word
 with no vowels is all consonants), so the driest words on the rack pay
 twice: CRY is a LINK, a STAIR, a DRY and a CLUSTER at once (41
@@ -256,15 +255,14 @@ anchor (TENANT starts and ends with the anchor T), and every MIRROR
 is a BOOKEND by definition (a palindrome starts and ends with the
 same letter) — but the mechanic's value lives in its non-mirror
 words: CLASSIC, SEAMLESS, RUMOR, ALFALFA are BOOKENDs without being
-palindromes, and 22 words are BOOKEND-and-nothing-else (DEMAND, ECLIPSE, ENABLE, ENTIRE, ESCAPE, EXCITE, EXCUSE, EXPOSE, RATHER, TARGET, TICKET, WINDOW, LENTIL, ALGEBRA, ENCORE, EMPIRE, AGENDA, ERMINE, NAPKIN, GLOWING, MIDTERM, TALENT). A BOOKEND never collides with a STAIR or a SLIDE (a
+palindromes, and 23 words are BOOKEND-and-nothing-else (DEMAND, ECLIPSE, ENABLE, ENTIRE, ESCAPE, EXCITE, EXCUSE, EXPOSE, RATHER, TARGET, TICKET, WINDOW, LENTIL,
+ALGEBRA, ENCORE, EMPIRE, AGENDA, ERMINE, NAPKIN, GLOWING, MIDTERM, TALENT, SLOPES). A BOOKEND never collides with a STAIR or a SLIDE (a
 climbing or falling word that starts and ends on the same letter
 can only be one letter repeated) — but it stacks with everything
 else: LEVEL is a LOOP, a MIRROR, a WAVE, a WEAVE, a BOOKEND, a SANDWICH and a TRIO at once (355 points); MADAM is a LOOP, a MIRROR, a WAVE, a WEAVE, a BOOKEND, a SANDWICH and a TRIO at once (444 points); NOON is a LOOP, a MIRROR, a DOUBLE, a PEAK,
-a UNISON, a BOOKEND and a BRIDGE at once (131 points); SUCCESS is a LOOP, a
-DOUBLE, a TWIN, a BOOKEND and a TAIL at once (223 points). The alley runs
+a UNISON, a BOOKEND and a BRIDGE at once (131 points); SUCCESS is a LOOP, a DOUBLE, a TWIN, a BOOKEND, a TAIL and a STUMBLE at once (334 points). The alley runs
 CLASSIC (99) into CLINIC (118) into CRITIC (141), 358 points for
-three BOOKENDs in one round. 220 words in the dictionary hold a
-bookend — 43 of them palindromes, 177 not — and the first and last
+three BOOKENDs in one round. 221 words in the dictionary hold a bookend — 43 of them palindromes, 178 not — and the first and last
 letter matching is the most visible shape on the rack: two of the same
 letter, at the two ends, is the first thing an eye catches.
 
@@ -281,13 +279,9 @@ TAIL and a BRIDGE at once (346 points on a fresh forge); JAZZ is a LINK, a DOUBL
 a VALLEY and a TAIL at once (711 points as a level master — the two
 Z tiles are worth more). The alley runs FULL (34) into LULL (159)
 into LESS (28 — a LINK, a DOUBLE, a VALLEY and a TAIL at once),
-221 points for three TAILs in one round. 192 words in the dictionary end in a doubled letter — 33 of them are TAIL-and-DOUBLE-and-nothing-
-else (ACROSS, BLESS, CLASS, CROSS, DRESS,
-DWELL, GLASS, GRASS, PRESS, PROCESS, STAFF, STILL,
-WITNESS, SKULL, COMPASS, GRILL, PLAYOFF, SNOWBALL,
-SNOWFALL, PRINCESS, DRILL, STALL, WATERFALL, DISPELL,
-MADNESS, BADNESS, GLADNESS, FRILL,
-BLISS, CHESS, BRASS, SWELL, SNUFF) — and the
+221 points for three TAILs in one round. 192 words in the dictionary end in a doubled letter — 14 of them are TAIL-and-DOUBLE-and-nothing-
+else (PROCESS, WITNESS, SKULL, COMPASS, PLAYOFF, SNOWBALL, SNOWFALL, PRINCESS, WATERFALL, DISPELL, MADNESS, BADNESS,
+GLADNESS, SNUFF) — and the
 mechanic's value lives in its positional distinction: DOUBLE is a
 doubled letter anywhere, TAIL is one at the very end, so the last
 two letters of the word now pay the way the first and last pay for
@@ -307,7 +301,11 @@ MIRROR, a VALLEY, a WAVE, a WEAVE, a BOOKEND and a SANDWICH at once
 BOOKEND and a SANDWICH at once (103 points); MADAM is a LOOP, a MIRROR, a WAVE, a WEAVE, a BOOKEND, a SANDWICH and a TRIO at once (444 points); DAD is a LOOP, a MIRROR, a VALLEY and a SANDWICH at once
 (171 points). The alley runs POP (239) into PAPA (56) into ALARM
 (44) into MOM (404), 743 points for four SANDWICHes in one round.
-422 words in the dictionary hold a sandwich — 56 of them are SANDWICH-and-nothing-else (ADAPT, APART, APOLOGY, CONSIST, DESERT, ELECT, ELEGANT, ELEMENT, ELEPHANT, ENEMY, EVENT, EVERY, EXHIBIT, GALAXY, INTEREST, LIBRARY, MOMENT, MORNING, PLAZA, PRESENT, PREVENT, PROBABLE, RARELY, REMEDY, SCENE, TELESCOPE, THEME, THERE, THESE, TITLE, VISIBLE, WHERE, CELERY, CUCUMBER, PAPRIKA, SUSHI, EYEBROW, BASEMENT, ECONOMICS, POLITICS, ANATOMY, PHOBOS, HUMIDITY, CACTUS, BASALT, ALTITUDE, ACADEMY, ADHERE, GARDENER, MALACHITE, TRAPEZE, LUXURY, CHARACTER, SPINIFEX, ETERNAL, SCENERY) — and the
+425 words in the dictionary hold a sandwich — 49 of them are SANDWICH-and-nothing-else (APOLOGY, CONSIST, ELECT, ELEGANT, ELEMENT, ELEPHANT, EXHIBIT, GALAXY, INTEREST, LIBRARY, MOMENT, MORNING,
+PLAZA, PRESENT, PREVENT, PROBABLE, RARELY, REMEDY, SCENE, TELESCOPE, THEME, THERE, THESE, TITLE, VISIBLE,
+WHERE, CUCUMBER, PAPRIKA, SUSHI, EYEBROW, BASEMENT, ECONOMICS, POLITICS, ANATOMY, PHOBOS, HUMIDITY, CACTUS,
+BASALT, ALTITUDE, ADHERE, GARDENER, MALACHITE, TRAPEZE, LUXURY, CHARACTER, SPINIFEX, ETERNAL, SCENERY,
+WANDERER) — and the
 mechanic's value lives in its shape: it is the only mechanic that
 looks inside the word for a repeat with a gap, so a word you have
 forged a hundred times can turn out to have been a sandwich all
@@ -322,12 +320,13 @@ alphabet** — CAB, BANANA, CLOUD — is an **EDGE** (×1.5). The two ends
 of the word are neighbours: C and B, B and A, C and D — one step apart
 on the alphabet, no wrap from A to Z. An EDGE needs no earlier word,
 so it can fire on the very first forge of a round, and it stacks with
-everything it can meet: FORCE is a bare EDGE at once (20 points);
+everything it can meet: FORCE is an EDGE and a STUMBLE at once (29 points);
 DEGREE is a LINK, a DOUBLE, a PEAK, a UNISON, a TAIL, an EDGE and a BRIDGE at
 once (748 points as a level master); MISSPELL is a LINK, a DOUBLE, a
 TWIN, a CLUSTER, a TAIL and an EDGE at once (699 points as a level
-master). The alley runs START (22) into STILT (16) into SILENT (16),
-54 points for three EDGEs in one round. 396 words in the dictionary hold an edge — 40 of them are EDGE-and-nothing-else (DESPITE, DISTANCE, EXPAND, FALSE, FORCE, MARGIN, MENTAL, MODERN, ORGAN, SHOWER, SILENT, SILVER, SINGER, STUDENT, SUBJECT, SORBET, FIREPLACE, PLUTO, MANDOLIN, SMOLDER, FORGIVE, SOCKET, FRAGILE, MORTAL, SWIFT, LIVESTOCK, FRIGATE, THERMOS, FRIDGE, SCAMPER, SLITHER, FROSTING, PESTO, FURNACE, FESTIVE, SERVANT, BARISTA, FLOWING, FABLE, SCARLET)
+master). The alley runs START (33) into STILT (24) into SILENT (16), 73 points for three EDGEs in one round. 397 words in the dictionary hold an edge — 37 of them are EDGE-and-nothing-else (DESPITE, DISTANCE, EXPAND, FALSE, MARGIN, MENTAL, MODERN, ORGAN, SHOWER, SILENT, SILVER, SINGER, SUBJECT,
+SORBET, FIREPLACE, PLUTO, MANDOLIN, SMOLDER, FORGIVE, SOCKET, FRAGILE, SWIFT, LIVESTOCK, FRIGATE, THERMOS,
+FRIDGE, SCAMPER, SLITHER, FROSTING, PESTO, FURNACE, FESTIVE, SERVANT, BARISTA, FLOWING, FABLE, SCARLET)
 — and the mechanic's value lives in its position: it is the only
 mechanic that looks at the two ends together without asking them to
 match, so a word you have forged a hundred times can turn out to have
@@ -342,9 +341,19 @@ stacks with everything else: STREET is a LINK, a DOUBLE, a UNISON, a CLUSTER, an
 DRY, a CLUSTER and an EDGE at once (138 points); MOON is a LINK, a
 DOUBLE, a PEAK, a UNISON and an EDGE at once (44 points).
 
-A word whose **first and last letters are two steps apart in the alphabet** — BED, ROCKET, LISTEN — is a **GAP** (×1.5). The two ends of the word are two steps apart: B and D, R and T, L and N — one letter sits between the two ends on the alphabet, no wrap from A to Z. A GAP needs no earlier word, so it can fire on the very first forge of a round, and it stacks with everything it can meet: CABLE is a bare GAP at once (26 points); ROCKET is a LINK, a theme word and a GAP at once (559 points as a level master); LISTEN is a LINK and a GAP at once (20 points — and the ANAGRAM of SILENT, so the pair pays twice). The alley runs CABLE (26) into CHARGE (29) into ROCKET (31), 86 points for three GAPs in one round. 404 words in the dictionary hold a gap — 37 of them are GAP-and-nothing-else (CABLE, CAPTURE, CHANGE, CHARGE, CRUDE, GRACE, GRADE, LISTEN, PERSON, PLAYER, POWDER, PRISON, RESULT, ROCKET, THUNDER, JOYFUL, CARVE, GLIDE, TIMBER, CALDERA, FORBID, PASTOR, ROBUST, TANKER, TRAWLER, VIBRANT, GLOBE, NICKEL, LICHEN, POSTER, CRADLE, METRO, PLASTER, RACKET, CAPSIZE, CAPSULE, COMBINE) — and the mechanic's value lives in its position: it completes the positional family with BOOKEND, EDGE, TAIL and SANDWICH: the word's first and last letters pay when they match (BOOKEND, no gap), when they sit next to each other (EDGE, one step), and now when they sit two steps apart (GAP) — the three ways a word's ends can relate, all paying. A GAP can never be a BOOKEND (first = last can never be two apart), a MIRROR or an EDGE — but it stacks with everything else: COOKIE is a LINK, a DOUBLE, a PEAK, a DUET, a UNISON and a GAP at once (165 points); COFFEE is a LINK, a DOUBLE, a PEAK, a UNISON, a TWIN, a TAIL and a GAP at once (289 points); COMMITTEE is a LINK, a DOUBLE, a UNISON, a TWIN, a TAIL and a GAP at once (271 points).
+A word whose **first and last letters are two steps apart in the alphabet** — BED, ROCKET, LISTEN — is a **GAP** (×1.5). The two ends of the word are two steps apart: B and D, R and T, L and N — one letter sits between the two ends on the alphabet, no wrap from A to Z. A GAP needs no earlier word, so it can fire on the very first forge of a round, and it stacks with everything it can meet: CABLE is a bare GAP at once (26 points); ROCKET is a LINK, a theme word and a GAP at once (559 points as a level master); LISTEN is a LINK and a GAP at once (20 points — and the ANAGRAM of SILENT, so the pair pays twice). The alley runs CABLE (26) into CHARGE (29) into ROCKET (31), 86 points for three GAPs in one round. 404 words in the dictionary hold a gap — 33 of them are GAP-and-nothing-else (CABLE, CAPTURE, CHANGE, CHARGE, LISTEN, PERSON, PLAYER, POWDER, PRISON, RESULT, ROCKET, THUNDER, JOYFUL, CARVE,
+GLIDE, TIMBER, CALDERA, FORBID, PASTOR, ROBUST, TANKER, TRAWLER, VIBRANT, NICKEL, LICHEN, POSTER, CRADLE,
+METRO, PLASTER, RACKET, CAPSIZE, CAPSULE, COMBINE) — and the mechanic's value lives in its position: it completes the positional family with BOOKEND, EDGE, TAIL and SANDWICH: the word's first and last letters pay when they match (BOOKEND, no gap), when they sit next to each other (EDGE, one step), and now when they sit two steps apart (GAP) — the three ways a word's ends can relate, all paying. A GAP can never be a BOOKEND (first = last can never be two apart), a MIRROR or an EDGE — but it stacks with everything else: COOKIE is a LINK, a DOUBLE, a PEAK, a DUET, a UNISON and a GAP at once (165 points); COFFEE is a LINK, a DOUBLE, a PEAK, a UNISON, a TWIN, a TAIL and a GAP at once (289 points); COMMITTEE is a LINK, a DOUBLE, a UNISON, a TWIN, a TAIL and a GAP at once (271 points).
 
-A word with **a letter repeating with exactly two letters between it** — ALWAYS, CLOCK, CHECK — is a **BRIDGE** (×1.5). One letter repeats with two letters between it: the same letter on both sides of two letters, like a bridge spanning the two letters in between. A BRIDGE needs no earlier word, so it can fire on the very first forge of a round, and it stacks with everything it can meet: ALWAYS is a bare BRIDGE at once (39 points); LETTER is a LINK, a DOUBLE and a BRIDGE at once (24 points); NOON is a LOOP, a MIRROR, a DOUBLE, a PEAK, a UNISON, a BOOKEND and a BRIDGE at once (131 points); DEED is a LOOP, a MIRROR, a DOUBLE, a PEAK, a UNISON, a BOOKEND and a BRIDGE at once (196 points). The alley runs ALWAYS (39) into COSMOS (24) into DISTANT (23), 86 points for three BRIDGEs in one round. 482 words in the dictionary hold a bridge — 125 of them are BRIDGE-and-nothing-else (ALWAYS, ARMOR, BORDER, BURNER, CANCEL, CANVAS, CENTER, CHECK, CHICKEN, CLICK, CLOCK, COMFORT, CONCERT, CONTACT, CONTENT, CONTEST, CORNER, COSMOS, CRACK, DISTANT, ELDER, ENTER, EXCEPT, EXPECT, EXPERT, FORMER, GENDER, HARBOR, HELMET, INFANT, INSIDE, INTACT, INTEND, INTENSE, INVENT, INVITE, INVOLVE, LICENSE, NERVE, OBSERVE, OCTOBER, OCTOPUS, ORDER, PANDA, PERFECT, PERFORM, PICNIC, PROGRAM, PROTECT, PURPOSE, SENSE, SERVE, TASTE, TRUTH, TWELVE, UNIVERSE, VICTIM, WHETHER, WITHIN, GINGER, TURMERIC, SALSA, PRETZEL, MANTA, PASTA, ATLAS, SENTENCE, FANTASTIC, KNOWLEDGE, VULTURE, SAXOPHONE, TROMBONE, PLAYLIST, VERSE, OVERTURE, BADMINTON, CRICKET, DISCUS, BALSAM, SLUSH, PARKA, SORCERY, CANYON, MAGMA, TECTONIC, GEYSER, ABLAZE, ADVANCE, ADVERSE, ALTAR, BARBER, CARPENTER, DENTIST, FARMER, WORKER, EMBER, BLENDER, TENSE, SHEPHERD, COWBOY, CIRCUS, JESTER, BARKER, CROCHET, BURGER, SMASH, VELVETY, PROPS, ZIGZAG, MARMOT, CONDOR, PANCAKE, LADLE, ZESTER, PLASMA, ARTIST, HELPER, EGRET, TREBLE, FANTASY, HEDGE, JERSEY, PERCENT, BANDAGE, SANDAL) — and the mechanic's value lives in its shape: it completes the repeat family with SANDWICH — a letter repeats with one letter between it (SANDWICH, X?X) and now with two letters between it (BRIDGE, X??X), the two ways a letter can repeat across a gap, both paying. A BRIDGE can never be a STAIR, a SLIDE, a WEAVE or a QUINTET — but it stacks with everything else: DEGREE is a LINK, a DOUBLE, a PEAK, a UNISON, a TAIL, an EDGE and a BRIDGE at once (748 points as a level master); GORGEOUS is a LINK, a DUET, a CHOIR, a BRIDGE and a TRIO at once (133 points); ALWAYS, CANVAS, CLOCK and CONCERT are the masters of the four new levels (559, 554, 557 and 559 points).
+A word with **a letter repeating with exactly two letters between it** — ALWAYS, CLOCK, CHECK — is a **BRIDGE** (×1.5). One letter repeats with two letters between it: the same letter on both sides of two letters, like a bridge spanning the two letters in between. A BRIDGE needs no earlier word, so it can fire on the very first forge of a round, and it stacks with everything it can meet: ALWAYS is a bare BRIDGE at once (39 points); LETTER is a LINK, a DOUBLE and a BRIDGE at once (24 points); NOON is a LOOP, a MIRROR, a DOUBLE, a PEAK, a UNISON, a BOOKEND and a BRIDGE at once (131 points); DEED is a LOOP, a MIRROR, a DOUBLE, a PEAK, a UNISON, a BOOKEND and a BRIDGE at once (196 points). The alley runs ALWAYS (39) into COSMOS (36) into DISTANT (35), 110 points for three BRIDGEs in one round. 485 words in the dictionary hold a bridge — 106 of them are BRIDGE-and-nothing-else (ALWAYS, BURNER, CANCEL, CANVAS, CHECK, CHICKEN, CLICK, COMFORT, CONCERT, CONTACT, CONTENT, CONTEST, CORNER,
+EXPECT, EXPERT, FORMER, GENDER, HARBOR, HELMET, INFANT, INSIDE, INTEND, INTENSE, INVITE, INVOLVE, LICENSE,
+NERVE, OBSERVE, OCTOBER, OCTOPUS, PANDA, PERFECT, PERFORM, PICNIC, PROGRAM, PROTECT, PURPOSE, SENSE, SERVE,
+TASTE, TRUTH, TWELVE, UNIVERSE, VICTIM, WHETHER, WITHIN, GINGER, TURMERIC, SALSA, PRETZEL, MANTA, PASTA, ATLAS,
+SENTENCE, FANTASTIC, KNOWLEDGE, VULTURE, SAXOPHONE, TROMBONE, PLAYLIST, VERSE, OVERTURE, BADMINTON, CRICKET,
+DISCUS, BALSAM, SLUSH, PARKA, SORCERY, CANYON, MAGMA, TECTONIC, GEYSER, ABLAZE, ADVANCE, ADVERSE, BARBER,
+CARPENTER, FARMER, WORKER, BLENDER, TENSE, SHEPHERD, CIRCUS, JESTER, BARKER, CROCHET, BURGER, SMASH, VELVETY,
+ZIGZAG, MARMOT, CONDOR, PANCAKE, LADLE, ZESTER, PLASMA, HELPER, TREBLE, FANTASY, HEDGE, JERSEY, PERCENT,
+BANDAGE, SANDAL, CLIMBING) — and the mechanic's value lives in its shape: it completes the repeat family with SANDWICH — a letter repeats with one letter between it (SANDWICH, X?X) and now with two letters between it (BRIDGE, X??X), the two ways a letter can repeat across a gap, both paying. A BRIDGE can never be a STAIR, a SLIDE, a WEAVE or a QUINTET — but it stacks with everything else: DEGREE is a LINK, a DOUBLE, a PEAK, a UNISON, a TAIL, an EDGE and a BRIDGE at once (748 points as a level master); GORGEOUS is a LINK, a DUET, a CHOIR, a BRIDGE and a TRIO at once (133 points); ALWAYS, CANVAS, CLOCK and CONCERT are the masters of the four new levels (559, 554, 586 and 559 points).
 
 A word with **a letter repeating with exactly three letters between it** —
 GLOBAL, GROCERY, HOMEWORK — is a **TRIO** (×1.5). One letter repeats with
@@ -355,11 +364,10 @@ it can meet: GLOBAL is a bare TRIO at once (29 points); GROCERY is a bare TRIO
 at once (47 points); HOMEWORK is a bare TRIO at once (79 points); MADAM is a
 LOOP, a MIRROR, a WAVE, a WEAVE, a BOOKEND, a SANDWICH and a TRIO at once (444
 points). The alley runs GLOBAL (29) into LIKELY (51) into LIVELY (47), 127
-points for three TRIOs in one round. 348 words in the dictionary hold a trio —
-27 of them are TRIO-and-nothing-else (GLOBAL, GROCERY, HOMEWORK, INTERNAL,
-LIKELY, MULTIPLE, PRECISE, RECORD, REFORM, RETURN, TANGERINE, MAHOGANY,
-ANDESITE, WRITER, LIVELY, LONELY, LOVELY, SIDESHOW, WHOLESALE, GROCER,
-DELIVERY, PLACEMAT, SPATULA, ANTELOPE, FIREWORK, PLURAL, SOMEBODY) — and the
+points for three TRIOs in one round. 350 words in the dictionary hold a trio —
+26 of them are TRIO-and-nothing-else (GLOBAL, GROCERY, HOMEWORK, INTERNAL, LIKELY, MULTIPLE, PRECISE, RECORD, REFORM, RETURN, TANGERINE, MAHOGANY,
+ANDESITE, WRITER, LIVELY, LONELY, SIDESHOW, WHOLESALE, GROCER, DELIVERY, PLACEMAT, SPATULA, ANTELOPE, FIREWORK,
+PLURAL, SOMEBODY) — and the
 mechanic's value lives in its shape: it completes the repeat family with
 SANDWICH and BRIDGE — a letter repeats with one letter between it (SANDWICH,
 X?X), with two letters between it (BRIDGE, X??X), and now with three letters
@@ -372,6 +380,12 @@ PEAK, a WEAVE, a BOOKEND, a SANDWICH and a TRIO at once (1300 points as a
 level master); GLOBAL, GROCERY, HOMEWORK and INTERNAL are the masters of the
 four new levels (529, 547, 618 and 532 points).
 
+A word whose **letters climb, dip once, then climb again** — BLACK, BLADE, BLOCK — is a **STUMBLE** (×1.5). One wrong step on the way up: the letters climb, dip once, then climb again — exactly one adjacent descent, with a climb on both sides of the dip. A STUMBLE needs no earlier word, so it can fire on the very first forge of a round, and it stacks with everything it can meet: BLACK is a bare STUMBLE at once (38 points); FLAKY is a bare STUMBLE at once (32 points); SUCCESS is a LOOP, a DOUBLE, a TWIN, a BOOKEND, a TAIL and a STUMBLE at once (334 points); CLOCK is a BRIDGE and a STUMBLE at once (586 points as a level master). The alley runs BLACK (38) into FLAKY (32) into IVORY (26), 96 points for three STUMBLEs in one round. 478 words in the dictionary hold a stumble — 70 of them are STUMBLE-and-nothing-else (ABSENT, ACTOR, ADMIT, ADULT, AFTER, AGENT, ALERT, ALTER, AMBER, APRIL, BLACK, BLADE, BLAST, BLOCK, CENTURY
+CHART, CHEST, CRAFT, DEPART, DEPUTY, DRAFT, ELBOW, ENJOY, EXACT, EXIST, FLOWER, FOREST, FROST, GRANT, HISTORY
+IMPACT, IMPORT, INDEX, INSULT, INVEST, MODEST, ORBIT, PRINT, STORY, STUDY, CRUST, CLOSET, CHIMNEY, BOTANY
+DESTINY, ALDER, CLOVER, STUMP, GLOVES, SWAMP, ABRUPT, BISHOP, IVORY, FLINT, CHISEL, ANVIL, ARDENT, FLORIST
+GRAVY, FLAKY, CHEWY, GLINT, CLAMP, INGOT, GRAFT, DINGO, STAMP, CHANT, FILTER, CREST) — and the mechanic's value lives in its shape: it completes the slope family with STAIR and SLIDE — a word can climb (STAIR), fall (SLIDE), or climb with one wrong step (STUMBLE), the three ways a word's letters can move, all paying. A STUMBLE can never be a STAIR or a SLIDE — a word with a dip in it can never climb or fall all the way — but it stacks with everything else: FORCE is an EDGE and a STUMBLE at once (29 points); GREEN is a LINK, a DOUBLE, a UNISON and a STUMBLE at once (33 points); SWEET is a LINK, a DOUBLE, a UNISON, an EDGE and a STUMBLE at once (66 points); BLACK, CENTURY, HISTORY and DESTINY are the masters of the four new levels (557, 565, 570 and 559 points).
+
 ## The furnace
 
 Every forged word adds heat. At full heat the forge goes **MOLTEN** for
@@ -383,12 +397,12 @@ adds +5 seconds.
 Letters pay their value (rare letters pay more); longer words pay more;
 a streak of good forges raises your multiplier up to ×2.0; a theme word
 pays +50%; a LINK pays +50%; a LOOP pays ×2; a DOUBLE pays +25%; a MIRROR
-pays ×1.5; an ECHO pays ×1.5; an ANAGRAM pays ×1.5; a LADDER pays ×1.5; a NEST pays ×1.5; a FUSE pays ×1.5 (and always pays the NEST bonus too); a STAIR pays ×1.5; a SLIDE pays ×1.5; a PEAK pays ×1.5; a VALLEY pays ×1.5; a WAVE pays ×1.5; a WEAVE pays ×1.5; a DUET pays ×1.5; a UNISON pays ×1.5; a TWIN pays ×1.5; a DRY pays ×1.5; a QUINTET pays ×1.5; a CLUSTER pays ×1.5; a CHOIR pays ×1.5; a BOOKEND pays ×1.5; a TAIL pays ×1.5; a SANDWICH pays ×1.5; an EDGE pays ×1.5; a GAP pays ×1.5; a BRIDGE pays ×1.5; a TRIO pays ×1.5; LINKs in a row build a chain (+10% each, up to +50%); the level's
+pays ×1.5; an ECHO pays ×1.5; an ANAGRAM pays ×1.5; a LADDER pays ×1.5; a NEST pays ×1.5; a FUSE pays ×1.5 (and always pays the NEST bonus too); a STAIR pays ×1.5; a SLIDE pays ×1.5; a PEAK pays ×1.5; a VALLEY pays ×1.5; a WAVE pays ×1.5; a WEAVE pays ×1.5; a DUET pays ×1.5; a UNISON pays ×1.5; a TWIN pays ×1.5; a DRY pays ×1.5; a QUINTET pays ×1.5; a CLUSTER pays ×1.5; a CHOIR pays ×1.5; a BOOKEND pays ×1.5; a TAIL pays ×1.5; a SANDWICH pays ×1.5; an EDGE pays ×1.5; a GAP pays ×1.5; a BRIDGE pays ×1.5; a TRIO pays ×1.5; a STUMBLE pays ×1.5; LINKs in a row build a chain (+10% each, up to +50%); the level's
 **Master Word** pays +500 and finishes the level at once.
 
 ## Modes
 
-- **Campaign** — 128 themed levels (First Light, Kitchen, Animals, Space,
+- **Campaign** — 132 themed levels (First Light, Kitchen, Animals, Space,
   Sports, Music, Ocean, School, Weather, Garden, Travel, Master Forge,
   Forest, Winter, Castle, Desert, Jungle, Volcano, Summit, Farm, Circus,
   Market, Harbor, Workshop, Bakery, Theater, Mountain, Library, River,
@@ -403,15 +417,15 @@ pays ×1.5; an ECHO pays ×1.5; an ANAGRAM pays ×1.5; a LADDER pays ×1.5; a NE
   Bright, Beauty, Curious, Precious, Gorgeous, Classic, Elevate,
   Seamless, Memory, Full, Bell, Class, Jazz, Mom, Alarm, Civic,
   Radar, Degree, Misspell, Damage, Potato, Rocket, Listen, Together,
-  Cupcake, Always, Canvas, Clock, Concert, Global, Grocery, Homework, Internal, Grand Forge).
+  Cupcake, Always, Canvas, Clock, Concert, Global, Grocery, Homework, Internal, Black, Century, History, Destiny, Grand Forge).
   Forge the goal words before time runs out, or forge the Master Word.
 - **Blitz** — 90 seconds, endless rack, score attack.
 - **Zen** — no timer, forge 15 words at your own pace.
 - **Daily Forge** — one puzzle a day: the same master word for everyone,
-  a fresh rack seeded by the date, rotating through 189 forge words.
+  a fresh rack seeded by the date, rotating through 196 forge words.
   Come back tomorrow for a new one.
 
-76 badges to earn, best scores and unlocked levels saved in the browser.
+78 badges to earn, best scores and unlocked levels saved in the browser.
 
 ## Controls
 
