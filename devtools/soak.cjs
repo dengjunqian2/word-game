@@ -9,7 +9,7 @@ const fs = require('node:fs');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // The dictionary, read from the game's own words file.
-const src = fs.readFileSync('/home/hatch/workspace/more-bounties/word-game-20261204-v18/game/src/words.js', 'utf8');
+const src = fs.readFileSync('/home/hatch/workspace/more-bounties/word-game-20261204-v19/game/src/words.js', 'utf8');
 const dictMatch = src.match(/export const DICTIONARY_WORDS =\n((?:  '[^']*' \+\n?)+)  '[^']*';/);
 const WORDS = [];
 for (const m of dictMatch[0].matchAll(/'([^']*)'/g)) WORDS.push(...m[1].split(' ').filter(Boolean));
