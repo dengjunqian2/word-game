@@ -155,11 +155,11 @@ function check(name, ok, extra = '') {
   await sleep(300);
   check('zen starts', (await state()).includes('Score 0'));
 
-  // v19 content: 84 levels, 54 badges, 4,185-word dictionary, Grove/
+  // v20 content: 88 levels, 56 badges, 4,205-word dictionary, Grove/
   // Bookshop/Sweetshop/Blossom/Willow/Warren/Cabin/Outback/Surf/Gale/
   // Playground/Dunes/Paper/Tiger/Banana/Palace/Rain/Boat/Audio/Dream/Moon/
-  // Green/Seed/Coffee/Balloon/Success/Committee/Football, WORDSMITH finale
-  // at level 84.
+  // Green/Seed/Coffee/Balloon/Success/Committee/Football/Rhythm/Glyph/
+  // Crypt/Myth, WORDSMITH finale at level 88.
   const content = await page.evaluate(() => {
     const h = window.__lexiforge;
     return {
@@ -284,14 +284,14 @@ function check(name, ok, extra = '') {
       level82master: h.LEVELS[81].master,
       level83: h.LEVELS[82].name,
       level83master: h.LEVELS[82].master,
-      level84: h.LEVELS[83].name,
-      level84master: h.LEVELS[83].master,
+      level88: h.LEVELS[87].name,
+      level88master: h.LEVELS[87].master,
     };
   });
   console.log('content:', JSON.stringify(content));
-  check('84 levels', content.levels === 84, 'got ' + content.levels);
-  check('54 badges', content.badges === 54, 'got ' + content.badges);
-  check('4,185-word dictionary', content.dict === 4185, 'got ' + content.dict);
+  check('88 levels', content.levels === 88, 'got ' + content.levels);
+  check('56 badges', content.badges === 56, 'got ' + content.badges);
+  check('4,205-word dictionary', content.dict === 4205, 'got ' + content.dict);
   check('level 13 is Forest', content.level13 === 'Forest', content.level13);
   check('level 16 is Desert', content.level16 === 'Desert', content.level16);
   check('level 17 is Jungle', content.level17 === 'Jungle', content.level17);
@@ -410,8 +410,8 @@ function check(name, ok, extra = '') {
   check('level 82 master is COMMITTEE', content.level82master === 'COMMITTEE', content.level82master);
   check('level 83 is Football', content.level83 === 'Football', content.level83);
   check('level 83 master is FOOTBALL', content.level83master === 'FOOTBALL', content.level83master);
-  check('level 84 is Grand Forge', content.level84 === 'Grand Forge', content.level84);
-  check('level 84 master is WORDSMITH', content.level84master === 'WORDSMITH', content.level84master);
+  check('level 88 is Grand Forge', content.level88 === 'Grand Forge', content.level88);
+  check('level 88 master is WORDSMITH', content.level88master === 'WORDSMITH', content.level88master);
 
   // LINK test: fresh Kitchen round (anchor S, rack holds SAUCEPAN letters).
   // SAUCE starts with the anchor and is a theme word: 7 base x1.3 length
@@ -2314,6 +2314,125 @@ function check(name, ok, extra = '') {
   check('three UNISONs counted in the alley too', twinAlleyInfo.unisons === 3, 'unisons=' + twinAlleyInfo.unisons);
   check('Twin Alley badge granted', twinAlleyInfo.badge, 'twin-alley=' + twinAlleyInfo.badge);
 
+  // DRY: a word with no vowels at all (AEIOU; Y is a consonant) pays ×1.5 —
+  // the vowel family's dry end: WEAVE alternates, DUET pairs different
+  // vowels, UNISON doubles a vowel, DRY has none. Never a WEAVE, DUET,
+  // UNISON, MIRROR or TWIN (all of those need a vowel). CRY (anchor C) is a
+  // LINK, a STAIR and a DRY: 27. TRYST (anchor T) is a LOOP, a WAVE and a
+  // DRY: 70. GLYPH (anchor G) is a LINK, a PEAK and a DRY: 61. And the
+  // CRY -> TRYST -> PSST alley forges three DRYs in one round: CRY 27,
+  // TRYST 26 (anchor Y, so no LINK/LOOP), PSST 23 (anchor T, so no LINK),
+  // total 76, and the Dry Alley badge is granted.
+  await page.evaluate(() => {
+    const h = window.__lexiforge;
+    h.startRound(h.engine, 'campaign', 7);
+    const e = h.engine;
+    e.round.anchor = 'C';
+    e.round.rack = 'CRYABDEFG'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(300);
+  for (const ch of 'CRY') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  const cryState = await state();
+  check('CRY forges for 27 (LINK+STAIR+DRY)', cryState.includes('Score 27') && cryState.includes('CRY forged!'), cryState);
+  const cryInfo = await page.evaluate(() => {
+    const e = window.__lexiforge.engine;
+    return { drys: e.stats.drys, stairs: e.stats.stairs, weaves: e.stats.weaves, duets: e.stats.duets, unisons: e.stats.unisons, twins: e.stats.twins, mirrors: e.stats.mirrors, badge: e.save.badges.includes('dry-smith') };
+  });
+  check('CRY counts one DRY', cryInfo.drys === 1, 'drys=' + cryInfo.drys);
+  check('CRY is a STAIR but never a WEAVE, DUET, UNISON, TWIN or MIRROR', cryInfo.stairs === 1 && cryInfo.weaves === 0 && cryInfo.duets === 0 && cryInfo.unisons === 0 && cryInfo.twins === 0 && cryInfo.mirrors === 0, JSON.stringify(cryInfo));
+  check('Dry Smith badge granted', cryInfo.badge, 'dry-smith=' + cryInfo.badge);
+
+  await page.evaluate(() => {
+    const h = window.__lexiforge;
+    h.startRound(h.engine, 'campaign', 7);
+    const e = h.engine;
+    e.round.anchor = 'T';
+    e.round.rack = 'TRYSTABDE'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(300);
+  for (const ch of 'TRYST') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  const trystState = await state();
+  check('TRYST forges for 70 (LOOP+WAVE+DRY)', trystState.includes('Score 70') && trystState.includes('TRYST forged!'), trystState);
+  const trystInfo = await page.evaluate(() => {
+    const e = window.__lexiforge.engine;
+    return { drys: e.stats.drys, loops: e.stats.loops, waves: e.stats.waves, weaves: e.stats.weaves, duets: e.stats.duets, unisons: e.stats.unisons, twins: e.stats.twins };
+  });
+  check('TRYST is a LOOP and a WAVE', trystInfo.loops === 1 && trystInfo.waves === 1 && trystInfo.drys === 1, JSON.stringify(trystInfo));
+  check('TRYST is never a WEAVE, DUET, UNISON or TWIN', trystInfo.weaves === 0 && trystInfo.duets === 0 && trystInfo.unisons === 0 && trystInfo.twins === 0, JSON.stringify(trystInfo));
+
+  await page.evaluate(() => {
+    const h = window.__lexiforge;
+    h.startRound(h.engine, 'campaign', 7);
+    const e = h.engine;
+    e.round.anchor = 'G';
+    e.round.rack = 'GLYPHABDE'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(300);
+  for (const ch of 'GLYPH') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  const glyphState = await state();
+  check('GLYPH forges for 61 (LINK+PEAK+DRY)', glyphState.includes('Score 61') && glyphState.includes('GLYPH forged!'), glyphState);
+  const glyphInfo = await page.evaluate(() => {
+    const e = window.__lexiforge.engine;
+    return { drys: e.stats.drys, peaks: e.stats.peaks, waves: e.stats.waves, weaves: e.stats.weaves, duets: e.stats.duets, unisons: e.stats.unisons };
+  });
+  check('GLYPH is a PEAK and a DRY', glyphInfo.peaks === 1 && glyphInfo.drys === 1, JSON.stringify(glyphInfo));
+  check('GLYPH is never a WAVE, WEAVE, DUET or UNISON', glyphInfo.waves === 0 && glyphInfo.weaves === 0 && glyphInfo.duets === 0 && glyphInfo.unisons === 0, JSON.stringify(glyphInfo));
+
+  // DRY alley: CRY (27) -> TRYST (26) -> PSST (23) in one School round
+  // (anchor C, then Y, then T). TRYST and PSST are not LINKs here — the
+  // anchor after CRY is Y and after TRYST is T. Total 76, three DRYs.
+  await page.evaluate(() => {
+    const h = window.__lexiforge;
+    h.startRound(h.engine, 'campaign', 7);
+    const e = h.engine;
+    e.round.anchor = 'C';
+    e.round.rack = 'CRYABDEFG'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(300);
+  for (const ch of 'CRY') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  const alleyCryState = await state();
+  check('dry alley CRY (score 27)', alleyCryState.includes('Score 27') && alleyCryState.includes('CRY forged!'), alleyCryState);
+  await page.evaluate(() => {
+    const e = window.__lexiforge.engine;
+    e.round.rack = 'TRYSTABDE'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(200);
+  for (const ch of 'TRYST') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  const alleyTrystState = await state();
+  check('dry alley TRYST (score 53)', alleyTrystState.includes('Score 53') && alleyTrystState.includes('TRYST forged!'), alleyTrystState);
+  await page.evaluate(() => {
+    const e = window.__lexiforge.engine;
+    e.round.rack = 'PSSTABDEG'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(200);
+  for (const ch of 'PSST') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  const alleyPsstState = await state();
+  check('dry alley PSST (score 76)', alleyPsstState.includes('Score 76') && alleyPsstState.includes('PSST forged!'), alleyPsstState);
+  const dryAlleyInfo = await page.evaluate(() => {
+    const e = window.__lexiforge.engine;
+    return { drys: e.stats.drys, badge: e.save.badges.includes('dry-alley') };
+  });
+  check('three DRYs counted in the alley', dryAlleyInfo.drys === 3, 'drys=' + dryAlleyInfo.drys);
+  check('Dry Alley badge granted', dryAlleyInfo.badge, 'dry-alley=' + dryAlleyInfo.badge);
+
   // Daily Forge: quit to title, click the DAILY FORGE row. The puzzle is
   // seeded by the date: the same master word for everyone today, goal 8.
   await page.keyboard.press('Escape');
@@ -2330,7 +2449,7 @@ function check(name, ok, extra = '') {
   });
   console.log('daily:', JSON.stringify(dailyInfo));
   check('daily mode is daily', dailyInfo.mode === 'daily', dailyInfo.mode);
-  check('daily master is one of the one hundred and twelve', ['EMBER', 'FORGE', 'ANVIL', 'FLAME', 'STEEL', 'CROWN', 'SILVER', 'GOLD', 'PEARL', 'RUBY', 'COPPER', 'BRONZE', 'CRYSTAL', 'MARBLE', 'OPAL', 'JADE', 'IVORY', 'AMBER', 'CORAL', 'ONYX', 'TOPAZ', 'SAPPHIRE', 'EMERALD', 'QUARTZ', 'GARNET', 'PLATINUM', 'TITANIUM', 'ZIRCON', 'AMETHYST', 'OBSIDIAN', 'MOONSTONE', 'SUNSTONE', 'TURQUOISE', 'MALACHITE', 'LAPIS', 'DIAMOND', 'AGATE', 'JASPER', 'PERIDOT', 'BERYL', 'CITRINE', 'FLINT', 'SPINEL', 'HEMATITE', 'MAGNETITE', 'BISMUTH', 'COBALT', 'NICKEL', 'ZINC', 'SLATE', 'GRANITE', 'BASALT', 'PUMICE', 'SULFUR', 'PEBBLE', 'BOULDER', 'ALLOY', 'INGOT', 'HAMMER', 'SPARK', 'WELD', 'GRIND', 'MOLD', 'APPLE', 'BOOK', 'COOKIE', 'BLOOM', 'MOON', 'DEED', 'NOON', 'CAT', 'RAIN', 'TEAL', 'TIGER', 'NIGHT', 'WET', 'SAW', 'WAVE', 'WIND', 'JUMP', 'SAND', 'LIVE', 'RIVER', 'WATER', 'PAPER', 'BANANA', 'PALACE', 'LEVEL', 'MUSIC', 'TOMATO', 'VENUS', 'BEACH', 'QUEEN', 'CLOUD', 'HOUSE', 'BREAD', 'TOAST', 'OCEAN', 'AGREE', 'BREEZE', 'CHEESE', 'FLOOR', 'PROOF', 'SLEEP', 'SWEET', 'BALLOON', 'COFFEE', 'SUCCESS', 'COMMITTEE', 'FOOTBALL', 'OCCASION', 'ACCESS'].includes(dailyInfo.master), dailyInfo.master);
+  check('daily master is one of the one hundred and nineteen', ['EMBER', 'FORGE', 'ANVIL', 'FLAME', 'STEEL', 'CROWN', 'SILVER', 'GOLD', 'PEARL', 'RUBY', 'COPPER', 'BRONZE', 'CRYSTAL', 'MARBLE', 'OPAL', 'JADE', 'IVORY', 'AMBER', 'CORAL', 'ONYX', 'TOPAZ', 'SAPPHIRE', 'EMERALD', 'QUARTZ', 'GARNET', 'PLATINUM', 'TITANIUM', 'ZIRCON', 'AMETHYST', 'OBSIDIAN', 'MOONSTONE', 'SUNSTONE', 'TURQUOISE', 'MALACHITE', 'LAPIS', 'DIAMOND', 'AGATE', 'JASPER', 'PERIDOT', 'BERYL', 'CITRINE', 'FLINT', 'SPINEL', 'HEMATITE', 'MAGNETITE', 'BISMUTH', 'COBALT', 'NICKEL', 'ZINC', 'SLATE', 'GRANITE', 'BASALT', 'PUMICE', 'SULFUR', 'PEBBLE', 'BOULDER', 'ALLOY', 'INGOT', 'HAMMER', 'SPARK', 'WELD', 'GRIND', 'MOLD', 'APPLE', 'BOOK', 'COOKIE', 'BLOOM', 'MOON', 'DEED', 'NOON', 'CAT', 'RAIN', 'TEAL', 'TIGER', 'NIGHT', 'WET', 'SAW', 'WAVE', 'WIND', 'JUMP', 'SAND', 'LIVE', 'RIVER', 'WATER', 'PAPER', 'BANANA', 'PALACE', 'LEVEL', 'MUSIC', 'TOMATO', 'VENUS', 'BEACH', 'QUEEN', 'CLOUD', 'HOUSE', 'BREAD', 'TOAST', 'OCEAN', 'AGREE', 'BREEZE', 'CHEESE', 'FLOOR', 'PROOF', 'SLEEP', 'SWEET', 'BALLOON', 'COFFEE', 'SUCCESS', 'COMMITTEE', 'FOOTBALL', 'OCCASION', 'ACCESS', 'RHYTHM', 'SYZYGY', 'GLYPH', 'NYMPH', 'CRYPT', 'MYTH', 'LYNX'].includes(dailyInfo.master), dailyInfo.master);
   check('daily goal is 8', dailyInfo.goal === 8, 'goal=' + dailyInfo.goal);
   check('daily date looks like a date', /^\d{4}-\d{2}-\d{2}$/.test(dailyInfo.dateStr), dailyInfo.dateStr);
 
