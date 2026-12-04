@@ -4,7 +4,7 @@ const { chromium } = require('/home/hatch/workspace/pwtest2/node_modules/playwri
 const fs = require('node:fs');
 const path = require('node:path');
 
-const ROOT = '/home/hatch/workspace/more-bounties/word-game-20261204-v8';
+const ROOT = '/home/hatch/workspace/more-bounties/word-game-20261204-v9';
 const OUT = path.join(ROOT, 'screenshots');
 const SHOTS = JSON.parse(fs.readFileSync(path.join(ROOT, 'shots.json'), 'utf8'));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -22,7 +22,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await page.goto('http://localhost:8081/index.html' + s.query, { waitUntil: 'load' });
     await sleep(1200);
     const target = path.join(OUT, s.name);
-    await page.screenshot({ path: target, type: 'jpeg', quality: 88 });
+    await page.screenshot({ path: target, type: 'jpeg', quality: s.quality || 88 });
     const st = fs.statSync(target);
     console.log(s.name, st.size, 'bytes', st.size <= 262144 ? 'OK (<256KiB)' : 'TOO BIG');
   }
