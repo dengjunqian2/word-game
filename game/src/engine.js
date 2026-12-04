@@ -2,7 +2,7 @@
 import {
   BADGES, BLITZ_SECONDS, CHAIN_CAP, CHAIN_STEP, DAILY_GOAL, DAILY_MASTERS, DAILY_SECONDS, ANAGRAM_MULTIPLIER, DOUBLE_MULTIPLIER, ECHO_MULTIPLIER, HEAT_PER_WORD, HINTS_PER_ROUND, LADDER_MULTIPLIER, LENGTH_BONUS_PER_LETTER,
   LEVELS, LINK_MULTIPLIER, LOOP_MULTIPLIER, MASTER_BONUS, MAX_WORD, MIN_WORD, MIRROR_MULTIPLIER, MOLTEN_BONUS_SECONDS, MOLTEN_MAX_SECONDS,
-  MOLTEN_MULTIPLIER, MOLTEN_SECONDS, NEST_MULTIPLIER, REDRAW_COST, REDRAW_TILES, HINT_COST, FUSE_MULTIPLIER, STAIR_MULTIPLIER, SLIDE_MULTIPLIER, PEAK_MULTIPLIER, VALLEY_MULTIPLIER, WAVE_MULTIPLIER, WEAVE_MULTIPLIER, DUET_MULTIPLIER, UNISON_MULTIPLIER, TWIN_MULTIPLIER, DRY_MULTIPLIER, QUINTET_MULTIPLIER, CLUSTER_MULTIPLIER, CHOIR_MULTIPLIER,
+  MOLTEN_MULTIPLIER, MOLTEN_SECONDS, NEST_MULTIPLIER, REDRAW_COST, REDRAW_TILES, HINT_COST, FUSE_MULTIPLIER, STAIR_MULTIPLIER, SLIDE_MULTIPLIER, PEAK_MULTIPLIER, VALLEY_MULTIPLIER, WAVE_MULTIPLIER, WEAVE_MULTIPLIER, DUET_MULTIPLIER, UNISON_MULTIPLIER, TWIN_MULTIPLIER, DRY_MULTIPLIER, QUINTET_MULTIPLIER, CLUSTER_MULTIPLIER, CHOIR_MULTIPLIER, BOOKEND_MULTIPLIER,
   STREAK_CAP, STREAK_STEP, THEME_MULTIPLIER, ZEN_GOAL,
 } from './config.js';
 import { makeRng } from './random.js';
@@ -42,7 +42,7 @@ export function saveSave(save) {
   try {
     localStorage.setItem(STORE_KEY, JSON.stringify(save));
   } catch {
-    // No storage: plays, nothing persists.
+    
   }
 }
 
@@ -63,10 +63,10 @@ export function makeEngine(seed) {
     messageKind: '',
     newBadges: [],
     muted: false,
-    // Title menu: 0 Campaign, 1 Blitz, 2 Zen, 3 Daily, 4 How to.
+    
     titleChoice: 0,
     levelChoice: 0,
-    stats: { forged: 0, bestWord: '', bestWordScore: 0, themeWords: 0, links: 0, loops: 0, doubles: 0, mirrors: 0, echoes: 0, anagrams: 0, ladders: 0, nests: 0, fuses: 0, stairs: 0, slides: 0, peaks: 0, valleys: 0, waves: 0, weaves: 0, duets: 0, unisons: 0, twins: 0, drys: 0, quintets: 0, clusters: 0, choirs: 0, maxChainCombo: 0, moltenCount: 0, misses: 0, consecMisses: 0, moltenWords: 0, startTime: 0, lastForgeAt: 0, forgeTimes: [] },
+    stats: { forged: 0, bestWord: '', bestWordScore: 0, themeWords: 0, links: 0, loops: 0, doubles: 0, mirrors: 0, echoes: 0, anagrams: 0, ladders: 0, nests: 0, fuses: 0, stairs: 0, slides: 0, peaks: 0, valleys: 0, waves: 0, weaves: 0, duets: 0, unisons: 0, twins: 0, drys: 0, quintets: 0, clusters: 0, choirs: 0, bookends: 0, maxChainCombo: 0, moltenCount: 0, misses: 0, consecMisses: 0, moltenWords: 0, startTime: 0, lastForgeAt: 0, forgeTimes: [] },
   };
 
   for (let i = 0; i < 26; i += 1) {
@@ -75,7 +75,7 @@ export function makeEngine(seed) {
   return engine;
 }
 
-/** Daily Forge puzzle: date, seed, master. */
+
 export function dailyInfo() {
   const now = new Date();
   const year = now.getFullYear();
@@ -90,7 +90,7 @@ export function dailyInfo() {
   };
 }
 
-/** Start a round. */
+
 export function startRound(engine, mode, levelIndex) {
   const rng = engine.rng;
   engine.mode = mode;
@@ -99,7 +99,7 @@ export function startRound(engine, mode, levelIndex) {
   engine.floats = [];
   engine.message = '';
   engine.newBadges = [];
-  engine.stats = { forged: 0, bestWord: '', bestWordScore: 0, themeWords: 0, links: 0, loops: 0, doubles: 0, mirrors: 0, echoes: 0, anagrams: 0, ladders: 0, nests: 0, fuses: 0, stairs: 0, slides: 0, peaks: 0, valleys: 0, waves: 0, weaves: 0, duets: 0, unisons: 0, twins: 0, drys: 0, quintets: 0, clusters: 0, choirs: 0, maxChainCombo: 0, moltenCount: 0, misses: 0, consecMisses: 0, moltenWords: 0, startTime: 0, lastForgeAt: 0, forgeTimes: [] };
+  engine.stats = { forged: 0, bestWord: '', bestWordScore: 0, themeWords: 0, links: 0, loops: 0, doubles: 0, mirrors: 0, echoes: 0, anagrams: 0, ladders: 0, nests: 0, fuses: 0, stairs: 0, slides: 0, peaks: 0, valleys: 0, waves: 0, weaves: 0, duets: 0, unisons: 0, twins: 0, drys: 0, quintets: 0, clusters: 0, choirs: 0, bookends: 0, maxChainCombo: 0, moltenCount: 0, misses: 0, consecMisses: 0, moltenWords: 0, startTime: 0, lastForgeAt: 0, forgeTimes: [] };
 
   const level = mode === 'campaign' ? LEVELS[levelIndex] : null;
   const daily = mode === 'daily' ? dailyInfo() : null;
@@ -109,10 +109,10 @@ export function startRound(engine, mode, levelIndex) {
   const goal = mode === 'campaign' ? level.goal : mode === 'zen' ? ZEN_GOAL : mode === 'daily' ? DAILY_GOAL : Infinity;
   const seconds = mode === 'campaign' ? level.seconds : mode === 'blitz' ? BLITZ_SECONDS : mode === 'daily' ? DAILY_SECONDS : Infinity;
 
-  // Daily rounds share one seed per date.
+  
   const roundRng = daily ? makeRng(daily.seed) : rng;
   const rack = mode === 'campaign' || mode === 'daily' ? dealMasterRack(roundRng, master) : dealRack(roundRng, '');
-  // Anchor = master word's first letter (campaign/daily).
+  
   const anchor = mode === 'campaign' || mode === 'daily' ? master[0] : rack[roundRng.int(rack.length)].letter;
   ensureAnchor(rack, anchor, roundRng);
   ensureForgeable(rack, anchor, roundRng);
@@ -130,8 +130,8 @@ export function startRound(engine, mode, levelIndex) {
     rack,
     anchor,
     dateStr: daily ? daily.dateStr : '',
-    word: [], // rack indices of the current word, in order
-    chain: [], // forged words this round
+    word: [], 
+    chain: [], 
     heat: 0,
     moltenLeft: 0,
     streak: 0,
@@ -157,7 +157,7 @@ export function currentWord(engine) {
   return round.word.map((i) => round.rack[i].letter).join('');
 }
 
-/** Add rack tile. */
+
 export function pickTile(engine, index) {
   const round = engine.round;
   if (!round || round.over || engine.screen !== SCREEN_PLAY) return false;
@@ -169,7 +169,7 @@ export function pickTile(engine, index) {
   return true;
 }
 
-/** Take last letter back. */
+
 export function unpickLast(engine) {
   const round = engine.round;
   if (!round || round.word.length === 0) return false;
@@ -178,14 +178,14 @@ export function unpickLast(engine) {
   return true;
 }
 
-/** Clear current word. */
+
 export function clearWord(engine) {
   const round = engine.round;
   if (!round) return;
   while (round.word.length > 0) unpickLast(engine);
 }
 
-/** Shuffle unused tiles (free). */
+
 export function shuffleRack(engine) {
   const round = engine.round;
   if (!round || round.over) return;
@@ -194,7 +194,7 @@ export function shuffleRack(engine) {
   free.forEach((idx, k) => { round.rack[idx].letter = letters[k]; });
 }
 
-/** Redraw 3 tiles: costs points. */
+
 export function redrawTiles(engine) {
   const round = engine.round;
   if (!round || round.over) return { ok: false };
@@ -210,7 +210,7 @@ export function redrawTiles(engine) {
   return { ok: true, n };
 }
 
-/** Show hint word. */
+
 export function useHint(engine) {
   const round = engine.round;
   if (!round || round.over) return { ok: false };
@@ -224,7 +224,7 @@ export function useHint(engine) {
   return { ok: true, hint };
 }
 
-// Forge current word; anchor = its last letter.
+
 export function forgeWord(engine) {
   const round = engine.round;
   if (!round || round.over || engine.screen !== SCREEN_PLAY) return { ok: false };
@@ -247,7 +247,7 @@ export function forgeWord(engine) {
   if (!isMaster && !DICTIONARY.has(word.toLowerCase())) return fail('Not a word');
   if (round.chain.includes(word)) return fail('Already forged this round');
 
-    // Score: letters, length, streak, theme, LINK, LOOP, DOUBLE, x1.5/mechanic.
+    
   const isTheme = round.themeSet.has(word);
   const isLink = word[0] === round.anchor;
   const isLoop = isLink && word[word.length - 1] === round.anchor;
@@ -265,7 +265,7 @@ export function forgeWord(engine) {
       if (i !== j && round.chain[i] + round.chain[j] === word) { isFuse = true; break; }
     }
   }
-  // STAIR up, SLIDE down, PEAK up-then-down.
+  
   const isStair = word === [...word].sort().join('');
   const isSlide = word === [...word].sort().reverse().join('');
   const isPeak = (() => {
@@ -280,7 +280,7 @@ export function forgeWord(engine) {
     const fell = letters.slice(p + 1).some((c, i) => c < letters[p + i]);
     return rose && fell;
   })();
-  // VALLEY: down-then-up.
+  
   const isValley = (() => {
     if (word.length < 3) return false;
     const letters = [...word];
@@ -293,7 +293,7 @@ export function forgeWord(engine) {
     const rose = letters.slice(p + 1).some((c, i) => c > letters[p + i]);
     return fell && rose;
   })();
-  // WAVE: zigzag every step.
+  
   const isWave = (() => {
     if (word.length < 3) return false;
     const letters = [...word];
@@ -306,7 +306,7 @@ export function forgeWord(engine) {
     }
     return true;
   })();
-  // WEAVE: vowel/consonant alternate (Y consonant).
+  
   const isWeave = (() => {
     if (word.length < 3) return false;
     const letters = [...word];
@@ -316,7 +316,7 @@ export function forgeWord(engine) {
     }
     return true;
   })();
-  // DUET: two DIFFERENT vowels side by side.
+  
   const isDuet = (() => {
     if (word.length < 3) return false;
     const letters = [...word];
@@ -326,22 +326,24 @@ export function forgeWord(engine) {
     }
     return false;
   })();
-  // UNISON: doubled vowel, always DOUBLE.
+  
   const isUnison = /(AA|EE|II|OO|UU)/.test(word);
-  // TWIN: two DIFFERENT doubled letters, always DOUBLE.
+  
   const isTwin = (() => {
     const seen = new Set();
     for (let i = 1; i < word.length; i += 1) if (word[i] === word[i - 1]) seen.add(word[i]);
     return seen.size >= 2;
   })();
-  // DRY: no vowels (Y consonant).
+  
   const isDry = ![...word].some((c) => 'AEIOU'.includes(c));
-  // QUINTET: all five vowels.
+  
   const isQuintet = ['A', 'E', 'I', 'O', 'U'].every((v) => word.includes(v));
-  // CLUSTER: 3+ consonants in a row (Y consonant).
+  
   const isCluster = /[^AEIOU]{3,}/.test(word);
-  // CHOIR: 3+ vowels in a row (Y consonant).
+  
   const isChoir = /[AEIOU]{3,}/.test(word);
+  
+  const isBookend = word[0] === word[word.length - 1];
   const newCombo = isLink ? (round.chainCombo || 0) + 1 : 0;
   const comboMult = isLink ? Math.min(1 + CHAIN_STEP * (newCombo - 1), CHAIN_CAP) : 1;
   let points = baseScore(word);
@@ -371,6 +373,7 @@ export function forgeWord(engine) {
   if (isQuintet) points *= QUINTET_MULTIPLIER;
   if (isCluster) points *= CLUSTER_MULTIPLIER;
   if (isChoir) points *= CHOIR_MULTIPLIER;
+  if (isBookend) points *= BOOKEND_MULTIPLIER;
   points *= comboMult;
   if (round.moltenLeft > 0) points *= MOLTEN_MULTIPLIER;
   points = Math.round(points);
@@ -488,6 +491,11 @@ export function forgeWord(engine) {
     if (stats.choirs === 1) grantBadge(engine, 'choir-smith');
     if (stats.choirs === 3) grantBadge(engine, 'choir-alley');
   }
+  if (isBookend) {
+    stats.bookends += 1;
+    if (stats.bookends === 1) grantBadge(engine, 'bookend-smith');
+    if (stats.bookends === 3) grantBadge(engine, 'bookend-alley');
+  }
   round.chainCombo = newCombo;
   if (newCombo > stats.maxChainCombo) stats.maxChainCombo = newCombo;
   if (newCombo === 5) grantBadge(engine, 'chain-reaction');
@@ -506,7 +514,7 @@ export function forgeWord(engine) {
   if (stats.themeWords === 5) grantBadge(engine, 'collector');
   if (stats.consecMisses >= 2) grantBadge(engine, 'comeback');
   stats.consecMisses = 0;
-  // Speedy: 3 words in first 20s.
+  
   stats.forgeTimes.push((Date.now() - round.startedAt) / 1000);
   if (stats.forgeTimes.length >= 3 && stats.forgeTimes[2] <= 20) grantBadge(engine, 'speedy');
 
@@ -535,6 +543,7 @@ export function forgeWord(engine) {
   if (isQuintet) tags.push('QUINTET!');
   if (isCluster) tags.push('CLUSTER!');
   if (isChoir) tags.push('CHOIR!');
+  if (isBookend) tags.push('BOOKEND!');
   if (newCombo >= 2) tags.push(`CHAIN x${newCombo}`);
   if (round.moltenLeft > 0) tags.push('MOLTEN x2');
   if (streakMult > 1.01) tags.push(`STREAK x${Math.min(streakMult, STREAK_CAP).toFixed(1)}`);
@@ -542,11 +551,11 @@ export function forgeWord(engine) {
   engine.message = isMaster ? `${word} — the Master Word! +${MASTER_BONUS}` : `${word} forged!`;
   engine.messageKind = 'good';
 
-  // Chain grows; anchor = word's last letter.
+  
   round.chain.push(word);
   round.anchor = word[word.length - 1];
 
-  // Furnace: heat up, molten when full.
+  
   if (round.moltenLeft > 0) {
     round.moltenLeft = Math.min(MOLTEN_MAX_SECONDS, round.moltenLeft + MOLTEN_BONUS_SECONDS);
     stats.moltenWords += 1;
@@ -568,7 +577,7 @@ export function forgeWord(engine) {
   refillRack(round.rack, engine.rng, round.anchor);
   round.word = [];
 
-  // Round end: master word or goal reached wins.
+  
   if (isMaster || stats.forged >= round.goal) {
     endRound(engine, true);
     return { ok: true, points, tags, won: true, master: isMaster };
@@ -576,7 +585,7 @@ export function forgeWord(engine) {
   return { ok: true, points, tags, won: false };
 }
 
-/** Grant a badge once. */
+
 export function grantBadge(engine, id) {
   if (!BADGES.some((b) => b.id === id)) return;
   if (engine.save.badges.includes(id)) return;
@@ -585,7 +594,7 @@ export function grantBadge(engine, id) {
   saveSave(engine.save);
 }
 
-/** Finish a round: record bests, unlock next. */
+
 export function endRound(engine, won) {
   const round = engine.round;
   if (!round || round.over) return;
@@ -620,7 +629,7 @@ export function endRound(engine, won) {
   }
 }
 
-/** Advance timers. */
+
 export function tick(engine, dt) {
   const round = engine.round;
   if (!round || round.over || engine.screen !== SCREEN_PLAY) return { tickSecond: false };
@@ -639,25 +648,25 @@ export function tick(engine, dt) {
     round.moltenLeft = Math.max(0, round.moltenLeft - dt);
     if (round.moltenLeft === 0) round.moltenActive = false;
   }
-  // Embers drift up, faster molten.
+  
   const speed = round.moltenLeft > 0 ? 2.2 : 1;
   for (const e of engine.embers) {
     e.y -= e.s * 22 * speed * dt;
     e.x += Math.sin((e.y + e.s * 90) / 40) * 8 * dt;
     if (e.y < -4) { e.y = 804; e.x = engine.rng.next() * 1280; }
   }
-  // Fade old floaters.
+  
   engine.floats = engine.floats.filter((f) => Date.now() - f.at < 1800);
   return { tickSecond };
 }
 
-/** Back to title. */
+
 export function toTitle(engine) {
   engine.screen = SCREEN_TITLE;
   engine.round = null;
 }
 
-/** Open level select. */
+
 export function toLevels(engine) {
   engine.screen = SCREEN_LEVELS;
   engine.levelChoice = Math.min(engine.save.unlocked - 1, LEVELS.length - 1);

@@ -104,7 +104,7 @@ function fmtTime(seconds) {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 }
 
-/** Frame: dark forge, embers, vignette. */
+
 export function drawFrame(ctx, engine) {
   const g = ctx.createLinearGradient(0, 0, 0, H);
   g.addColorStop(0, COLORS.bg2);
@@ -114,7 +114,7 @@ export function drawFrame(ctx, engine) {
   drawEmbers(ctx, engine);
 }
 
-// ---- Title screen ----
+
 function drawTitle(ctx, engine) {
   drawFrame(ctx, engine);
   drawAnvil(ctx, W / 2, 700, 1.2, 0.9);
@@ -130,7 +130,7 @@ function drawTitle(ctx, engine) {
   text(ctx, 'Every word must carry the Anchor — and hands its last letter on to the next word.', W / 2, 248, 17, COLORS.dim, 'center');
 
   const items = [
-    { label: 'CAMPAIGN', sub: '100 themed levels — forge the goal before time runs out', action: 'menu-campaign' },
+    { label: 'CAMPAIGN', sub: '104 themed levels — forge the goal before time runs out', action: 'menu-campaign' },
     { label: 'BLITZ', sub: '90 seconds, endless rack — how much can you forge?', action: 'menu-blitz' },
     { label: 'ZEN', sub: 'No timer — forge 15 words at your own pace', action: 'menu-zen' },
     { label: 'DAILY FORGE', sub: "Today's puzzle — one master word, same for everyone", action: 'menu-daily' },
@@ -148,7 +148,7 @@ function drawTitle(ctx, engine) {
   text(ctx, 'ENTER start   ·   ↑ ↓ choose   ·   Ctrl+M mute', W / 2, 765, 15, COLORS.faint, 'center');
 }
 
-// ---- How to play ----
+
 function drawHowto(ctx, engine) {
   drawFrame(ctx, engine);
   text(ctx, 'HOW TO PLAY', W / 2, 78, 44, COLORS.gold, 'center', 'bold', 'Georgia, serif');
@@ -159,8 +159,7 @@ function drawHowto(ctx, engine) {
     '• When you forge a word, the anchor becomes that word’s LAST letter.',
     '  So each word hands its final letter to the next: a chain of words, linked letter to letter.',
     '• Example chain:  CAT  →  TIGER  →  RAIN  —  CAT ends in T, TIGER ends in R, RAIN follows.',
-    '• THE LINK — if your word STARTS with the anchor, it is a LINK and pays +50%.',
-    '  Link words on purpose: the chain is not just a rule, it is how you score big.',
+    '• THE LINK — if your word STARTS with the anchor, it is a LINK and pays +50%; link words on purpose — the chain is how you score big.',
     '• THE LOOP — if your word STARTS and ENDS with the anchor, it is a LOOP and pays ×2.',
     '  A LOOP also counts as a LINK, and it keeps the anchor — the next word starts from the same letter.',
     '• LINK CHAIN — LINKs in a row build a chain: each one adds +10%, up to +50%; a non-LINK or a miss breaks it.',
@@ -190,11 +189,12 @@ function drawHowto(ctx, engine) {
     '• QUINTET — a word holding all five vowels (SEQUOIA, FACETIOUS, EDUCATION) pays ×1.5; the rarest sound on the rack.',
     '• CLUSTER — a word with three or more consonants in a row (STREET, SPRING, TRYST) pays ×1.5; Y is a consonant, so TRYST counts.',
     '• CHOIR — a word with three or more vowels in a row (BEAUTIFUL, PRECIOUS, QUEUE) pays ×1.5; three vowels singing together.',
+    '• BOOKEND — a word that starts and ends with the same letter (TENANT, CLASSIC, SUCCESS) pays ×1.5; a LOOP is always a BOOKEND too.',
     'THE FURNACE — every forged word adds heat; at full heat the forge goes MOLTEN: points double, tiles glow gold, forging adds +5s.',
     'SCORING — letters pay their value (rare letters pay more); longer words pay more;',
     'a streak of good forges raises your multiplier up to ×2.0; a theme word pays +50%; a LINK pays +50%;',
     'a LOOP pays ×2; a DOUBLE pays +25%; MIRROR, ECHO, ANAGRAM, LADDER, NEST, FUSE, STAIR, SLIDE, PEAK, VALLEY, WAVE each pay ×1.5;',
-    'WEAVE, DUET, UNISON, TWIN, DRY, QUINTET, CLUSTER, CHOIR each pay ×1.5; the level’s Master Word pays +500 and finishes the level at once.',
+    'WEAVE, DUET, UNISON, TWIN, DRY, QUINTET, CLUSTER, CHOIR, BOOKEND each pay ×1.5; the level’s Master Word pays +500 and finishes the level at once.',
     'CONTROLS — type or click tiles to build · ENTER forge · BACKSPACE undo a letter',
     'Ctrl+S shuffle · Ctrl+N new letters (−15 pts, breaks streak) · Ctrl+H hint (−10 pts, 3 per round) · Esc pause · Ctrl+M mute · click a tile to undo · CLEAR empties the word',
     'DAILY FORGE — one puzzle a day, the same master word for everyone. Come back tomorrow for a new one.',
@@ -203,7 +203,7 @@ function drawHowto(ctx, engine) {
     text(ctx, line, 90, 138 + i * 12.8, line.startsWith('•') || line.startsWith('THE') || line.startsWith('SCORING') || line.startsWith('CONTROLS') || line.startsWith('DAILY') ? 13 : 12, line === '' ? COLORS.ink : COLORS.ink, 'left', line.startsWith('•') || line.startsWith('THE') || line.startsWith('SCORING') || line.startsWith('CONTROLS') || line.startsWith('DAILY') ? 'bold' : '');
   });
 
-  // Example chain as tiles.
+  
   const chain = [['C', 'A', 'T'], ['T', 'I', 'G', 'E', 'R'], ['R', 'A', 'I', 'N']];
   let x = 90;
   const y = 690;
@@ -222,16 +222,16 @@ function drawHowto(ctx, engine) {
   button(ctx, W / 2 - 130, 745, 260, 44, 'BACK  (ESC)', '', { action: 'howto-back', size: 18 });
 }
 
-// ---- Level select ----
+
 function drawLevels(ctx, engine) {
   drawFrame(ctx, engine);
   text(ctx, 'CHOOSE A LEVEL', W / 2, 80, 40, COLORS.gold, 'center', 'bold', 'Georgia, serif');
   text(ctx, 'Forge the goal words before time runs out — or forge the Master Word to finish at once.', W / 2, 112, 17, COLORS.dim, 'center');
   const cols = 10;
   const cw = 118;
-  const ch = 56;
+  const ch = 48;
   const gapX = 6;
-  const gapY = 4;
+  const gapY = 3;
   const x0 = (W - (cols * cw + (cols - 1) * gapX)) / 2;
   const y0 = 124;
   LEVELS.forEach((level, i) => {
@@ -248,17 +248,17 @@ function drawLevels(ctx, engine) {
     ctx.strokeStyle = hot ? COLORS.gold : COLORS.panelEdge;
     ctx.lineWidth = hot ? 3 : 1.5;
     ctx.stroke();
-    text(ctx, `${i + 1}. ${level.name}`, x + 14, y + 11, 11, locked ? COLORS.faint : COLORS.ink, 'left', 'bold');
-    text(ctx, locked ? 'Locked' : `Theme: ${level.theme}`, x + 14, y + 21, 9, COLORS.dim, 'left');
-    text(ctx, `Goal ${level.goal} · ${fmtTime(level.seconds)}`, x + 14, y + 30, 10, locked ? COLORS.faint : COLORS.ink, 'left');
-    text(ctx, level.hint, x + 14, y + 39, 9, locked ? COLORS.faint : COLORS.gold, 'left');
-    text(ctx, best > 0 ? `Best ${best}` : 'Not played yet', x + 14, y + 48, 9, COLORS.dim, 'left');
+    text(ctx, `${i + 1}. ${level.name}`, x + 14, y + 10, 11, locked ? COLORS.faint : COLORS.ink, 'left', 'bold');
+    text(ctx, locked ? 'Locked' : `Theme: ${level.theme}`, x + 14, y + 19, 9, COLORS.dim, 'left');
+    text(ctx, `Goal ${level.goal} · ${fmtTime(level.seconds)}`, x + 14, y + 27, 10, locked ? COLORS.faint : COLORS.ink, 'left');
+    text(ctx, level.hint, x + 14, y + 35, 9, locked ? COLORS.faint : COLORS.gold, 'left');
+    text(ctx, best > 0 ? `Best ${best}` : 'Not played yet', x + 14, y + 43, 9, COLORS.dim, 'left');
     rects.push({ x, y, w: cw, h: ch, action: `level-${i}` });
   });
   button(ctx, W / 2 - 130, 730, 260, 44, 'BACK  (ESC)', '', { action: 'levels-back', size: 18 });
 }
 
-// ---- Play screen ----
+
 function drawPlay(ctx, engine) {
   const round = engine.round;
   const molten = round.moltenLeft > 0;
@@ -282,14 +282,14 @@ function drawPlay(ctx, engine) {
   roundRect(ctx, W - 240, 78, 200 * gp, 8, 4);
   ctx.fill();
 
-  // Anchor tile.
+  
   text(ctx, 'ANCHOR', 40, 130, 15, COLORS.dim, 'left', 'bold');
   tile(ctx, 40, 140, 96, round.anchor, { gold: true, molten });
   text(ctx, 'hands its last', 40, 262, 13, COLORS.dim, 'left');
   text(ctx, 'letter to the', 40, 280, 13, COLORS.dim, 'left');
   text(ctx, 'next word', 40, 298, 13, COLORS.dim, 'left');
 
-  // Forge area: current word tiles.
+  
   const word = round.word.map((i) => round.rack[i].letter).join('');
   text(ctx, 'YOUR WORD', 170, 130, 15, COLORS.dim, 'left', 'bold');
   const tileSize = 64;
@@ -300,7 +300,7 @@ function drawPlay(ctx, engine) {
     const r = tile(ctx, startX + i * (tileSize + gap), 140, tileSize, round.rack[round.word[i]].letter, { molten, gold: round.rack[round.word[i]].letter === round.anchor });
     wordRects.push({ ...r, action: 'unpick' });
   }
-  // Empty slots: room to grow.
+  
   for (let i = round.word.length; i < 9; i += 1) {
     ctx.strokeStyle = '#3a2d22';
     ctx.lineWidth = 1.5;
@@ -340,9 +340,10 @@ function drawPlay(ctx, engine) {
     const isQuintet = isQuintetWord(word);
     const isCluster = isClusterWord(word);
     const isChoir = isChoirWord(word);
+    const isBookend = isBookendWord(word);
     const chainNext = isLink ? (round.chainCombo || 0) + 1 : 0;
-    const suffix = (isLoop ? '  ·  LOOP!' : isLink ? '  ·  LINK!' : '') + (isDouble ? '  ·  DOUBLE!' : '') + (isMirror ? '  ·  MIRROR!' : '') + (isEcho ? '  ·  ECHO!' : '') + (isAnagram ? '  ·  ANAGRAM!' : '') + (isLadder ? '  ·  LADDER!' : '') + (isNest ? '  ·  NEST!' : '') + (isFuse ? '  ·  FUSE!' : '') + (isStair ? '  ·  STAIR!' : '') + (isSlide ? '  ·  SLIDE!' : '') + (isPeak ? '  ·  PEAK!' : '') + (isValley ? '  ·  VALLEY!' : '') + (isWave ? '  ·  WAVE!' : '') + (isWeave ? '  ·  WEAVE!' : '') + (isDuet ? '  ·  DUET!' : '') + (isUnison ? '  ·  UNISON!' : '') + (isTwin ? '  ·  TWIN!' : '') + (isDry ? '  ·  DRY!' : '') + (isQuintet ? '  ·  QUINTET!' : '') + (isCluster ? '  ·  CLUSTER!' : '') + (isChoir ? '  ·  CHOIR!' : '') + (chainNext >= 2 ? `  ·  CHAIN x${chainNext}` : '');
-    text(ctx, `worth ~${preview} pts${suffix}`, 170, 236, 16, isLink || isDouble || isMirror || isEcho || isAnagram || isLadder || isNest || isFuse || isStair || isSlide || isPeak || isValley || isWave || isWeave || isDuet || isUnison || isTwin || isDry || isQuintet || isCluster || isChoir ? COLORS.gold : COLORS.dim, 'left');
+    const suffix = (isLoop ? '  ·  LOOP!' : isLink ? '  ·  LINK!' : '') + (isDouble ? '  ·  DOUBLE!' : '') + (isMirror ? '  ·  MIRROR!' : '') + (isEcho ? '  ·  ECHO!' : '') + (isAnagram ? '  ·  ANAGRAM!' : '') + (isLadder ? '  ·  LADDER!' : '') + (isNest ? '  ·  NEST!' : '') + (isFuse ? '  ·  FUSE!' : '') + (isStair ? '  ·  STAIR!' : '') + (isSlide ? '  ·  SLIDE!' : '') + (isPeak ? '  ·  PEAK!' : '') + (isValley ? '  ·  VALLEY!' : '') + (isWave ? '  ·  WAVE!' : '') + (isWeave ? '  ·  WEAVE!' : '') + (isDuet ? '  ·  DUET!' : '') + (isUnison ? '  ·  UNISON!' : '') + (isTwin ? '  ·  TWIN!' : '') + (isDry ? '  ·  DRY!' : '') + (isQuintet ? '  ·  QUINTET!' : '') + (isCluster ? '  ·  CLUSTER!' : '') + (isChoir ? '  ·  CHOIR!' : '') + (isBookend ? '  ·  BOOKEND!' : '') + (chainNext >= 2 ? `  ·  CHAIN x${chainNext}` : '');
+    text(ctx, `worth ~${preview} pts${suffix}`, 170, 236, 16, isLink || isDouble || isMirror || isEcho || isAnagram || isLadder || isNest || isFuse || isStair || isSlide || isPeak || isValley || isWave || isWeave || isDuet || isUnison || isTwin || isDry || isQuintet || isCluster || isChoir || isBookend ? COLORS.gold : COLORS.dim, 'left');
   }
   if (engine.message) {
     text(ctx, engine.message, 170, 268, 19, engine.messageKind === 'bad' ? COLORS.red : COLORS.green, 'left', 'bold');
@@ -360,7 +361,7 @@ function drawPlay(ctx, engine) {
     text(ctx, `MOLTEN — double points! ${Math.ceil(round.moltenLeft)}s left`, 450, 335, 20, COLORS.molten, 'center', 'bold');
   }
 
-  // Rack: 9 tiles.
+  
   text(ctx, 'YOUR RACK — click a tile or type its letter', 40, 420, 15, COLORS.dim, 'left', 'bold');
   rackRects = [];
   const rackSize = 72;
@@ -389,7 +390,7 @@ function drawPlay(ctx, engine) {
     ctx.globalAlpha = 1;
   }
 
-  // Right panel.
+  
   const px = 860;
   const pw = 380;
   ctx.fillStyle = COLORS.panel;
@@ -418,7 +419,7 @@ function drawPlay(ctx, engine) {
       text(ctx, ch, x, y, 19, gold ? COLORS.gold : COLORS.ink, 'left', gold ? 'bold' : '');
       x += ctx.measureText(ch).width + 1;
     }
-    // Mechanic tags.
+    
     const isDoubleWord = /(.)\1/.test(w);
     const isMirrorWord = w === w.split('').reverse().join('');
     const globalIdx = round.chain.length - shown.length + i;
@@ -447,6 +448,7 @@ function drawPlay(ctx, engine) {
     const isQuintetHere = isQuintetWord(w);
     const isClusterHere = isClusterWord(w);
     const isChoirHere = isChoirWord(w);
+    const isBookendHere = isBookendWord(w);
     let tag = '';
     if (isLoopWord) tag = 'LOOP';
     else if (isLinkWord) tag = 'LINK';
@@ -470,6 +472,7 @@ function drawPlay(ctx, engine) {
     if (isQuintetHere) tag = tag ? `${tag} QUINTET` : 'QUINTET';
     if (isClusterHere) tag = tag ? `${tag} CLUSTER` : 'CLUSTER';
     if (isChoirHere) tag = tag ? `${tag} CHOIR` : 'CHOIR';
+    if (isBookendHere) tag = tag ? `${tag} BOOKEND` : 'BOOKEND';
     if (tag) text(ctx, tag, x + 10, y, 13, COLORS.gold, 'left', 'bold');
     text(ctx, `+${wordScore(engine, w)}`, px + pw - 24, y, 15, COLORS.dim, 'right');
   });
@@ -508,7 +511,7 @@ function streakMult(engine) {
   return Math.min(1 + Math.min(round.streak, 10) * 0.1, 2.0);
 }
 
-/** PEAK: one high point, then falls. */
+
 function isPeakWord(word) {
   if (word.length < 3) return false;
   const letters = [...word];
@@ -522,7 +525,7 @@ function isPeakWord(word) {
   return rose && fell;
 }
 
-/** VALLEY: one low point, then rises. */
+
 function isValleyWord(word) {
   if (word.length < 3) return false;
   const letters = [...word];
@@ -536,7 +539,7 @@ function isValleyWord(word) {
   return fell && rose;
 }
 
-/** WAVE: zigzags at every step. */
+
 function isWaveWord(word) {
   if (word.length < 3) return false;
   const letters = [...word];
@@ -550,7 +553,7 @@ function isWaveWord(word) {
   return true;
 }
 
-/** WEAVE: vowel/consonant alternate (Y consonant). */
+
 function isWeaveWord(word) {
   if (word.length < 3) return false;
   const letters = [...word];
@@ -561,7 +564,7 @@ function isWeaveWord(word) {
   return true;
 }
 
-/** DUET: two DIFFERENT vowels side by side. */
+
 function isDuetWord(word) {
   if (word.length < 3) return false;
   const letters = [...word];
@@ -572,39 +575,44 @@ function isDuetWord(word) {
   return false;
 }
 
-/** UNISON: doubled vowel (always DOUBLE). */
+
 function isUnisonWord(word) {
   return /(AA|EE|II|OO|UU)/.test(word);
 }
 
-/** TWIN: two DIFFERENT doubled letters (always DOUBLE). */
+
 function isTwinWord(word) {
   const seen = new Set();
   for (let i = 1; i < word.length; i += 1) if (word[i] === word[i - 1]) seen.add(word[i]);
   return seen.size >= 2;
 }
 
-/** DRY: no vowels (Y consonant). */
+
 function isDryWord(word) {
   return ![...word].some((c) => 'AEIOU'.includes(c));
 }
 
-/** QUINTET: all five vowels AEIOU. */
+
 function isQuintetWord(word) {
   return ['A', 'E', 'I', 'O', 'U'].every((v) => word.includes(v));
 }
 
-/** CLUSTER: 3+ consonants in a row (Y consonant). */
+
 function isClusterWord(word) {
   return /[^AEIOU]{3,}/.test(word);
 }
 
-/** CHOIR: 3+ vowels in a row (Y consonant). */
+
 function isChoirWord(word) {
   return /[AEIOU]{3,}/.test(word);
 }
 
-function previewScore(engine, word) {
+
+function isBookendWord(word) {
+  return word.length >= 3 && word[0] === word[word.length - 1];
+}
+
+export function previewScore(engine, word) {
   const round = engine.round;
   let pts = 0;
   for (const ch of word) pts += letterValue(ch);
@@ -644,6 +652,7 @@ function previewScore(engine, word) {
   if (isQuintetWord(word)) pts *= 1.5;
   if (isClusterWord(word)) pts *= 1.5;
   if (isChoirWord(word)) pts *= 1.5;
+  if (isBookendWord(word)) pts *= 1.5;
   if (isLink) pts *= Math.min(1 + 0.1 * (round.chainCombo || 0), 1.5);
   if (round.moltenLeft > 0) pts *= 2;
   return Math.round(pts);
@@ -655,7 +664,7 @@ function wordScore(engine, w) {
   return Math.round(pts * (1 + 0.15 * Math.max(0, w.length - 3)));
 }
 
-// ---- End screens ----
+
 function drawStats(ctx, engine, title, lines, buttons) {
   drawFrame(ctx, engine);
   text(ctx, title, W / 2, 130, 44, COLORS.gold, 'center', 'bold', 'Georgia, serif');
@@ -666,7 +675,7 @@ function drawStats(ctx, engine, title, lines, buttons) {
   if (engine.newBadges.length > 0) {
     text(ctx, 'BADGES EARNED', W / 2, 210 + lines.length * 34 + 24, 18, COLORS.ember, 'center', 'bold');
     const n = engine.newBadges.length;
-    // Two columns past eight badges.
+    
     const twoCol = n > 8;
     badgeRows = twoCol ? Math.ceil(n / 2) : n;
     const rowH = twoCol && n > 24 ? 16 : twoCol && n > 22 ? 18 : twoCol && n > 20 ? 20 : twoCol && n > 16 ? 22 : 28;
@@ -694,10 +703,9 @@ function drawLevelDone(ctx, engine) {
   const modeName = engine.mode === 'campaign' ? `LEVEL ${engine.levelIndex + 1} — ${engine.round.level.name}` : engine.mode === 'zen' ? 'ZEN ROUND' : engine.mode === 'daily' ? 'DAILY FORGE' : 'BLITZ';
   drawStats(ctx, engine, `${modeName} COMPLETE!`, [
     `Score ${engine.score}`,
-    `Words forged ${s.forged} · Best word ${s.bestWord || '—'} (+${s.bestWordScore})`,
-    `Theme ${s.themeWords} · Links ${s.links} · Loops ${s.loops} · Doubles ${s.doubles} · Mirrors ${s.mirrors} · Echoes ${s.echoes} · Unisons ${s.unisons} · Twins ${s.twins} · Drys ${s.drys} · Quintets ${s.quintets} · Clusters ${s.clusters} · Choirs ${s.choirs}`,
-    `Anagrams ${s.anagrams} · Ladders ${s.ladders} · Nests ${s.nests} · Fuses ${s.fuses} · Stairs ${s.stairs} · Slides ${s.slides} · Peaks ${s.peaks} · Valleys ${s.valleys} · Waves ${s.waves} · Weaves ${s.weaves} · Duets ${s.duets} · Misses ${s.misses}`,
-    `Longest link chain ×${s.maxChainCombo}`,
+    `Words forged ${s.forged} · Best word ${s.bestWord || '—'} (+${s.bestWordScore}) · Chain ×${s.maxChainCombo}`,
+    `Theme ${s.themeWords} · Links ${s.links} · Loops ${s.loops} · Doubles ${s.doubles} · Mirrors ${s.mirrors} · Unisons ${s.unisons} · Twins ${s.twins} · Drys ${s.drys} · Quintets ${s.quintets} · Clusters ${s.clusters} · Choirs ${s.choirs} · Bookends ${s.bookends}`,
+    `Anagrams ${s.anagrams} · Ladders ${s.ladders} · Nests ${s.nests} · Fuses ${s.fuses} · Stairs ${s.stairs} · Slides ${s.slides} · Peaks ${s.peaks} · Valleys ${s.valleys} · Waves ${s.waves} · Weaves ${s.weaves} · Duets ${s.duets} · Echoes ${s.echoes} · Misses ${s.misses}`,
     engine.mode === 'campaign' ? `Time left ${fmtTime(engine.round.timeLeft)}` : '',
   ].filter(Boolean), engine.mode === 'campaign' && engine.levelIndex < LEVELS.length - 1
     ? [{ label: 'NEXT LEVEL', action: 'next-level' }, { label: 'REPLAY', action: 'replay' }, { label: 'LEVELS', action: 'to-levels' }]
@@ -709,10 +717,9 @@ function drawRoundOver(ctx, engine) {
   const goal = engine.round.goal;
   drawStats(ctx, engine, 'TIME UP!', [
     `Score ${engine.score}`,
-    `Words forged ${s.forged} of ${goal === Infinity ? '∞' : goal} · Best word ${s.bestWord || '—'} (+${s.bestWordScore})`,
-    `Theme ${s.themeWords} · Links ${s.links} · Loops ${s.loops} · Doubles ${s.doubles} · Mirrors ${s.mirrors} · Echoes ${s.echoes} · Unisons ${s.unisons} · Twins ${s.twins} · Drys ${s.drys} · Quintets ${s.quintets} · Clusters ${s.clusters} · Choirs ${s.choirs}`,
-    `Anagrams ${s.anagrams} · Ladders ${s.ladders} · Nests ${s.nests} · Fuses ${s.fuses} · Stairs ${s.stairs} · Slides ${s.slides} · Peaks ${s.peaks} · Valleys ${s.valleys} · Waves ${s.waves} · Weaves ${s.weaves} · Duets ${s.duets} · Misses ${s.misses}`,
-    `Longest link chain ×${s.maxChainCombo}`,
+    `Words forged ${s.forged} of ${goal === Infinity ? '∞' : goal} · Best word ${s.bestWord || '—'} (+${s.bestWordScore}) · Chain ×${s.maxChainCombo}`,
+    `Theme ${s.themeWords} · Links ${s.links} · Loops ${s.loops} · Doubles ${s.doubles} · Mirrors ${s.mirrors} · Unisons ${s.unisons} · Twins ${s.twins} · Drys ${s.drys} · Quintets ${s.quintets} · Clusters ${s.clusters} · Choirs ${s.choirs} · Bookends ${s.bookends}`,
+    `Anagrams ${s.anagrams} · Ladders ${s.ladders} · Nests ${s.nests} · Fuses ${s.fuses} · Stairs ${s.stairs} · Slides ${s.slides} · Peaks ${s.peaks} · Valleys ${s.valleys} · Waves ${s.waves} · Weaves ${s.weaves} · Duets ${s.duets} · Echoes ${s.echoes} · Misses ${s.misses}`,
     'The goal was close — forge faster, or use a hint.',
   ], [{ label: 'TRY AGAIN', action: 'replay' }, { label: 'LEVELS', action: 'to-levels' }, { label: 'TITLE', action: 'to-title' }]);
 }
@@ -738,7 +745,7 @@ function drawPause(ctx, engine) {
   button(ctx, W / 2 + 120, 420, 190, 52, 'QUIT TO TITLE', '', { action: 'to-title', size: 18 });
 }
 
-// ---- Top-level draw ----
+
 export function draw(ctx, engine) {
   rects = [];
   switch (engine.screen) {
@@ -754,7 +761,7 @@ export function draw(ctx, engine) {
   }
 }
 
-/** Click target. */
+
 export function clickAction(engine, x, y) {
   for (const r of rects) {
     if (x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h) return r.action;

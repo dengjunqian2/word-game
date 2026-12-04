@@ -282,7 +282,8 @@ export const DICTIONARY_WORDS =
   sequoias dialogues prank quip banter chuckle mirth tease mock droll lark humour
   crosswalk streetcar downtown parkway barracks dazzle lustrous sunburst daybreak phosphor dewdrop nestling
   blackbird strength scream sidewalk taxi bike metro combat clash flare glare
-  queue queued queues beau aioli booing cooing quail aqueous liaison requiem squeak squeal beautify beauties gorgeous glorious furious studious copious previous nauseous hideous`;
+  queue queued queues beau aioli booing cooing quail aqueous liaison requiem squeak squeal beautify beauties gorgeous glorious furious studious copious previous nauseous hideous
+  classic seamless rumor alfalfa deified rotator repaper redivider timeless ascend uplift crest apex lofty satin flowing serene tranquil mellow flawless recollect fable rhyme keepsake heirloom eternal forever silken`;
 
 export const THEMES = {
   everyday: 'sun rise morning coffee bread house garden street window table chair clock book pen paper water light night sleep dream smile laugh friend family home work school shop',
@@ -383,6 +384,10 @@ export const THEMES = {
   curious: 'wonder eager keen puzzle mystery strange odd weird explore discover question ask seek search find learn study read think amaze surprise shock secret hidden magic peek peer gaze stare watch notice observe detect reveal expose solve crack quiz test exam',
   precious: 'jewel gem gold rare dear treasure pearl ruby diamond crystal silver platinum sapphire emerald garnet topaz opal jade ivory amber coral onyx quartz agate jasper peridot beryl citrine flint spinel marble bronze copper nickel cobalt zinc slate granite basalt pumice',
   gorgeous: 'lovely radiant splendid superb dazzling beautiful elegant graceful charming pretty fair sweet nice fine bright clear fresh soft smooth gentle tender kind warm calm peaceful quiet still pure clean neat smart fancy grand noble royal proud brave bold glad happy',
+  classic: 'classic vintage antique timeless elegant graceful charming radiant splendid superb dazzling fair sweet nice fine bright clear fresh soft smooth gentle tender kind warm calm peaceful quiet still pure clean neat smart fancy grand noble royal proud brave bold glad',
+  elevate: 'elevate rise lift climb soar ascend tower summit peak height uplift raise boost scale mount crest crown apex top high lofty noble grand sky cloud star moon sun flight wing feather air wind breeze eagle hawk falcon dove swan crane',
+  seamless: 'seamless smooth sleek silky satin velvet gentle soft flowing fluid graceful easy calm quiet still serene tranquil mellow tender sweet fine pure clear bright radiant glowing polished refined perfect flawless elegant charming lovely beautiful splendid superb dazzling happy glad silken',
+  memory: 'memory remember recall recollect remind mind thought dream past history story tale legend myth fable song poem verse rhyme echo shadow whisper secret treasure keepsake photo letter diary journal album token relic heirloom vintage antique classic timeless eternal forever always',
   mixed: 'sunrise kitchen animal space sport music ocean school weather garden travel word letter forge fire gold chain score level play game fun',
 };
 
