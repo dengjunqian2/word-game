@@ -1,4 +1,4 @@
-// A small seeded random generator, so a seed always deals the same game.
+// Seeded random: a seed always deals the same game.
 export function makeRng(seed) {
   let s = (seed >>> 0) || 1;
   return {

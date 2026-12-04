@@ -18,24 +18,17 @@ function buildWord(round, word) {
 
 /**
  * Set `engine` to the named scene and return the screen to draw.
- * play: level 44 Beach, 12-word chain — 9 LINKs, 1 LOOP, 1 DOUBLE, 1 LADDER,
- *   1 NEST, 1 STAIR, 2 SLIDEs, 6 VALLEYs, 5 WAVEs, 5 WEAVEs, 3 DUETs, 1 UNISON, 1 DRY,
- *   1 QUINTET, LINK CHAIN x9, furnace 80%, TENANT being built (LOOP + NEST + FUSE).
- * howto: the how-to-play screen (all 21 mechanics + Daily Forge).
- * molten: 14-word chain — 11 LINKs, 2 DOUBLEs, 1 ECHO, 1 ANAGRAM, 1 LADDER,
- *   1 STAIR, 3 SLIDEs, 9 VALLEYs, 5 WAVEs, 6 WEAVEs, 4 DUETs, 1 UNISON,
- *   LINK CHAIN x6, ALMOST being built (LINK + STAIR).
- * end: level 92 Grand Forge complete, WORDSMITH as Master Word — 13 LINKs,
- *   3 LOOPs, 6 DOUBLEs, 1 MIRROR, 1 ECHO, 1 ANAGRAM, 1 LADDER, 2 NESTs,
- *   1 FUSE, 2 STAIRs, 2 SLIDEs, 7 VALLEYs, 6 WAVEs, 5 WEAVEs, 5 DUETs,
- *   4 UNISONs, 1 TWIN, 1 DRY, 1 QUINTET, 1 theme word, longest link chain x8.
+ * play: level 44 Beach, 12-word chain — 9 LINKs, 1 LOOP, 1 DOUBLE, 1 LADDER, 1 NEST, 1 STAIR, 2 SLIDEs, 6 VALLEYs, 5 WAVEs, 5 WEAVEs, 3 DUETs, 1 UNISON, 1 DRY, 1 QUINTET, 2 CLUSTERs, LINK CHAIN x9, furnace 80%, TENANT being built (LOOP + NEST + FUSE).
+ * howto: the how-to-play screen (all 22 mechanics + Daily Forge).
+ * molten: 14-word chain — 11 LINKs, 2 DOUBLEs, 1 ECHO, 1 ANAGRAM, 1 LADDER, 1 STAIR, 3 SLIDEs, 9 VALLEYs, 5 WAVEs, 6 WEAVEs, 4 DUETs, 1 UNISON, 1 CLUSTER, LINK CHAIN x6, ALMOST being built (LINK + STAIR).
+ * end: level 96 Grand Forge complete, WORDSMITH as Master Word — 13 LINKs, 3 LOOPs, 6 DOUBLEs, 1 MIRROR, 1 ECHO, 1 ANAGRAM, 1 LADDER, 2 NESTs, 1 FUSE, 2 STAIRs, 2 SLIDEs, 7 VALLEYs, 6 WAVEs, 5 WEAVEs, 5 DUETs, 4 UNISONs, 1 TWIN, 1 DRY, 1 QUINTET, 3 CLUSTERs, 1 theme word, longest link chain x8.
  */
 export function stageShot(name, engine) {
   if (name === 'howto') {
     return { screen: SCREEN_HOWTO };
   }
   if (name === 'end') {
-    startRound(engine, 'campaign', 91);
+    startRound(engine, 'campaign', 95);
     const round = engine.round;
     round.chain = ['CAT', 'TIGER', 'RAIN', 'NIGHT', 'LETTER', 'REED', 'DOOR', 'ROOD', 'DREAM', 'MADAM', 'MEAD', 'DAME', 'EAT', 'EDUCATION', 'EXCELLENT', 'TRYST', 'COMMITTEE', 'TEN', 'ANT', 'TENANT', 'WORDSMITH'];
     round.timeLeft = 41;
@@ -63,12 +56,13 @@ export function stageShot(name, engine) {
     engine.stats.twins = 1;
     engine.stats.drys = 1;
     engine.stats.quintets = 1;
+    engine.stats.clusters = 3;
     engine.stats.maxChainCombo = 8;
     engine.stats.bestWord = 'WORDSMITH';
-    engine.stats.bestWordScore = 568;
+    engine.stats.bestWordScore = 603;
     engine.stats.themeWords = 1;
     engine.stats.misses = 1;
-    engine.newBadges = ['grand-smith', 'legend', 'link-smith', 'loop-smith', 'twin-smith', 'mirror-smith', 'echo-smith', 'anagram-smith', 'ladder-smith', 'nest-smith', 'fuse-smith', 'stair-smith', 'slide-smith', 'valley-smith', 'valley-alley', 'wave-smith', 'wave-alley', 'weave-smith', 'weave-alley', 'duet-smith', 'unison-smith', 'unison-alley', 'dry-smith', 'quintet-smith'];
+    engine.newBadges = ['grand-smith', 'legend', 'link-smith', 'loop-smith', 'twin-smith', 'mirror-smith', 'echo-smith', 'anagram-smith', 'ladder-smith', 'nest-smith', 'fuse-smith', 'stair-smith', 'slide-smith', 'valley-smith', 'valley-alley', 'wave-smith', 'wave-alley', 'weave-smith', 'weave-alley', 'duet-smith', 'unison-smith', 'unison-alley', 'dry-smith', 'quintet-smith', 'cluster-smith', 'cluster-alley'];
     return { screen: SCREEN_LEVEL_DONE };
   }
   if (name === 'molten') {
@@ -98,6 +92,7 @@ export function stageShot(name, engine) {
     engine.stats.weaves = 6;
     engine.stats.duets = 4;
     engine.stats.unisons = 1;
+    engine.stats.clusters = 1;
     engine.stats.maxChainCombo = 6;
     engine.stats.themeWords = 0;
     setRack(round, 'ALMOSTXQZ');
@@ -136,6 +131,7 @@ export function stageShot(name, engine) {
   engine.stats.unisons = 1;
   engine.stats.drys = 1;
   engine.stats.quintets = 1;
+  engine.stats.clusters = 2;
   engine.stats.maxChainCombo = 9;
   engine.stats.themeWords = 0;
   setRack(round, 'TENANTXQZ');

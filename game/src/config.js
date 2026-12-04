@@ -1,4 +1,4 @@
-// LEXIFORGE tuning: every number the game balances on lives here.
+// LEXIFORGE tuning: every balance number lives here.
 export const VIEW = { width: 1280, height: 800 };
 
 export const RACK_SIZE = 9;
@@ -16,7 +16,7 @@ export const LETTER_VALUES = {
   Q: 10, Z: 10,
 };
 
-// How often each letter is drawn when filling a rack.
+// Letter draw frequencies for filling a rack.
 export const LETTER_FREQ =
   'EEEEEEEEEEEEAAAAAAAAAIIIIIIIIOOOOOOOONNNNNNRRRRRRTTTTTTLLLLSSSSUUUUDDDDGGGBBCCMMPPFFHHVVWWYYKJXQZ';
 
@@ -27,16 +27,12 @@ export const MOLTEN_MAX_SECONDS = 30;
 export const MOLTEN_BONUS_SECONDS = 5;
 export const MOLTEN_MULTIPLIER = 2;
 
-// Streak: +0.1 per consecutive valid forge, capped here.
+// Streak: +0.1 per consecutive forge, capped here.
 export const STREAK_STEP = 0.1;
 export const STREAK_CAP = 2.0;
 
-// Multipliers: theme +50%; LINK +50%; LOOP x2 (counts as LINK, keeps the
-// anchor); DOUBLE +25%; MIRROR, ECHO, ANAGRAM, LADDER, NEST, FUSE, STAIR,
-// SLIDE, PEAK, VALLEY, WAVE, WEAVE, DUET, UNISON, TWIN, DRY, QUINTET each
-// x1.5, stacking. Intrinsic (fire on the first forge): DOUBLE, MIRROR, STAIR, SLIDE, PEAK,
-// VALLEY, WAVE, WEAVE, DUET, UNISON, TWIN, DRY, QUINTET. LINKs in a row +10% each,
-// capped +50%. Master word: flat bonus, ends the level. (Full rules: how-to.)
+// Multipliers: theme +50%; LINK +50%; LOOP x2 (also a LINK); DOUBLE +25%; MIRROR ECHO ANAGRAM LADDER NEST FUSE STAIR SLIDE PEAK VALLEY WAVE WEAVE DUET UNISON TWIN DRY QUINTET CLUSTER each x1.5, stacking.
+// Intrinsic (first forge): DOUBLE MIRROR STAIR SLIDE PEAK VALLEY WAVE WEAVE DUET UNISON TWIN DRY QUINTET CLUSTER. LINK chain +10% to +50%; master +500.
 export const THEME_MULTIPLIER = 1.5;
 export const LINK_MULTIPLIER = 1.5;
 export const LOOP_MULTIPLIER = 2;
@@ -58,6 +54,7 @@ export const UNISON_MULTIPLIER = 1.5;
 export const TWIN_MULTIPLIER = 1.5;
 export const DRY_MULTIPLIER = 1.5;
 export const QUINTET_MULTIPLIER = 1.5;
+export const CLUSTER_MULTIPLIER = 1.5;
 export const CHAIN_STEP = 0.1;
 export const CHAIN_CAP = 1.5;
 export const MASTER_BONUS = 500;
@@ -65,7 +62,7 @@ export const MASTER_BONUS = 500;
 // Length bonus: 1 + 0.15 per letter past 3.
 export const LENGTH_BONUS_PER_LETTER = 0.15;
 
-// Redrawing tiles and asking for a hint cost points and break the streak.
+// Redraw/hint cost points and break the streak.
 export const REDRAW_COST = 15;
 export const REDRAW_TILES = 3;
 export const HINT_COST = 10;
@@ -93,7 +90,7 @@ export const BADGES = [
   { id: 'molten-keeper', name: 'Molten Keeper', desc: 'Go molten twice in one round' },
   { id: 'hoarder', name: 'Hoarder', desc: 'Forge 12 words in one round' },
   { id: 'grand-smith', name: 'Grand Smith', desc: 'Forge the WORDSMITH Master Word' },
-  { id: 'legend', name: 'Legend', desc: 'Finish level 92, Grand Forge' },
+  { id: 'legend', name: 'Legend', desc: 'Finish level 96, Grand Forge' },
   { id: 'loop-smith', name: 'Loop Smith', desc: 'Forge a LOOP word' },
   { id: 'chain-reaction', name: 'Chain Reaction', desc: 'Forge 5 LINKs in a row' },
   { id: 'molten-loop', name: 'Molten Loop', desc: 'Forge a LOOP while molten' },
@@ -134,11 +131,13 @@ export const BADGES = [
   { id: 'dry-alley', name: 'Dry Alley', desc: 'Forge 3 DRY words in one round' },
   { id: 'quintet-smith', name: 'Quintet Smith', desc: 'Forge a QUINTET word' },
   { id: 'quintet-alley', name: 'Quintet Alley', desc: 'Forge 3 QUINTET words in one round' },
+  { id: 'cluster-smith', name: 'Cluster Smith', desc: 'Forge a CLUSTER word' },
+  { id: 'cluster-alley', name: 'Cluster Alley', desc: 'Forge 3 CLUSTER words in one round' },
   { id: 'chain-master', name: 'Chain Master', desc: 'Reach a link chain of 8 in one round' },
   { id: 'collector', name: 'Collector', desc: 'Forge 5 theme words in one round' },
 ];
 
-// The 92 campaign levels: theme, goal, time, master, hint.
+// The 96 campaign levels: theme, goal, time, master, hint.
 export const LEVELS = [
   { name: 'First Light', theme: 'everyday', goal: 6, seconds: 150, master: 'SUNRISE', hint: 'S _ _ _ _ _ E' },
   { name: 'Kitchen', theme: 'kitchen', goal: 7, seconds: 150, master: 'SAUCEPAN', hint: 'S _ _ _ _ _ _ N' },
@@ -231,18 +230,22 @@ export const LEVELS = [
   { name: 'Facetious', theme: 'facetious', goal: 14, seconds: 240, master: 'FACETIOUS', hint: 'F _ _ _ _ _ _ _ S' },
   { name: 'Education', theme: 'education', goal: 14, seconds: 240, master: 'EDUCATION', hint: 'E _ _ _ _ _ _ _ N' },
   { name: 'Eunoia', theme: 'eunoia', goal: 14, seconds: 240, master: 'EUNOIA', hint: 'E _ _ _ _ A' },
+  { name: 'Street', theme: 'street', goal: 14, seconds: 240, master: 'STREET', hint: 'S _ _ _ _ T' },
+  { name: 'Spring', theme: 'spring', goal: 14, seconds: 240, master: 'SPRING', hint: 'S _ _ _ _ G' },
+  { name: 'Battle', theme: 'battle', goal: 14, seconds: 240, master: 'BATTLE', hint: 'B _ _ _ _ E' },
+  { name: 'Bright', theme: 'bright', goal: 14, seconds: 240, master: 'BRIGHT', hint: 'B _ _ _ _ T' },
   { name: 'Grand Forge', theme: 'mixed', goal: 12, seconds: 210, master: 'WORDSMITH', hint: 'W _ _ _ _ _ _ _ H' },
 ];
 
 export const MODES = {
-  campaign: { name: 'Campaign', desc: '92 themed levels — forge the goal words before time runs out' },
+  campaign: { name: 'Campaign', desc: '96 themed levels — forge the goal words before time runs out' },
   blitz: { name: 'Blitz', desc: '90 seconds, endless rack — how much can you forge?' },
   zen: { name: 'Zen', desc: 'No timer — forge 15 words at your own pace' },
   daily: { name: 'Daily Forge', desc: "Today's puzzle — one master word, same for everyone" },
 };
 
-// Daily Forge: one master word a day, same for everyone.
-export const DAILY_MASTERS = ['EMBER', 'FORGE', 'ANVIL', 'FLAME', 'STEEL', 'CROWN', 'SILVER', 'GOLD', 'PEARL', 'RUBY', 'COPPER', 'BRONZE', 'CRYSTAL', 'MARBLE', 'OPAL', 'JADE', 'IVORY', 'AMBER', 'CORAL', 'ONYX', 'TOPAZ', 'SAPPHIRE', 'EMERALD', 'QUARTZ', 'GARNET', 'PLATINUM', 'TITANIUM', 'ZIRCON', 'AMETHYST', 'OBSIDIAN', 'MOONSTONE', 'SUNSTONE', 'TURQUOISE', 'MALACHITE', 'LAPIS', 'DIAMOND', 'AGATE', 'JASPER', 'PERIDOT', 'BERYL', 'CITRINE', 'FLINT', 'SPINEL', 'HEMATITE', 'MAGNETITE', 'BISMUTH', 'COBALT', 'NICKEL', 'ZINC', 'SLATE', 'GRANITE', 'BASALT', 'PUMICE', 'SULFUR', 'PEBBLE', 'BOULDER', 'ALLOY', 'INGOT', 'HAMMER', 'SPARK', 'WELD', 'GRIND', 'MOLD', 'APPLE', 'BOOK', 'COOKIE', 'BLOOM', 'MOON', 'DEED', 'NOON', 'CAT', 'RAIN', 'TEAL', 'TIGER', 'NIGHT', 'WET', 'SAW', 'WAVE', 'WIND', 'JUMP', 'SAND', 'LIVE', 'RIVER', 'WATER', 'PAPER', 'BANANA', 'PALACE', 'LEVEL', 'MUSIC', 'TOMATO', 'VENUS', 'BEACH', 'QUEEN', 'CLOUD', 'HOUSE', 'BREAD', 'TOAST', 'OCEAN', 'AGREE', 'BREEZE', 'CHEESE', 'FLOOR', 'PROOF', 'SLEEP', 'SWEET', 'BALLOON', 'COFFEE', 'SUCCESS', 'COMMITTEE', 'FOOTBALL', 'OCCASION', 'ACCESS', 'RHYTHM', 'SYZYGY', 'GLYPH', 'NYMPH', 'CRYPT', 'MYTH', 'LYNX', 'SEQUOIA', 'FACETIOUS', 'EDUCATION', 'EUNOIA', 'EQUATION', 'DIALOGUE', 'AUDIOTAPE'];
+// Daily Forge: one master word a day for everyone.
+export const DAILY_MASTERS = ['EMBER', 'FORGE', 'ANVIL', 'FLAME', 'STEEL', 'CROWN', 'SILVER', 'GOLD', 'PEARL', 'RUBY', 'COPPER', 'BRONZE', 'CRYSTAL', 'MARBLE', 'OPAL', 'JADE', 'IVORY', 'AMBER', 'CORAL', 'ONYX', 'TOPAZ', 'SAPPHIRE', 'EMERALD', 'QUARTZ', 'GARNET', 'PLATINUM', 'TITANIUM', 'ZIRCON', 'AMETHYST', 'OBSIDIAN', 'MOONSTONE', 'SUNSTONE', 'TURQUOISE', 'MALACHITE', 'LAPIS', 'DIAMOND', 'AGATE', 'JASPER', 'PERIDOT', 'BERYL', 'CITRINE', 'FLINT', 'SPINEL', 'HEMATITE', 'MAGNETITE', 'BISMUTH', 'COBALT', 'NICKEL', 'ZINC', 'SLATE', 'GRANITE', 'BASALT', 'PUMICE', 'SULFUR', 'PEBBLE', 'BOULDER', 'ALLOY', 'INGOT', 'HAMMER', 'SPARK', 'WELD', 'GRIND', 'MOLD', 'APPLE', 'BOOK', 'COOKIE', 'BLOOM', 'MOON', 'DEED', 'NOON', 'CAT', 'RAIN', 'TEAL', 'TIGER', 'NIGHT', 'WET', 'SAW', 'WAVE', 'WIND', 'JUMP', 'SAND', 'LIVE', 'RIVER', 'WATER', 'PAPER', 'BANANA', 'PALACE', 'LEVEL', 'MUSIC', 'TOMATO', 'VENUS', 'BEACH', 'QUEEN', 'CLOUD', 'HOUSE', 'BREAD', 'TOAST', 'OCEAN', 'AGREE', 'BREEZE', 'CHEESE', 'FLOOR', 'PROOF', 'SLEEP', 'SWEET', 'BALLOON', 'COFFEE', 'SUCCESS', 'COMMITTEE', 'FOOTBALL', 'OCCASION', 'ACCESS', 'RHYTHM', 'SYZYGY', 'GLYPH', 'NYMPH', 'CRYPT', 'MYTH', 'LYNX', 'SEQUOIA', 'FACETIOUS', 'EDUCATION', 'EUNOIA', 'EQUATION', 'DIALOGUE', 'AUDIOTAPE', 'STREET', 'SCHOOL', 'SPRING', 'THREE', 'BATTLE', 'BRIGHT', 'WATCH'];
 export const DAILY_GOAL = 8;
 export const DAILY_SECONDS = 150;
 
