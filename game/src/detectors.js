@@ -1,0 +1,191 @@
+// The intrinsic (no-earlier-word) word-shape detectors, shared by engine.js
+// and render.js so the two can never drift apart. Pure functions of the
+// word (uppercase); no round state. (Dossier lever: engine.js duplicated
+// them as inline IIFEs and render.js as top-level copies.)
+export function isDoubleWord(word) {
+  return /(.)\1/.test(word);
+}
+
+export function isMirrorWord(word) {
+  return word === word.split('').reverse().join('');
+}
+
+export function isStairWord(word) {
+  return word === [...word].sort().join('');
+}
+
+export function isSlideWord(word) {
+  return word === [...word].sort().reverse().join('');
+}
+
+export function isPeakWord(word) {
+  if (word.length < 3) return false;
+  const letters = [...word];
+  const max = Math.max(...letters.map((c) => c.charCodeAt(0)));
+  const p = letters.findIndex((c) => c.charCodeAt(0) === max);
+  if (p === 0 || p === letters.length - 1) return false;
+  for (let i = 1; i <= p; i += 1) if (letters[i] < letters[i - 1]) return false;
+  for (let i = p + 1; i < letters.length; i += 1) if (letters[i] > letters[i - 1]) return false;
+  const rose = letters.slice(1, p + 1).some((c, i) => c > letters[i]);
+  const fell = letters.slice(p + 1).some((c, i) => c < letters[p + i]);
+  return rose && fell;
+}
+
+export function isValleyWord(word) {
+  if (word.length < 3) return false;
+  const letters = [...word];
+  const min = Math.min(...letters.map((c) => c.charCodeAt(0)));
+  const p = letters.findIndex((c) => c.charCodeAt(0) === min);
+  if (p === 0 || p === letters.length - 1) return false;
+  for (let i = 1; i <= p; i += 1) if (letters[i] > letters[i - 1]) return false;
+  for (let i = p + 1; i < letters.length; i += 1) if (letters[i] < letters[i - 1]) return false;
+  const fell = letters.slice(1, p + 1).some((c, i) => c < letters[i]);
+  const rose = letters.slice(p + 1).some((c, i) => c > letters[p + i]);
+  return fell && rose;
+}
+
+export function isWaveWord(word) {
+  if (word.length < 3) return false;
+  const letters = [...word];
+  let prevDir = 0;
+  for (let i = 1; i < letters.length; i += 1) {
+    const d = Math.sign(letters[i].charCodeAt(0) - letters[i - 1].charCodeAt(0));
+    if (d === 0) return false;
+    if (prevDir !== 0 && d === prevDir) return false;
+    prevDir = d;
+  }
+  return true;
+}
+
+export function isWeaveWord(word) {
+  if (word.length < 3) return false;
+  const letters = [...word];
+  const isVowel = (c) => 'AEIOU'.includes(c);
+  for (let i = 1; i < letters.length; i += 1) {
+    if (isVowel(letters[i]) === isVowel(letters[i - 1])) return false;
+  }
+  return true;
+}
+
+export function isDuetWord(word) {
+  if (word.length < 3) return false;
+  const letters = [...word];
+  const isVowel = (c) => 'AEIOU'.includes(c);
+  for (let i = 1; i < letters.length; i += 1) {
+    if (isVowel(letters[i]) && isVowel(letters[i - 1]) && letters[i] !== letters[i - 1]) return true;
+  }
+  return false;
+}
+
+export function isUnisonWord(word) {
+  return /(AA|EE|II|OO|UU)/.test(word);
+}
+
+export function isTwinWord(word) {
+  const seen = new Set();
+  for (let i = 1; i < word.length; i += 1) if (word[i] === word[i - 1]) seen.add(word[i]);
+  return seen.size >= 2;
+}
+
+export function isDryWord(word) {
+  return ![...word].some((c) => 'AEIOU'.includes(c));
+}
+
+export function isQuintetWord(word) {
+  return ['A', 'E', 'I', 'O', 'U'].every((v) => word.includes(v));
+}
+
+export function isClusterWord(word) {
+  return /[^AEIOU]{3,}/.test(word);
+}
+
+export function isChoirWord(word) {
+  return /[AEIOU]{3,}/.test(word);
+}
+
+export function isBookendWord(word) {
+  return word.length >= 3 && word[0] === word[word.length - 1];
+}
+
+export function isTailWord(word) {
+  return word.length >= 3 && /(.)\1$/.test(word);
+}
+
+export function isSandwichWord(word) {
+  return [...word].some((c, i) => i >= 2 && c === word[i - 2] && c !== word[i - 1]);
+}
+
+export function isEdgeWord(word) {
+  return word.length >= 3 && Math.abs(word.charCodeAt(0) - word.charCodeAt(word.length - 1)) === 1;
+}
+
+export function isGapWord(word) {
+  return word.length >= 3 && Math.abs(word.charCodeAt(0) - word.charCodeAt(word.length - 1)) === 2;
+}
+
+export function isBridgeWord(word) {
+  if (word.length < 4) return false;
+  for (let i = 3; i < word.length; i += 1) {
+    if (word[i] === word[i - 3] && word[i - 1] !== word[i - 3] && word[i - 2] !== word[i - 3]) return true;
+  }
+  return false;
+}
+
+export function isTrioWord(word) {
+  if (word.length < 5) return false;
+  for (let i = 4; i < word.length; i += 1) {
+    if (word[i] === word[i - 4] && word[i - 1] !== word[i - 4] && word[i - 2] !== word[i - 4] && word[i - 3] !== word[i - 4]) return true;
+  }
+  return false;
+}
+
+// STUMBLE — exactly one adjacent descent, with a strict ascent on both
+// sides of the dip: the letters climb, dip once, then climb again
+// (BLACK, BLADE, BLOCK). Pairs with STAIR as the climb with one wrong step.
+export function isStumbleWord(word) {
+  if (word.length < 3) return false;
+  const letters = [...word];
+  let dip = -1;
+  for (let i = 0; i + 1 < letters.length; i += 1) {
+    if (letters[i] > letters[i + 1]) {
+      if (dip !== -1) return false;
+      dip = i;
+    }
+  }
+  if (dip === -1) return false;
+  let before = false;
+  for (let i = 0; i < dip; i += 1) if (letters[i] < letters[i + 1]) before = true;
+  let after = false;
+  for (let i = dip + 1; i + 1 < letters.length; i += 1) if (letters[i] < letters[i + 1]) after = true;
+  return before && after;
+}
+
+// The intrinsic (no-earlier-word) mechanic tags, in display order, shared by
+// the preview line and the chain panel so the two can never drift apart.
+export function intrinsicTags(word) {
+  const tags = [];
+  if (isDoubleWord(word)) tags.push('DOUBLE');
+  if (isMirrorWord(word)) tags.push('MIRROR');
+  if (isStairWord(word)) tags.push('STAIR');
+  if (isSlideWord(word)) tags.push('SLIDE');
+  if (isPeakWord(word)) tags.push('PEAK');
+  if (isValleyWord(word)) tags.push('VALLEY');
+  if (isWaveWord(word)) tags.push('WAVE');
+  if (isWeaveWord(word)) tags.push('WEAVE');
+  if (isDuetWord(word)) tags.push('DUET');
+  if (isUnisonWord(word)) tags.push('UNISON');
+  if (isTwinWord(word)) tags.push('TWIN');
+  if (isDryWord(word)) tags.push('DRY');
+  if (isQuintetWord(word)) tags.push('QUINTET');
+  if (isClusterWord(word)) tags.push('CLUSTER');
+  if (isChoirWord(word)) tags.push('CHOIR');
+  if (isBookendWord(word)) tags.push('BOOKEND');
+  if (isTailWord(word)) tags.push('TAIL');
+  if (isSandwichWord(word)) tags.push('SANDWICH');
+  if (isEdgeWord(word)) tags.push('EDGE');
+  if (isGapWord(word)) tags.push('GAP');
+  if (isBridgeWord(word)) tags.push('BRIDGE');
+  if (isTrioWord(word)) tags.push('TRIO');
+  if (isStumbleWord(word)) tags.push('STUMBLE');
+  return tags;
+}
