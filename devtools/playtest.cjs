@@ -155,8 +155,8 @@ function check(name, ok, extra = '') {
   await sleep(300);
   check('zen starts', (await state()).includes('Score 0'));
 
-  // v11 content: 52 levels, 38 badges, 3,765-word dictionary, Zoo/
-  // Cavern/Prairie/Lagoon, WORDSMITH finale at level 52.
+  // v12 content: 56 levels, 40 badges, 3,832-word dictionary, Festival/
+  // Swamp/Tundra/Reef, WORDSMITH finale at level 56.
   const content = await page.evaluate(() => {
     const h = window.__lexiforge;
     return {
@@ -225,13 +225,22 @@ function check(name, ok, extra = '') {
       level50master: h.LEVELS[49].master,
       level51: h.LEVELS[50].name,
       level51master: h.LEVELS[50].master,
+      level52: h.LEVELS[51].name,
       level52master: h.LEVELS[51].master,
+      level53: h.LEVELS[52].name,
+      level53master: h.LEVELS[52].master,
+      level54: h.LEVELS[53].name,
+      level54master: h.LEVELS[53].master,
+      level55: h.LEVELS[54].name,
+      level55master: h.LEVELS[54].master,
+      level56: h.LEVELS[55].name,
+      level56master: h.LEVELS[55].master,
     };
   });
   console.log('content:', JSON.stringify(content));
-  check('52 levels', content.levels === 52, 'got ' + content.levels);
-  check('38 badges', content.badges === 38, 'got ' + content.badges);
-  check('3,765-word dictionary', content.dict === 3765, 'got ' + content.dict);
+  check('56 levels', content.levels === 56, 'got ' + content.levels);
+  check('40 badges', content.badges === 40, 'got ' + content.badges);
+  check('3,832-word dictionary', content.dict === 3832, 'got ' + content.dict);
   check('level 13 is Forest', content.level13 === 'Forest', content.level13);
   check('level 16 is Desert', content.level16 === 'Desert', content.level16);
   check('level 17 is Jungle', content.level17 === 'Jungle', content.level17);
@@ -294,7 +303,16 @@ function check(name, ok, extra = '') {
   check('level 50 master is SUNFLOWER', content.level50master === 'SUNFLOWER', content.level50master);
   check('level 51 is Lagoon', content.level51 === 'Lagoon', content.level51);
   check('level 51 master is MERMAID', content.level51master === 'MERMAID', content.level51master);
-  check('level 52 master is WORDSMITH', content.level52master === 'WORDSMITH', content.level52master);
+  check('level 52 is Festival', content.level52 === 'Festival', content.level52);
+  check('level 52 master is FIREWORK', content.level52master === 'FIREWORK', content.level52master);
+  check('level 53 is Swamp', content.level53 === 'Swamp', content.level53);
+  check('level 53 master is CROCODILE', content.level53master === 'CROCODILE', content.level53master);
+  check('level 54 is Tundra', content.level54 === 'Tundra', content.level54);
+  check('level 54 master is WALRUS', content.level54master === 'WALRUS', content.level54master);
+  check('level 55 is Reef', content.level55 === 'Reef', content.level55);
+  check('level 55 master is OCTOPUS', content.level55master === 'OCTOPUS', content.level55master);
+  check('level 56 is Grand Forge', content.level56 === 'Grand Forge', content.level56);
+  check('level 56 master is WORDSMITH', content.level56master === 'WORDSMITH', content.level56master);
 
   // LINK test: fresh Kitchen round (anchor S, rack holds SAUCEPAN letters).
   // SAUCE starts with the anchor and is a theme word: 7 base x1.3 length
@@ -1267,9 +1285,10 @@ function check(name, ok, extra = '') {
   check('two LADDERs counted', stairAlleyInfo.ladders === 2, 'ladders=' + stairAlleyInfo.ladders);
   check('Stair Alley badge granted', stairAlleyInfo.badge, 'stair-alley=' + stairAlleyInfo.badge);
 
-  // STAIR + ECHO: TON (5) then NOT (12) — NOT is the reverse of TON and
-  // its letters climb, so it is an ECHO and a STAIR at once, never an
-  // ANAGRAM. Total 17.
+  // STAIR + ECHO: TON (7) then NOT (12) — TON is a LINK and a SLIDE (its
+  // letters fall: 3 base x1.5 link x1.5 slide = 7); NOT is the reverse
+  // of TON and its letters climb, so it is an ECHO and a STAIR at once,
+  // never an ANAGRAM. Total 19.
   await page.evaluate(() => {
     const h = window.__lexiforge;
     h.startRound(h.engine, 'campaign', 7);
@@ -1283,7 +1302,7 @@ function check(name, ok, extra = '') {
   await page.keyboard.press('Enter');
   await sleep(300);
   const tonState = await state();
-  check('TON forges for 5', tonState.includes('Score 5') && tonState.includes('TON forged!'), tonState);
+  check('TON forges for 7', tonState.includes('Score 7') && tonState.includes('TON forged!'), tonState);
   await page.evaluate(() => {
     const e = window.__lexiforge.engine;
     e.round.rack = 'NOTXQZJKP'.split('').map((letter) => ({ letter, used: false }));
@@ -1294,7 +1313,7 @@ function check(name, ok, extra = '') {
   await page.keyboard.press('Enter');
   await sleep(300);
   const notState = await state();
-  check('NOT forges for 12 (total 17)', notState.includes('Score 17') && notState.includes('NOT forged!'), notState);
+  check('NOT forges for 12 (total 19)', notState.includes('Score 19') && notState.includes('NOT forged!'), notState);
   const notInfo = await page.evaluate(() => {
     const e = window.__lexiforge.engine;
     return { stairs: e.stats.stairs, echoes: e.stats.echoes, anagrams: e.stats.anagrams };
@@ -1320,9 +1339,147 @@ function check(name, ok, extra = '') {
   check('MADAM forges for 59', madamState.includes('Score 59') && madamState.includes('MADAM forged!'), madamState);
   const madamInfo = await page.evaluate(() => {
     const e = window.__lexiforge.engine;
-    return { stairs: e.stats.stairs, loops: e.stats.loops, mirrors: e.stats.mirrors };
+    return { stairs: e.stats.stairs, loops: e.stats.loops, mirrors: e.stats.mirrors, slides: e.stats.slides };
   });
   check('MADAM counts no STAIR', madamInfo.stairs === 0 && madamInfo.loops === 1 && madamInfo.mirrors === 1, JSON.stringify(madamInfo));
+  check('MADAM counts no SLIDE', madamInfo.slides === 0, 'slides=' + madamInfo.slides);
+
+  // SLIDE: a word whose letters fall in alphabetical order pays x1.5.
+  // WON (anchor W) is a LINK and a SLIDE: 3 base x1.5 link x1.5 slide = 14.
+  await page.evaluate(() => {
+    const h = window.__lexiforge;
+    h.startRound(h.engine, 'campaign', 7);
+    const e = h.engine;
+    e.round.anchor = 'W';
+    e.round.rack = 'WONXQZJKP'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(300);
+  for (const ch of 'WON') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  const wonState = await state();
+  check('WON forges for 14', wonState.includes('Score 14') && wonState.includes('WON forged!'), wonState);
+  const wonInfo = await page.evaluate(() => {
+    const e = window.__lexiforge.engine;
+    return { slides: e.stats.slides, badge: e.save.badges.includes('slide-smith') };
+  });
+  check('one SLIDE counted', wonInfo.slides === 1, 'slides=' + wonInfo.slides);
+  check('Slide Smith badge granted', wonInfo.badge, 'slide-smith=' + wonInfo.badge);
+
+  // SLIDE alley: TOLD (13) -> SOLD (14) -> WOLD (25) in one School round
+  // (anchor T). SOLD and WOLD are one letter off TOLD, so they are
+  // LADDERs too: total 52, three SLIDEs, two LADDERs, Slide Alley.
+  await page.evaluate(() => {
+    const h = window.__lexiforge;
+    h.startRound(h.engine, 'campaign', 7);
+    const e = h.engine;
+    e.round.anchor = 'T';
+    e.round.rack = 'TOLDXQZJK'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(300);
+  for (const ch of 'TOLD') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  const toldState = await state();
+  check('alley TOLD (score 13)', toldState.includes('Score 13') && toldState.includes('TOLD forged!'), toldState);
+  await page.evaluate(() => {
+    const e = window.__lexiforge.engine;
+    e.round.rack = 'SOLDXQZJK'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(200);
+  for (const ch of 'SOLD') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  const soldState = await state();
+  check('alley SOLD (score 27)', soldState.includes('Score 27') && soldState.includes('SOLD forged!'), soldState);
+  await page.evaluate(() => {
+    const e = window.__lexiforge.engine;
+    e.round.rack = 'WOLDXQZJK'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(200);
+  for (const ch of 'WOLD') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  const woldState = await state();
+  check('alley WOLD (score 52)', woldState.includes('Score 52') && woldState.includes('WOLD forged!'), woldState);
+  const slideAlleyInfo = await page.evaluate(() => {
+    const e = window.__lexiforge.engine;
+    return { slides: e.stats.slides, ladders: e.stats.ladders, badge: e.save.badges.includes('slide-alley') };
+  });
+  check('three SLIDEs counted', slideAlleyInfo.slides === 3, 'slides=' + slideAlleyInfo.slides);
+  check('two LADDERs counted', slideAlleyInfo.ladders === 2, 'ladders=' + slideAlleyInfo.ladders);
+  check('Slide Alley badge granted', slideAlleyInfo.badge, 'slide-alley=' + slideAlleyInfo.badge);
+
+  // SLIDE + ECHO: NOT (7) then TON (12) — TON is the reverse of NOT and
+  // its letters fall, so it is an ECHO and a SLIDE at once, never an
+  // ANAGRAM. Total 19. (The mirror of the STAIR test's TON -> NOT.)
+  await page.evaluate(() => {
+    const h = window.__lexiforge;
+    h.startRound(h.engine, 'campaign', 7);
+    const e = h.engine;
+    e.round.anchor = 'N';
+    e.round.rack = 'NOTXQZJKP'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(300);
+  for (const ch of 'NOT') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  const notFirstState = await state();
+  check('NOT first forges for 7', notFirstState.includes('Score 7') && notFirstState.includes('NOT forged!'), notFirstState);
+  await page.evaluate(() => {
+    const e = window.__lexiforge.engine;
+    e.round.rack = 'TONXQZJKP'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(200);
+  for (const ch of 'TON') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  const tonEchoState = await state();
+  check('TON after NOT forges for 12 (total 19)', tonEchoState.includes('Score 19') && tonEchoState.includes('TON forged!'), tonEchoState);
+  const tonEchoInfo = await page.evaluate(() => {
+    const e = window.__lexiforge.engine;
+    return { slides: e.stats.slides, echoes: e.stats.echoes, anagrams: e.stats.anagrams };
+  });
+  check('TON counted as ECHO and SLIDE, not ANAGRAM', tonEchoInfo.echoes === 1 && tonEchoInfo.slides === 1 && tonEchoInfo.anagrams === 0, JSON.stringify(tonEchoInfo));
+
+  // SLIDE + NEST: OLD (9) then TOLD (14) — TOLD swallows OLD whole and
+  // its letters fall. Total 23.
+  await page.evaluate(() => {
+    const h = window.__lexiforge;
+    h.startRound(h.engine, 'campaign', 7);
+    const e = h.engine;
+    e.round.anchor = 'O';
+    e.round.rack = 'OLDXQZJKP'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(300);
+  for (const ch of 'OLD') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  const oldState = await state();
+  check('OLD forges for 9', oldState.includes('Score 9') && oldState.includes('OLD forged!'), oldState);
+  await page.evaluate(() => {
+    const e = window.__lexiforge.engine;
+    e.round.rack = 'TOLDXQZJK'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(200);
+  for (const ch of 'TOLD') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  const toldNestState = await state();
+  check('TOLD after OLD forges for 14 (total 23)', toldNestState.includes('Score 23') && toldNestState.includes('TOLD forged!'), toldNestState);
+  const toldNestInfo = await page.evaluate(() => {
+    const e = window.__lexiforge.engine;
+    return { slides: e.stats.slides, nests: e.stats.nests };
+  });
+  check('TOLD counted as NEST and SLIDE', toldNestInfo.nests === 1 && toldNestInfo.slides === 2, JSON.stringify(toldNestInfo));
 
   // Daily Forge: quit to title, click the DAILY FORGE row. The puzzle is
   // seeded by the date: the same master word for everyone today, goal 8.
@@ -1340,7 +1497,7 @@ function check(name, ok, extra = '') {
   });
   console.log('daily:', JSON.stringify(dailyInfo));
   check('daily mode is daily', dailyInfo.mode === 'daily', dailyInfo.mode);
-  check('daily master is one of the fifty-six', ['EMBER', 'FORGE', 'ANVIL', 'FLAME', 'STEEL', 'CROWN', 'SILVER', 'GOLD', 'PEARL', 'RUBY', 'COPPER', 'BRONZE', 'CRYSTAL', 'MARBLE', 'OPAL', 'JADE', 'IVORY', 'AMBER', 'CORAL', 'ONYX', 'TOPAZ', 'SAPPHIRE', 'EMERALD', 'QUARTZ', 'GARNET', 'PLATINUM', 'TITANIUM', 'ZIRCON', 'AMETHYST', 'OBSIDIAN', 'MOONSTONE', 'SUNSTONE', 'TURQUOISE', 'MALACHITE', 'LAPIS', 'DIAMOND', 'AGATE', 'JASPER', 'PERIDOT', 'BERYL', 'CITRINE', 'FLINT', 'SPINEL', 'HEMATITE', 'MAGNETITE', 'BISMUTH', 'COBALT', 'NICKEL', 'ZINC', 'SLATE', 'GRANITE', 'BASALT', 'PUMICE', 'SULFUR', 'PEBBLE', 'BOULDER'].includes(dailyInfo.master), dailyInfo.master);
+  check('daily master is one of the sixty-three', ['EMBER', 'FORGE', 'ANVIL', 'FLAME', 'STEEL', 'CROWN', 'SILVER', 'GOLD', 'PEARL', 'RUBY', 'COPPER', 'BRONZE', 'CRYSTAL', 'MARBLE', 'OPAL', 'JADE', 'IVORY', 'AMBER', 'CORAL', 'ONYX', 'TOPAZ', 'SAPPHIRE', 'EMERALD', 'QUARTZ', 'GARNET', 'PLATINUM', 'TITANIUM', 'ZIRCON', 'AMETHYST', 'OBSIDIAN', 'MOONSTONE', 'SUNSTONE', 'TURQUOISE', 'MALACHITE', 'LAPIS', 'DIAMOND', 'AGATE', 'JASPER', 'PERIDOT', 'BERYL', 'CITRINE', 'FLINT', 'SPINEL', 'HEMATITE', 'MAGNETITE', 'BISMUTH', 'COBALT', 'NICKEL', 'ZINC', 'SLATE', 'GRANITE', 'BASALT', 'PUMICE', 'SULFUR', 'PEBBLE', 'BOULDER', 'MOUNTAIN', 'RIVER', 'OCEAN', 'FOREST', 'DESERT', 'ISLAND', 'VOLCANO'].includes(dailyInfo.master), dailyInfo.master);
   check('daily goal is 8', dailyInfo.goal === 8, 'goal=' + dailyInfo.goal);
   check('daily date looks like a date', /^\d{4}-\d{2}-\d{2}$/.test(dailyInfo.dateStr), dailyInfo.dateStr);
 
