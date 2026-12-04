@@ -22,58 +22,31 @@ export function stageShot(name, engine) {
     return { screen: SCREEN_HOWTO };
   }
   if (name === 'end') {
-    startRound(engine, 'campaign', 167);  // Grand Forge, level 168
+    startRound(engine, 'campaign', 171);  // Grand Forge, level 172
     const round = engine.round;
     round.chain = ['CAT', 'TIGER', 'RAIN', 'NIGHT', 'LETTER', 'REED', 'DOOR', 'ROOD', 'DREAM', 'MADAM', 'MEAD', 'DAME', 'EAT', 'EDUCATION', 'QUAINT', 'TRYST', 'COMMITTEE', 'TEN', 'ANT', 'TENANT', 'WORDSMITH'];
     round.timeLeft = 41;
     round.over = true;
     round.won = true;
     engine.score = 1145;
-    engine.stats.forged = 21;
-    engine.stats.links = 13;
-    engine.stats.loops = 3;
-    engine.stats.doubles = 5;
-    engine.stats.mirrors = 1;
-    engine.stats.echoes = 1;
-    engine.stats.anagrams = 1;
-    engine.stats.ladders = 1;
-    engine.stats.nests = 2;
-    engine.stats.fuses = 1;
-    engine.stats.stairs = 2;
-    engine.stats.slides = 2;
-    engine.stats.peaks = 0;
-    engine.stats.valleys = 7;
-    engine.stats.waves = 6;
-    engine.stats.weaves = 5;
-    engine.stats.duets = 6;
-    engine.stats.unisons = 4;
-    engine.stats.twins = 1;
-    engine.stats.drys = 1;
-    engine.stats.quintets = 1;
-    engine.stats.clusters = 3;
-    engine.stats.choirs = 1;
-    engine.stats.bookends = 3;
-    engine.stats.tails = 1;
-    engine.stats.sandwiches = 2;
-    engine.stats.edges = 1;
-    engine.stats.gaps = 2;
-    engine.stats.bridges = 1;
-    engine.stats.trios = 2;
-    engine.stats.stumbles = 1;
-    engine.stats.dips = 1;
-    engine.stats.quads = 1;
-    engine.stats.spans = 1;
-    engine.stats.leaps = 1;
-    engine.stats.vaults = 0;  // the staged chain holds no VAULT word (engine-audited)
-    engine.stats.troughs = 3;  // MADAM, TRYST, TENANT are TROUGH words (engine-audited)
-    engine.stats.crests = 0;  // the staged chain holds no CREST word (engine-audited)
-    engine.stats.ravines = 0;  // the staged chain holds no RAVINE word (engine-audited)
-    engine.stats.ranges = 0;  // the staged chain holds no RANGE word (engine-audited)
-    engine.stats.maxChainCombo = 8;
-    engine.stats.bestWord = 'WORDSMITH';
-    engine.stats.bestWordScore = 603;
-    engine.stats.themeWords = 1;
-    engine.stats.misses = 1;
+    // One literal, not one assignment per stat (dossier lever: the 47
+    // assignments cost ~1.4 KB of dossier text; the values are identical).
+    Object.assign(engine.stats, {
+      forged: 21, links: 13, loops: 3, doubles: 5, mirrors: 1, echoes: 1,
+      anagrams: 1, ladders: 1, nests: 2, fuses: 1, stairs: 2, slides: 2,
+      peaks: 0, valleys: 7, waves: 6, weaves: 5, duets: 6, unisons: 4,
+      twins: 1, drys: 1, quintets: 1, clusters: 3, choirs: 1, bookends: 3,
+      tails: 1, sandwiches: 2, edges: 1, gaps: 2, bridges: 1, trios: 2,
+      stumbles: 1, dips: 1, quads: 1, spans: 1, leaps: 1,
+      vaults: 0, // the staged chain holds no VAULT word (engine-audited)
+      troughs: 3, // MADAM, TRYST, TENANT are TROUGH words (engine-audited)
+      crests: 0, // the staged chain holds no CREST word (engine-audited)
+      ravines: 0, // the staged chain holds no RAVINE word (engine-audited)
+      ranges: 0, // the staged chain holds no RANGE word (engine-audited)
+      strides: 3, // NIGHT, LETTER, TEN are STRIDE words (engine-audited)
+      maxChainCombo: 8, bestWord: 'WORDSMITH', bestWordScore: 603,
+      themeWords: 1, misses: 1,
+    });
     engine.newBadges = ['grand-smith', 'legend', 'link-smith', 'loop-smith', 'double-smith', 'twin-smith', 'mirror-smith', 'echo-smith', 'anagram-smith', 'ladder-smith', 'nest-smith', 'fuse-smith', 'stair-smith', 'slide-smith', 'valley-smith', 'valley-alley', 'wave-smith', 'wave-alley', 'weave-smith', 'weave-alley', 'duet-smith', 'duet-alley', 'unison-smith', 'unison-alley', 'dry-smith', 'quintet-smith', 'cluster-smith', 'cluster-alley', 'choir-smith', 'bookend-smith', 'bookend-alley', 'tail-smith', 'sandwich-smith', 'edge-smith', 'gap-smith', 'bridge-smith', 'trio-smith', 'stumble-smith', 'dip-smith', 'quad-smith', 'span-smith', 'leap-smith', 'trough-smith', 'trough-alley'];
     return { screen: SCREEN_LEVEL_DONE };
   }
@@ -88,27 +61,12 @@ export function stageShot(name, engine) {
     round.chainCombo = 6;
     round.timeLeft = 72;
     engine.score = 742;
-    engine.stats.forged = 14;
-    engine.stats.links = 11;
-    engine.stats.loops = 0;
-    engine.stats.doubles = 2;
-    engine.stats.mirrors = 0;
-    engine.stats.echoes = 1;
-    engine.stats.anagrams = 1;
-    engine.stats.ladders = 1;
-    engine.stats.stairs = 1;
-    engine.stats.slides = 3;
-    engine.stats.peaks = 0;
-    engine.stats.valleys = 9;
-    engine.stats.waves = 5;
-    engine.stats.weaves = 6;
-    engine.stats.duets = 4;
-    engine.stats.unisons = 1;
-    engine.stats.clusters = 1;
-    engine.stats.choirs = 0;
-    engine.stats.bookends = 0;
-    engine.stats.maxChainCombo = 6;
-    engine.stats.themeWords = 0;
+    Object.assign(engine.stats, {
+      forged: 14, links: 11, loops: 0, doubles: 2, mirrors: 0, echoes: 1,
+      anagrams: 1, ladders: 1, stairs: 1, slides: 3, peaks: 0, valleys: 9,
+      waves: 5, weaves: 6, duets: 4, unisons: 1, clusters: 1, choirs: 0,
+      bookends: 0, maxChainCombo: 6, themeWords: 0,
+    });
     setRack(round, 'ALMOSTXQZ');
     buildWord(round, 'ALMOST');
     engine.message = 'SOFA forged! — SLIDE ×1.5';
@@ -124,31 +82,13 @@ export function stageShot(name, engine) {
   round.chainCombo = 0;
   round.timeLeft = 84;
   engine.score = 100;
-  engine.stats.forged = 12;
-  engine.stats.links = 9;
-  engine.stats.loops = 1;
-  engine.stats.doubles = 1;
-  engine.stats.mirrors = 0;
-  engine.stats.echoes = 0;
-  engine.stats.anagrams = 0;
-  engine.stats.ladders = 1;
-  engine.stats.nests = 1;
-  engine.stats.fuses = 0;
-  engine.stats.stairs = 1;
-  engine.stats.slides = 2;
-  engine.stats.peaks = 0;
-  engine.stats.valleys = 6;
-  engine.stats.waves = 5;
-  engine.stats.weaves = 5;
-  engine.stats.duets = 3;
-  engine.stats.unisons = 1;
-  engine.stats.drys = 1;
-  engine.stats.quintets = 1;
-  engine.stats.clusters = 2;
-  engine.stats.choirs = 0;
-  engine.stats.bookends = 1;
-  engine.stats.maxChainCombo = 9;
-  engine.stats.themeWords = 0;
+  Object.assign(engine.stats, {
+    forged: 12, links: 9, loops: 1, doubles: 1, mirrors: 0, echoes: 0,
+    anagrams: 0, ladders: 1, nests: 1, fuses: 0, stairs: 1, slides: 2,
+    peaks: 0, valleys: 6, waves: 5, weaves: 5, duets: 3, unisons: 1,
+    drys: 1, quintets: 1, clusters: 2, choirs: 0, bookends: 1,
+    maxChainCombo: 9, themeWords: 0,
+  });
   setRack(round, 'TENANTXQZ');
   buildWord(round, 'TENANT');
   engine.message = 'ANT forged!';

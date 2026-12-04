@@ -221,6 +221,15 @@ export function isVaultWord(word) {
   return word.length >= 3 && Math.abs(word.charCodeAt(0) - word.charCodeAt(word.length - 1)) === 5;
 }
 
+// STRIDE — first and last letters exactly six apart in the alphabet
+// (FESTIVAL, THORN, LUMBER, FORMAL, FRUGAL), no A/Z wrap. Extends the
+// positional family with BOOKEND (0 apart), EDGE (1), GAP (2), SPAN (3),
+// LEAP (4) and VAULT (5): the seven ways a word's ends can relate, all
+// paying. 231 words in the dictionary stride, 5 of them bare.
+export function isStrideWord(word) {
+  return word.length >= 3 && Math.abs(word.charCodeAt(0) - word.charCodeAt(word.length - 1)) === 6;
+}
+
 // RAVINE — letters fall, rise, fall, rise, then fall again: exactly four
 // direction changes, the first a descent, with no flat step (LEXIFORGE,
 // MISTAKE, TSUNAMI). The fall-first twin of RANGE (rise-first, v40); the
@@ -342,5 +351,6 @@ export function intrinsicTags(word) {
   if (isCrestWord(word)) tags.push('CREST');
   if (isRavineWord(word)) tags.push('RAVINE');
   if (isRangeWord(word)) tags.push('RANGE');
+  if (isStrideWord(word)) tags.push('STRIDE');
   return tags;
 }
