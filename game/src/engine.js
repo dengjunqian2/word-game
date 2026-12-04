@@ -3,7 +3,7 @@
 import {
   BADGES, BLITZ_SECONDS, CHAIN_CAP, CHAIN_STEP, DAILY_GOAL, DAILY_MASTERS, DAILY_SECONDS, ANAGRAM_MULTIPLIER, DOUBLE_MULTIPLIER, ECHO_MULTIPLIER, HEAT_PER_WORD, HINTS_PER_ROUND, LADDER_MULTIPLIER, LENGTH_BONUS_PER_LETTER,
   LEVELS, LINK_MULTIPLIER, LOOP_MULTIPLIER, MASTER_BONUS, MAX_WORD, MIN_WORD, MIRROR_MULTIPLIER, MOLTEN_BONUS_SECONDS, MOLTEN_MAX_SECONDS,
-  MOLTEN_MULTIPLIER, MOLTEN_SECONDS, NEST_MULTIPLIER, REDRAW_COST, REDRAW_TILES, HINT_COST, FUSE_MULTIPLIER, STAIR_MULTIPLIER, SLIDE_MULTIPLIER, PEAK_MULTIPLIER, VALLEY_MULTIPLIER, WAVE_MULTIPLIER,
+  MOLTEN_MULTIPLIER, MOLTEN_SECONDS, NEST_MULTIPLIER, REDRAW_COST, REDRAW_TILES, HINT_COST, FUSE_MULTIPLIER, STAIR_MULTIPLIER, SLIDE_MULTIPLIER, PEAK_MULTIPLIER, VALLEY_MULTIPLIER, WAVE_MULTIPLIER, WEAVE_MULTIPLIER,
   STREAK_CAP, STREAK_STEP, THEME_MULTIPLIER, ZEN_GOAL,
 } from './config.js';
 import { makeRng } from './random.js';
@@ -74,7 +74,7 @@ export function makeEngine(seed) {
     // Level select selection.
     levelChoice: 0,
     // How-to page scroll is fixed; nothing to track.
-    stats: { forged: 0, bestWord: '', bestWordScore: 0, themeWords: 0, links: 0, loops: 0, doubles: 0, mirrors: 0, echoes: 0, anagrams: 0, ladders: 0, nests: 0, fuses: 0, stairs: 0, slides: 0, peaks: 0, valleys: 0, waves: 0, maxChainCombo: 0, moltenCount: 0, misses: 0, consecMisses: 0, moltenWords: 0, startTime: 0, lastForgeAt: 0, forgeTimes: [] },
+    stats: { forged: 0, bestWord: '', bestWordScore: 0, themeWords: 0, links: 0, loops: 0, doubles: 0, mirrors: 0, echoes: 0, anagrams: 0, ladders: 0, nests: 0, fuses: 0, stairs: 0, slides: 0, peaks: 0, valleys: 0, waves: 0, weaves: 0, maxChainCombo: 0, moltenCount: 0, misses: 0, consecMisses: 0, moltenWords: 0, startTime: 0, lastForgeAt: 0, forgeTimes: [] },
   };
 
   for (let i = 0; i < 26; i += 1) {
@@ -107,7 +107,7 @@ export function startRound(engine, mode, levelIndex) {
   engine.floats = [];
   engine.message = '';
   engine.newBadges = [];
-  engine.stats = { forged: 0, bestWord: '', bestWordScore: 0, themeWords: 0, links: 0, loops: 0, doubles: 0, mirrors: 0, echoes: 0, anagrams: 0, ladders: 0, nests: 0, fuses: 0, stairs: 0, slides: 0, peaks: 0, valleys: 0, waves: 0, maxChainCombo: 0, moltenCount: 0, misses: 0, consecMisses: 0, moltenWords: 0, startTime: 0, lastForgeAt: 0, forgeTimes: [] };
+  engine.stats = { forged: 0, bestWord: '', bestWordScore: 0, themeWords: 0, links: 0, loops: 0, doubles: 0, mirrors: 0, echoes: 0, anagrams: 0, ladders: 0, nests: 0, fuses: 0, stairs: 0, slides: 0, peaks: 0, valleys: 0, waves: 0, weaves: 0, maxChainCombo: 0, moltenCount: 0, misses: 0, consecMisses: 0, moltenWords: 0, startTime: 0, lastForgeAt: 0, forgeTimes: [] };
 
   const level = mode === 'campaign' ? LEVELS[levelIndex] : null;
   const daily = mode === 'daily' ? dailyInfo() : null;
@@ -320,29 +320,14 @@ export function forgeWord(engine) {
       if (i !== j && round.chain[i] + round.chain[j] === word) { isFuse = true; break; }
     }
   }
-  // A STAIR word's letters climb in alphabetical order, each at least as
-  // high as the one before it (BELL, BEST, FIRST, GHOST, ALMOST). A STAIR
-  // can never be a LOOP or a MIRROR (a climbing word that starts and ends
-  // on the same letter can only be one letter repeated), but it stacks
-  // with everything else. Intrinsic, like MIRROR and DOUBLE: it needs no
-  // earlier word, so it can fire on the very first forge of a round.
-  // A SLIDE word's letters fall in alphabetical order, each at most as
-  // high as the one before it (WON, POND, ROOF, WOLF). A SLIDE can never
-  // be a LOOP or a MIRROR (a falling word that starts and ends on the same
-  // letter can only be one letter repeated), and it can never be a STAIR
-  // (a word cannot climb and fall at once), but it stacks with everything
-  // else. Intrinsic, like MIRROR, DOUBLE and STAIR: it needs no earlier
-  // word, so it can fire on the very first forge of a round.
-  // A PEAK word's letters rise to a single high point, then fall (BOOK,
-  // MOON, APPLE, COOKIE, BLOOM — a word that climbs the alphabet and
-  // comes back down): non-decreasing up to the first max letter,
-  // non-increasing after, with a strict rise before the peak and a strict
-  // fall after it. A PEAK can never be a STAIR (a STAIR never falls) or a
-  // SLIDE (a SLIDE never rises), but it stacks with everything else —
-  // LINK, LOOP, DOUBLE, MIRROR, ECHO, ANAGRAM, LADDER, NEST and FUSE
-  // (DEED is a LOOP, a MIRROR, a DOUBLE and a PEAK at once). Intrinsic,
-  // like MIRROR, DOUBLE, STAIR and SLIDE: it needs no earlier word, so it
-  // can fire on the very first forge of a round.
+  // A STAIR word's letters climb in alphabetical order (BELL, BEST, FIRST,
+  // GHOST, ALMOST); a SLIDE word's letters fall (WON, POND, ROOF, WOLF).
+  // Neither can ever be a LOOP or a MIRROR, and a word cannot climb and fall
+  // at once, so a STAIR is never a SLIDE. All six slope mechanics are
+  // intrinsic: they need no earlier word, so they can fire on the first forge.
+  // A PEAK word's letters rise to a single high point, then fall (BOOK, MOON,
+  // APPLE, COOKIE, BLOOM). A PEAK is never a STAIR (it falls) or a SLIDE (it
+  // rises), but it stacks with everything else (DEED is LOOP+MIRROR+DOUBLE+PEAK).
   const isStair = word === [...word].sort().join('');
   const isSlide = word === [...word].sort().reverse().join('');
   const isPeak = (() => {
@@ -357,18 +342,9 @@ export function forgeWord(engine) {
     const fell = letters.slice(p + 1).some((c, i) => c < letters[p + i]);
     return rose && fell;
   })();
-  // A VALLEY word's letters fall to a single low point, then rise (CAT,
-  // BAG, WET, SAW — a word that dips down the alphabet and comes back
-  // up): non-increasing up to the first min letter, non-decreasing
-  // after, with a strict fall before the valley and a strict rise after
-  // it. A VALLEY can never be a STAIR (a STAIR never falls) or a SLIDE
-  // (a SLIDE never rises), and it can never be a PEAK (a PEAK rises then
-  // falls; a VALLEY falls then rises — the two can never meet in one
-  // word), but it stacks with everything else — LINK, LOOP, DOUBLE,
-  // MIRROR, ECHO, ANAGRAM, LADDER, NEST and FUSE (DAD is a LOOP, a
-  // MIRROR and a VALLEY at once). Intrinsic, like MIRROR, DOUBLE, STAIR,
-  // SLIDE and PEAK: it needs no earlier word, so it can fire on the very
-  // first forge of a round.
+  // A VALLEY word's letters fall to a single low point, then rise (CAT, BAG,
+  // WET, SAW). A VALLEY is never a STAIR, a SLIDE or a PEAK, but it stacks with
+  // everything else (DAD is LOOP+MIRROR+VALLEY).
   const isValley = (() => {
     if (word.length < 3) return false;
     const letters = [...word];
@@ -382,16 +358,10 @@ export function forgeWord(engine) {
     return fell && rose;
   })();
   // A WAVE word's letters zigzag up and down the alphabet at every step
-  // (WAVE, WIND, JUMP, SAND — a word that never takes two steps in the
-  // same direction): strictly alternating up/down, so a flat step breaks
-  // it and a WAVE is never a DOUBLE. For 3 letters a WAVE is a PEAK or a
-  // VALLEY; for 4+ letters it is new territory — 2+ turns, so it can
-  // never be a STAIR, a SLIDE, a PEAK or a VALLEY — but it stacks with
-  // everything else — LINK, LOOP, MIRROR, ECHO, ANAGRAM, LADDER, NEST
-  // and FUSE (MADAM is a LOOP, a MIRROR and a WAVE at once; LEVEL is a
-  // LOOP, a MIRROR and a WAVE at once). Intrinsic, like MIRROR, DOUBLE,
-  // STAIR, SLIDE, PEAK and VALLEY: it needs no earlier word, so it can
-  // fire on the very first forge of a round.
+  // (WAVE, WIND, JUMP, SAND): strictly alternating up/down, so a flat step
+  // breaks it and a WAVE is never a DOUBLE. For 3 letters a WAVE is a PEAK or
+  // a VALLEY; for 4+ letters it is never a STAIR, a SLIDE, a PEAK or a VALLEY
+  // (MADAM is LOOP+MIRROR+WAVE; LEVEL is LOOP+MIRROR+WAVE).
   const isWave = (() => {
     if (word.length < 3) return false;
     const letters = [...word];
@@ -401,6 +371,20 @@ export function forgeWord(engine) {
       if (d === 0) return false;
       if (prevDir !== 0 && d === prevDir) return false;
       prevDir = d;
+    }
+    return true;
+  })();
+  // A WEAVE word's letters alternate vowel and consonant at every step
+  // (CAT, DOG, BANANA, PAPER, TIGER — vowels AEIOU, Y counts as a
+  // consonant): a doubled letter is two same-type letters side by side,
+  // so a WEAVE is never a DOUBLE. It stacks with everything else
+  // (MADAM is LOOP+MIRROR+WAVE+WEAVE; LEVEL is LOOP+MIRROR+WAVE+WEAVE).
+  const isWeave = (() => {
+    if (word.length < 3) return false;
+    const letters = [...word];
+    const isVowel = (c) => 'AEIOU'.includes(c);
+    for (let i = 1; i < letters.length; i += 1) {
+      if (isVowel(letters[i]) === isVowel(letters[i - 1])) return false;
     }
     return true;
   })();
@@ -425,6 +409,7 @@ export function forgeWord(engine) {
   if (isPeak) points *= PEAK_MULTIPLIER;
   if (isValley) points *= VALLEY_MULTIPLIER;
   if (isWave) points *= WAVE_MULTIPLIER;
+  if (isWeave) points *= WEAVE_MULTIPLIER;
   points *= comboMult;
   if (round.moltenLeft > 0) points *= MOLTEN_MULTIPLIER;
   points = Math.round(points);
@@ -502,6 +487,11 @@ export function forgeWord(engine) {
     if (stats.waves === 1) grantBadge(engine, 'wave-smith');
     if (stats.waves === 3) grantBadge(engine, 'wave-alley');
   }
+  if (isWeave) {
+    stats.weaves += 1;
+    if (stats.weaves === 1) grantBadge(engine, 'weave-smith');
+    if (stats.weaves === 3) grantBadge(engine, 'weave-alley');
+  }
   round.chainCombo = newCombo;
   if (newCombo > stats.maxChainCombo) stats.maxChainCombo = newCombo;
   if (newCombo === 5) grantBadge(engine, 'chain-reaction');
@@ -541,6 +531,7 @@ export function forgeWord(engine) {
   if (isPeak) tags.push('PEAK!');
   if (isValley) tags.push('VALLEY!');
   if (isWave) tags.push('WAVE!');
+  if (isWeave) tags.push('WEAVE!');
   if (newCombo >= 2) tags.push(`CHAIN x${newCombo}`);
   if (round.moltenLeft > 0) tags.push('MOLTEN x2');
   if (streakMult > 1.01) tags.push(`STREAK x${Math.min(streakMult, STREAK_CAP).toFixed(1)}`);

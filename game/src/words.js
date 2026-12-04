@@ -235,7 +235,8 @@ export const DICTIONARY_WORDS =
   'aloof bleed bloomed blouse booked boomed boon breed brood brute bud bug bunk clue cooked coon coupe creed crook cub doomed dunk dug flue flume freed funk gloom glue glued glume glute goon greed groom groomed gut hooked hub hug hunk jut jug junk loomed looked loon louse lug rut steed stool stood stook sub tub tug ' +
   'cab dab gab nab cad fad lad wad sag wag tag lag nag jag ham yap sap rap bad pad had gag nan wax wry tow paw jaw caw maw pew mew hew get met zag zap wade rode wader wades woken poker tokens cabins waxy weakly weeds weekly weep went widen wider wilt wily wins women yell ' +
   'droop sway warren burrow furry den bunny outback emu dingo spinifex billy damper ' +
-  'waver waves waving woven rover roves lives winds minds kinds sands bands hands lands wands saver saves caver caves paver bakes waker wakes taker takes taken makes carer cares dares fares hares harem mares rares rarer wares bases baser cases dates fates gates hates hater later mates mater rates rater handy bandy dandy wipes wiper ripes ripen pipes piper liver wove rove haven nave navel gavel gave pave paves gale puzzle giggle recess playroom ';
+  'waver waves waving woven rover roves lives winds minds kinds sands bands hands lands wands saver saves caver caves paver bakes waker wakes taker takes taken makes carer cares dares fares hares harem mares rares rarer wares bases baser cases dates fates gates hates hater later mates mater rates rater handy bandy dandy wipes wiper ripes ripen pipes piper liver wove rove haven nave navel gavel gave pave paves gale puzzle giggle recess playroom ' +
+  'sin fin gin men ran ban tan pun got rot cog zig wig jig rig fake robot cougar gerbil sealion origami stamp poster clip sketch stripe prey claw fang pounce stalk siberian bengal tropical vitamin potassium duke velvet ballroom corridor pillar fountain servant ';
 
 export const THEMES = {
   everyday: 'sun rise morning coffee bread house garden street window table chair clock book pen paper water light night sleep dream smile laugh friend family home work school shop',
@@ -304,6 +305,10 @@ export const THEMES = {
   gale: 'wind breeze gust storm gale windy chilly thunder lightning rain cloud fog mist haze cyclone typhoon tornado hurricane monsoon drizzle tempest cirrus cumulus stratus nimbus sunset twilight dusk dawn sky air blow gusty balmy muggy arid hazy dew sleet slush',
   play: 'jump hop skip leap bounce tumble swing slide climb run race ball game toy kite doll puzzle dance sing laugh fun happy joy cheer clap giggle recess tag hide seek chase catch throw kick score win team coach sport playroom',
   dunes: 'sand dune desert oasis cactus mirage camel sahara canyon scorpion mesa gobi nomad caravan dusty sandstorm sphinx pyramid pharaoh mummy jackal lizard gecko heat dry rock dust sun arid drought wind storm shade water spring trail hike climb eagle hawk',
+  paper: 'paper pen pencil ink write letter note book page fold origami envelope stamp card poster print press type copy sheet clip glue tape ruler desk draw sketch draft novel poem story essay report diary journal notice ticket label form file',
+  tiger: 'tiger stripe jungle wild hunt prey claw fang roar pounce stalk fierce orange black white cub den forest grass meat bone tooth tail paw ear nose eye night shadow swift strong brave king beast cat lion leopard panther siberian bengal',
+  banana: 'banana fruit yellow peel sweet ripe bunch monkey tropical mango apple pear peach plum grape lemon orange melon berry cherry vitamin potassium snack lunch breakfast smoothie salad dessert candy cookie cake pie jam jelly syrup sugar honey jungle tree leaf',
+  palace: 'palace king queen crown throne royal gold marble hall guard tower gate garden court prince princess duke lord lady silk velvet jewel banquet ballroom corridor stair balcony dome arch pillar statue fountain knight soldier servant feast music dance party castle',
   mixed: 'sunrise kitchen animal space sport music ocean school weather garden travel word letter forge fire gold chain score level play game fun',
 };
 
@@ -370,5 +375,9 @@ export const MASTER_WORDS = {
   gale: 'WIND',
   play: 'JUMP',
   dunes: 'SAND',
+  paper: 'PAPER',
+  tiger: 'TIGER',
+  banana: 'BANANA',
+  palace: 'PALACE',
   mixed: 'LEXIFORGE',
 };
