@@ -3,7 +3,7 @@
 import {
   BADGES, BLITZ_SECONDS, CHAIN_CAP, CHAIN_STEP, DAILY_GOAL, DAILY_MASTERS, DAILY_SECONDS, ANAGRAM_MULTIPLIER, DOUBLE_MULTIPLIER, ECHO_MULTIPLIER, HEAT_PER_WORD, HINTS_PER_ROUND, LADDER_MULTIPLIER, LENGTH_BONUS_PER_LETTER,
   LEVELS, LINK_MULTIPLIER, LOOP_MULTIPLIER, MASTER_BONUS, MAX_WORD, MIN_WORD, MIRROR_MULTIPLIER, MOLTEN_BONUS_SECONDS, MOLTEN_MAX_SECONDS,
-  MOLTEN_MULTIPLIER, MOLTEN_SECONDS, NEST_MULTIPLIER, REDRAW_COST, REDRAW_TILES, HINT_COST, FUSE_MULTIPLIER, STAIR_MULTIPLIER, SLIDE_MULTIPLIER, PEAK_MULTIPLIER, VALLEY_MULTIPLIER, WAVE_MULTIPLIER, WEAVE_MULTIPLIER, DUET_MULTIPLIER,
+  MOLTEN_MULTIPLIER, MOLTEN_SECONDS, NEST_MULTIPLIER, REDRAW_COST, REDRAW_TILES, HINT_COST, FUSE_MULTIPLIER, STAIR_MULTIPLIER, SLIDE_MULTIPLIER, PEAK_MULTIPLIER, VALLEY_MULTIPLIER, WAVE_MULTIPLIER, WEAVE_MULTIPLIER, DUET_MULTIPLIER, UNISON_MULTIPLIER,
   STREAK_CAP, STREAK_STEP, THEME_MULTIPLIER, ZEN_GOAL,
 } from './config.js';
 import { makeRng } from './random.js';
@@ -74,7 +74,7 @@ export function makeEngine(seed) {
     // Level select selection.
     levelChoice: 0,
     // How-to page scroll is fixed; nothing to track.
-    stats: { forged: 0, bestWord: '', bestWordScore: 0, themeWords: 0, links: 0, loops: 0, doubles: 0, mirrors: 0, echoes: 0, anagrams: 0, ladders: 0, nests: 0, fuses: 0, stairs: 0, slides: 0, peaks: 0, valleys: 0, waves: 0, weaves: 0, duets: 0, maxChainCombo: 0, moltenCount: 0, misses: 0, consecMisses: 0, moltenWords: 0, startTime: 0, lastForgeAt: 0, forgeTimes: [] },
+    stats: { forged: 0, bestWord: '', bestWordScore: 0, themeWords: 0, links: 0, loops: 0, doubles: 0, mirrors: 0, echoes: 0, anagrams: 0, ladders: 0, nests: 0, fuses: 0, stairs: 0, slides: 0, peaks: 0, valleys: 0, waves: 0, weaves: 0, duets: 0, unisons: 0, maxChainCombo: 0, moltenCount: 0, misses: 0, consecMisses: 0, moltenWords: 0, startTime: 0, lastForgeAt: 0, forgeTimes: [] },
   };
 
   for (let i = 0; i < 26; i += 1) {
@@ -107,7 +107,7 @@ export function startRound(engine, mode, levelIndex) {
   engine.floats = [];
   engine.message = '';
   engine.newBadges = [];
-  engine.stats = { forged: 0, bestWord: '', bestWordScore: 0, themeWords: 0, links: 0, loops: 0, doubles: 0, mirrors: 0, echoes: 0, anagrams: 0, ladders: 0, nests: 0, fuses: 0, stairs: 0, slides: 0, peaks: 0, valleys: 0, waves: 0, weaves: 0, duets: 0, maxChainCombo: 0, moltenCount: 0, misses: 0, consecMisses: 0, moltenWords: 0, startTime: 0, lastForgeAt: 0, forgeTimes: [] };
+  engine.stats = { forged: 0, bestWord: '', bestWordScore: 0, themeWords: 0, links: 0, loops: 0, doubles: 0, mirrors: 0, echoes: 0, anagrams: 0, ladders: 0, nests: 0, fuses: 0, stairs: 0, slides: 0, peaks: 0, valleys: 0, waves: 0, weaves: 0, duets: 0, unisons: 0, maxChainCombo: 0, moltenCount: 0, misses: 0, consecMisses: 0, moltenWords: 0, startTime: 0, lastForgeAt: 0, forgeTimes: [] };
 
   const level = mode === 'campaign' ? LEVELS[levelIndex] : null;
   const daily = mode === 'daily' ? dailyInfo() : null;
@@ -262,47 +262,20 @@ export function forgeWord(engine) {
   if (!isMaster && !DICTIONARY.has(word.toLowerCase())) return fail('Not a word');
   if (round.chain.includes(word)) return fail('Already forged this round');
 
-  // Score: letter values, length bonus, streak, theme, link, loop, double,
-  // mirror, echo, anagram, ladder, nest, fuse, stair, slide, peak, valley, chain, molten.
-  // A linked word starts with the anchor — the chain played deliberately.
-  // A LOOP word starts AND ends with the anchor: double points, and the
-  // anchor stays put for the next word. A DOUBLE word carries a doubled
-  // letter (LETTER, COFFEE, APPLE): twin letters pay 25% extra. A MIRROR
-  // word reads the same forwards and backwards (LEVEL, NOON, MADAM): a
-  // palindrome pays 50% extra, on top of anything else it is — a LOOP that
-  // is also a MIRROR is the richest single word in the game. An ECHO word
-  // is the reverse of a word already forged this round (LIVE, then EVIL):
-  // the mirror's twin, it pays 50% extra too, on top of anything else it
-  // is — an ECHO that is also a LINK and a DOUBLE is a rich word, and the
-  // reverse is usually a LINK as well, since it starts with the letter the
-  // word it echoes ended on. An ANAGRAM word is a rearrangement of a word
-  // already forged this round (LISTEN, then SILENT; DUSTY, then STUDY):
-  // the same letters in a new order, it pays 50% extra too, on top of
-  // anything else it is — an ANAGRAM that is also a LINK is a rich word.
-  // A word that is the reverse of a forged word counts as an ECHO, not an
-  // ANAGRAM, and a palindrome is never an ANAGRAM of itself. A LADDER word
-  // differs from a word already forged this round by exactly one letter
-  // (CAT, then COT, then CUT — a word ladder, Lewis Carroll's classic):
-  // it pays 50% extra too, on top of anything else it is — a LADDER that
-  // is also a LINK is a rich word. A LADDER can never be an ECHO (a reverse
-  // differs in an even number of letters) or an ANAGRAM (changing one
-  // letter changes the letter set), so the three never collide. A NEST word
-  // contains a word already forged this round inside itself (EAT, then
-  // BEAT, GREAT or TREAT — a word swallowed whole by a longer word): it
-  // pays 50% extra too, on top of anything else it is — a NEST that is
-  // also a LINK is a rich word. A NEST is always strictly longer than the
-  // word it swallows, so it can never be a LADDER, an ANAGRAM or an ECHO —
-  // it stacks with all of them, and with MIRROR too. A FUSE word is exactly
-  // two words already forged this round joined together (SUN, then SHINE,
-  // then SUNSHINE; HORSE, then SEA, then SEAHORSE — the forge fuses two
-  // pieces into one): it pays 50% extra too, on top of anything else it is
-  // — a FUSE always also counts as a NEST (it swallows both parts whole),
-  // the way a LOOP always counts as a LINK. A FUSE can never be a LADDER,
-  // an ANAGRAM or an ECHO (those are same-length relations; a FUSE is
-  // strictly longer than each of its parts), so it never collides with
-  // those — it stacks with all of them, and with MIRROR too. LINKs in a
-  // row build a chain: each one in a row adds 10%, up to +50%; a non-LINK
-  // forge breaks it.
+  // Score: letter values, length bonus, streak, theme, LINK (+50%, starts
+  // with anchor), LOOP (x2, starts AND ends with anchor, counts as LINK,
+  // keeps anchor), DOUBLE (+25%, doubled letter), MIRROR (palindrome), ECHO
+  // (reverse of a forged word), ANAGRAM (rearrangement of a forged word),
+  // LADDER (one letter off a forged word), NEST (swallows a forged word
+  // whole), FUSE (exactly two forged words joined; always a NEST too),
+  // STAIR (letters climb), SLIDE (letters fall), PEAK (rise then fall),
+  // VALLEY (fall then rise), WAVE (zigzag every step), WEAVE (vowel and
+  // consonant alternate), DUET (two DIFFERENT vowels side by side), UNISON
+  // (a doubled vowel: AA, EE, II, OO, UU — the twin a DUET excludes), each
+  // x1.5 and stacking. A reverse is an ECHO, never an ANAGRAM or LADDER; a
+  // palindrome is never an ANAGRAM of itself; NEST/FUSE are strictly longer,
+  // so never a LADDER, ANAGRAM or ECHO. LINKs in a row build a chain: each
+  // one in a row adds 10%, up to +50%; a non-LINK forge breaks it.
   const isTheme = round.themeSet.has(word);
   const isLink = word[0] === round.anchor;
   const isLoop = isLink && word[word.length - 1] === round.anchor;
@@ -387,6 +360,10 @@ export function forgeWord(engine) {
     }
     return false;
   })();
+  // UNISON holds a doubled vowel (MOON, SEED, BOOK, COOKIE, GREEN) — the twin
+  // a DUET excludes: same vowel twice side by side. Always a DOUBLE too;
+  // never a WAVE or a WEAVE (both forbid a flat step / two vowels together).
+  const isUnison = /(AA|EE|II|OO|UU)/.test(word);
   const newCombo = isLink ? (round.chainCombo || 0) + 1 : 0;
   const comboMult = isLink ? Math.min(1 + CHAIN_STEP * (newCombo - 1), CHAIN_CAP) : 1;
   let points = baseScore(word);
@@ -410,6 +387,7 @@ export function forgeWord(engine) {
   if (isWave) points *= WAVE_MULTIPLIER;
   if (isWeave) points *= WEAVE_MULTIPLIER;
   if (isDuet) points *= DUET_MULTIPLIER;
+  if (isUnison) points *= UNISON_MULTIPLIER;
   points *= comboMult;
   if (round.moltenLeft > 0) points *= MOLTEN_MULTIPLIER;
   points = Math.round(points);
@@ -497,6 +475,11 @@ export function forgeWord(engine) {
     if (stats.duets === 1) grantBadge(engine, 'duet-smith');
     if (stats.duets === 3) grantBadge(engine, 'duet-alley');
   }
+  if (isUnison) {
+    stats.unisons += 1;
+    if (stats.unisons === 1) grantBadge(engine, 'unison-smith');
+    if (stats.unisons === 3) grantBadge(engine, 'unison-alley');
+  }
   round.chainCombo = newCombo;
   if (newCombo > stats.maxChainCombo) stats.maxChainCombo = newCombo;
   if (newCombo === 5) grantBadge(engine, 'chain-reaction');
@@ -538,6 +521,7 @@ export function forgeWord(engine) {
   if (isWave) tags.push('WAVE!');
   if (isWeave) tags.push('WEAVE!');
   if (isDuet) tags.push('DUET!');
+  if (isUnison) tags.push('UNISON!');
   if (newCombo >= 2) tags.push(`CHAIN x${newCombo}`);
   if (round.moltenLeft > 0) tags.push('MOLTEN x2');
   if (streakMult > 1.01) tags.push(`STREAK x${Math.min(streakMult, STREAK_CAP).toFixed(1)}`);

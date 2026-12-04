@@ -237,7 +237,7 @@ export const DICTIONARY_WORDS =
   'droop sway warren burrow furry den bunny outback emu dingo spinifex billy damper ' +
   'waver waves waving woven rover roves lives winds minds kinds sands bands hands lands wands saver saves caver caves paver bakes waker wakes taker takes taken makes carer cares dares fares hares harem mares rares rarer wares bases baser cases dates fates gates hates hater later mates mater rates rater handy bandy dandy wipes wiper ripes ripen pipes piper liver wove rove haven nave navel gavel gave pave paves gale puzzle giggle recess playroom ' +
   'sin fin gin men ran ban tan pun got rot cog zig wig jig rig fake robot cougar gerbil sealion origami stamp poster clip sketch stripe prey claw fang pounce stalk siberian bengal tropical vitamin potassium duke velvet ballroom corridor pillar fountain servant ' +
-  'puddle soaked raft hull oar knot audio treble stereo vinyl chant lyric fantasy snore cradle fairy wand charm toil pail aim said villain sustain snail frail avail boast feat peat foal ';
+  'puddle soaked raft hull oar knot audio treble stereo vinyl chant lyric fantasy snore cradle fairy wand charm toil pail aim said villain sustain snail frail avail boast feat peat foal glee geese swoon been teen seen feet beet herb hedge pod french filter aroma barista arabica robusta crescent gibbous waxing waning husk kernel ';
 
 export const THEMES = {
   everyday: 'sun rise morning coffee bread house garden street window table chair clock book pen paper water light night sleep dream smile laugh friend family home work school shop',
@@ -314,6 +314,10 @@ export const THEMES = {
   boat: 'boat sail ship yacht ferry canoe kayak raft anchor harbor dock pier sailor captain crew deck hull mast rudder oar paddle wind wave tide ocean sea lake river stream coast beach island fish net rope knot buoy storm voyage cruise',
   audio: 'audio sound music song sing voice ear hear listen melody rhythm beat tune piano violin guitar drum horn flute choir band concert radio speaker record album track noise echo tone pitch volume bass treble stereo vinyl chant lyric opera dance',
   dream: 'dream sleep night moon star wish cloud pillow blanket bed rest quiet dark light hope magic wonder fantasy vision imagine asleep awake yawn snore lullaby cradle story tale adventure hero dragon castle princess prince fairy wand spell charm mystery secret',
+  moon: 'moon lunar eclipse crescent star night sky tide orbit crater glow silver pale beam shine dream sleep owl wolf dark light phase full new half quarter waxing waning gibbous halo ray cloud shadow comet planet earth mars venus saturn jupiter',
+  green: 'green leaf grass moss mint lime emerald jade forest plant sprout vine herb sage olive pine fern clover algae kelp pea bean grape apple pear kiwi lawn hedge bush tree stem root seed grow fresh cool calm shade field meadow',
+  seed: 'seed sow grow plant soil sprout root stem leaf bloom flower garden farm crop wheat corn bean pea rice grain acorn nut pod shell husk kernel fruit apple cherry berry grape peach plum melon lemon olive almond walnut chestnut harvest',
+  coffee: 'coffee bean brew roast cup mug latte mocha cream sugar milk foam steam aroma taste bitter sweet warm morning cafe barista espresso arabica robusta grind filter french press pot kettle spoon paper cozy quiet break dawn sunrise energy awake alert',
   mixed: 'sunrise kitchen animal space sport music ocean school weather garden travel word letter forge fire gold chain score level play game fun',
 };
 
@@ -388,5 +392,9 @@ export const MASTER_WORDS = {
   boat: 'BOAT',
   audio: 'AUDIO',
   dream: 'DREAM',
+  moon: 'MOON',
+  green: 'GREEN',
+  seed: 'SEED',
+  coffee: 'COFFEE',
   mixed: 'LEXIFORGE',
 };

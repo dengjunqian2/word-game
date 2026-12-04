@@ -31,90 +31,25 @@ export const MOLTEN_MULTIPLIER = 2;
 export const STREAK_STEP = 0.1;
 export const STREAK_CAP = 2.0;
 
-// A theme word pays 50% extra; a linked word (starts with the anchor)
-// pays 50% extra too — playing the chain deliberately beats playing safe.
-// A LOOP word starts AND ends with the anchor: it pays double, counts as a
-// LINK, and keeps the anchor for the next word. A DOUBLE word carries a
-// doubled letter (LETTER, COFFEE, APPLE): twin letters pay 25% extra.
-// A MIRROR word reads the same forwards and backwards (LEVEL, NOON,
-// MADAM): a palindrome pays 50% extra, on top of anything else it is.
-// An ECHO word is the reverse of a word already forged this round (LIVE,
-// then EVIL): the mirror's twin, it pays 50% extra too, on top of anything
-// else it is — an ECHO that is also a LINK and a DOUBLE is a rich word.
-// An ANAGRAM word is a rearrangement of a word already forged this round
-// (LISTEN, then SILENT; DUSTY, then STUDY): the same letters in a new
-// order, it pays 50% extra too, on top of anything else it is — an
-// ANAGRAM that is also a LINK is a rich word. A word that is the reverse
-// of a forged word counts as an ECHO, not an ANAGRAM, and a palindrome is
-// never an ANAGRAM of itself: ECHO takes precedence over ANAGRAM. A LADDER
-// word differs from a word already forged this round by exactly one letter
-// (CAT, then COT, then CUT — a word ladder, Lewis Carroll's classic): it
-// pays 50% extra too, on top of anything else it is — a LADDER that is
-// also a LINK is a rich word. A LADDER can never be an ECHO (a reverse
-// differs in an even number of letters) or an ANAGRAM (changing one letter
-// changes the letter set), so the three never collide. A NEST word contains
-// a word already forged this round inside itself (EAT, then BEAT, GREAT or
-// TREAT — a word swallowed whole by a longer word): it pays 50% extra too,
-// on top of anything else it is — a NEST that is also a LINK is a rich
-// word. A NEST can never be a LADDER (it is strictly longer than the word
-// it swallows), an ANAGRAM (different letter sets) or an ECHO (different
-// lengths), so it never collides with those either — it stacks with all of
-// them, and with MIRROR too (TENET swallows TEN and reads the same both
-// ways). A FUSE word is exactly two words already forged this round joined
-// together (SUN, then SHINE, then SUNSHINE; HORSE, then SEA, then SEAHORSE):
-// the forge fuses two pieces into one. It pays 50% extra too, on top of
-// anything else it is — a FUSE always also counts as a NEST (it swallows
-// both parts whole), the way a LOOP always counts as a LINK. A FUSE can
-// never be a LADDER, an ANAGRAM or an ECHO (those are same-length relations;
-// a FUSE is strictly longer than each of its parts), so it never collides
-// with those either — it stacks with all of them, and with MIRROR too.
-// A STAIR word's letters climb in alphabetical order, each letter at least
-// as high as the one before it (BELL, BEST, FIRST, GHOST, ALMOST — a word
-// that climbs the alphabet like a staircase): it pays 50% extra too, on
-// top of anything else it is — a STAIR that is also a LINK and a DOUBLE is
-// a rich word. A STAIR can never be a LOOP or a MIRROR (a word that starts
-// and ends on the same letter and climbs can only be one letter repeated),
-// so it never collides with those — but it stacks with everything else:
-// LINK, DOUBLE, ECHO, ANAGRAM, LADDER, NEST and FUSE all climb with it.
-// A STAIR is intrinsic, like MIRROR and DOUBLE: it needs no earlier word,
-// so it can fire on the very first forge of a round.
-// A SLIDE word's letters fall in alphabetical order, each letter at most
-// as high as the one before it (WON, POND, ROOF, WOLF — a word that slides
-// down the alphabet): it pays 50% extra too, on top of anything else it
-// is — a SLIDE that is also a LINK and a LADDER is a rich word. A SLIDE
-// can never be a LOOP or a MIRROR (a word that starts and ends on the same
-// letter and falls can only be one letter repeated), and it can never be a
-// STAIR (a word cannot climb and fall at once, unless every letter is the
-// same), so it never collides with those — but it stacks with everything
-// else: LINK, DOUBLE, ECHO, ANAGRAM, LADDER, NEST and FUSE all slide with
-// it. A SLIDE is intrinsic, like MIRROR, DOUBLE and STAIR: it needs no
-// earlier word, so it can fire on the very first forge of a round.
-// A PEAK word's letters rise to a single high point, then fall (BOOK,
-// MOON, APPLE, COOKIE, BLOOM — a word that climbs the alphabet and comes
-// back down): it pays 50% extra too, on top of anything else it is — a
-// PEAK that is also a LINK and a DOUBLE is a rich word. A PEAK can never
-// be a STAIR (a STAIR never falls) or a SLIDE (a SLIDE never rises), so
-// it never collides with those — but it stacks with everything else:
-// LINK, LOOP, DOUBLE, MIRROR, ECHO, ANAGRAM, LADDER, NEST and FUSE all
-// peak with it (DEED is a LOOP, a MIRROR, a DOUBLE and a PEAK at once).
-// A PEAK is intrinsic, like MIRROR, DOUBLE, STAIR and SLIDE: it needs no
-// earlier word, so it can fire on the very first forge of a round.
-// A VALLEY word's letters fall to a single low point, then rise (CAT,
-// BAG, WET, SAW — a word that dips down the alphabet and comes back up):
-// it pays 50% extra too, on top of anything else it is — a VALLEY that
-// is also a LINK and a LADDER is a rich word. A VALLEY can never be a
-// STAIR (a STAIR never falls) or a SLIDE (a SLIDE never rises), so it
-// never collides with those — but it stacks with everything else: LINK,
-// LOOP, DOUBLE, MIRROR, ECHO, ANAGRAM, LADDER, NEST, FUSE and PEAK all
-// valley with it (DAD is a LOOP, a MIRROR and a VALLEY at once). A
-// VALLEY is intrinsic, like MIRROR, DOUBLE, STAIR, SLIDE and PEAK: it
-// needs no earlier word, so it can fire on the very first forge of a
-// round. A VALLEY is the PEAK's mirror image: where a PEAK climbs then
-// falls, a VALLEY falls then climbs — and the two can never meet in one
-// word (a word cannot rise-then-fall and fall-then-rise at once, unless
-// every letter is the same).
-// LINKs in a row build a chain: each one in a row adds 10%, up to +50%.
-// The master word pays a flat bonus and ends the level.
+// Multipliers: theme +50%; LINK (starts with anchor) +50%; LOOP (starts AND
+// ends with anchor) x2, counts as LINK, keeps anchor; DOUBLE (doubled letter)
+// +25%; MIRROR (palindrome), ECHO (reverse of a forged word), ANAGRAM
+// (rearrangement of a forged word), LADDER (one letter off a forged word),
+// NEST (swallows a forged word whole), FUSE (exactly two forged words joined;
+// always a NEST too), STAIR (letters climb), SLIDE (letters fall), PEAK (rise
+// then fall), VALLEY (fall then rise), WAVE (zigzag every step), WEAVE (vowel
+// and consonant alternate), DUET (two DIFFERENT vowels side by side), UNISON
+// (a doubled vowel: AA, EE, II, OO, UU — the twin a DUET excludes) each x1.5.
+// Intrinsic (fire on the first forge): DOUBLE, MIRROR, STAIR, SLIDE, PEAK,
+// VALLEY, WAVE, WEAVE, DUET, UNISON. Never collide: ECHO/ANAGRAM/LADDER (a
+// reverse is an ECHO, never an ANAGRAM or LADDER); NEST/FUSE (strictly longer)
+// never a LADDER, ANAGRAM or ECHO; STAIR never a LOOP, MIRROR or SLIDE; SLIDE
+// never a LOOP, MIRROR or STAIR; PEAK never a STAIR or SLIDE; VALLEY never a
+// STAIR, SLIDE or PEAK; WAVE (4+ letters) never a STAIR, SLIDE, PEAK, VALLEY
+// or DOUBLE; WEAVE never a DOUBLE or a DUET; DUET never a WEAVE or MIRROR;
+// UNISON is always a DOUBLE, never a WAVE or WEAVE. LINKs in a row build a
+// chain: each adds 10%, up to +50%. The master word pays a flat bonus and
+// ends the level.
 export const THEME_MULTIPLIER = 1.5;
 export const LINK_MULTIPLIER = 1.5;
 export const LOOP_MULTIPLIER = 2;
@@ -132,6 +67,7 @@ export const VALLEY_MULTIPLIER = 1.5;
 export const WAVE_MULTIPLIER = 1.5;
 export const WEAVE_MULTIPLIER = 1.5;
 export const DUET_MULTIPLIER = 1.5;
+export const UNISON_MULTIPLIER = 1.5;
 export const CHAIN_STEP = 0.1;
 export const CHAIN_CAP = 1.5;
 export const MASTER_BONUS = 500;
@@ -167,7 +103,7 @@ export const BADGES = [
   { id: 'molten-keeper', name: 'Molten Keeper', desc: 'Go molten twice in one round' },
   { id: 'hoarder', name: 'Hoarder', desc: 'Forge 12 words in one round' },
   { id: 'grand-smith', name: 'Grand Smith', desc: 'Forge the WORDSMITH Master Word' },
-  { id: 'legend', name: 'Legend', desc: 'Finish level 76, Grand Forge' },
+  { id: 'legend', name: 'Legend', desc: 'Finish level 80, Grand Forge' },
   { id: 'loop-smith', name: 'Loop Smith', desc: 'Forge a LOOP word' },
   { id: 'chain-reaction', name: 'Chain Reaction', desc: 'Forge 5 LINKs in a row' },
   { id: 'molten-loop', name: 'Molten Loop', desc: 'Forge a LOOP while molten' },
@@ -200,6 +136,8 @@ export const BADGES = [
   { id: 'weave-alley', name: 'Weave Alley', desc: 'Forge 3 WEAVE words in one round' },
   { id: 'duet-smith', name: 'Duet Smith', desc: 'Forge a DUET word' },
   { id: 'duet-alley', name: 'Duet Alley', desc: 'Forge 3 DUET words in one round' },
+  { id: 'unison-smith', name: 'Unison Smith', desc: 'Forge a UNISON word' },
+  { id: 'unison-alley', name: 'Unison Alley', desc: 'Forge 3 UNISON words in one round' },
   { id: 'chain-master', name: 'Chain Master', desc: 'Reach a link chain of 8 in one round' },
   { id: 'collector', name: 'Collector', desc: 'Forge 5 theme words in one round' },
 ];
@@ -281,18 +219,22 @@ export const LEVELS = [
   { name: 'Boat', theme: 'boat', goal: 14, seconds: 240, master: 'BOAT', hint: 'B _ _ T' },
   { name: 'Audio', theme: 'audio', goal: 14, seconds: 240, master: 'AUDIO', hint: 'A _ _ _ O' },
   { name: 'Dream', theme: 'dream', goal: 14, seconds: 240, master: 'DREAM', hint: 'D _ _ _ M' },
+  { name: 'Moon', theme: 'moon', goal: 14, seconds: 240, master: 'MOON', hint: 'M _ _ N' },
+  { name: 'Green', theme: 'green', goal: 14, seconds: 240, master: 'GREEN', hint: 'G _ _ _ N' },
+  { name: 'Seed', theme: 'seed', goal: 14, seconds: 240, master: 'SEED', hint: 'S _ _ D' },
+  { name: 'Coffee', theme: 'coffee', goal: 14, seconds: 240, master: 'COFFEE', hint: 'C _ _ _ _ E' },
   { name: 'Grand Forge', theme: 'mixed', goal: 12, seconds: 210, master: 'WORDSMITH', hint: 'W _ _ _ _ _ _ _ H' },
 ];
 
 export const MODES = {
-  campaign: { name: 'Campaign', desc: '76 themed levels — forge the goal words before time runs out' },
+  campaign: { name: 'Campaign', desc: '80 themed levels — forge the goal words before time runs out' },
   blitz: { name: 'Blitz', desc: '90 seconds, endless rack — how much can you forge?' },
   zen: { name: 'Zen', desc: 'No timer — forge 15 words at your own pace' },
   daily: { name: 'Daily Forge', desc: "Today's puzzle — one master word, same for everyone" },
 };
 
 // Daily Forge: one master word a day (by day of the year), same for everyone.
-export const DAILY_MASTERS = ['EMBER', 'FORGE', 'ANVIL', 'FLAME', 'STEEL', 'CROWN', 'SILVER', 'GOLD', 'PEARL', 'RUBY', 'COPPER', 'BRONZE', 'CRYSTAL', 'MARBLE', 'OPAL', 'JADE', 'IVORY', 'AMBER', 'CORAL', 'ONYX', 'TOPAZ', 'SAPPHIRE', 'EMERALD', 'QUARTZ', 'GARNET', 'PLATINUM', 'TITANIUM', 'ZIRCON', 'AMETHYST', 'OBSIDIAN', 'MOONSTONE', 'SUNSTONE', 'TURQUOISE', 'MALACHITE', 'LAPIS', 'DIAMOND', 'AGATE', 'JASPER', 'PERIDOT', 'BERYL', 'CITRINE', 'FLINT', 'SPINEL', 'HEMATITE', 'MAGNETITE', 'BISMUTH', 'COBALT', 'NICKEL', 'ZINC', 'SLATE', 'GRANITE', 'BASALT', 'PUMICE', 'SULFUR', 'PEBBLE', 'BOULDER', 'ALLOY', 'INGOT', 'HAMMER', 'SPARK', 'WELD', 'GRIND', 'MOLD', 'APPLE', 'BOOK', 'COOKIE', 'BLOOM', 'MOON', 'DEED', 'NOON', 'CAT', 'RAIN', 'TEAL', 'TIGER', 'NIGHT', 'WET', 'SAW', 'WAVE', 'WIND', 'JUMP', 'SAND', 'LIVE', 'RIVER', 'WATER', 'PAPER', 'BANANA', 'PALACE', 'LEVEL', 'MUSIC', 'TOMATO', 'VENUS', 'BEACH', 'QUEEN', 'CLOUD', 'HOUSE', 'BREAD', 'TOAST', 'OCEAN'];
+export const DAILY_MASTERS = ['EMBER', 'FORGE', 'ANVIL', 'FLAME', 'STEEL', 'CROWN', 'SILVER', 'GOLD', 'PEARL', 'RUBY', 'COPPER', 'BRONZE', 'CRYSTAL', 'MARBLE', 'OPAL', 'JADE', 'IVORY', 'AMBER', 'CORAL', 'ONYX', 'TOPAZ', 'SAPPHIRE', 'EMERALD', 'QUARTZ', 'GARNET', 'PLATINUM', 'TITANIUM', 'ZIRCON', 'AMETHYST', 'OBSIDIAN', 'MOONSTONE', 'SUNSTONE', 'TURQUOISE', 'MALACHITE', 'LAPIS', 'DIAMOND', 'AGATE', 'JASPER', 'PERIDOT', 'BERYL', 'CITRINE', 'FLINT', 'SPINEL', 'HEMATITE', 'MAGNETITE', 'BISMUTH', 'COBALT', 'NICKEL', 'ZINC', 'SLATE', 'GRANITE', 'BASALT', 'PUMICE', 'SULFUR', 'PEBBLE', 'BOULDER', 'ALLOY', 'INGOT', 'HAMMER', 'SPARK', 'WELD', 'GRIND', 'MOLD', 'APPLE', 'BOOK', 'COOKIE', 'BLOOM', 'MOON', 'DEED', 'NOON', 'CAT', 'RAIN', 'TEAL', 'TIGER', 'NIGHT', 'WET', 'SAW', 'WAVE', 'WIND', 'JUMP', 'SAND', 'LIVE', 'RIVER', 'WATER', 'PAPER', 'BANANA', 'PALACE', 'LEVEL', 'MUSIC', 'TOMATO', 'VENUS', 'BEACH', 'QUEEN', 'CLOUD', 'HOUSE', 'BREAD', 'TOAST', 'OCEAN', 'AGREE', 'BREEZE', 'CHEESE', 'FLOOR', 'PROOF', 'SLEEP', 'SWEET'];
 export const DAILY_GOAL = 8;
 export const DAILY_SECONDS = 150;
 
