@@ -1,4 +1,4 @@
-// Dictionary: common English words, 3-9 letters, one template literal.
+// Dictionary: common words, 3-9 letters, one literal.
 export const DICTIONARY_WORDS =
   `able about above absent accent accept access accord accuse across action active actor actual acute
   adapt add admit adopt adult adventure advice advise affair affect afford afraid after again agent
@@ -281,7 +281,8 @@ export const DICTIONARY_WORDS =
   facetious eunoia miaoued audiotape eulogia outraise caesious authorise authorize behaviour euphoria
   sequoias dialogues prank quip banter chuckle mirth tease mock droll lark humour
   crosswalk streetcar downtown parkway barracks dazzle lustrous sunburst daybreak phosphor dewdrop nestling
-  blackbird strength scream sidewalk taxi bike metro combat clash flare glare`;
+  blackbird strength scream sidewalk taxi bike metro combat clash flare glare
+  queue queued queues beau aioli booing cooing quail aqueous liaison requiem squeak squeal beautify beauties gorgeous glorious furious studious copious previous nauseous hideous`;
 
 export const THEMES = {
   everyday: 'sun rise morning coffee bread house garden street window table chair clock book pen paper water light night sleep dream smile laugh friend family home work school shop',
@@ -378,6 +379,10 @@ export const THEMES = {
   spring: 'bloom flower garden rain sprout blossom meadow breeze sunny shower rainbow green leaf petal tulip daisy robin sparrow butterfly bee picnic grass seed plant bud fresh warm thaw stream brook frog duck kite cloud sun shade trail walk hike splash',
   battle: 'sword shield armor knight castle dragon warrior combat attack defend strike brave victory defeat charge arrow spear helmet fortress soldier captain army battle war fight clash siege guard weapon blade lance bow horse trumpet drum banner flag strength scream thrill',
   bright: 'shine glow spark flame lantern sunny golden radiant beam flash bright light sun star moon fire candle lamp torch neon vivid clear crystal diamond jewel pearl silver white yellow orange sunrise sunset dawn dusk blaze ember flare glare gleam splendid',
+  beauty: 'beauty pretty lovely gorgeous elegant graceful charming radiant splendid superb dazzling fair sweet nice fine bright clear fresh soft smooth gentle tender kind warm calm peaceful quiet still pure clean neat smart fancy grand noble royal proud brave bold glad',
+  curious: 'wonder eager keen puzzle mystery strange odd weird explore discover question ask seek search find learn study read think amaze surprise shock secret hidden magic peek peer gaze stare watch notice observe detect reveal expose solve crack quiz test exam',
+  precious: 'jewel gem gold rare dear treasure pearl ruby diamond crystal silver platinum sapphire emerald garnet topaz opal jade ivory amber coral onyx quartz agate jasper peridot beryl citrine flint spinel marble bronze copper nickel cobalt zinc slate granite basalt pumice',
+  gorgeous: 'lovely radiant splendid superb dazzling beautiful elegant graceful charming pretty fair sweet nice fine bright clear fresh soft smooth gentle tender kind warm calm peaceful quiet still pure clean neat smart fancy grand noble royal proud brave bold glad happy',
   mixed: 'sunrise kitchen animal space sport music ocean school weather garden travel word letter forge fire gold chain score level play game fun',
 };
 

@@ -1,4 +1,4 @@
-// Wiring: frame loop, input, screen-to-screen actions.
+// Frame loop, input, screen actions.
 import { BADGES, LEVELS } from './config.js';
 import { DICTIONARY } from './letters.js';
 import { makeAudio } from './audio.js';
@@ -23,7 +23,7 @@ const shot = params.get('shot');
 const engine = makeEngine(seed);
 const input = makeInput(canvas);
 const audio = makeAudio();
-// Test hook: the play-test reads the rack, anchor and counts here.
+// Test hook: play-test reads rack, anchor, counts.
 window.__lexiforge = { engine, LEVELS, BADGES, DICTIONARY, startRound, forgeWord, dailyInfo };
 
 let lastStatus = '';
@@ -34,7 +34,7 @@ function announce(text) {
   }
 }
 
-// A screenshot scene freezes the game in a staged state.
+// A scene freezes the game staged.
 if (shot) {
   const staged = stageShot(shot, engine);
   engine.screen = staged.screen;
@@ -110,7 +110,7 @@ function handleKeys() {
   }
   if (screen !== SCREEN_PLAY) return;
 
-  // In play: letters build the word, Enter forges, Backspace undoes.
+  // Play: letters build, Enter forges, Backspace undoes.
   for (let i = 0; i < pressed.length; i += 1) {
     const key = pressed[i];
     if (/^[A-Z]$/.test(key)) {

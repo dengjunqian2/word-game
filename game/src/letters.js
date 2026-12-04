@@ -1,8 +1,7 @@
-// Letter tiles: values, rack dealing, hint finder.
+// Letter tiles.
 import { LETTER_FREQ, LETTER_VALUES, MAX_WORD, RACK_SIZE } from './config.js';
 import { DICTIONARY_WORDS } from './words.js';
 
-// Dictionary as a Set (validation) and a list (dealing).
 export const DICTIONARY = new Set(DICTIONARY_WORDS.split(/\s+/).filter(Boolean));
 export const WORD_LIST = [...DICTIONARY].filter((w) => w.length >= 4 && w.length <= MAX_WORD);
 
@@ -10,19 +9,19 @@ export function letterValue(letter) {
   return LETTER_VALUES[letter] ?? 1;
 }
 
-/** Letter score, before bonuses. */
+/** Letter score, pre-bonus. */
 export function baseScore(word) {
   let sum = 0;
   for (const ch of word) sum += letterValue(ch);
   return sum;
 }
 
-/** One random letter, by English frequency. */
+/** One random letter, by frequency. */
 function randomLetter(rng) {
   return LETTER_FREQ[rng.int(LETTER_FREQ.length)];
 }
 
-/** Deal a rack from a random word's letters, fill randomly. */
+/** Deal a rack from a random word, fill randomly. */
 export function dealRack(rng, anchor) {
   const seed = rng.pick(WORD_LIST);
   const letters = seed.toUpperCase().split('');
@@ -33,14 +32,14 @@ export function dealRack(rng, anchor) {
   return rack;
 }
 
-/** First rack of a level: the master word's letters, shuffled. */
+/** First rack: master word's letters, shuffled. */
 export function dealMasterRack(rng, master) {
   const letters = master.split('');
   while (letters.length < RACK_SIZE) letters.push(randomLetter(rng));
   return rng.shuffle(letters.slice(0, RACK_SIZE)).map((letter) => ({ letter, used: false }));
 }
 
-/** If the anchor is missing, swap one tile for it. */
+/** Swap one tile in for a missing anchor. */
 export function ensureAnchor(rack, anchor, rng) {
   if (!anchor) return;
   if (rack.some((t) => t.letter === anchor && !t.used)) return;
@@ -49,7 +48,7 @@ export function ensureAnchor(rack, anchor, rng) {
   rack[rng.pick(free)].letter = anchor;
 }
 
-/** Refill used tiles with fresh letters, keeping the anchor. */
+/** Refill used tiles, keeping the anchor. */
 export function refillRack(rack, rng, anchor) {
   for (const tile of rack) {
     if (tile.used) {
@@ -61,7 +60,7 @@ export function refillRack(rack, rng, anchor) {
   ensureForgeable(rack, anchor, rng);
 }
 
-/** Can `word` be spelled from unused tiles? */
+/** Spellable from unused tiles? */
 export function canSpell(rack, word) {
   const counts = {};
   for (const tile of rack) {
@@ -74,7 +73,7 @@ export function canSpell(rack, word) {
   return true;
 }
 
-/** Longest forgeable word with the anchor; '' when none. */
+/** Longest forgeable word with anchor. */
 export function findHint(rack, anchor, rng) {
   const letters = rack.filter((t) => !t.used).map((t) => t.letter).join('');
   let best = '';
@@ -88,7 +87,7 @@ export function findHint(rack, anchor, rng) {
   return best;
 }
 
-/** Guarantee a forgeable word with the anchor; plant one if needed. */
+/** Guarantee forgeable; plant one if needed. */
 export function ensureForgeable(rack, anchor, rng) {
   if (!anchor) return;
   if (findHint(rack, anchor, rng)) return;

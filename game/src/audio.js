@@ -1,4 +1,4 @@
-// All sounds are synthesised (Web Audio API, no files); audio starts after the first key press or click.
+// Synthesised sounds (Web Audio, no files); start after first input.
 export function makeAudio() {
   let ctx = null;
   let muted = false;
