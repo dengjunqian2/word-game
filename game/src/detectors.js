@@ -225,6 +225,27 @@ export function isVaultWord(word) {
 // direction changes, the first a descent, with no flat step (BASKET,
 // MARKET, TRAVEL, HARVEST). The fall-first twin of CREST (two peaks);
 // the slope family gains its two-valleys member.
+// CREST — letters rise, fall, rise, then fall again: exactly three
+// direction changes, the first an ascent, with no flat step (CUSTOM,
+// EMBARK, ORANGE, DRAGON). The rise-first twin of TROUGH (two peaks);
+// the slope family gains its two-peaks member, completing the
+// three-change pair: TROUGH falls first, CREST rises first.
+export function isCrestWord(word) {
+  if (word.length < 5) return false;
+  const letters = [...word];
+  let prevDir = 0;
+  let firstDir = 0;
+  let changes = 0;
+  for (let i = 1; i < letters.length; i += 1) {
+    const d = Math.sign(letters[i].charCodeAt(0) - letters[i - 1].charCodeAt(0));
+    if (d === 0) return false;
+    if (firstDir === 0) firstDir = d;
+    else if (d !== prevDir) changes += 1;
+    prevDir = d;
+  }
+  return firstDir === 1 && changes === 3;
+}
+
 export function isTroughWord(word) {
   if (word.length < 5) return false;
   const letters = [...word];
@@ -274,5 +295,6 @@ export function intrinsicTags(word) {
   if (isLeapWord(word)) tags.push('LEAP');
   if (isVaultWord(word)) tags.push('VAULT');
   if (isTroughWord(word)) tags.push('TROUGH');
+  if (isCrestWord(word)) tags.push('CREST');
   return tags;
 }
