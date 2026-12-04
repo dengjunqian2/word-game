@@ -146,7 +146,7 @@ else: CAT is a VALLEY and a WEAVE at once (17 points before the WEAVE,
 25 with it); MADAM is a LOOP, a MIRROR, a WAVE and a WEAVE at once
 (88 points before the WEAVE, 132 with it). Like the other slope words
 it needs no earlier word, so it can fire on the very first forge of a
-round. 845 words in the dictionary weave — the most common letter
+round. 847 words in the dictionary weave — the most common letter
 pattern in English, and the one the slope family was missing: every
 word's letters now pay for their shape AND their sound.
 
@@ -157,7 +157,7 @@ vowel (OO in MOON, EE in SEED) is not a duet — the two vowels must be
 different. A DUET never collides with a WEAVE (a WEAVE never puts two
 vowels side by side), but it stacks with everything else: RAIN is a
 VALLEY and a DUET at once; BOAT is a WAVE and a DUET at once; COOKIE
-is a PEAK, a DUET and a UNISON at once (110 points). 803 words in the
+is a PEAK, a DUET and a UNISON at once (110 points). 806 words in the
 dictionary hold a duet
 — the sound of a word now pays alongside its shape: vowel pairs are
 the most singable sound in English, and spotting one in your rack is
@@ -173,7 +173,7 @@ everything else: NOON is a LOOP, a MIRROR, a PEAK and a UNISON at
 once (58 points); DEED is a LOOP, a MIRROR, a DOUBLE, a PEAK and a
 UNISON at once (87 points); COOKIE is a LINK, a DOUBLE, a PEAK, a
 DUET and a UNISON at once — five mechanics on one word, 110 points.
-267 words in the dictionary hold a unison, and the doubled vowel is
+268 words in the dictionary hold a unison, and the doubled vowel is
 the most visible sound in English: two of the same letter, side by
 side, is the first thing an eye catches on the rack.
 
@@ -198,13 +198,32 @@ A word with **no vowels at all** — CRY, DRY, RHYTHM, SYZYGY — is a
 **DRY** (×1.5). Vowels are AEIOU; Y is a consonant, so a word of
 consonants and Ys is dry of vowels. A DRY never collides with a WEAVE,
 a DUET, a UNISON, a MIRROR or a TWIN (all of those need a vowel) — but
-it stacks with everything else: TRYST is a LOOP, a WAVE and a DRY at
-once (70 points); GLYPH is a LINK, a PEAK and a DRY at once (61
-points); CRY is a LINK, a STAIR and a DRY at once (27 points). The
-alley runs CRY (27) into TRYST (26) into PSST (23 — a DOUBLE, a STAIR
-and a DRY at once), 76 points for three DRYs in one round. Only 32
-words in the dictionary hold no vowels, so spotting one is a find —
-and the one that pays for a word with no sound in it at all.
+it stacks with everything else: TRYST is a LOOP, a WAVE, a DRY and a
+CLUSTER at once (105 points); GLYPH is a LINK, a PEAK, a DRY and a
+CLUSTER at once (92 points); CRY is a LINK, a STAIR, a DRY and a
+CLUSTER at once (41 points). The alley runs CRY (41) into TRYST (39)
+into PSST (35 — a DOUBLE, a STAIR, a DRY and a CLUSTER at once), 115
+points for three DRYs in one round. Only 32 words in the dictionary
+hold no vowels, so spotting one is a find — and the one that pays for
+a word with no sound in it at all. Every DRY word is a CLUSTER too —
+a word with no vowels is all consonants — so the driest words on the
+rack pay twice.
+
+A word with **three or more consonants in a row** — STREET, SPRING,
+TRYST, STRENGTH — is a **CLUSTER** (×1.5). Vowels are AEIOU; Y is a
+consonant, so a run of consonants and Ys counts — TRYST holds S-T-Y,
+three in a row, and STRENGTH holds N-G-T-H, four. A CLUSTER never
+collides with a WEAVE (a WEAVE never puts two consonants side by
+side) — but it stacks with everything else: STREET is a LINK, a
+DOUBLE, a UNISON and a CLUSTER at once (37 points); BRIGHT is a LINK
+and a CLUSTER at once (39 points); SPRING is a LINK, a WAVE and a
+CLUSTER at once (44 points). The alley runs STREET (37) into TRYST
+(127) into THREE (63), 227 points for three CLUSTERs in one round.
+609 words in the dictionary hold a cluster — the most common letter
+pattern after the WEAVE — and every DRY word is a CLUSTER too (a word
+with no vowels is all consonants), so the driest words on the rack pay
+twice: CRY is a LINK, a STAIR, a DRY and a CLUSTER at once (41
+points), TRYST a LOOP, a WAVE, a DRY and a CLUSTER at once (105).
 
 A word holding **all five vowels** — SEQUOIA, FACETIOUS, EDUCATION —
 is a **QUINTET** (×1.5). A, E, I, O, U all in one word: the rarest
@@ -229,12 +248,12 @@ adds +5 seconds.
 Letters pay their value (rare letters pay more); longer words pay more;
 a streak of good forges raises your multiplier up to ×2.0; a theme word
 pays +50%; a LINK pays +50%; a LOOP pays ×2; a DOUBLE pays +25%; a MIRROR
-pays ×1.5; an ECHO pays ×1.5; an ANAGRAM pays ×1.5; a LADDER pays ×1.5; a NEST pays ×1.5; a FUSE pays ×1.5 (and always pays the NEST bonus too); a STAIR pays ×1.5; a SLIDE pays ×1.5; a PEAK pays ×1.5; a VALLEY pays ×1.5; a WAVE pays ×1.5; a WEAVE pays ×1.5; a DUET pays ×1.5; a UNISON pays ×1.5; a TWIN pays ×1.5; a DRY pays ×1.5; a QUINTET pays ×1.5; LINKs in a row build a chain (+10% each, up to +50%); the level's
+pays ×1.5; an ECHO pays ×1.5; an ANAGRAM pays ×1.5; a LADDER pays ×1.5; a NEST pays ×1.5; a FUSE pays ×1.5 (and always pays the NEST bonus too); a STAIR pays ×1.5; a SLIDE pays ×1.5; a PEAK pays ×1.5; a VALLEY pays ×1.5; a WAVE pays ×1.5; a WEAVE pays ×1.5; a DUET pays ×1.5; a UNISON pays ×1.5; a TWIN pays ×1.5; a DRY pays ×1.5; a QUINTET pays ×1.5; a CLUSTER pays ×1.5; LINKs in a row build a chain (+10% each, up to +50%); the level's
 **Master Word** pays +500 and finishes the level at once.
 
 ## Modes
 
-- **Campaign** — 92 themed levels (First Light, Kitchen, Animals, Space,
+- **Campaign** — 96 themed levels (First Light, Kitchen, Animals, Space,
   Sports, Music, Ocean, School, Weather, Garden, Travel, Master Forge,
   Forest, Winter, Castle, Desert, Jungle, Volcano, Summit, Farm, Circus,
   Market, Harbor, Workshop, Bakery, Theater, Mountain, Library, River,
@@ -245,15 +264,16 @@ pays ×1.5; an ECHO pays ×1.5; an ANAGRAM pays ×1.5; a LADDER pays ×1.5; a NE
   Warren, Cabin, Outback, Surf, Gale, Playground, Dunes, Paper, Tiger,
   Banana, Palace, Rain, Boat, Audio, Dream, Moon, Green, Seed,
   Coffee, Balloon, Success, Committee, Football, Rhythm, Glyph, Crypt,
-  Myth, Sequoia, Facetious, Education, Eunoia, Grand Forge).
+  Myth, Sequoia, Facetious, Education, Eunoia, Street, Spring, Battle,
+  Bright, Grand Forge).
   Forge the goal words before time runs out, or forge the Master Word.
 - **Blitz** — 90 seconds, endless rack, score attack.
 - **Zen** — no timer, forge 15 words at your own pace.
 - **Daily Forge** — one puzzle a day: the same master word for everyone,
-  a fresh rack seeded by the date, rotating through 126 forge words.
+  a fresh rack seeded by the date, rotating through 133 forge words.
   Come back tomorrow for a new one.
 
-58 badges to earn, best scores and unlocked levels saved in the browser.
+60 badges to earn, best scores and unlocked levels saved in the browser.
 
 ## Controls
 
