@@ -77,6 +77,16 @@ same-length rearrangement or reverse), and it needs both parts forged
 first — FIREFLY after only FIRE is a NEST, not a FUSE, until FLY is
 forged too.
 
+A word whose letters climb in alphabetical order — BELL, BEST, FIRST,
+GHOST, ALMOST — is a **STAIR** (×1.5). Each letter at least as high as
+the one before it: a word that climbs the alphabet like a staircase. A
+STAIR needs no earlier word, so it can fire on the very first forge of
+a round, and it stacks with everything it can meet: BELL is a LINK, a
+DOUBLE and a STAIR at once; NOT is an ECHO and a STAIR; BEST is a
+LADDER and a STAIR. A STAIR can never be a LOOP or a MIRROR (a climbing
+word that starts and ends on the same letter can only be one letter
+repeated).
+
 ## The furnace
 
 Every forged word adds heat. At full heat the forge goes **MOLTEN** for
@@ -88,26 +98,26 @@ adds +5 seconds.
 Letters pay their value (rare letters pay more); longer words pay more;
 a streak of good forges raises your multiplier up to ×2.0; a theme word
 pays +50%; a LINK pays +50%; a LOOP pays ×2; a DOUBLE pays +25%; a MIRROR
-pays ×1.5; an ECHO pays ×1.5; an ANAGRAM pays ×1.5; a LADDER pays ×1.5; a NEST pays ×1.5; a FUSE pays ×1.5 (and always pays the NEST bonus too); LINKs in a row build a chain (+10% each, up to +50%); the level's
+pays ×1.5; an ECHO pays ×1.5; an ANAGRAM pays ×1.5; a LADDER pays ×1.5; a NEST pays ×1.5; a FUSE pays ×1.5 (and always pays the NEST bonus too); a STAIR pays ×1.5; LINKs in a row build a chain (+10% each, up to +50%); the level's
 **Master Word** pays +500 and finishes the level at once.
 
 ## Modes
 
-- **Campaign** — 48 themed levels (First Light, Kitchen, Animals, Space,
+- **Campaign** — 52 themed levels (First Light, Kitchen, Animals, Space,
   Sports, Music, Ocean, School, Weather, Garden, Travel, Master Forge,
   Forest, Winter, Castle, Desert, Jungle, Volcano, Summit, Farm, Circus,
   Market, Harbor, Workshop, Bakery, Theater, Mountain, Library, River,
   Island, Village, Meadow, Observatory, Vineyard, Lighthouse, Foundry,
   Orchard, Museum, Aurora, Canyon, Safari, Glacier, Comet, Beach,
-  Rainforest, Arctic, Spaceport, Grand Forge).
+  Rainforest, Arctic, Spaceport, Zoo, Cavern, Prairie, Lagoon, Grand Forge).
   Forge the goal words before time runs out, or forge the Master Word.
 - **Blitz** — 90 seconds, endless rack, score attack.
 - **Zen** — no timer, forge 15 words at your own pace.
 - **Daily Forge** — one puzzle a day: the same master word for everyone,
-  a fresh rack seeded by the date, rotating through 49 forge words.
+  a fresh rack seeded by the date, rotating through 56 forge words.
   Come back tomorrow for a new one.
 
-36 badges to earn, best scores and unlocked levels saved in the browser.
+38 badges to earn, best scores and unlocked levels saved in the browser.
 
 ## Controls
 
