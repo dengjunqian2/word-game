@@ -110,7 +110,7 @@ function handleKeys() {
   }
   if (screen !== SCREEN_PLAY) return;
 
-  
+
   for (let i = 0; i < pressed.length; i += 1) {
     const key = pressed[i];
     if (/^[A-Z]$/.test(key)) {
