@@ -96,8 +96,8 @@ function handleKeys() {
     if (take('Escape')) { engine.screen = SCREEN_TITLE; audio.click(); }
     if (take('ArrowLeft')) { engine.levelChoice = Math.max(0, engine.levelChoice - 1); audio.click(); }
     if (take('ArrowRight')) { engine.levelChoice = Math.min(LEVELS.length - 1, engine.levelChoice + 1); audio.click(); }
-    if (take('ArrowUp')) { engine.levelChoice = Math.max(0, engine.levelChoice - 8); audio.click(); }
-    if (take('ArrowDown')) { engine.levelChoice = Math.min(LEVELS.length - 1, engine.levelChoice + 8); audio.click(); }
+    if (take('ArrowUp')) { engine.levelChoice = Math.max(0, engine.levelChoice - 7); audio.click(); }
+    if (take('ArrowDown')) { engine.levelChoice = Math.min(LEVELS.length - 1, engine.levelChoice + 7); audio.click(); }
     if (take('Enter')) openLevel(engine.levelChoice);
     return;
   }

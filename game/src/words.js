@@ -230,7 +230,7 @@ export const DICTIONARY_WORDS =
   'workshop nails grind weld mold clang vise clamp sharpen temper quench sparks furnace ' +
   'pleat stale crate caret vile pore vase worn teas eats angel glean plea mite demon notes tones tare arts tars mead dame enlist inlets buttercup stargazer grapevine platinum titanium zircon vintage hillside signal hopper ladybug kite ant pollen nectar sprout barrel cork aged ' +
   'lace seam cot cop hog bust peer weed elevate amethyst moonstone sunstone foundry ingot crucible graft juicy statue fossil relic roman greek scroll bead dinosaur arctic borealis australis plasma ribbon violet ' +
-  'nesting greatest beaten eaten hearty restart artist keyboard firefly dragonfly speedboat houseboat helper cooker sweeper cleaner football beryl citrine spinel rhino hippo antelope baboon acacia baobab jeep berg streak teardrop moonbeam sunlight daylight backbone wishbone crossbow longbow firework seaside seasick airfield seaport bookshelf hotdog weekend raindrop spaceship spaceport air hot brow lash bow hematite magnetite bismuth cobalt nickel zinc ';
+  'nesting greatest beaten eaten hearty restart artist keyboard firefly dragonfly speedboat houseboat helper cooker sweeper cleaner football beryl citrine spinel rhino hippo antelope baboon acacia baobab jeep berg streak teardrop moonbeam sunlight daylight backbone wishbone crossbow longbow firework seaside seasick airfield seaport bookshelf hotdog weekend raindrop spaceship spaceport air hot brow lash bow hematite magnetite bismuth cobalt nickel zinc abhor alum amp ants befit bells bits bows buns chintz cops cots cups deft deity dewy dill dims elms fins firs fits flop ghost gilt gins girt hilt hips hits hops mineral opts pest ';
 
 export const THEMES = {
   everyday: 'sun rise morning coffee bread house garden street window table chair clock book pen paper water light night sleep dream smile laugh friend family home work school shop',
@@ -279,6 +279,10 @@ export const THEMES = {
   rainforest: 'rain forest jungle monkey parrot toucan orchid panther cheetah sloth tapir macaw anaconda boa bamboo swamp marsh humid tribal safari liana kapok mahogany teak hibiscus canopy vine leaf green tree frog snake bird flower fruit palm river stream mist warm',
   arctic: 'ice snow frost cold freeze frozen winter polar arctic berg sled ski skate seal whale penguin fjord cliff wind storm white blue crack melt water stream cave peak ridge summit climb boots rope guide camp fire scarf glove mitten aurora',
   spaceport: 'star rocket ship launch orbit planet galaxy comet meteor shuttle station spaceport starship spaceship satellite astronaut cosmonaut moonlight starlight solar lunar stellar cosmic nebula quasar pulsar andromeda celestial orbital astronomy solstice equinox zenith mercury venus jupiter saturn uranus neptune pluto',
+  zoo: 'zoo lion tiger bear monkey elephant giraffe zebra kangaroo penguin snake frog turtle parrot peacock flamingo gorilla hippo rhino leopard cheetah hyena jackal gazelle antelope baboon ostrich vulture eagle owl fox wolf deer horse cow pig sheep goat duck goose',
+  cavern: 'cave rock stone crystal gem tunnel dark deep damp echo drip mineral bat moss shadow slate granite basalt pumice sulfur quartz flint agate jasper garnet peridot turquoise lapis malachite diamond emerald sapphire opal jade ivory marble boulder pebble grotto cavern',
+  prairie: 'prairie grass wheat corn field farm sun flower sunflower harvest tractor plow silo pasture orchard vineyard miller churn thresh shears saddle corral shepherd cowboy wrangler haystack scarecrow cornfield barnyard farmhouse henhouse pigpen mule oxen fleece shear trough pitchfork hoe livestock',
+  lagoon: 'lagoon sea sand beach shore tide coral reef shell pearl sail boat ship storm surf dive deep blue salt foam coast ocean sun breeze wave crab starfish seahorse jellyfish seashell seashore atoll bayou estuary fjord seasick seaside seaport whirlpool abyss',
   mixed: 'sunrise kitchen animal space sport music ocean school weather garden travel word letter forge fire gold chain score level play game fun',
 };
 
@@ -325,5 +329,9 @@ export const MASTER_WORDS = {
   rainforest: 'PARROT',
   arctic: 'PENGUIN',
   spaceport: 'STARSHIP',
+  zoo: 'GIRAFFE',
+  cavern: 'CRYSTAL',
+  prairie: 'SUNFLOWER',
+  lagoon: 'MERMAID',
   mixed: 'LEXIFORGE',
 };
