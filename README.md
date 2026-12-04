@@ -108,6 +108,20 @@ LINK and a DOUBLE and a PEAK is a rich word, and DEED is a LOOP, a
 MIRROR, a DOUBLE and a PEAK at once. Like the other slope words it needs
 no earlier word, so it can fire on the very first forge of a round.
 
+A word whose letters fall to a low point, then rise — CAT, BAG, WET,
+SAW — is a **VALLEY** (×1.5). Each letter at most as high as the one
+before it until the valley, then at least as high after it: a word that
+dips down the alphabet and comes back up. A VALLEY can never be a STAIR
+(a STAIR never falls) or a SLIDE (a SLIDE never rises), and it can never
+be a PEAK (a PEAK rises then falls; a VALLEY falls then rises — the two
+can never meet in one word), so it never collides with those — but it
+stacks with everything else: a LINK and a LADDER and a VALLEY is a rich
+word, and DAD is a LOOP, a MIRROR and a VALLEY at once. Like the other
+slope words it needs no earlier word, so it can fire on the very first
+forge of a round. VALLEY completes the slope quartet: STAIR climbs,
+SLIDE falls, PEAK climbs then falls, VALLEY falls then climbs — the
+shape of every word on the rack now pays.
+
 ## The furnace
 
 Every forged word adds heat. At full heat the forge goes **MOLTEN** for
@@ -119,27 +133,28 @@ adds +5 seconds.
 Letters pay their value (rare letters pay more); longer words pay more;
 a streak of good forges raises your multiplier up to ×2.0; a theme word
 pays +50%; a LINK pays +50%; a LOOP pays ×2; a DOUBLE pays +25%; a MIRROR
-pays ×1.5; an ECHO pays ×1.5; an ANAGRAM pays ×1.5; a LADDER pays ×1.5; a NEST pays ×1.5; a FUSE pays ×1.5 (and always pays the NEST bonus too); a STAIR pays ×1.5; a SLIDE pays ×1.5; a PEAK pays ×1.5; LINKs in a row build a chain (+10% each, up to +50%); the level's
+pays ×1.5; an ECHO pays ×1.5; an ANAGRAM pays ×1.5; a LADDER pays ×1.5; a NEST pays ×1.5; a FUSE pays ×1.5 (and always pays the NEST bonus too); a STAIR pays ×1.5; a SLIDE pays ×1.5; a PEAK pays ×1.5; a VALLEY pays ×1.5; LINKs in a row build a chain (+10% each, up to +50%); the level's
 **Master Word** pays +500 and finishes the level at once.
 
 ## Modes
 
-- **Campaign** — 60 themed levels (First Light, Kitchen, Animals, Space,
+- **Campaign** — 64 themed levels (First Light, Kitchen, Animals, Space,
   Sports, Music, Ocean, School, Weather, Garden, Travel, Master Forge,
   Forest, Winter, Castle, Desert, Jungle, Volcano, Summit, Farm, Circus,
   Market, Harbor, Workshop, Bakery, Theater, Mountain, Library, River,
   Island, Village, Meadow, Observatory, Vineyard, Lighthouse, Foundry,
   Orchard, Museum, Aurora, Canyon, Safari, Glacier, Comet, Beach,
   Rainforest, Arctic, Spaceport, Zoo, Cavern, Prairie, Lagoon, Festival,
-  Swamp, Tundra, Reef, Grove, Bookshop, Sweetshop, Blossom, Grand Forge).
+  Swamp, Tundra, Reef, Grove, Bookshop, Sweetshop, Blossom, Willow,
+  Warren, Cabin, Outback, Grand Forge).
   Forge the goal words before time runs out, or forge the Master Word.
 - **Blitz** — 90 seconds, endless rack, score attack.
 - **Zen** — no timer, forge 15 words at your own pace.
 - **Daily Forge** — one puzzle a day: the same master word for everyone,
-  a fresh rack seeded by the date, rotating through 70 forge words.
+  a fresh rack seeded by the date, rotating through 77 forge words.
   Come back tomorrow for a new one.
 
-42 badges to earn, best scores and unlocked levels saved in the browser.
+44 badges to earn, best scores and unlocked levels saved in the browser.
 
 ## Controls
 
