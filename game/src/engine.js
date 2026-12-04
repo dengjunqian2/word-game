@@ -3,7 +3,7 @@
 import {
   BADGES, BLITZ_SECONDS, CHAIN_CAP, CHAIN_STEP, DAILY_GOAL, DAILY_MASTERS, DAILY_SECONDS, ANAGRAM_MULTIPLIER, DOUBLE_MULTIPLIER, ECHO_MULTIPLIER, HEAT_PER_WORD, HINTS_PER_ROUND, LADDER_MULTIPLIER, LENGTH_BONUS_PER_LETTER,
   LEVELS, LINK_MULTIPLIER, LOOP_MULTIPLIER, MASTER_BONUS, MAX_WORD, MIN_WORD, MIRROR_MULTIPLIER, MOLTEN_BONUS_SECONDS, MOLTEN_MAX_SECONDS,
-  MOLTEN_MULTIPLIER, MOLTEN_SECONDS, NEST_MULTIPLIER, REDRAW_COST, REDRAW_TILES, HINT_COST, FUSE_MULTIPLIER, STAIR_MULTIPLIER, SLIDE_MULTIPLIER, PEAK_MULTIPLIER, VALLEY_MULTIPLIER, WAVE_MULTIPLIER, WEAVE_MULTIPLIER, DUET_MULTIPLIER, UNISON_MULTIPLIER, TWIN_MULTIPLIER, DRY_MULTIPLIER,
+  MOLTEN_MULTIPLIER, MOLTEN_SECONDS, NEST_MULTIPLIER, REDRAW_COST, REDRAW_TILES, HINT_COST, FUSE_MULTIPLIER, STAIR_MULTIPLIER, SLIDE_MULTIPLIER, PEAK_MULTIPLIER, VALLEY_MULTIPLIER, WAVE_MULTIPLIER, WEAVE_MULTIPLIER, DUET_MULTIPLIER, UNISON_MULTIPLIER, TWIN_MULTIPLIER, DRY_MULTIPLIER, QUINTET_MULTIPLIER,
   STREAK_CAP, STREAK_STEP, THEME_MULTIPLIER, ZEN_GOAL,
 } from './config.js';
 import { makeRng } from './random.js';
@@ -59,22 +59,21 @@ export function makeEngine(seed) {
     score: 0,
     // A round in progress.
     round: null,
-    // Floating "+120" feedback entries, drawn by render.js.
+    // Floating "+120" feedback entries.
     floats: [],
-    // Rising ember particles, drawn by render.js.
+    // Rising ember particles.
     embers: [],
-    // The last message shown to the player ("Not a word", ...).
+    // The last message shown to the player.
     message: '',
     messageKind: '',
-    // Badges earned this round, for the end screen.
+    // Badges earned this round.
     newBadges: [],
     muted: false,
-    // Title screen menu selection (0 Campaign, 1 Blitz, 2 Zen, 3 How to Play).
+    // Title screen menu selection (0 Campaign, 1 Blitz, 2 Zen, 3 Daily, 4 How to Play).
     titleChoice: 0,
     // Level select selection.
     levelChoice: 0,
-    // How-to page scroll is fixed; nothing to track.
-    stats: { forged: 0, bestWord: '', bestWordScore: 0, themeWords: 0, links: 0, loops: 0, doubles: 0, mirrors: 0, echoes: 0, anagrams: 0, ladders: 0, nests: 0, fuses: 0, stairs: 0, slides: 0, peaks: 0, valleys: 0, waves: 0, weaves: 0, duets: 0, unisons: 0, twins: 0, drys: 0, maxChainCombo: 0, moltenCount: 0, misses: 0, consecMisses: 0, moltenWords: 0, startTime: 0, lastForgeAt: 0, forgeTimes: [] },
+    stats: { forged: 0, bestWord: '', bestWordScore: 0, themeWords: 0, links: 0, loops: 0, doubles: 0, mirrors: 0, echoes: 0, anagrams: 0, ladders: 0, nests: 0, fuses: 0, stairs: 0, slides: 0, peaks: 0, valleys: 0, waves: 0, weaves: 0, duets: 0, unisons: 0, twins: 0, drys: 0, quintets: 0, maxChainCombo: 0, moltenCount: 0, misses: 0, consecMisses: 0, moltenWords: 0, startTime: 0, lastForgeAt: 0, forgeTimes: [] },
   };
 
   for (let i = 0; i < 26; i += 1) {
@@ -83,7 +82,7 @@ export function makeEngine(seed) {
   return engine;
 }
 
-/** Daily Forge puzzle for today: the date, a seed from it, and the day's master word. */
+/** Daily Forge puzzle for today: date, seed, and the day's master word. */
 export function dailyInfo() {
   const now = new Date();
   const year = now.getFullYear();
@@ -107,7 +106,7 @@ export function startRound(engine, mode, levelIndex) {
   engine.floats = [];
   engine.message = '';
   engine.newBadges = [];
-  engine.stats = { forged: 0, bestWord: '', bestWordScore: 0, themeWords: 0, links: 0, loops: 0, doubles: 0, mirrors: 0, echoes: 0, anagrams: 0, ladders: 0, nests: 0, fuses: 0, stairs: 0, slides: 0, peaks: 0, valleys: 0, waves: 0, weaves: 0, duets: 0, unisons: 0, twins: 0, drys: 0, maxChainCombo: 0, moltenCount: 0, misses: 0, consecMisses: 0, moltenWords: 0, startTime: 0, lastForgeAt: 0, forgeTimes: [] };
+  engine.stats = { forged: 0, bestWord: '', bestWordScore: 0, themeWords: 0, links: 0, loops: 0, doubles: 0, mirrors: 0, echoes: 0, anagrams: 0, ladders: 0, nests: 0, fuses: 0, stairs: 0, slides: 0, peaks: 0, valleys: 0, waves: 0, weaves: 0, duets: 0, unisons: 0, twins: 0, drys: 0, quintets: 0, maxChainCombo: 0, moltenCount: 0, misses: 0, consecMisses: 0, moltenWords: 0, startTime: 0, lastForgeAt: 0, forgeTimes: [] };
 
   const level = mode === 'campaign' ? LEVELS[levelIndex] : null;
   const daily = mode === 'daily' ? dailyInfo() : null;
@@ -117,13 +116,10 @@ export function startRound(engine, mode, levelIndex) {
   const goal = mode === 'campaign' ? level.goal : mode === 'zen' ? ZEN_GOAL : mode === 'daily' ? DAILY_GOAL : Infinity;
   const seconds = mode === 'campaign' ? level.seconds : mode === 'blitz' ? BLITZ_SECONDS : mode === 'daily' ? DAILY_SECONDS : Infinity;
 
-  // Daily rounds are seeded by the date, so every player gets the same
-  // puzzle on the same day. The first rack holds the master word's
-  // letters in campaign and daily; any rack in blitz/zen.
+  // Daily rounds are seeded by the date, so everyone gets the same puzzle.
   const roundRng = daily ? makeRng(daily.seed) : rng;
   const rack = mode === 'campaign' || mode === 'daily' ? dealMasterRack(roundRng, master) : dealRack(roundRng, '');
-  // The anchor starts as the master word's first letter in campaign and
-  // daily, else random.
+  // The anchor starts as the master word's first letter in campaign and daily.
   const anchor = mode === 'campaign' || mode === 'daily' ? master[0] : rack[roundRng.int(rack.length)].letter;
   ensureAnchor(rack, anchor, roundRng);
   ensureForgeable(rack, anchor, roundRng);
@@ -180,7 +176,7 @@ export function pickTile(engine, index) {
   return true;
 }
 
-/** Take the last letter of the current word back to the rack. */
+/** Take the last letter back to the rack. */
 export function unpickLast(engine) {
   const round = engine.round;
   if (!round || round.word.length === 0) return false;
@@ -189,14 +185,14 @@ export function unpickLast(engine) {
   return true;
 }
 
-/** Clear the whole current word back to the rack. */
+/** Clear the current word back to the rack. */
 export function clearWord(engine) {
   const round = engine.round;
   if (!round) return;
   while (round.word.length > 0) unpickLast(engine);
 }
 
-/** Shuffle the rack tiles (free). Unused tiles only; the word stays put. */
+/** Shuffle the rack (free): unused tiles only, the word stays put. */
 export function shuffleRack(engine) {
   const round = engine.round;
   if (!round || round.over) return;
@@ -236,9 +232,7 @@ export function useHint(engine) {
 }
 
 /**
- * Forge the current word. Returns { ok, reason } — and on success the
- * points, tags and whether the round ended. The anchor becomes the last
- * letter of the forged word, chaining the next word to this one.
+ * Forge the current word: returns { ok, reason }, and on success the points and tags. The anchor becomes the word's last letter.
  */
 export function forgeWord(engine) {
   const round = engine.round;
@@ -262,10 +256,10 @@ export function forgeWord(engine) {
   if (!isMaster && !DICTIONARY.has(word.toLowerCase())) return fail('Not a word');
   if (round.chain.includes(word)) return fail('Already forged this round');
 
-  // Score: letter values, length bonus, streak, theme, LINK (+50%), LOOP (x2,
-  // counts as LINK, keeps anchor), DOUBLE (+25%), MIRROR, ECHO, ANAGRAM, LADDER,
-  // NEST, FUSE, STAIR, SLIDE, PEAK, VALLEY, WAVE, WEAVE, DUET, UNISON, TWIN, DRY
-  // each x1.5, stacking (full rules: how-to screen). LINKs in a row +10%, cap +50%.
+  // Score: letter values, length bonus, streak, theme, LINK (+50%), LOOP (x2),
+  // DOUBLE (+25%), MIRROR, ECHO, ANAGRAM, LADDER, NEST, FUSE, STAIR, SLIDE,
+  // PEAK, VALLEY, WAVE, WEAVE, DUET, UNISON, TWIN, DRY, QUINTET each x1.5,
+  // stacking (full rules: how-to screen). LINKs in a row +10%, cap +50%.
   const isTheme = round.themeSet.has(word);
   const isLink = word[0] === round.anchor;
   const isLoop = isLink && word[word.length - 1] === round.anchor;
@@ -283,7 +277,7 @@ export function forgeWord(engine) {
       if (i !== j && round.chain[i] + round.chain[j] === word) { isFuse = true; break; }
     }
   }
-  // Slope words, all intrinsic: STAIR climbs, SLIDE falls (neither ever a LOOP/MIRROR or each other); PEAK rises then falls, never a STAIR/SLIDE.
+  // Slope words, all intrinsic: STAIR climbs, SLIDE falls, PEAK rises then falls.
   const isStair = word === [...word].sort().join('');
   const isSlide = word === [...word].sort().reverse().join('');
   const isPeak = (() => {
@@ -298,7 +292,7 @@ export function forgeWord(engine) {
     const fell = letters.slice(p + 1).some((c, i) => c < letters[p + i]);
     return rose && fell;
   })();
-  // VALLEY falls to a low point then rises — never a STAIR, SLIDE or PEAK.
+  // VALLEY falls to a low point then rises.
   const isValley = (() => {
     if (word.length < 3) return false;
     const letters = [...word];
@@ -311,7 +305,7 @@ export function forgeWord(engine) {
     const rose = letters.slice(p + 1).some((c, i) => c > letters[p + i]);
     return fell && rose;
   })();
-  // WAVE zigzags up and down at every step — never a DOUBLE; for 4+ letters never a STAIR, SLIDE, PEAK or VALLEY.
+  // WAVE zigzags up and down at every step.
   const isWave = (() => {
     if (word.length < 3) return false;
     const letters = [...word];
@@ -324,7 +318,7 @@ export function forgeWord(engine) {
     }
     return true;
   })();
-  // WEAVE alternates vowel and consonant (Y is a consonant) — never a DOUBLE.
+  // WEAVE alternates vowel and consonant (Y is a consonant).
   const isWeave = (() => {
     if (word.length < 3) return false;
     const letters = [...word];
@@ -334,7 +328,7 @@ export function forgeWord(engine) {
     }
     return true;
   })();
-  // DUET holds two DIFFERENT vowels side by side; a doubled vowel is not a duet, and never a WEAVE.
+  // DUET holds two DIFFERENT vowels side by side.
   const isDuet = (() => {
     if (word.length < 3) return false;
     const letters = [...word];
@@ -344,16 +338,18 @@ export function forgeWord(engine) {
     }
     return false;
   })();
-  // UNISON holds a doubled vowel. Always a DOUBLE too; never a WAVE or a WEAVE.
+  // UNISON holds a doubled vowel (always a DOUBLE too).
   const isUnison = /(AA|EE|II|OO|UU)/.test(word);
-  // TWIN holds two DIFFERENT doubled letters. Always a DOUBLE too; never a WAVE or a WEAVE.
+  // TWIN holds two DIFFERENT doubled letters (always a DOUBLE too).
   const isTwin = (() => {
     const seen = new Set();
     for (let i = 1; i < word.length; i += 1) if (word[i] === word[i - 1]) seen.add(word[i]);
     return seen.size >= 2;
   })();
-  // DRY holds no vowels at all (AEIOU; Y is a consonant). Never a WEAVE, DUET, UNISON, MIRROR or TWIN; a DOUBLE only when it doubles a consonant.
+  // DRY holds no vowels at all (Y is a consonant).
   const isDry = ![...word].some((c) => 'AEIOU'.includes(c));
+  // QUINTET holds all five vowels; in this dictionary none is a WEAVE, UNISON, TWIN or DRY.
+  const isQuintet = ['A', 'E', 'I', 'O', 'U'].every((v) => word.includes(v));
   const newCombo = isLink ? (round.chainCombo || 0) + 1 : 0;
   const comboMult = isLink ? Math.min(1 + CHAIN_STEP * (newCombo - 1), CHAIN_CAP) : 1;
   let points = baseScore(word);
@@ -380,6 +376,7 @@ export function forgeWord(engine) {
   if (isUnison) points *= UNISON_MULTIPLIER;
   if (isTwin) points *= TWIN_MULTIPLIER;
   if (isDry) points *= DRY_MULTIPLIER;
+  if (isQuintet) points *= QUINTET_MULTIPLIER;
   points *= comboMult;
   if (round.moltenLeft > 0) points *= MOLTEN_MULTIPLIER;
   points = Math.round(points);
@@ -482,6 +479,11 @@ export function forgeWord(engine) {
     if (stats.drys === 1) grantBadge(engine, 'dry-smith');
     if (stats.drys === 3) grantBadge(engine, 'dry-alley');
   }
+  if (isQuintet) {
+    stats.quintets += 1;
+    if (stats.quintets === 1) grantBadge(engine, 'quintet-smith');
+    if (stats.quintets === 3) grantBadge(engine, 'quintet-alley');
+  }
   round.chainCombo = newCombo;
   if (newCombo > stats.maxChainCombo) stats.maxChainCombo = newCombo;
   if (newCombo === 5) grantBadge(engine, 'chain-reaction');
@@ -500,7 +502,7 @@ export function forgeWord(engine) {
   if (stats.themeWords === 5) grantBadge(engine, 'collector');
   if (stats.consecMisses >= 2) grantBadge(engine, 'comeback');
   stats.consecMisses = 0;
-  // Speedy: 3 words within the first 20 seconds of the round.
+  // Speedy: 3 words within the first 20 seconds.
   stats.forgeTimes.push((Date.now() - round.startedAt) / 1000);
   if (stats.forgeTimes.length >= 3 && stats.forgeTimes[2] <= 20) grantBadge(engine, 'speedy');
 
@@ -526,6 +528,7 @@ export function forgeWord(engine) {
   if (isUnison) tags.push('UNISON!');
   if (isTwin) tags.push('TWIN!');
   if (isDry) tags.push('DRY!');
+  if (isQuintet) tags.push('QUINTET!');
   if (newCombo >= 2) tags.push(`CHAIN x${newCombo}`);
   if (round.moltenLeft > 0) tags.push('MOLTEN x2');
   if (streakMult > 1.01) tags.push(`STREAK x${Math.min(streakMult, STREAK_CAP).toFixed(1)}`);
@@ -537,7 +540,7 @@ export function forgeWord(engine) {
   round.chain.push(word);
   round.anchor = word[word.length - 1];
 
-  // Furnace: heat up, molten when full; forging in molten extends it.
+  // Furnace: heat up, molten when full.
   if (round.moltenLeft > 0) {
     round.moltenLeft = Math.min(MOLTEN_MAX_SECONDS, round.moltenLeft + MOLTEN_BONUS_SECONDS);
     stats.moltenWords += 1;
@@ -559,7 +562,7 @@ export function forgeWord(engine) {
   refillRack(round.rack, engine.rng, round.anchor);
   round.word = [];
 
-  // Did the round end? Master word or goal reached wins; blitz/zen run on.
+  // Round end: master word or goal reached wins.
   if (isMaster || stats.forged >= round.goal) {
     endRound(engine, true);
     return { ok: true, points, tags, won: true, master: isMaster };
@@ -567,7 +570,7 @@ export function forgeWord(engine) {
   return { ok: true, points, tags, won: false };
 }
 
-/** Grant a badge once, recording it for the end screen and the save. */
+/** Grant a badge once. */
 export function grantBadge(engine, id) {
   if (!BADGES.some((b) => b.id === id)) return;
   if (engine.save.badges.includes(id)) return;
@@ -576,7 +579,7 @@ export function grantBadge(engine, id) {
   saveSave(engine.save);
 }
 
-/** Finish a round: record bests, unlock the next level, set the screen. */
+/** Finish a round: record bests, unlock the next level. */
 export function endRound(engine, won) {
   const round = engine.round;
   if (!round || round.over) return;
@@ -611,7 +614,7 @@ export function endRound(engine, won) {
   }
 }
 
-/** Advance timers by dt seconds; called every frame while playing. */
+/** Advance timers by dt seconds. */
 export function tick(engine, dt) {
   const round = engine.round;
   if (!round || round.over || engine.screen !== SCREEN_PLAY) return { tickSecond: false };

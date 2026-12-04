@@ -1,5 +1,4 @@
-// Screenshot scenes behind ?shot=play|howto|molten|end: each builds a real
-// game state through the engine, then freezes it (render only, no simulation).
+// Screenshot scenes (?shot=play|howto|molten|end): a real game state, frozen (render only).
 import { SCREEN_HOWTO, SCREEN_LEVEL_DONE, SCREEN_PLAY, startRound } from './engine.js';
 
 function setRack(round, letters) {
@@ -19,31 +18,31 @@ function buildWord(round, word) {
 
 /**
  * Set `engine` to the named scene and return the screen to draw.
- * play: level 44 Beach, 11-word chain — 8 LINKs, 1 LOOP, 1 DOUBLE, 1 LADDER,
- *   1 STAIR, 2 SLIDEs, 6 VALLEYs, 5 WAVEs, 5 WEAVEs, 2 DUETs, 1 UNISON, 1 DRY,
- *   LINK CHAIN x8, furnace 80%, TENANT being built (LOOP + NEST + FUSE).
- * howto: the how-to-play screen (all 20 mechanics + Daily Forge).
+ * play: level 44 Beach, 12-word chain — 9 LINKs, 1 LOOP, 1 DOUBLE, 1 LADDER,
+ *   1 NEST, 1 STAIR, 2 SLIDEs, 6 VALLEYs, 5 WAVEs, 5 WEAVEs, 3 DUETs, 1 UNISON, 1 DRY,
+ *   1 QUINTET, LINK CHAIN x9, furnace 80%, TENANT being built (LOOP + NEST + FUSE).
+ * howto: the how-to-play screen (all 21 mechanics + Daily Forge).
  * molten: 14-word chain — 11 LINKs, 2 DOUBLEs, 1 ECHO, 1 ANAGRAM, 1 LADDER,
  *   1 STAIR, 3 SLIDEs, 9 VALLEYs, 5 WAVEs, 6 WEAVEs, 4 DUETs, 1 UNISON,
  *   LINK CHAIN x6, ALMOST being built (LINK + STAIR).
- * end: level 88 Grand Forge complete, WORDSMITH as Master Word — 13 LINKs,
- *   3 LOOPs, 6 DOUBLEs, 1 MIRROR, 1 ECHO, 1 ANAGRAM, 1 LADDER, 1 NEST,
- *   1 FUSE, 2 STAIRs, 2 SLIDEs, 7 VALLEYs, 6 WAVEs, 5 WEAVEs, 4 DUETs,
- *   4 UNISONs, 1 TWIN, 1 DRY, 1 theme word, longest link chain x8.
+ * end: level 92 Grand Forge complete, WORDSMITH as Master Word — 13 LINKs,
+ *   3 LOOPs, 6 DOUBLEs, 1 MIRROR, 1 ECHO, 1 ANAGRAM, 1 LADDER, 2 NESTs,
+ *   1 FUSE, 2 STAIRs, 2 SLIDEs, 7 VALLEYs, 6 WAVEs, 5 WEAVEs, 5 DUETs,
+ *   4 UNISONs, 1 TWIN, 1 DRY, 1 QUINTET, 1 theme word, longest link chain x8.
  */
 export function stageShot(name, engine) {
   if (name === 'howto') {
     return { screen: SCREEN_HOWTO };
   }
   if (name === 'end') {
-    startRound(engine, 'campaign', 87);
+    startRound(engine, 'campaign', 91);
     const round = engine.round;
-    round.chain = ['CAT', 'TIGER', 'RAIN', 'NIGHT', 'LETTER', 'REED', 'DOOR', 'ROOD', 'DREAM', 'MADAM', 'MEAD', 'DAME', 'EAT', 'EXCELLENT', 'TRYST', 'COMMITTEE', 'TEN', 'ANT', 'TENANT', 'WORDSMITH'];
+    round.chain = ['CAT', 'TIGER', 'RAIN', 'NIGHT', 'LETTER', 'REED', 'DOOR', 'ROOD', 'DREAM', 'MADAM', 'MEAD', 'DAME', 'EAT', 'EDUCATION', 'EXCELLENT', 'TRYST', 'COMMITTEE', 'TEN', 'ANT', 'TENANT', 'WORDSMITH'];
     round.timeLeft = 41;
     round.over = true;
     round.won = true;
     engine.score = 1145;
-    engine.stats.forged = 20;
+    engine.stats.forged = 21;
     engine.stats.links = 13;
     engine.stats.loops = 3;
     engine.stats.doubles = 6;
@@ -51,7 +50,7 @@ export function stageShot(name, engine) {
     engine.stats.echoes = 1;
     engine.stats.anagrams = 1;
     engine.stats.ladders = 1;
-    engine.stats.nests = 1;
+    engine.stats.nests = 2;
     engine.stats.fuses = 1;
     engine.stats.stairs = 2;
     engine.stats.slides = 2;
@@ -59,16 +58,17 @@ export function stageShot(name, engine) {
     engine.stats.valleys = 7;
     engine.stats.waves = 6;
     engine.stats.weaves = 5;
-    engine.stats.duets = 4;
+    engine.stats.duets = 5;
     engine.stats.unisons = 4;
     engine.stats.twins = 1;
     engine.stats.drys = 1;
+    engine.stats.quintets = 1;
     engine.stats.maxChainCombo = 8;
     engine.stats.bestWord = 'WORDSMITH';
     engine.stats.bestWordScore = 568;
     engine.stats.themeWords = 1;
     engine.stats.misses = 1;
-    engine.newBadges = ['grand-smith', 'legend', 'link-smith', 'loop-smith', 'twin-smith', 'mirror-smith', 'echo-smith', 'anagram-smith', 'ladder-smith', 'nest-smith', 'fuse-smith', 'stair-smith', 'slide-smith', 'valley-smith', 'valley-alley', 'wave-smith', 'wave-alley', 'weave-smith', 'weave-alley', 'duet-smith', 'unison-smith', 'unison-alley', 'dry-smith'];
+    engine.newBadges = ['grand-smith', 'legend', 'link-smith', 'loop-smith', 'twin-smith', 'mirror-smith', 'echo-smith', 'anagram-smith', 'ladder-smith', 'nest-smith', 'fuse-smith', 'stair-smith', 'slide-smith', 'valley-smith', 'valley-alley', 'wave-smith', 'wave-alley', 'weave-smith', 'weave-alley', 'duet-smith', 'unison-smith', 'unison-alley', 'dry-smith', 'quintet-smith'];
     return { screen: SCREEN_LEVEL_DONE };
   }
   if (name === 'molten') {
@@ -109,22 +109,22 @@ export function stageShot(name, engine) {
   // Default: play.
   startRound(engine, 'campaign', 43);
   const round = engine.round;
-  round.chain = ['CAT', 'TIGER', 'RAIN', 'NIGHT', 'TOOL', 'LATE', 'EAT', 'TRYST', 'TONE', 'TEN', 'ANT'];
+  round.chain = ['CAT', 'TIGER', 'RAIN', 'NIGHT', 'TOOL', 'LATE', 'EAT', 'TRYST', 'TONE', 'EDUCATION', 'TEN', 'ANT'];
   round.anchor = 'T';
   round.heat = 80;
   round.streak = 9;
   round.chainCombo = 0;
   round.timeLeft = 84;
   engine.score = 100;
-  engine.stats.forged = 11;
-  engine.stats.links = 8;
+  engine.stats.forged = 12;
+  engine.stats.links = 9;
   engine.stats.loops = 1;
   engine.stats.doubles = 1;
   engine.stats.mirrors = 0;
   engine.stats.echoes = 0;
   engine.stats.anagrams = 0;
   engine.stats.ladders = 1;
-  engine.stats.nests = 0;
+  engine.stats.nests = 1;
   engine.stats.fuses = 0;
   engine.stats.stairs = 1;
   engine.stats.slides = 2;
@@ -132,10 +132,11 @@ export function stageShot(name, engine) {
   engine.stats.valleys = 6;
   engine.stats.waves = 5;
   engine.stats.weaves = 5;
-  engine.stats.duets = 2;
+  engine.stats.duets = 3;
   engine.stats.unisons = 1;
   engine.stats.drys = 1;
-  engine.stats.maxChainCombo = 8;
+  engine.stats.quintets = 1;
+  engine.stats.maxChainCombo = 9;
   engine.stats.themeWords = 0;
   setRack(round, 'TENANTXQZ');
   buildWord(round, 'TENANT');

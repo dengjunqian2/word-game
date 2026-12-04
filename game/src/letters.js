@@ -22,7 +22,7 @@ function randomLetter(rng) {
   return LETTER_FREQ[rng.int(LETTER_FREQ.length)];
 }
 
-/** Deal a fresh rack from a random dictionary word's letters (so the rack can always form at least one word), fill the rest randomly, ensure the anchor. */
+/** Deal a fresh rack from a random dictionary word's letters, fill the rest randomly. */
 export function dealRack(rng, anchor) {
   const seed = rng.pick(WORD_LIST);
   const letters = seed.toUpperCase().split('');
@@ -33,7 +33,7 @@ export function dealRack(rng, anchor) {
   return rack;
 }
 
-/** Deal the first rack of a level from the master word's letters, shuffled, so the master is always forgeable at the start. */
+/** Deal the first rack of a level from the master word's letters, shuffled. */
 export function dealMasterRack(rng, master) {
   const letters = master.split('');
   while (letters.length < RACK_SIZE) letters.push(randomLetter(rng));
@@ -74,7 +74,7 @@ export function canSpell(rack, word) {
   return true;
 }
 
-/** Find the longest valid word the rack can forge that contains the anchor (the hint). Returns '' when none — no fallback to a word without the anchor, since forging that always fails. */
+/** Longest valid word the rack can forge that contains the anchor; '' when none. */
 export function findHint(rack, anchor, rng) {
   const letters = rack.filter((t) => !t.used).map((t) => t.letter).join('');
   let best = '';
@@ -88,7 +88,7 @@ export function findHint(rack, anchor, rng) {
   return best;
 }
 
-/** Make sure the rack can forge at least one word containing the anchor; when it cannot, plant a random dictionary word that contains the anchor into the unused tiles, so the player is never stuck. */
+/** Make sure the rack can forge at least one word containing the anchor; if not, plant one into the unused tiles. */
 export function ensureForgeable(rack, anchor, rng) {
   if (!anchor) return;
   if (findHint(rack, anchor, rng)) return;

@@ -1,5 +1,4 @@
-// LEXIFORGE wiring: the frame loop, keyboard and mouse input, and the
-// screen-to-screen actions. Rendering lives in render.js, rules in engine.js.
+// Wiring: frame loop, keyboard/mouse input, screen-to-screen actions.
 import { BADGES, LEVELS } from './config.js';
 import { DICTIONARY } from './letters.js';
 import { makeAudio } from './audio.js';
@@ -24,8 +23,7 @@ const shot = params.get('shot');
 const engine = makeEngine(seed);
 const input = makeInput(canvas);
 const audio = makeAudio();
-// Test hook: the play-test reads the rack, anchor, content counts and
-// engine functions through this handle.
+// Test hook: the play-test reads the rack, anchor and counts through this handle.
 window.__lexiforge = { engine, LEVELS, BADGES, DICTIONARY, startRound, forgeWord, dailyInfo };
 
 let lastStatus = '';
@@ -112,8 +110,7 @@ function handleKeys() {
   }
   if (screen !== SCREEN_PLAY) return;
 
-  // In play: letters build the word, Enter forges, Backspace undoes. Command
-  // keys are Ctrl+letter so they never steal a typed letter; the queue keeps every press, so a word with a repeated letter (LEVEL, TENT, EVERGREEN) survives fast typing.
+  // In play: letters build the word, Enter forges, Backspace undoes. Command keys are Ctrl+letter; the queue keeps every press, so a repeated letter survives fast typing.
   for (let i = 0; i < pressed.length; i += 1) {
     const key = pressed[i];
     if (/^[A-Z]$/.test(key)) {

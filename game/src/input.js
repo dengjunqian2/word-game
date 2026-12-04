@@ -1,8 +1,5 @@
-// Keyboard and mouse state: the game loop consumes pressed keys each frame,
-// and click positions are handed to the renderer hit tests.
-// `pressed` is a queue, not a map: two presses of the same key inside one
-// frame must both land, or a word with a repeated letter (LEVEL, TENT)
-// loses a letter when typed fast.
+// Keyboard and mouse state: the game loop consumes pressed keys each frame.
+// `pressed` is a queue, not a map: two presses of the same key inside one frame must both land.
 export function makeInput(canvas) {
   const input = {
     keys: {},

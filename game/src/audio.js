@@ -42,28 +42,28 @@ export function makeAudio() {
     click() { tone(660, 0.06, 'triangle', 0.12); },
     tile() { tone(520, 0.05, 'square', 0.07); },
     back() { tone(330, 0.05, 'triangle', 0.08); },
-    // Forge chime: a rising arpeggio, higher for longer words.
+    // Forge chime.
     forge(len) {
       const base = 440 + Math.min(len, 8) * 30;
       tone(base, 0.12, 'sine', 0.2);
       tone(base * 1.25, 0.12, 'sine', 0.18, 0.07);
       tone(base * 1.5, 0.2, 'sine', 0.2, 0.14);
     },
-    // Error buzz: a low dull thud.
+    // Error buzz.
     error() { tone(140, 0.18, 'sawtooth', 0.14, 0, 90); },
-    // Molten fanfare: a bright rising run.
+    // Molten fanfare.
     molten() {
       [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.16, 'triangle', 0.18, i * 0.08));
     },
-    // Level complete: a warm four-note fanfare.
+    // Level complete.
     win() {
       [392, 523, 659, 784].forEach((f, i) => tone(f, 0.22, 'sine', 0.2, i * 0.11));
     },
-    // Round over: a short falling pair.
+    // Round over.
     over() { tone(392, 0.2, 'sine', 0.16); tone(262, 0.35, 'sine', 0.16, 0.16); },
     // Tick under 10 seconds.
     tick() { tone(880, 0.05, 'square', 0.06); },
-    // Theme word: a bright two-note ping.
+    // Theme word.
     theme() { tone(988, 0.1, 'sine', 0.16); tone(1319, 0.16, 'sine', 0.16, 0.08); },
   };
 }

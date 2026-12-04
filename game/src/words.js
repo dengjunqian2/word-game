@@ -1,6 +1,4 @@
-// The dictionary: common English words, 3 to 8 letters, one space-separated
-// string. Every forged word is checked against this set, and the rack
-// generator draws its seed words from it too.
+// The dictionary: common English words, 3 to 9 letters, space-separated.
 export const DICTIONARY_WORDS =
   'able about above absent accent accept access accord accuse across action active actor actual ' +
   'acute adapt add admit adopt adult adventure advice advise affair affect afford afraid after ' +
@@ -237,7 +235,7 @@ export const DICTIONARY_WORDS =
   'droop sway warren burrow furry den bunny outback emu dingo spinifex billy damper ' +
   'waver waves waving woven rover roves lives winds minds kinds sands bands hands lands wands saver saves caver caves paver bakes waker wakes taker takes taken makes carer cares dares fares hares harem mares rares rarer wares bases baser cases dates fates gates hates hater later mates mater rates rater handy bandy dandy wipes wiper ripes ripen pipes piper liver wove rove haven nave navel gavel gave pave paves gale puzzle giggle recess playroom ' +
   'sin fin gin men ran ban tan pun got rot cog zig wig jig rig fake robot cougar gerbil sealion origami stamp poster clip sketch stripe prey claw fang pounce stalk siberian bengal tropical vitamin potassium duke velvet ballroom corridor pillar fountain servant ' +
-  'puddle soaked raft hull oar knot audio treble stereo vinyl chant lyric fantasy snore cradle fairy wand charm toil pail aim said villain sustain snail frail avail boast feat peat foal glee geese swoon been teen seen feet beet herb hedge pod french filter aroma barista arabica robusta crescent gibbous waxing waning husk kernel balloons footballs successes successor address addresses addressed committee misspell dispell excellent eggshell aggress redress madness sadness badness redness gladness goodness illness sweetness happiness fullness dullness wellness stillness smallness buffoon harass embarrass classroom passbook helium shiny sparkle triumph fame lucky talent meeting council decision secretary treasurer forum office trophy stadium jersey header dribble defense derby gym gyms syzygy gypsy glyph glyphs nymph nymphs sylph sylphs tryst trysts crypt crypts myths rhythms crwth cwm psst tsktsk ';
+  'puddle soaked raft hull oar knot audio treble stereo vinyl chant lyric fantasy snore cradle fairy wand charm toil pail aim said villain sustain snail frail avail boast feat peat foal glee geese swoon been teen seen feet beet herb hedge pod french filter aroma barista arabica robusta crescent gibbous waxing waning husk kernel balloons footballs successes successor address addresses addressed committee misspell dispell excellent eggshell aggress redress madness sadness badness redness gladness goodness illness sweetness happiness fullness dullness wellness stillness smallness buffoon harass embarrass classroom passbook helium shiny sparkle triumph fame lucky talent meeting council decision secretary treasurer forum office trophy stadium jersey header dribble defense derby gym gyms syzygy gypsy glyph glyphs nymph nymphs sylph sylphs tryst trysts crypt crypts myths rhythms crwth cwm psst tsktsk facetious eunoia miaoued audiotape eulogia outraise caesious authorise authorize behaviour euphoria sequoias dialogues prank quip banter chuckle mirth tease mock droll lark humour ';
 
 export const THEMES = {
   everyday: 'sun rise morning coffee bread house garden street window table chair clock book pen paper water light night sleep dream smile laugh friend family home work school shop',
@@ -326,6 +324,10 @@ export const THEMES = {
   glyph: 'sign mark symbol letter script text word line shape carve stone ancient code icon token stamp print type character chisel scroll ink pen pencil paper book page chapter verse poem poet myth legend signal flag banner seal badge medal glyph',
   crypt: 'tomb grave stone dark secret hidden skull ghost mummy pharaoh pyramid dungeon cellar tunnel cave shadow spirit fear night moon bat owl raven crow web dust mold moss damp cold chill silence whisper echo hollow empty deep under below crypt',
   myth: 'god hero legend tale story magic dragon titan myth lore fate destiny doom quest trial labor victory glory honor fame crown throne sword shield armor bow arrow spear lance wing feather claw fang scale fire flame thunder lightning storm wind',
+  sequoia: 'sequoia sequoias redwood forest timber branch trunk grove pine cedar maple birch spruce fir elm oak ash acorn fern moss leaf root bark seed sapling seedling pinecone woods wooden tall ancient green grow growth shade evergreen mangrove twig alpine porcupine',
+  facetious: 'facetious joke funny laugh smile grin witty humor comic silly jolly merry cheer cheerful jester clown gag giggle pun glee joy joyful happy amuse play trick fun enjoy playroom jovial prank quip banter chuckle mirth tease mock droll lark humour',
+  education: 'education learn teach study school class lesson book read write exam grade quiz pupil tutor mentor wisdom know skill mind brain think idea truth fact proof reason sense smart clever sharp keen focus memory recall notes essay paper pencil ruler',
+  eunoia: 'eunoia mind think thought dream calm peace gentle kind grace beauty soul heart spirit hope faith love quiet still soft tender warm sweet pure clear bright light glow shine star moon sky cloud rain mist dawn dusk ease rest sleep',
   mixed: 'sunrise kitchen animal space sport music ocean school weather garden travel word letter forge fire gold chain score level play game fun',
 };
 
@@ -412,5 +414,9 @@ export const MASTER_WORDS = {
   glyph: 'GLYPH',
   crypt: 'CRYPT',
   myth: 'MYTH',
+  sequoia: 'SEQUOIA',
+  facetious: 'FACETIOUS',
+  education: 'EDUCATION',
+  eunoia: 'EUNOIA',
   mixed: 'LEXIFORGE',
 };
