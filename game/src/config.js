@@ -52,7 +52,15 @@ export const STREAK_CAP = 2.0;
 // pays 50% extra too, on top of anything else it is — a LADDER that is
 // also a LINK is a rich word. A LADDER can never be an ECHO (a reverse
 // differs in an even number of letters) or an ANAGRAM (changing one letter
-// changes the letter set), so the three never collide.
+// changes the letter set), so the three never collide. A NEST word contains
+// a word already forged this round inside itself (EAT, then BEAT, GREAT or
+// TREAT — a word swallowed whole by a longer word): it pays 50% extra too,
+// on top of anything else it is — a NEST that is also a LINK is a rich
+// word. A NEST can never be a LADDER (it is strictly longer than the word
+// it swallows), an ANAGRAM (different letter sets) or an ECHO (different
+// lengths), so it never collides with those either — it stacks with all of
+// them, and with MIRROR too (TENET swallows TEN and reads the same both
+// ways).
 // LINKs in a row build a chain: each one in a row adds 10%, up to +50%.
 // The master word pays a flat bonus and ends the level.
 export const THEME_MULTIPLIER = 1.5;
@@ -63,6 +71,7 @@ export const MIRROR_MULTIPLIER = 1.5;
 export const ECHO_MULTIPLIER = 1.5;
 export const ANAGRAM_MULTIPLIER = 1.5;
 export const LADDER_MULTIPLIER = 1.5;
+export const NEST_MULTIPLIER = 1.5;
 export const CHAIN_STEP = 0.1;
 export const CHAIN_CAP = 1.5;
 export const MASTER_BONUS = 500;
@@ -98,7 +107,7 @@ export const BADGES = [
   { id: 'molten-keeper', name: 'Molten Keeper', desc: 'Go molten twice in one round' },
   { id: 'hoarder', name: 'Hoarder', desc: 'Forge 12 words in one round' },
   { id: 'grand-smith', name: 'Grand Smith', desc: 'Forge the WORDSMITH Master Word' },
-  { id: 'legend', name: 'Legend', desc: 'Finish level 40, Grand Forge' },
+  { id: 'legend', name: 'Legend', desc: 'Finish level 44, Grand Forge' },
   { id: 'loop-smith', name: 'Loop Smith', desc: 'Forge a LOOP word' },
   { id: 'chain-reaction', name: 'Chain Reaction', desc: 'Forge 5 LINKs in a row' },
   { id: 'molten-loop', name: 'Molten Loop', desc: 'Forge a LOOP while molten' },
@@ -113,6 +122,8 @@ export const BADGES = [
   { id: 'anagram-alley', name: 'Anagram Alley', desc: 'Forge 3 ANAGRAM words in one round' },
   { id: 'ladder-smith', name: 'Ladder Smith', desc: 'Forge a LADDER word' },
   { id: 'ladder-alley', name: 'Ladder Alley', desc: 'Forge 3 LADDER words in one round' },
+  { id: 'nest-smith', name: 'Nest Smith', desc: 'Forge a NEST word' },
+  { id: 'nest-alley', name: 'Nest Alley', desc: 'Forge 3 NEST words in one round' },
   { id: 'chain-master', name: 'Chain Master', desc: 'Reach a link chain of 8 in one round' },
   { id: 'collector', name: 'Collector', desc: 'Forge 5 theme words in one round' },
 ];
@@ -158,11 +169,15 @@ export const LEVELS = [
   { name: 'Orchard', theme: 'orchard', goal: 13, seconds: 240, master: 'ORCHARD', hint: 'O _ _ _ _ _ D' },
   { name: 'Museum', theme: 'museum', goal: 13, seconds: 240, master: 'MUSEUM', hint: 'M _ _ _ _ M' },
   { name: 'Aurora', theme: 'aurora', goal: 13, seconds: 240, master: 'AURORA', hint: 'A _ _ _ _ A' },
+  { name: 'Canyon', theme: 'canyon', goal: 13, seconds: 240, master: 'CANYON', hint: 'C _ _ _ _ N' },
+  { name: 'Safari', theme: 'safari', goal: 13, seconds: 240, master: 'SAFARI', hint: 'S _ _ _ _ I' },
+  { name: 'Glacier', theme: 'glacier', goal: 13, seconds: 240, master: 'GLACIER', hint: 'G _ _ _ _ _ R' },
+  { name: 'Comet', theme: 'comet', goal: 14, seconds: 240, master: 'COMET', hint: 'C _ _ _ T' },
   { name: 'Grand Forge', theme: 'mixed', goal: 12, seconds: 210, master: 'WORDSMITH', hint: 'W _ _ _ _ _ _ _ H' },
 ];
 
 export const MODES = {
-  campaign: { name: 'Campaign', desc: '40 themed levels — forge the goal words before time runs out' },
+  campaign: { name: 'Campaign', desc: '44 themed levels — forge the goal words before time runs out' },
   blitz: { name: 'Blitz', desc: '90 seconds, endless rack — how much can you forge?' },
   zen: { name: 'Zen', desc: 'No timer — forge 15 words at your own pace' },
   daily: { name: 'Daily Forge', desc: "Today's puzzle — one master word, same for everyone" },
@@ -170,7 +185,7 @@ export const MODES = {
 
 // Daily Forge: one master word a day, picked by the day of the year, so
 // every player gets the same puzzle on the same day.
-export const DAILY_MASTERS = ['EMBER', 'FORGE', 'ANVIL', 'FLAME', 'STEEL', 'CROWN', 'SILVER', 'GOLD', 'PEARL', 'RUBY', 'COPPER', 'BRONZE', 'CRYSTAL', 'MARBLE', 'OPAL', 'JADE', 'IVORY', 'AMBER', 'CORAL', 'ONYX', 'TOPAZ', 'SAPPHIRE', 'EMERALD', 'QUARTZ', 'GARNET', 'PLATINUM', 'TITANIUM', 'ZIRCON', 'AMETHYST', 'OBSIDIAN', 'MOONSTONE', 'SUNSTONE', 'TURQUOISE', 'MALACHITE', 'LAPIS'];
+export const DAILY_MASTERS = ['EMBER', 'FORGE', 'ANVIL', 'FLAME', 'STEEL', 'CROWN', 'SILVER', 'GOLD', 'PEARL', 'RUBY', 'COPPER', 'BRONZE', 'CRYSTAL', 'MARBLE', 'OPAL', 'JADE', 'IVORY', 'AMBER', 'CORAL', 'ONYX', 'TOPAZ', 'SAPPHIRE', 'EMERALD', 'QUARTZ', 'GARNET', 'PLATINUM', 'TITANIUM', 'ZIRCON', 'AMETHYST', 'OBSIDIAN', 'MOONSTONE', 'SUNSTONE', 'TURQUOISE', 'MALACHITE', 'LAPIS', 'DIAMOND', 'AGATE', 'JASPER', 'PERIDOT', 'BERYL', 'CITRINE', 'FLINT'];
 export const DAILY_GOAL = 8;
 export const DAILY_SECONDS = 150;
 

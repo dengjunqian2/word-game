@@ -3,7 +3,7 @@
 import {
   BADGES, BLITZ_SECONDS, CHAIN_CAP, CHAIN_STEP, DAILY_GOAL, DAILY_MASTERS, DAILY_SECONDS, ANAGRAM_MULTIPLIER, DOUBLE_MULTIPLIER, ECHO_MULTIPLIER, HEAT_PER_WORD, HINTS_PER_ROUND, LADDER_MULTIPLIER, LENGTH_BONUS_PER_LETTER,
   LEVELS, LINK_MULTIPLIER, LOOP_MULTIPLIER, MASTER_BONUS, MAX_WORD, MIN_WORD, MIRROR_MULTIPLIER, MOLTEN_BONUS_SECONDS, MOLTEN_MAX_SECONDS,
-  MOLTEN_MULTIPLIER, MOLTEN_SECONDS, REDRAW_COST, REDRAW_TILES, HINT_COST,
+  MOLTEN_MULTIPLIER, MOLTEN_SECONDS, NEST_MULTIPLIER, REDRAW_COST, REDRAW_TILES, HINT_COST,
   STREAK_CAP, STREAK_STEP, THEME_MULTIPLIER, ZEN_GOAL,
 } from './config.js';
 import { makeRng } from './random.js';
@@ -74,7 +74,7 @@ export function makeEngine(seed) {
     // Level select selection.
     levelChoice: 0,
     // How-to page scroll is fixed; nothing to track.
-    stats: { forged: 0, bestWord: '', bestWordScore: 0, themeWords: 0, links: 0, loops: 0, doubles: 0, mirrors: 0, echoes: 0, anagrams: 0, ladders: 0, maxChainCombo: 0, moltenCount: 0, misses: 0, consecMisses: 0, moltenWords: 0, startTime: 0, lastForgeAt: 0, forgeTimes: [] },
+    stats: { forged: 0, bestWord: '', bestWordScore: 0, themeWords: 0, links: 0, loops: 0, doubles: 0, mirrors: 0, echoes: 0, anagrams: 0, ladders: 0, nests: 0, maxChainCombo: 0, moltenCount: 0, misses: 0, consecMisses: 0, moltenWords: 0, startTime: 0, lastForgeAt: 0, forgeTimes: [] },
   };
 
   for (let i = 0; i < 26; i += 1) {
@@ -107,7 +107,7 @@ export function startRound(engine, mode, levelIndex) {
   engine.floats = [];
   engine.message = '';
   engine.newBadges = [];
-  engine.stats = { forged: 0, bestWord: '', bestWordScore: 0, themeWords: 0, links: 0, loops: 0, doubles: 0, mirrors: 0, echoes: 0, anagrams: 0, ladders: 0, maxChainCombo: 0, moltenCount: 0, misses: 0, consecMisses: 0, moltenWords: 0, startTime: 0, lastForgeAt: 0, forgeTimes: [] };
+  engine.stats = { forged: 0, bestWord: '', bestWordScore: 0, themeWords: 0, links: 0, loops: 0, doubles: 0, mirrors: 0, echoes: 0, anagrams: 0, ladders: 0, nests: 0, maxChainCombo: 0, moltenCount: 0, misses: 0, consecMisses: 0, moltenWords: 0, startTime: 0, lastForgeAt: 0, forgeTimes: [] };
 
   const level = mode === 'campaign' ? LEVELS[levelIndex] : null;
   const daily = mode === 'daily' ? dailyInfo() : null;
@@ -286,7 +286,13 @@ export function forgeWord(engine) {
   // it pays 50% extra too, on top of anything else it is — a LADDER that
   // is also a LINK is a rich word. A LADDER can never be an ECHO (a reverse
   // differs in an even number of letters) or an ANAGRAM (changing one
-  // letter changes the letter set), so the three never collide. LINKs in a
+  // letter changes the letter set), so the three never collide. A NEST word
+  // contains a word already forged this round inside itself (EAT, then
+  // BEAT, GREAT or TREAT — a word swallowed whole by a longer word): it
+  // pays 50% extra too, on top of anything else it is — a NEST that is
+  // also a LINK is a rich word. A NEST is always strictly longer than the
+  // word it swallows, so it can never be a LADDER, an ANAGRAM or an ECHO —
+  // it stacks with all of them, and with MIRROR too. LINKs in a
   // row build a chain: each one in a row adds 10%, up to +50%; a non-LINK
   // forge breaks it.
   const isTheme = round.themeSet.has(word);
@@ -299,6 +305,7 @@ export function forgeWord(engine) {
   const isAnagram = !isMirror && !isEcho && round.chain.some((w) => sortedKey(w) === sortedKey(word));
   const differsByOne = (a, b) => a.length === b.length && [...a].filter((c, i) => c !== b[i]).length === 1;
   const isLadder = round.chain.some((w) => differsByOne(w, word));
+  const isNest = round.chain.some((w) => word.length > w.length && word.includes(w));
   const newCombo = isLink ? (round.chainCombo || 0) + 1 : 0;
   const comboMult = isLink ? Math.min(1 + CHAIN_STEP * (newCombo - 1), CHAIN_CAP) : 1;
   let points = baseScore(word);
@@ -313,6 +320,7 @@ export function forgeWord(engine) {
   if (isEcho) points *= ECHO_MULTIPLIER;
   if (isAnagram) points *= ANAGRAM_MULTIPLIER;
   if (isLadder) points *= LADDER_MULTIPLIER;
+  if (isNest) points *= NEST_MULTIPLIER;
   points *= comboMult;
   if (round.moltenLeft > 0) points *= MOLTEN_MULTIPLIER;
   points = Math.round(points);
@@ -355,6 +363,11 @@ export function forgeWord(engine) {
     if (stats.ladders === 1) grantBadge(engine, 'ladder-smith');
     if (stats.ladders === 3) grantBadge(engine, 'ladder-alley');
   }
+  if (isNest) {
+    stats.nests += 1;
+    if (stats.nests === 1) grantBadge(engine, 'nest-smith');
+    if (stats.nests === 3) grantBadge(engine, 'nest-alley');
+  }
   round.chainCombo = newCombo;
   if (newCombo > stats.maxChainCombo) stats.maxChainCombo = newCombo;
   if (newCombo === 5) grantBadge(engine, 'chain-reaction');
@@ -387,6 +400,7 @@ export function forgeWord(engine) {
   if (isEcho) tags.push('ECHO!');
   if (isAnagram) tags.push('ANAGRAM!');
   if (isLadder) tags.push('LADDER!');
+  if (isNest) tags.push('NEST!');
   if (newCombo >= 2) tags.push(`CHAIN x${newCombo}`);
   if (round.moltenLeft > 0) tags.push('MOLTEN x2');
   if (streakMult > 1.01) tags.push(`STREAK x${Math.min(streakMult, STREAK_CAP).toFixed(1)}`);

@@ -133,7 +133,7 @@ function drawTitle(ctx, engine) {
   text(ctx, 'Every word must carry the Anchor — and hands its last letter on to the next word.', W / 2, 248, 17, COLORS.dim, 'center');
 
   const items = [
-    { label: 'CAMPAIGN', sub: '40 themed levels — forge the goal before time runs out', action: 'menu-campaign' },
+    { label: 'CAMPAIGN', sub: '44 themed levels — forge the goal before time runs out', action: 'menu-campaign' },
     { label: 'BLITZ', sub: '90 seconds, endless rack — how much can you forge?', action: 'menu-blitz' },
     { label: 'ZEN', sub: 'No timer — forge 15 words at your own pace', action: 'menu-zen' },
     { label: 'DAILY FORGE', sub: "Today's puzzle — one master word, same for everyone", action: 'menu-daily' },
@@ -178,13 +178,13 @@ function drawHowto(ctx, engine) {
     '  Same letters, new word: the dictionary hides hundreds of these pairs, and every word you forge invites its anagrams.',
     '• LADDER — a word that differs from a word you already forged this round by exactly one letter (CAT, then COT, then CUT) pays ×1.5.',
     '  A word ladder is a classic puzzle — change one letter at a time and climb. A LADDER is never an ECHO or an ANAGRAM.',
-    '',
+    '• NEST — a word that swallows a word you already forged this round whole (EAT, then BEAT, GREAT or TREAT) pays ×1.5.',
+    '  Longer words hide shorter ones inside them — spot the word inside the word and cash it in. A NEST is never a LADDER, an ANAGRAM or an ECHO.',
     'THE FURNACE — every forged word adds heat. At full heat the forge goes MOLTEN for 20 seconds:',
     'all points double and tiles glow gold. Forging while molten adds +5 seconds.',
-    '',
     'SCORING — letters pay their value (rare letters pay more); longer words pay more;',
     'a streak of good forges raises your multiplier up to ×2.0; a theme word pays +50%; a LINK pays +50%;',
-    'a LOOP pays ×2; a DOUBLE pays +25%; a MIRROR pays ×1.5; an ECHO pays ×1.5; an ANAGRAM pays ×1.5; a LADDER pays ×1.5;',
+    'a LOOP pays ×2; a DOUBLE pays +25%; a MIRROR pays ×1.5; an ECHO pays ×1.5; an ANAGRAM pays ×1.5; a LADDER pays ×1.5; a NEST pays ×1.5;',
     'the level’s Master Word pays +500 and finishes the level at once.',
     '',
     'CONTROLS — type or click tiles to build · ENTER forge · BACKSPACE undo a letter',
@@ -222,11 +222,11 @@ function drawLevels(ctx, engine) {
   text(ctx, 'Forge the goal words before time runs out — or forge the Master Word to finish at once.', W / 2, 112, 17, COLORS.dim, 'center');
   const cols = 8;
   const cw = 140;
-  const ch = 108;
+  const ch = 88;
   const gapX = 12;
-  const gapY = 10;
+  const gapY = 8;
   const x0 = (W - (cols * cw + (cols - 1) * gapX)) / 2;
-  const y0 = 128;
+  const y0 = 124;
   LEVELS.forEach((level, i) => {
     const col = i % cols;
     const row = Math.floor(i / cols);
@@ -241,11 +241,11 @@ function drawLevels(ctx, engine) {
     ctx.strokeStyle = hot ? COLORS.gold : COLORS.panelEdge;
     ctx.lineWidth = hot ? 3 : 1.5;
     ctx.stroke();
-    text(ctx, `${i + 1}. ${level.name}`, x + 14, y + 24, 15, locked ? COLORS.faint : COLORS.ink, 'left', 'bold');
-    text(ctx, locked ? 'Locked' : `Theme: ${level.theme}`, x + 14, y + 42, 12, COLORS.dim, 'left');
-    text(ctx, `Goal ${level.goal} · ${fmtTime(level.seconds)}`, x + 14, y + 60, 13, locked ? COLORS.faint : COLORS.ink, 'left');
-    text(ctx, level.hint, x + 14, y + 78, 13, locked ? COLORS.faint : COLORS.gold, 'left');
-    text(ctx, best > 0 ? `Best ${best}` : 'Not played yet', x + 14, y + 96, 12, COLORS.dim, 'left');
+    text(ctx, `${i + 1}. ${level.name}`, x + 14, y + 20, 14, locked ? COLORS.faint : COLORS.ink, 'left', 'bold');
+    text(ctx, locked ? 'Locked' : `Theme: ${level.theme}`, x + 14, y + 36, 11, COLORS.dim, 'left');
+    text(ctx, `Goal ${level.goal} · ${fmtTime(level.seconds)}`, x + 14, y + 52, 12, locked ? COLORS.faint : COLORS.ink, 'left');
+    text(ctx, level.hint, x + 14, y + 68, 12, locked ? COLORS.faint : COLORS.gold, 'left');
+    text(ctx, best > 0 ? `Best ${best}` : 'Not played yet', x + 14, y + 82, 11, COLORS.dim, 'left');
     rects.push({ x, y, w: cw, h: ch, action: `level-${i}` });
   });
   button(ctx, W / 2 - 130, 730, 260, 44, 'BACK  (ESC)', '', { action: 'levels-back', size: 18 });
@@ -316,9 +316,10 @@ function drawPlay(ctx, engine) {
     const isAnagram = !isMirror && !isEcho && round.chain.some((w) => sortedKey(w) === sortedKey(word));
     const differsByOne = (a, b) => a.length === b.length && [...a].filter((c, i) => c !== b[i]).length === 1;
     const isLadder = round.chain.some((w) => differsByOne(w, word));
+    const isNest = round.chain.some((w) => word.length > w.length && word.includes(w));
     const chainNext = isLink ? (round.chainCombo || 0) + 1 : 0;
-    const suffix = (isLoop ? '  ·  LOOP!' : isLink ? '  ·  LINK!' : '') + (isDouble ? '  ·  DOUBLE!' : '') + (isMirror ? '  ·  MIRROR!' : '') + (isEcho ? '  ·  ECHO!' : '') + (isAnagram ? '  ·  ANAGRAM!' : '') + (isLadder ? '  ·  LADDER!' : '') + (chainNext >= 2 ? `  ·  CHAIN x${chainNext}` : '');
-    text(ctx, `worth ~${preview} pts${suffix}`, 170, 236, 16, isLink || isDouble || isMirror || isEcho || isAnagram || isLadder ? COLORS.gold : COLORS.dim, 'left');
+    const suffix = (isLoop ? '  ·  LOOP!' : isLink ? '  ·  LINK!' : '') + (isDouble ? '  ·  DOUBLE!' : '') + (isMirror ? '  ·  MIRROR!' : '') + (isEcho ? '  ·  ECHO!' : '') + (isAnagram ? '  ·  ANAGRAM!' : '') + (isLadder ? '  ·  LADDER!' : '') + (isNest ? '  ·  NEST!' : '') + (chainNext >= 2 ? `  ·  CHAIN x${chainNext}` : '');
+    text(ctx, `worth ~${preview} pts${suffix}`, 170, 236, 16, isLink || isDouble || isMirror || isEcho || isAnagram || isLadder || isNest ? COLORS.gold : COLORS.dim, 'left');
   }
   // Message line: feedback on the last forge or miss.
   if (engine.message) {
@@ -407,7 +408,8 @@ function drawPlay(ctx, engine) {
     // word that is the reverse of an earlier word in the chain is an ECHO.
     // A word that rearranges an earlier word in the chain is an ANAGRAM.
     // A word that differs from an earlier word by exactly one letter is a
-    // LADDER.
+    // LADDER. A word that swallows an earlier word in the chain whole is a
+    // NEST.
     const isDoubleWord = /(.)\1/.test(w);
     const isMirrorWord = w === w.split('').reverse().join('');
     const globalIdx = round.chain.length - shown.length + i;
@@ -416,6 +418,7 @@ function drawPlay(ctx, engine) {
     const isAnagramWord = !isMirrorWord && !isEchoWord && round.chain.slice(0, globalIdx).some((prev) => sortedKey(prev) === sortedKey(w));
     const differsByOne = (a, b) => a.length === b.length && [...a].filter((c, j) => c !== b[j]).length === 1;
     const isLadderWord = round.chain.slice(0, globalIdx).some((prev) => differsByOne(prev, w));
+    const isNestWord = round.chain.slice(0, globalIdx).some((prev) => w.length > prev.length && w.includes(prev));
     let tag = '';
     if (isLoopWord) tag = 'LOOP';
     else if (isLinkWord) tag = 'LINK';
@@ -424,6 +427,7 @@ function drawPlay(ctx, engine) {
     if (isEchoWord) tag = tag ? `${tag} ECHO` : 'ECHO';
     if (isAnagramWord) tag = tag ? `${tag} ANAGRAM` : 'ANAGRAM';
     if (isLadderWord) tag = tag ? `${tag} LADDER` : 'LADDER';
+    if (isNestWord) tag = tag ? `${tag} NEST` : 'NEST';
     if (tag) text(ctx, tag, x + 10, y, 13, COLORS.gold, 'left', 'bold');
     text(ctx, `+${wordScore(engine, w)}`, px + pw - 24, y, 15, COLORS.dim, 'right');
   });
@@ -484,6 +488,7 @@ function previewScore(engine, word) {
   if (!isMirror && !isEcho && round.chain.some((w) => sortedKey(w) === sortedKey(word))) pts *= 1.5;
   const differsByOne = (a, b) => a.length === b.length && [...a].filter((c, i) => c !== b[i]).length === 1;
   if (round.chain.some((w) => differsByOne(w, word))) pts *= 1.5;
+  if (round.chain.some((w) => word.length > w.length && word.includes(w))) pts *= 1.5;
   if (isLink) pts *= Math.min(1 + 0.1 * (round.chainCombo || 0), 1.5);
   if (round.moltenLeft > 0) pts *= 2;
   return Math.round(pts);
@@ -502,14 +507,29 @@ function drawStats(ctx, engine, title, lines, buttons) {
   lines.forEach((line, i) => {
     text(ctx, line, W / 2, 210 + i * 34, 20, i === 0 ? COLORS.ink : COLORS.dim, 'center', i === 0 ? 'bold' : '');
   });
+  let badgeRows = 0;
   if (engine.newBadges.length > 0) {
     text(ctx, 'BADGES EARNED', W / 2, 210 + lines.length * 34 + 24, 18, COLORS.ember, 'center', 'bold');
+    const n = engine.newBadges.length;
+    // Ten badges at once (a big Grand Forge finish) would push the buttons
+    // off the bottom of an 800px screen in one column — split into two
+    // columns past eight badges so the buttons always stay visible.
+    const twoCol = n > 8;
+    badgeRows = twoCol ? Math.ceil(n / 2) : n;
     engine.newBadges.forEach((id, i) => {
       const badge = BADGES.find((b) => b.id === id);
-      if (badge) text(ctx, `★ ${badge.name} — ${badge.desc}`, W / 2, 210 + lines.length * 34 + 56 + i * 28, 17, COLORS.gold, 'center');
+      if (!badge) return;
+      const row = twoCol ? Math.floor(i / 2) : i;
+      const y = 210 + lines.length * 34 + 56 + row * 28;
+      if (twoCol) {
+        const left = i % 2 === 0;
+        text(ctx, `★ ${badge.name} — ${badge.desc}`, W / 2 + (left ? -12 : 12), y, 17, COLORS.gold, left ? 'right' : 'left');
+      } else {
+        text(ctx, `★ ${badge.name} — ${badge.desc}`, W / 2, y, 17, COLORS.gold, 'center');
+      }
     });
   }
-  const totalH = 210 + lines.length * 34 + (engine.newBadges.length > 0 ? 60 + engine.newBadges.length * 28 : 0);
+  const totalH = 210 + lines.length * 34 + (engine.newBadges.length > 0 ? 60 + badgeRows * 28 : 0);
   buttons.forEach((b, i) => {
     button(ctx, W / 2 - 300 + i * 210, totalH + 40, 190, 52, b.label, '', { hot: i === 0, action: b.action, size: 18 });
   });
@@ -521,7 +541,7 @@ function drawLevelDone(ctx, engine) {
   drawStats(ctx, engine, `${modeName} COMPLETE!`, [
     `Score ${engine.score}`,
     `Words forged ${s.forged} · Best word ${s.bestWord || '—'} (+${s.bestWordScore})`,
-    `Theme words ${s.themeWords} · Linked words ${s.links} · Loops ${s.loops} · Doubles ${s.doubles} · Mirrors ${s.mirrors} · Echoes ${s.echoes} · Anagrams ${s.anagrams} · Ladders ${s.ladders} · Misses ${s.misses}`,
+    `Theme words ${s.themeWords} · Linked words ${s.links} · Loops ${s.loops} · Doubles ${s.doubles} · Mirrors ${s.mirrors} · Echoes ${s.echoes} · Anagrams ${s.anagrams} · Ladders ${s.ladders} · Nests ${s.nests} · Misses ${s.misses}`,
     `Longest link chain ×${s.maxChainCombo}`,
     engine.mode === 'campaign' ? `Time left ${fmtTime(engine.round.timeLeft)}` : '',
   ].filter(Boolean), engine.mode === 'campaign' && engine.levelIndex < LEVELS.length - 1
@@ -535,7 +555,7 @@ function drawRoundOver(ctx, engine) {
   drawStats(ctx, engine, 'TIME UP!', [
     `Score ${engine.score}`,
     `Words forged ${s.forged} of ${goal === Infinity ? '∞' : goal} · Best word ${s.bestWord || '—'} (+${s.bestWordScore})`,
-    `Theme words ${s.themeWords} · Linked words ${s.links} · Loops ${s.loops} · Doubles ${s.doubles} · Mirrors ${s.mirrors} · Echoes ${s.echoes} · Anagrams ${s.anagrams} · Ladders ${s.ladders} · Misses ${s.misses}`,
+    `Theme words ${s.themeWords} · Linked words ${s.links} · Loops ${s.loops} · Doubles ${s.doubles} · Mirrors ${s.mirrors} · Echoes ${s.echoes} · Anagrams ${s.anagrams} · Ladders ${s.ladders} · Nests ${s.nests} · Misses ${s.misses}`,
     `Longest link chain ×${s.maxChainCombo}`,
     'The goal was close — forge faster, or use a hint.',
   ], [{ label: 'TRY AGAIN', action: 'replay' }, { label: 'LEVELS', action: 'to-levels' }, { label: 'TITLE', action: 'to-title' }]);

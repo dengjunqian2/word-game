@@ -229,7 +229,8 @@ export const DICTIONARY_WORDS =
   'rood leer emit laid moor loot lager drab tips naps span warts tuber rebut diaper repaid keel leek tink stink knits doom loop reed ward pit nap was rat tar bat tab lee ton not pets tops spots stops rats pots trap bookworm paradise cottage reel regal spit ink poetry archive dam falls ripple cave wordsmith ' +
   'workshop nails grind weld mold clang vise clamp sharpen temper quench sparks furnace ' +
   'pleat stale crate caret vile pore vase worn teas eats angel glean plea mite demon notes tones tare arts tars mead dame enlist inlets buttercup stargazer grapevine platinum titanium zircon vintage hillside signal hopper ladybug kite ant pollen nectar sprout barrel cork aged ' +
-  'lace seam cot cop hog bust peer weed elevate amethyst moonstone sunstone foundry ingot crucible graft juicy statue fossil relic roman greek scroll bead dinosaur arctic borealis australis plasma ribbon violet ';
+  'lace seam cot cop hog bust peer weed elevate amethyst moonstone sunstone foundry ingot crucible graft juicy statue fossil relic roman greek scroll bead dinosaur arctic borealis australis plasma ribbon violet ' +
+  'nesting greatest beaten eaten hearty restart artist keyboard firefly dragonfly speedboat houseboat helper cooker sweeper cleaner football beryl citrine spinel rhino hippo antelope baboon acacia baobab jeep berg streak ';
 
 export const THEMES = {
   everyday: 'sun rise morning coffee bread house garden street window table chair clock book pen paper water light night sleep dream smile laugh friend family home work school shop',
@@ -241,8 +242,8 @@ export const THEMES = {
   ocean: 'sea wave sand beach shore tide coral reef shark whale dolphin octopus crab shell pearl sail boat ship storm surf dive deep blue salt foam coast ocean',
   school: 'book pen class lesson teacher student exam grade pencil ruler desk chair library science math history english learn read write study homework school',
   weather: 'rain snow wind cloud storm thunder sunny fog frost hail breeze shower cloudy rainbow season spring summer autumn winter weather',
-  garden: 'flower rose tulip daisy petal leaf stem root soil seed plant tree bush grass bloom garden water sun rain spring bee bird green garden',
-  travel: 'trip road map train plane ticket hotel beach mountain journey travel tour guide passport camera explore voyage cruise travel',
+  garden: 'flower rose tulip daisy petal leaf stem root soil seed plant tree bush grass bloom garden water sun rain spring bee bird green sprout',
+  travel: 'trip road map train plane ticket hotel beach mountain journey travel tour guide passport camera explore voyage cruise adventure',
   forest: 'forest tree pine oak maple birch leaf branch root moss fern pinecone acorn squirrel deer owl fox wolf bear trail stream shade green grove timber lumber camp hike climb woods elm evergreen cedar willow',
   winter: 'winter snow ice frost cold sled skate ski chill freeze snowman blizzard storm scarf glove mitten cocoa fire warm blanket frozen season december january frosty cozy avalanche snowball snowfall sleet slush parka sweater',
   castle: 'castle king queen prince knight dragon sword shield crown throne tower stone wall gate moat armor royal palace guard battle magic wizard legend hero quest gold jewel princess kingdom fortress dungeon joust lance spear trumpet emperor',
@@ -270,6 +271,10 @@ export const THEMES = {
   orchard: 'apple pear peach plum cherry orchard tree fruit harvest pick basket ladder branch leaf blossom petal bee sun rain soil seed graft prune ripe juicy cider pie jam grove row fence farmer market autumn spring shade green walnut almond hazelnut',
   museum: 'art gallery statue fossil relic exhibit hall tour guide ticket ancient roman greek vase coin jewel crown armor sword shield mummy scroll map globe frame canvas paint marble bronze stone bone skull clay pot mask bead silk robe dinosaur pyramid',
   aurora: 'sky night star moon light green glow polar north arctic winter snow ice cold dark magic dance curtain veil solar wind storm silent wonder borealis australis circle magnet plasma shimmer flicker ribbon halo corona neon violet purple pink red oxygen',
+  canyon: 'canyon cliff rock river gorge ravine desert sand stone trail hike climb eagle hawk sun dry mesa cactus dune creek pine juniper sage coyote lizard snake heat dust wind storm shade water spring fall peak ridge slope valley cave sunset',
+  safari: 'safari lion zebra giraffe elephant rhino hippo leopard cheetah hyena jackal gazelle antelope monkey baboon ostrich vulture eagle savanna grass acacia baobab dust sun heat trek guide camp tent jeep camera tiger snake bird tree field river lake pond green',
+  glacier: 'glacier ice snow frost cold freeze frozen winter polar arctic berg sled ski skate seal whale penguin fjord cliff wind storm white blue crack melt water stream cave peak ridge summit climb boots rope guide camp fire scarf glove mitten',
+  comet: 'comet star tail orbit space sky night bright dust ice rock sun moon earth mars venus jupiter saturn meteor shower streak glow halo speed travel voyage rocket shuttle station planet galaxy nebula cosmic stellar lunar solar eclipse aurora zenith horizon',
   mixed: 'sunrise kitchen animal space sport music ocean school weather garden travel word letter forge fire gold chain score level play game fun',
 };
 
@@ -308,5 +313,9 @@ export const MASTER_WORDS = {
   orchard: 'ORCHARD',
   museum: 'MUSEUM',
   aurora: 'AURORA',
+  canyon: 'CANYON',
+  safari: 'SAFARI',
+  glacier: 'GLACIER',
+  comet: 'COMET',
   mixed: 'LEXIFORGE',
 };
