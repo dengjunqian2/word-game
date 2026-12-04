@@ -242,6 +242,29 @@ export function isRavineWord(word) {
   return firstDir === -1 && changes === 4;
 }
 
+// RANGE — letters rise, fall, rise, fall, then rise again: exactly four
+// direction changes, the first an ascent, with no flat step (ANCIENT,
+// ANIMAL, APOLOGY, AUGUST). The rise-first twin of RAVINE (four changes,
+// first descent); the slope family gains its two-peaks member, completing
+// the four-change pair: RAVINE falls first, RANGE rises first. Every
+// 6-letter WAVE is also a RANGE or a RAVINE (four changes on five steps is
+// forced alternation) — the rise-first half are RANGEs.
+export function isRangeWord(word) {
+  if (word.length < 6) return false;
+  const letters = [...word];
+  let prevDir = 0;
+  let firstDir = 0;
+  let changes = 0;
+  for (let i = 1; i < letters.length; i += 1) {
+    const d = Math.sign(letters[i].charCodeAt(0) - letters[i - 1].charCodeAt(0));
+    if (d === 0) return false;
+    if (firstDir === 0) firstDir = d;
+    else if (d !== prevDir) changes += 1;
+    prevDir = d;
+  }
+  return firstDir === 1 && changes === 4;
+}
+
 // TROUGH — letters fall, rise, fall, then rise again: exactly three
 // direction changes, the first a descent, with no flat step (BASKET,
 // MARKET, TRAVEL, HARVEST). The fall-first twin of CREST (two peaks);
@@ -318,5 +341,6 @@ export function intrinsicTags(word) {
   if (isTroughWord(word)) tags.push('TROUGH');
   if (isCrestWord(word)) tags.push('CREST');
   if (isRavineWord(word)) tags.push('RAVINE');
+  if (isRangeWord(word)) tags.push('RANGE');
   return tags;
 }
