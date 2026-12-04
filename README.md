@@ -150,6 +150,18 @@ round. 840 words in the dictionary weave — the most common letter
 pattern in English, and the one the slope family was missing: every
 word's letters now pay for their shape AND their sound.
 
+A word with two DIFFERENT vowels side by side — BEACH, RAIN, BOAT,
+READ, TOAD, PIANO, AUDIO, COOKIE — is a **DUET** (×1.5). Vowels are
+AEIOU; Y is a consonant, so AY, OY and EY do not count, and a doubled
+vowel (OO in MOON, EE in SEED) is not a duet — the two vowels must be
+different. A DUET never collides with a WEAVE (a WEAVE never puts two
+vowels side by side), but it stacks with everything else: RAIN is a
+VALLEY and a DUET at once; BOAT is a WAVE and a DUET at once; COOKIE
+is a PEAK and a DUET at once. 779 words in the dictionary hold a duet
+— the sound of a word now pays alongside its shape: vowel pairs are
+the most singable sound in English, and spotting one in your rack is
+a find.
+
 ## The furnace
 
 Every forged word adds heat. At full heat the forge goes **MOLTEN** for
@@ -161,12 +173,12 @@ adds +5 seconds.
 Letters pay their value (rare letters pay more); longer words pay more;
 a streak of good forges raises your multiplier up to ×2.0; a theme word
 pays +50%; a LINK pays +50%; a LOOP pays ×2; a DOUBLE pays +25%; a MIRROR
-pays ×1.5; an ECHO pays ×1.5; an ANAGRAM pays ×1.5; a LADDER pays ×1.5; a NEST pays ×1.5; a FUSE pays ×1.5 (and always pays the NEST bonus too); a STAIR pays ×1.5; a SLIDE pays ×1.5; a PEAK pays ×1.5; a VALLEY pays ×1.5; a WAVE pays ×1.5; a WEAVE pays ×1.5; LINKs in a row build a chain (+10% each, up to +50%); the level's
+pays ×1.5; an ECHO pays ×1.5; an ANAGRAM pays ×1.5; a LADDER pays ×1.5; a NEST pays ×1.5; a FUSE pays ×1.5 (and always pays the NEST bonus too); a STAIR pays ×1.5; a SLIDE pays ×1.5; a PEAK pays ×1.5; a VALLEY pays ×1.5; a WAVE pays ×1.5; a WEAVE pays ×1.5; a DUET pays ×1.5; LINKs in a row build a chain (+10% each, up to +50%); the level's
 **Master Word** pays +500 and finishes the level at once.
 
 ## Modes
 
-- **Campaign** — 72 themed levels (First Light, Kitchen, Animals, Space,
+- **Campaign** — 76 themed levels (First Light, Kitchen, Animals, Space,
   Sports, Music, Ocean, School, Weather, Garden, Travel, Master Forge,
   Forest, Winter, Castle, Desert, Jungle, Volcano, Summit, Farm, Circus,
   Market, Harbor, Workshop, Bakery, Theater, Mountain, Library, River,
@@ -175,15 +187,15 @@ pays ×1.5; an ECHO pays ×1.5; an ANAGRAM pays ×1.5; a LADDER pays ×1.5; a NE
   Rainforest, Arctic, Spaceport, Zoo, Cavern, Prairie, Lagoon, Festival,
   Swamp, Tundra, Reef, Grove, Bookshop, Sweetshop, Blossom, Willow,
   Warren, Cabin, Outback, Surf, Gale, Playground, Dunes, Paper, Tiger,
-  Banana, Palace, Grand Forge).
+  Banana, Palace, Rain, Boat, Audio, Dream, Grand Forge).
   Forge the goal words before time runs out, or forge the Master Word.
 - **Blitz** — 90 seconds, endless rack, score attack.
 - **Zen** — no timer, forge 15 words at your own pace.
 - **Daily Forge** — one puzzle a day: the same master word for everyone,
-  a fresh rack seeded by the date, rotating through 91 forge words.
+  a fresh rack seeded by the date, rotating through 98 forge words.
   Come back tomorrow for a new one.
 
-48 badges to earn, best scores and unlocked levels saved in the browser.
+50 badges to earn, best scores and unlocked levels saved in the browser.
 
 ## Controls
 
