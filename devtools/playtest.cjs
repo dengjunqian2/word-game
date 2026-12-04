@@ -155,9 +155,9 @@ function check(name, ok, extra = '') {
   await sleep(300);
   check('zen starts', (await state()).includes('Score 0'));
 
-  // v9 content: 44 levels, 34 badges, 3,700-word dictionary, Foundry/
-  // Orchard/Museum/Aurora, Canyon/Safari/Glacier/Comet, WORDSMITH finale
-  // at level 44.
+  // v10 content: 48 levels, 36 badges, 3,731-word dictionary, Foundry/
+  // Orchard/Museum/Aurora, Canyon/Safari/Glacier/Comet, Beach/Rainforest/
+  // Arctic/Spaceport, WORDSMITH finale at level 48.
   const content = await page.evaluate(() => {
     const h = window.__lexiforge;
     return {
@@ -210,13 +210,21 @@ function check(name, ok, extra = '') {
       level42master: h.LEVELS[41].master,
       level43: h.LEVELS[42].name,
       level43master: h.LEVELS[42].master,
+      level44: h.LEVELS[43].name,
       level44master: h.LEVELS[43].master,
+      level45: h.LEVELS[44].name,
+      level45master: h.LEVELS[44].master,
+      level46: h.LEVELS[45].name,
+      level46master: h.LEVELS[45].master,
+      level47: h.LEVELS[46].name,
+      level47master: h.LEVELS[46].master,
+      level48master: h.LEVELS[47].master,
     };
   });
   console.log('content:', JSON.stringify(content));
-  check('44 levels', content.levels === 44, 'got ' + content.levels);
-  check('34 badges', content.badges === 34, 'got ' + content.badges);
-  check('3,700-word dictionary', content.dict === 3700, 'got ' + content.dict);
+  check('48 levels', content.levels === 48, 'got ' + content.levels);
+  check('36 badges', content.badges === 36, 'got ' + content.badges);
+  check('3,731-word dictionary', content.dict === 3731, 'got ' + content.dict);
   check('level 13 is Forest', content.level13 === 'Forest', content.level13);
   check('level 16 is Desert', content.level16 === 'Desert', content.level16);
   check('level 17 is Jungle', content.level17 === 'Jungle', content.level17);
@@ -263,7 +271,15 @@ function check(name, ok, extra = '') {
   check('level 42 master is GLACIER', content.level42master === 'GLACIER', content.level42master);
   check('level 43 is Comet', content.level43 === 'Comet', content.level43);
   check('level 43 master is COMET', content.level43master === 'COMET', content.level43master);
-  check('level 44 master is WORDSMITH', content.level44master === 'WORDSMITH', content.level44master);
+  check('level 44 is Beach', content.level44 === 'Beach', content.level44);
+  check('level 44 master is SEASHELL', content.level44master === 'SEASHELL', content.level44master);
+  check('level 45 is Rainforest', content.level45 === 'Rainforest', content.level45);
+  check('level 45 master is PARROT', content.level45master === 'PARROT', content.level45master);
+  check('level 46 is Arctic', content.level46 === 'Arctic', content.level46);
+  check('level 46 master is PENGUIN', content.level46master === 'PENGUIN', content.level46master);
+  check('level 47 is Spaceport', content.level47 === 'Spaceport', content.level47);
+  check('level 47 master is STARSHIP', content.level47master === 'STARSHIP', content.level47master);
+  check('level 48 master is WORDSMITH', content.level48master === 'WORDSMITH', content.level48master);
 
   // LINK test: fresh Kitchen round (anchor S, rack holds SAUCEPAN letters).
   // SAUCE starts with the anchor and is a theme word: 7 base x1.3 length
@@ -840,6 +856,315 @@ function check(name, ok, extra = '') {
   });
   check('MIRROR + NEST counted', tenetInfo.mirrors === 1 && tenetInfo.nests === 1, JSON.stringify(tenetInfo));
 
+  // FUSE test: a word that is exactly two words already forged this round
+  // joined together pays ×1.5 on top of the NEST it always is. SUN then
+  // SHINE then SUNSHINE in a fresh School round (anchor S): SUN 3 base
+  // x1.5 link = 5; SHINE 8 base x1.3 length x1.1 streak = 11 (total 16);
+  // SUNSHINE 11 base x1.75 length x1.2 streak x1.5 nest x1.5 fuse = 52
+  // (total 68).
+  await page.evaluate(() => {
+    const h = window.__lexiforge;
+    h.startRound(h.engine, 'campaign', 7);
+    const e = h.engine;
+    e.round.anchor = 'S';
+    e.round.rack = 'SUNXQZJKP'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(300);
+  for (const ch of 'SUN') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  const sunState = await state();
+  check('SUN pays the LINK bonus (score 5)', sunState.includes('Score 5') && sunState.includes('SUN forged!'), sunState);
+  await page.evaluate(() => {
+    const e = window.__lexiforge.engine;
+    e.round.rack = 'SHINEXQZJ'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(200);
+  for (const ch of 'SHINE') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  const shineState = await state();
+  check('SHINE pays (score 16)', shineState.includes('Score 16') && shineState.includes('SHINE forged!'), shineState);
+  await page.evaluate(() => {
+    const e = window.__lexiforge.engine;
+    e.round.rack = 'SUNSHINEX'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(200);
+  for (const ch of 'SUNSHINE') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  const sunshineState = await state();
+  check('FUSE word pays NEST + FUSE (score 68)', sunshineState.includes('Score 68') && sunshineState.includes('SUNSHINE forged!'), sunshineState);
+  const fuseInfo = await page.evaluate(() => {
+    const e = window.__lexiforge.engine;
+    return { fuses: e.stats.fuses, nests: e.stats.nests, ladders: e.stats.ladders, anagrams: e.stats.anagrams, echoes: e.stats.echoes, anchor: e.round.anchor, badge: e.save.badges.includes('fuse-smith') };
+  });
+  check('fuse counted in stats', fuseInfo.fuses === 1, 'fuses=' + fuseInfo.fuses);
+  check('a FUSE is always a NEST too', fuseInfo.nests === 1, 'nests=' + fuseInfo.nests);
+  check('a FUSE is not a LADDER', fuseInfo.ladders === 0, 'ladders=' + fuseInfo.ladders);
+  check('a FUSE is not an ANAGRAM', fuseInfo.anagrams === 0, 'anagrams=' + fuseInfo.anagrams);
+  check('a FUSE is not an ECHO', fuseInfo.echoes === 0, 'echoes=' + fuseInfo.echoes);
+  check('Fuse Smith badge granted', fuseInfo.badge, 'fuse-smith=' + fuseInfo.badge);
+  check('anchor moves to E after SUNSHINE', fuseInfo.anchor === 'E', 'anchor=' + fuseInfo.anchor);
+
+  // FUSE stacks with LINK and LOOP: TEN then ANT then TENANT in a fresh
+  // School round (anchor T): TEN 3 base x1.5 link = 5; ANT 3 base x1.1
+  // streak = 3 (total 8); TENANT 6 base x1.45 length x1.2 streak x1.5
+  // link x2 loop x1.5 nest x1.5 fuse = 70 (total 78).
+  await page.evaluate(() => {
+    const h = window.__lexiforge;
+    h.startRound(h.engine, 'campaign', 7);
+    const e = h.engine;
+    e.round.anchor = 'T';
+    e.round.rack = 'TENXQZJKP'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(300);
+  for (const ch of 'TEN') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  const tenState = await state();
+  check('TEN pays the LINK bonus (score 5)', tenState.includes('Score 5') && tenState.includes('TEN forged!'), tenState);
+  await page.evaluate(() => {
+    const e = window.__lexiforge.engine;
+    e.round.rack = 'ANTXQZJKP'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(200);
+  for (const ch of 'ANT') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  await page.evaluate(() => {
+    const e = window.__lexiforge.engine;
+    e.round.rack = 'TENANTXQZ'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(200);
+  for (const ch of 'TENANT') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  const tenantState = await state();
+  check('LINK + LOOP + NEST + FUSE word pays all four (score 78)', tenantState.includes('Score 78') && tenantState.includes('TENANT forged!'), tenantState);
+  const tenantInfo = await page.evaluate(() => {
+    const e = window.__lexiforge.engine;
+    return { fuses: e.stats.fuses, nests: e.stats.nests, links: e.stats.links, loops: e.stats.loops };
+  });
+  check('LINK + LOOP + NEST + FUSE counted', tenantInfo.fuses === 1 && tenantInfo.nests === 1 && tenantInfo.links === 2 && tenantInfo.loops === 1, JSON.stringify(tenantInfo));
+
+  // FUSE again: TEAR then DROP then TEARDROP in a fresh School round
+  // (anchor T): TEAR 4 base x1.15 length x1.5 link = 7; DROP 7 base
+  // x1.15 length x1.1 streak = 9 (total 16); TEARDROP 11 base x1.75
+  // length x1.2 streak x1.5 nest x1.5 fuse = 52 (total 68).
+  await page.evaluate(() => {
+    const h = window.__lexiforge;
+    h.startRound(h.engine, 'campaign', 7);
+    const e = h.engine;
+    e.round.anchor = 'T';
+    e.round.rack = 'TEARXQZJK'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(300);
+  for (const ch of 'TEAR') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  const tearState = await state();
+  check('TEAR pays the LINK bonus (score 7)', tearState.includes('Score 7') && tearState.includes('TEAR forged!'), tearState);
+  await page.evaluate(() => {
+    const e = window.__lexiforge.engine;
+    e.round.rack = 'DROPXQZJK'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(200);
+  for (const ch of 'DROP') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  await page.evaluate(() => {
+    const e = window.__lexiforge.engine;
+    e.round.rack = 'TEARDROPX'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(200);
+  for (const ch of 'TEARDROP') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  const teardropState = await state();
+  check('second FUSE word pays NEST + FUSE (score 68)', teardropState.includes('Score 68') && teardropState.includes('TEARDROP forged!'), teardropState);
+
+  // A NEST is not a FUSE when it is not two forged words joined: BEAT
+  // after EAT in a fresh School round (anchor E) is a NEST only.
+  await page.evaluate(() => {
+    const h = window.__lexiforge;
+    h.startRound(h.engine, 'campaign', 7);
+    const e = h.engine;
+    e.round.anchor = 'E';
+    e.round.rack = 'EATXQZJKP'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(300);
+  for (const ch of 'EAT') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  await page.evaluate(() => {
+    const e = window.__lexiforge.engine;
+    e.round.rack = 'BEATXQZJK'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(200);
+  for (const ch of 'BEAT') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  const beatFuseInfo = await page.evaluate(() => {
+    const e = window.__lexiforge.engine;
+    return { fuses: e.stats.fuses, nests: e.stats.nests };
+  });
+  check('BEAT is a NEST but not a FUSE', beatFuseInfo.nests === 1 && beatFuseInfo.fuses === 0, JSON.stringify(beatFuseInfo));
+
+  // A FUSE needs BOTH parts forged: FIREFLY after only FIRE in a fresh
+  // School round (anchor F) is a NEST only, because FLY was never forged.
+  await page.evaluate(() => {
+    const h = window.__lexiforge;
+    h.startRound(h.engine, 'campaign', 7);
+    const e = h.engine;
+    e.round.anchor = 'F';
+    e.round.rack = 'FIREXQZJK'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(300);
+  for (const ch of 'FIRE') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  await page.evaluate(() => {
+    const e = window.__lexiforge.engine;
+    e.round.rack = 'FIREFLYXQ'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(200);
+  for (const ch of 'FIREFLY') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  const fireflyState = await state();
+  check('FIREFLY forges (score 54)', fireflyState.includes('Score 54') && fireflyState.includes('FIREFLY forged!'), fireflyState);
+  const fireflyInfo = await page.evaluate(() => {
+    const e = window.__lexiforge.engine;
+    return { fuses: e.stats.fuses, nests: e.stats.nests };
+  });
+  check('FIREFLY without FLY forged is a NEST, not a FUSE', fireflyInfo.nests === 1 && fireflyInfo.fuses === 0, JSON.stringify(fireflyInfo));
+
+  // FUSE alley: three FUSEs in one Blitz round — SUN, SHINE, SUNSHINE,
+  // TEN, ANT, TENANT, TEAR, DROP, TEARDROP (anchor S). The fifth forge
+  // lights the furnace molten, so TENANT pays 88 x2 = 176 (total 252),
+  // TEAR pays 24 (total 276), DROP pays 27 (total 303), TEARDROP pays
+  // 156 (total 459), and the Fuse Alley badge is granted.
+  await page.evaluate(() => {
+    const h = window.__lexiforge;
+    h.startRound(h.engine, 'blitz', 0);
+    const e = h.engine;
+    e.round.anchor = 'S';
+    e.round.rack = 'SUNXQZJKP'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(300);
+  for (const ch of 'SUN') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  await page.evaluate(() => {
+    const e = window.__lexiforge.engine;
+    e.round.rack = 'SHINEXQZJ'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(200);
+  for (const ch of 'SHINE') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  await page.evaluate(() => {
+    const e = window.__lexiforge.engine;
+    e.round.rack = 'SUNSHINEX'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(200);
+  for (const ch of 'SUNSHINE') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  const alleySunshineState = await state();
+  check('alley after SUNSHINE (score 68)', alleySunshineState.includes('Score 68') && alleySunshineState.includes('SUNSHINE forged!'), alleySunshineState);
+  await page.evaluate(() => {
+    const e = window.__lexiforge.engine;
+    e.round.rack = 'TENXQZJKP'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(200);
+  for (const ch of 'TEN') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  const alleyTenState = await state();
+  check('alley TEN (score 72)', alleyTenState.includes('Score 72') && alleyTenState.includes('TEN forged!'), alleyTenState);
+  await page.evaluate(() => {
+    const e = window.__lexiforge.engine;
+    e.round.rack = 'ANTXQZJKP'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(200);
+  for (const ch of 'ANT') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  const alleyAntState = await state();
+  check('alley ANT lights the furnace molten (score 76)', alleyAntState.includes('Score 76') && alleyAntState.includes('MOLTEN!'), alleyAntState);
+  await page.evaluate(() => {
+    const e = window.__lexiforge.engine;
+    e.round.rack = 'TENANTXQZ'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(200);
+  for (const ch of 'TENANT') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  const alleyTenantState = await state();
+  check('alley TENANT pays molten x2 (score 252)', alleyTenantState.includes('Score 252') && alleyTenantState.includes('TENANT forged!'), alleyTenantState);
+  await page.evaluate(() => {
+    const e = window.__lexiforge.engine;
+    e.round.rack = 'TEARXQZJK'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(200);
+  for (const ch of 'TEAR') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  const alleyTearState = await state();
+  check('alley TEAR pays molten x2 (score 276)', alleyTearState.includes('Score 276') && alleyTearState.includes('TEAR forged!'), alleyTearState);
+  await page.evaluate(() => {
+    const e = window.__lexiforge.engine;
+    e.round.rack = 'DROPXQZJK'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(200);
+  for (const ch of 'DROP') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  const alleyDropState = await state();
+  check('alley DROP pays molten x2 (score 303)', alleyDropState.includes('Score 303') && alleyDropState.includes('DROP forged!'), alleyDropState);
+  await page.evaluate(() => {
+    const e = window.__lexiforge.engine;
+    e.round.rack = 'TEARDROPX'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(200);
+  for (const ch of 'TEARDROP') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  const alleyTeardropState = await state();
+  check('alley TEARDROP pays molten x2 (score 459)', alleyTeardropState.includes('Score 459') && alleyTeardropState.includes('TEARDROP forged!'), alleyTeardropState);
+  const fuseAlleyInfo = await page.evaluate(() => {
+    const e = window.__lexiforge.engine;
+    return { fuses: e.stats.fuses, nests: e.stats.nests, moltenWords: e.stats.moltenWords, badge: e.save.badges.includes('fuse-alley') };
+  });
+  check('three FUSEs counted', fuseAlleyInfo.fuses === 3, 'fuses=' + fuseAlleyInfo.fuses);
+  check('three NESTs counted too', fuseAlleyInfo.nests === 3, 'nests=' + fuseAlleyInfo.nests);
+  check('four molten words counted', fuseAlleyInfo.moltenWords === 4, 'moltenWords=' + fuseAlleyInfo.moltenWords);
+  check('Fuse Alley badge granted', fuseAlleyInfo.badge, 'fuse-alley=' + fuseAlleyInfo.badge);
+
   // Daily Forge: quit to title, click the DAILY FORGE row. The puzzle is
   // seeded by the date: the same master word for everyone today, goal 8.
   await page.keyboard.press('Escape');
@@ -856,7 +1181,7 @@ function check(name, ok, extra = '') {
   });
   console.log('daily:', JSON.stringify(dailyInfo));
   check('daily mode is daily', dailyInfo.mode === 'daily', dailyInfo.mode);
-  check('daily master is one of the forty-two', ['EMBER', 'FORGE', 'ANVIL', 'FLAME', 'STEEL', 'CROWN', 'SILVER', 'GOLD', 'PEARL', 'RUBY', 'COPPER', 'BRONZE', 'CRYSTAL', 'MARBLE', 'OPAL', 'JADE', 'IVORY', 'AMBER', 'CORAL', 'ONYX', 'TOPAZ', 'SAPPHIRE', 'EMERALD', 'QUARTZ', 'GARNET', 'PLATINUM', 'TITANIUM', 'ZIRCON', 'AMETHYST', 'OBSIDIAN', 'MOONSTONE', 'SUNSTONE', 'TURQUOISE', 'MALACHITE', 'LAPIS', 'DIAMOND', 'AGATE', 'JASPER', 'PERIDOT', 'BERYL', 'CITRINE', 'FLINT'].includes(dailyInfo.master), dailyInfo.master);
+  check('daily master is one of the forty-nine', ['EMBER', 'FORGE', 'ANVIL', 'FLAME', 'STEEL', 'CROWN', 'SILVER', 'GOLD', 'PEARL', 'RUBY', 'COPPER', 'BRONZE', 'CRYSTAL', 'MARBLE', 'OPAL', 'JADE', 'IVORY', 'AMBER', 'CORAL', 'ONYX', 'TOPAZ', 'SAPPHIRE', 'EMERALD', 'QUARTZ', 'GARNET', 'PLATINUM', 'TITANIUM', 'ZIRCON', 'AMETHYST', 'OBSIDIAN', 'MOONSTONE', 'SUNSTONE', 'TURQUOISE', 'MALACHITE', 'LAPIS', 'DIAMOND', 'AGATE', 'JASPER', 'PERIDOT', 'BERYL', 'CITRINE', 'FLINT', 'SPINEL', 'HEMATITE', 'MAGNETITE', 'BISMUTH', 'COBALT', 'NICKEL', 'ZINC'].includes(dailyInfo.master), dailyInfo.master);
   check('daily goal is 8', dailyInfo.goal === 8, 'goal=' + dailyInfo.goal);
   check('daily date looks like a date', /^\d{4}-\d{2}-\d{2}$/.test(dailyInfo.dateStr), dailyInfo.dateStr);
 

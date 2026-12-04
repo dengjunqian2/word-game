@@ -4,7 +4,7 @@ const { chromium } = require('/home/hatch/workspace/pwtest2/node_modules/playwri
 const fs = require('node:fs');
 const path = require('node:path');
 
-const ROOT = '/home/hatch/workspace/more-bounties/word-game-20261204-v9';
+const ROOT = '/home/hatch/workspace/more-bounties/word-game-20261204-v10';
 const OUT = path.join(ROOT, 'screenshots');
 const SHOTS = JSON.parse(fs.readFileSync(path.join(ROOT, 'shots.json'), 'utf8'));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
