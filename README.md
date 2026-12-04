@@ -70,12 +70,12 @@ together — SUN, then SHINE, then SUNSHINE; HORSE, then SEA, then
 SEAHORSE — is a **FUSE** (×1.5). Two words welded into one: the forge
 fuses its own pieces. A FUSE is always a NEST too (it swallows both of
 its parts), so it pays the NEST bonus and the FUSE bonus together — and
-it stacks with a LINK and a LOOP as well: TENANT is a LOOP, a NEST and a
-FUSE at once, and pays 112 points in the cover scene's chain. A FUSE can never be a LADDER, an
-ANAGRAM or an ECHO (fusing two words makes a longer word, never a
-same-length rearrangement or reverse), and it needs both parts forged
-first — FIREFLY after only FIRE is a NEST, not a FUSE, until FLY is
-forged too.
+it stacks with a LINK and a LOOP as well: TENANT is a LOOP, a NEST, a
+FUSE and a BOOKEND at once, and pays 167 points in the cover scene's
+chain. A FUSE can never be a LADDER, an ANAGRAM or an ECHO (fusing two
+words makes a longer word, never a same-length rearrangement or
+reverse), and it needs both parts forged first — FIREFLY after only
+FIRE is a NEST, not a FUSE, until FLY is forged too.
 
 A word whose letters climb in alphabetical order — BELL, BEST, FIRST,
 GHOST, ALMOST — is a **STAIR** (×1.5). Each letter at least as high as
@@ -130,13 +130,14 @@ step). For three letters a WAVE is a PEAK or a VALLEY; for four or more
 letters it is new territory — two or more turns, so it can never be a
 STAIR, a SLIDE, a PEAK or a VALLEY — but it stacks with everything
 else: MADAM is a LOOP, a MIRROR and a WAVE at once (59 points before
-the WAVE, 88 with it); LEVEL is a LOOP, a MIRROR and a WAVE at once
-(47 points before, 70 with it). Like the other slope words it needs no
-earlier word, so it can fire on the very first forge of a round. WAVE
-completes the slope family: STAIR climbs (0 turns, up), SLIDE falls
-(0 turns, down), PEAK climbs then falls (1 turn), VALLEY falls then
-climbs (1 turn), WAVE zigzags (2+ turns) — every shape a word's letters
-can take now pays.
+the WAVE, 88 with it — 197 with the WEAVE and the BOOKEND on top);
+LEVEL is a LOOP, a MIRROR and a WAVE at once (47 points before, 70
+with it — 158 with the WEAVE and the BOOKEND on top). Like the other
+slope words it needs no earlier word, so it can fire on the very first
+forge of a round. WAVE completes the slope family: STAIR climbs (0
+turns, up), SLIDE falls (0 turns, down), PEAK climbs then falls (1
+turn), VALLEY falls then climbs (1 turn), WAVE zigzags (2+ turns) —
+every shape a word's letters can take now pays.
 
 A word whose letters alternate vowel and consonant at every step —
 CAT, DOG, BANANA, PAPER, TIGER — is a **WEAVE** (×1.5). Vowels are
@@ -144,11 +145,12 @@ AEIOU; Y is a consonant. A WEAVE is never a DOUBLE (a doubled letter
 is two same-type letters side by side), but it stacks with everything
 else: CAT is a VALLEY and a WEAVE at once (17 points before the WEAVE,
 25 with it); MADAM is a LOOP, a MIRROR, a WAVE and a WEAVE at once
-(88 points before the WEAVE, 132 with it). Like the other slope words
-it needs no earlier word, so it can fire on the very first forge of a
-round. 847 words in the dictionary weave — the most common letter
-pattern in English, and the one the slope family was missing: every
-word's letters now pay for their shape AND their sound.
+(88 points before the WEAVE, 132 with it — and 197 with the BOOKEND).
+Like the other slope words it needs no earlier word, so it can fire on
+the very first forge of a round. 855 words in the dictionary weave —
+the most common letter pattern in English, and the one the slope family
+was missing: every word's letters now pay for their shape AND their
+sound.
 
 A word with two DIFFERENT vowels side by side — BEACH, RAIN, BOAT,
 READ, TOAD, PIANO, AUDIO, COOKIE — is a **DUET** (×1.5). Vowels are
@@ -157,7 +159,7 @@ vowel (OO in MOON, EE in SEED) is not a duet — the two vowels must be
 different. A DUET never collides with a WEAVE (a WEAVE never puts two
 vowels side by side), but it stacks with everything else: RAIN is a
 VALLEY and a DUET at once; BOAT is a WAVE and a DUET at once; COOKIE
-is a PEAK, a DUET and a UNISON at once (110 points). 829 words in the
+is a PEAK, a DUET and a UNISON at once (110 points). 833 words in the
 dictionary hold a duet
 — the sound of a word now pays alongside its shape: vowel pairs are
 the most singable sound in English, and spotting one in your rack is
@@ -169,13 +171,14 @@ twice side by side, singing in unison, never two different vowels.
 A UNISON is always a DOUBLE too (the doubled letter), and it is
 never a WAVE or a WEAVE (a doubled vowel is a flat step, and two
 vowels side by side break the alternation) — but it stacks with
-everything else: NOON is a LOOP, a MIRROR, a PEAK and a UNISON at
-once (58 points); DEED is a LOOP, a MIRROR, a DOUBLE, a PEAK and a
-UNISON at once (87 points); COOKIE is a LINK, a DOUBLE, a PEAK, a
-DUET and a UNISON at once — five mechanics on one word, 110 points.
-270 words in the dictionary hold a unison, and the doubled vowel is
-the most visible sound in English: two of the same letter, side by
-side, is the first thing an eye catches on the rack.
+everything else: NOON is a LOOP, a MIRROR, a PEAK, a UNISON and a
+BOOKEND at once (87 points); DEED is a LOOP, a MIRROR, a DOUBLE, a
+PEAK, a UNISON and a BOOKEND at once (131 points); COOKIE is a LINK,
+a DOUBLE, a PEAK, a DUET and a UNISON at once — five mechanics on
+one word, 110 points. 272 words in the dictionary hold a unison, and
+the doubled vowel is the most visible sound in English: two of the
+same letter, side by side, is the first thing an eye catches on the
+rack.
 
 A word with **two different doubled letters** — BALLOON, COFFEE,
 SUCCESS, COMMITTEE — is a **TWIN** (×1.5). The twin pair a DOUBLE
@@ -185,29 +188,30 @@ A TWIN is always a DOUBLE too (the doubled letters), and it is
 never a WAVE or a WEAVE (a doubled letter is a flat step, and two
 same-type letters side by side break the alternation) — but it stacks
 with everything else: COFFEE is a LINK, a DOUBLE, a PEAK, a UNISON
-and a TWIN at once (128 points); SUCCESS is a LOOP, a DOUBLE and a
-TWIN at once (99 points); COMMITTEE is a LINK, a DOUBLE, a UNISON
-and a TWIN at once (120 points); ACCESS is a LINK, a DOUBLE, a STAIR
-and a TWIN at once (61 points). The alley runs BALLOON (61) into
-GOODNESS (54) into SWEETNESS (231 — a LOOP, a DOUBLE, a UNISON and
-a TWIN at once), 346 points for three TWINs in one round. Only 34
-words in the dictionary hold a twin, so spotting one is the rarest
-find on the rack — and the one that pays for the whole round.
+and a TWIN at once (128 points); SUCCESS is a LOOP, a DOUBLE, a
+TWIN and a BOOKEND at once (149 points); COMMITTEE is a LINK, a
+DOUBLE, a UNISON and a TWIN at once (120 points); ACCESS is a LINK,
+a DOUBLE, a STAIR and a TWIN at once (61 points). The alley runs
+BALLOON (61) into GOODNESS (54) into SWEETNESS (346 — a LOOP, a
+DOUBLE, a UNISON, a TWIN and a BOOKEND at once), 461 points for
+three TWINs in one round. Only 34 words in the dictionary hold a
+twin, so spotting one is the rarest find on the rack — and the one
+that pays for the whole round.
 
 A word with **no vowels at all** — CRY, DRY, RHYTHM, SYZYGY — is a
 **DRY** (×1.5). Vowels are AEIOU; Y is a consonant, so a word of
 consonants and Ys is dry of vowels. A DRY never collides with a WEAVE,
 a DUET, a UNISON, a MIRROR or a TWIN (all of those need a vowel) — but
-it stacks with everything else: TRYST is a LOOP, a WAVE, a DRY and a
-CLUSTER at once (105 points); GLYPH is a LINK, a PEAK, a DRY and a
-CLUSTER at once (92 points); CRY is a LINK, a STAIR, a DRY and a
-CLUSTER at once (41 points). The alley runs CRY (41) into TRYST (39)
-into PSST (35 — a DOUBLE, a STAIR, a DRY and a CLUSTER at once), 115
-points for three DRYs in one round. Only 32 words in the dictionary
-hold no vowels, so spotting one is a find — and the one that pays for
-a word with no sound in it at all. Every DRY word is a CLUSTER too —
-a word with no vowels is all consonants — so the driest words on the
-rack pay twice.
+it stacks with everything else: TRYST is a LOOP, a WAVE, a DRY, a
+CLUSTER and a BOOKEND at once (158 points); GLYPH is a LINK, a PEAK,
+a DRY and a CLUSTER at once (92 points); CRY is a LINK, a STAIR, a
+DRY and a CLUSTER at once (41 points). The alley runs CRY (41) into
+TRYST (58) into PSST (35 — a DOUBLE, a STAIR, a DRY and a CLUSTER at
+once), 134 points for three DRYs in one round. Only 32 words in the
+dictionary hold no vowels, so spotting one is a find — and the one
+that pays for a word with no sound in it at all. Every DRY word is a
+CLUSTER too — a word with no vowels is all consonants — so the
+driest words on the rack pay twice.
 
 A word with **three or more consonants in a row** — STREET, SPRING,
 TRYST, STRENGTH — is a **CLUSTER** (×1.5). Vowels are AEIOU; Y is a
@@ -218,12 +222,13 @@ side) — but it stacks with everything else: STREET is a LINK, a
 DOUBLE, a UNISON and a CLUSTER at once (37 points); BRIGHT is a LINK
 and a CLUSTER at once (39 points); SPRING is a LINK, a WAVE and a
 CLUSTER at once (44 points). The alley runs STREET (37) into TRYST
-(127) into THREE (63), 227 points for three CLUSTERs in one round.
-609 words in the dictionary hold a cluster — the most common letter
+(191) into THREE (63), 291 points for three CLUSTERs in one round.
+611 words in the dictionary hold a cluster — the most common letter
 pattern after the WEAVE — and every DRY word is a CLUSTER too (a word
 with no vowels is all consonants), so the driest words on the rack pay
 twice: CRY is a LINK, a STAIR, a DRY and a CLUSTER at once (41
-points), TRYST a LOOP, a WAVE, a DRY and a CLUSTER at once (105).
+points), TRYST a LOOP, a WAVE, a DRY, a CLUSTER and a BOOKEND at once
+(158).
 
 A word holding **all five vowels** — SEQUOIA, FACETIOUS, EDUCATION —
 is a **QUINTET** (×1.5). A, E, I, O, U all in one word: the rarest
@@ -254,6 +259,35 @@ dictionary hold a choir — three vowels singing together is a rare
 sound on the rack — and the one that pays for the whole vowel run in
 a single word.
 
+A word that **starts and ends with the same letter** — TENANT, CLASSIC,
+SUCCESS — is a **BOOKEND** (×1.5). The first and last letters match:
+the word is bookended by the same letter, like a pair of bookends on
+a shelf. A BOOKEND is always a LOOP too when the bookend letter is the
+anchor (TENANT starts and ends with the anchor T), and every MIRROR
+is a BOOKEND by definition (a palindrome starts and ends with the
+same letter) — but the mechanic's value lives in its non-mirror
+words: CLASSIC, SEAMLESS, RUMOR, ALFALFA are BOOKENDs without being
+palindromes, and 45 words are BOOKEND-and-nothing-else (CLINIC,
+CRITIC, DEFEND, DEMAND, DEPEND, ECLIPSE, EMERGE, ENABLE, ENGAGE,
+ENGINE, ENTIRE, ENVELOPE, ESCAPE, ESTATE, ESTIMATE, EVIDENCE,
+EXCITE, EXCUSE, EXERCISE, EXPENSE, EXPOSE, KNOCK, RATHER,
+REMEMBER, TARGET, TICKET, WINDOW, LENTIL, ALGEBRA, ENCORE,
+TEMPEST, EMPIRE, ANACONDA, AGENDA, TENANT, ERMINE, ARMADA,
+SANDALS, NAPKIN, GLOWING, MIDTERM, SPOTS, STOPS, TALENT,
+ALFALFA). A BOOKEND never collides with a STAIR or a SLIDE (a
+climbing or falling word that starts and ends on the same letter
+can only be one letter repeated) — but it stacks with everything
+else: LEVEL is a LOOP, a MIRROR, a WAVE, a WEAVE and a BOOKEND at
+once (158 points); MADAM is a LOOP, a MIRROR, a WAVE, a WEAVE and
+a BOOKEND at once (197 points); NOON is a LOOP, a MIRROR, a PEAK,
+a UNISON and a BOOKEND at once (87 points); SUCCESS is a LOOP, a
+DOUBLE, a TWIN and a BOOKEND at once (149 points). The alley runs
+CLASSIC (99) into CLINIC (79) into CRITIC (94), 272 points for
+three BOOKENDs in one round. 209 words in the dictionary hold a
+bookend — 42 of them palindromes, 167 not — and the first and last
+letter matching is the most visible shape on the rack: two of the same
+letter, at the two ends, is the first thing an eye catches.
+
 ## The furnace
 
 Every forged word adds heat. At full heat the forge goes **MOLTEN** for
@@ -265,12 +299,12 @@ adds +5 seconds.
 Letters pay their value (rare letters pay more); longer words pay more;
 a streak of good forges raises your multiplier up to ×2.0; a theme word
 pays +50%; a LINK pays +50%; a LOOP pays ×2; a DOUBLE pays +25%; a MIRROR
-pays ×1.5; an ECHO pays ×1.5; an ANAGRAM pays ×1.5; a LADDER pays ×1.5; a NEST pays ×1.5; a FUSE pays ×1.5 (and always pays the NEST bonus too); a STAIR pays ×1.5; a SLIDE pays ×1.5; a PEAK pays ×1.5; a VALLEY pays ×1.5; a WAVE pays ×1.5; a WEAVE pays ×1.5; a DUET pays ×1.5; a UNISON pays ×1.5; a TWIN pays ×1.5; a DRY pays ×1.5; a QUINTET pays ×1.5; a CLUSTER pays ×1.5; a CHOIR pays ×1.5; LINKs in a row build a chain (+10% each, up to +50%); the level's
+pays ×1.5; an ECHO pays ×1.5; an ANAGRAM pays ×1.5; a LADDER pays ×1.5; a NEST pays ×1.5; a FUSE pays ×1.5 (and always pays the NEST bonus too); a STAIR pays ×1.5; a SLIDE pays ×1.5; a PEAK pays ×1.5; a VALLEY pays ×1.5; a WAVE pays ×1.5; a WEAVE pays ×1.5; a DUET pays ×1.5; a UNISON pays ×1.5; a TWIN pays ×1.5; a DRY pays ×1.5; a QUINTET pays ×1.5; a CLUSTER pays ×1.5; a CHOIR pays ×1.5; a BOOKEND pays ×1.5; LINKs in a row build a chain (+10% each, up to +50%); the level's
 **Master Word** pays +500 and finishes the level at once.
 
 ## Modes
 
-- **Campaign** — 100 themed levels (First Light, Kitchen, Animals, Space,
+- **Campaign** — 104 themed levels (First Light, Kitchen, Animals, Space,
   Sports, Music, Ocean, School, Weather, Garden, Travel, Master Forge,
   Forest, Winter, Castle, Desert, Jungle, Volcano, Summit, Farm, Circus,
   Market, Harbor, Workshop, Bakery, Theater, Mountain, Library, River,
@@ -282,15 +316,16 @@ pays ×1.5; an ECHO pays ×1.5; an ANAGRAM pays ×1.5; a LADDER pays ×1.5; a NE
   Banana, Palace, Rain, Boat, Audio, Dream, Moon, Green, Seed,
   Coffee, Balloon, Success, Committee, Football, Rhythm, Glyph, Crypt,
   Myth, Sequoia, Facetious, Education, Eunoia, Street, Spring, Battle,
-  Bright, Beauty, Curious, Precious, Gorgeous, Grand Forge).
+  Bright, Beauty, Curious, Precious, Gorgeous, Classic, Elevate,
+  Seamless, Memory, Grand Forge).
   Forge the goal words before time runs out, or forge the Master Word.
 - **Blitz** — 90 seconds, endless rack, score attack.
 - **Zen** — no timer, forge 15 words at your own pace.
 - **Daily Forge** — one puzzle a day: the same master word for everyone,
-  a fresh rack seeded by the date, rotating through 140 forge words.
+  a fresh rack seeded by the date, rotating through 147 forge words.
   Come back tomorrow for a new one.
 
-62 badges to earn, best scores and unlocked levels saved in the browser.
+64 badges to earn, best scores and unlocked levels saved in the browser.
 
 ## Controls
 
