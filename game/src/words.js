@@ -230,7 +230,8 @@ export const DICTIONARY_WORDS =
   'workshop nails grind weld mold clang vise clamp sharpen temper quench sparks furnace ' +
   'pleat stale crate caret vile pore vase worn teas eats angel glean plea mite demon notes tones tare arts tars mead dame enlist inlets buttercup stargazer grapevine platinum titanium zircon vintage hillside signal hopper ladybug kite ant pollen nectar sprout barrel cork aged ' +
   'lace seam cot cop hog bust peer weed elevate amethyst moonstone sunstone foundry ingot crucible graft juicy statue fossil relic roman greek scroll bead dinosaur arctic borealis australis plasma ribbon violet ' +
-  'nesting greatest beaten eaten hearty restart artist keyboard firefly dragonfly speedboat houseboat helper cooker sweeper cleaner football beryl citrine spinel rhino hippo antelope baboon acacia baobab jeep berg streak teardrop moonbeam sunlight daylight backbone wishbone crossbow longbow firework seaside seasick airfield seaport bookshelf hotdog weekend raindrop spaceship spaceport air hot brow lash bow hematite magnetite bismuth cobalt nickel zinc abhor alum amp ants befit bells bits bows buns chintz cops cots cups deft deity dewy dill dims elms fins firs fits flop ghost gilt gins girt hilt hips hits hops mineral opts pest ';
+  'nesting greatest beaten eaten hearty restart artist keyboard firefly dragonfly speedboat houseboat helper cooker sweeper cleaner football beryl citrine spinel rhino hippo antelope baboon acacia baobab jeep berg streak teardrop moonbeam sunlight daylight backbone wishbone crossbow longbow firework seaside seasick airfield seaport bookshelf hotdog weekend raindrop spaceship spaceport air hot brow lash bow hematite magnetite bismuth cobalt nickel zinc abhor alum amp ants befit bells bits bows buns chintz cops cots cups deft deity dewy dill dims elms fins firs fits flop ghost gilt gins girt hilt hips hits hops mineral opts pest ' +
+  'wold tromp trope trod troll woof womb morph nook goof tomb toll tore torn sold yore yon yoke yolk dorm dome done boom bore cord ford fore hoof lore morn pope poll pomp rook toad bog lily mosquito reeds cattail cypress gator egret ibis leech slime muck murky lichen barren caribou musk husky banner festive carnival confetti sparkler diver snorkel fan void poof pooh yule wonk won ';
 
 export const THEMES = {
   everyday: 'sun rise morning coffee bread house garden street window table chair clock book pen paper water light night sleep dream smile laugh friend family home work school shop',
@@ -283,6 +284,10 @@ export const THEMES = {
   cavern: 'cave rock stone crystal gem tunnel dark deep damp echo drip mineral bat moss shadow slate granite basalt pumice sulfur quartz flint agate jasper garnet peridot turquoise lapis malachite diamond emerald sapphire opal jade ivory marble boulder pebble grotto cavern',
   prairie: 'prairie grass wheat corn field farm sun flower sunflower harvest tractor plow silo pasture orchard vineyard miller churn thresh shears saddle corral shepherd cowboy wrangler haystack scarecrow cornfield barnyard farmhouse henhouse pigpen mule oxen fleece shear trough pitchfork hoe livestock',
   lagoon: 'lagoon sea sand beach shore tide coral reef shell pearl sail boat ship storm surf dive deep blue salt foam coast ocean sun breeze wave crab starfish seahorse jellyfish seashell seashore atoll bayou estuary fjord seasick seaside seaport whirlpool abyss',
+  festival: 'firework parade balloon music dance lantern spark flame bright night crowd cheer laugh song drum band lights color happy party gift cake candy sweet game prize flag banner float march sing play fun joy jolly festive carnival confetti sparkler fair',
+  swamp: 'crocodile alligator frog toad swamp marsh mud bog bayou water lily heron turtle snake mosquito humid mist fog moss algae vine fern reeds dragonfly cattail willow cypress gator egret ibis otter beaver mink raccoon owl firefly leech slime muck murky',
+  tundra: 'walrus polar arctic snow ice frost cold seal whale penguin fox wolf bear owl moss lichen tundra frozen winter blizzard storm wind white barren rock stone caribou reindeer musk oxen sled husky aurora night camp trek hike guide north remote',
+  reef: 'octopus coral reef fish shark turtle ray eel clam crab shrimp squid seahorse starfish anemone kelp seaweed shell pearl sand wave tide blue deep diver snorkel bright color pink orange purple garden flower fan current bubble swim dive boat sail',
   mixed: 'sunrise kitchen animal space sport music ocean school weather garden travel word letter forge fire gold chain score level play game fun',
 };
 
@@ -333,5 +338,9 @@ export const MASTER_WORDS = {
   cavern: 'CRYSTAL',
   prairie: 'SUNFLOWER',
   lagoon: 'MERMAID',
+  festival: 'FIREWORK',
+  swamp: 'CROCODILE',
+  tundra: 'WALRUS',
+  reef: 'OCTOPUS',
   mixed: 'LEXIFORGE',
 };
