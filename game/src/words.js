@@ -134,7 +134,7 @@ export const DICTIONARY_WORDS =
   'suffer sugar suggest suit summer sun sunny sunrise super supply support suppose sure surf ' +
   'surface surprise surround survey survive suspect swallow swan swear sweat sweep sweet swim swing ' +
   'switch sword symbol system table tackle tail take tale talk tall tank tap tape ' +
-  'target task taste tax tea teach teacher team tear telescope tell temple ten tend ' +
+  'target task taste tax tea teal teach teacher team tear telescope tell temple ten tend ' +
   'tennis tent term test text than thank that the their them theme then there ' +
   'these they thick thief thin thing think third this those though thought thousand threat ' +
   'three throat through throw thumb thunder thursday thus ticket tide tie tiger tight till ' +
@@ -230,7 +230,7 @@ export const DICTIONARY_WORDS =
   'workshop nails grind weld mold clang vise clamp sharpen temper quench sparks furnace ' +
   'pleat stale crate caret vile pore vase worn teas eats angel glean plea mite demon notes tones tare arts tars mead dame enlist inlets buttercup stargazer grapevine platinum titanium zircon vintage hillside signal hopper ladybug kite ant pollen nectar sprout barrel cork aged ' +
   'lace seam cot cop hog bust peer weed elevate amethyst moonstone sunstone foundry ingot crucible graft juicy statue fossil relic roman greek scroll bead dinosaur arctic borealis australis plasma ribbon violet ' +
-  'nesting greatest beaten eaten hearty restart artist keyboard firefly dragonfly speedboat houseboat helper cooker sweeper cleaner football beryl citrine spinel rhino hippo antelope baboon acacia baobab jeep berg streak ';
+  'nesting greatest beaten eaten hearty restart artist keyboard firefly dragonfly speedboat houseboat helper cooker sweeper cleaner football beryl citrine spinel rhino hippo antelope baboon acacia baobab jeep berg streak teardrop moonbeam sunlight daylight backbone wishbone crossbow longbow firework seaside seasick airfield seaport bookshelf hotdog weekend raindrop spaceship spaceport air hot brow lash bow hematite magnetite bismuth cobalt nickel zinc ';
 
 export const THEMES = {
   everyday: 'sun rise morning coffee bread house garden street window table chair clock book pen paper water light night sleep dream smile laugh friend family home work school shop',
@@ -275,6 +275,10 @@ export const THEMES = {
   safari: 'safari lion zebra giraffe elephant rhino hippo leopard cheetah hyena jackal gazelle antelope monkey baboon ostrich vulture eagle savanna grass acacia baobab dust sun heat trek guide camp tent jeep camera tiger snake bird tree field river lake pond green',
   glacier: 'glacier ice snow frost cold freeze frozen winter polar arctic berg sled ski skate seal whale penguin fjord cliff wind storm white blue crack melt water stream cave peak ridge summit climb boots rope guide camp fire scarf glove mitten',
   comet: 'comet star tail orbit space sky night bright dust ice rock sun moon earth mars venus jupiter saturn meteor shower streak glow halo speed travel voyage rocket shuttle station planet galaxy nebula cosmic stellar lunar solar eclipse aurora zenith horizon',
+  beach: 'sea sand beach shore tide coral reef shell pearl sail boat ship storm surf dive deep blue salt foam coast ocean sun breeze wave crab starfish seahorse jellyfish seashell seashore lagoon atoll bayou estuary fjord seasick seaside seaport whirlpool abyss',
+  rainforest: 'rain forest jungle monkey parrot toucan orchid panther cheetah sloth tapir macaw anaconda boa bamboo swamp marsh humid tribal safari liana kapok mahogany teak hibiscus canopy vine leaf green tree frog snake bird flower fruit palm river stream mist warm',
+  arctic: 'ice snow frost cold freeze frozen winter polar arctic berg sled ski skate seal whale penguin fjord cliff wind storm white blue crack melt water stream cave peak ridge summit climb boots rope guide camp fire scarf glove mitten aurora',
+  spaceport: 'star rocket ship launch orbit planet galaxy comet meteor shuttle station spaceport starship spaceship satellite astronaut cosmonaut moonlight starlight solar lunar stellar cosmic nebula quasar pulsar andromeda celestial orbital astronomy solstice equinox zenith mercury venus jupiter saturn uranus neptune pluto',
   mixed: 'sunrise kitchen animal space sport music ocean school weather garden travel word letter forge fire gold chain score level play game fun',
 };
 
@@ -317,5 +321,9 @@ export const MASTER_WORDS = {
   safari: 'SAFARI',
   glacier: 'GLACIER',
   comet: 'COMET',
+  beach: 'SEASHELL',
+  rainforest: 'PARROT',
+  arctic: 'PENGUIN',
+  spaceport: 'STARSHIP',
   mixed: 'LEXIFORGE',
 };
