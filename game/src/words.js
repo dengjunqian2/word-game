@@ -232,7 +232,9 @@ export const DICTIONARY_WORDS =
   'lace seam cot cop hog bust peer weed elevate amethyst moonstone sunstone foundry ingot crucible graft juicy statue fossil relic roman greek scroll bead dinosaur arctic borealis australis plasma ribbon violet ' +
   'nesting greatest beaten eaten hearty restart artist keyboard firefly dragonfly speedboat houseboat helper cooker sweeper cleaner football beryl citrine spinel rhino hippo antelope baboon acacia baobab jeep berg streak teardrop moonbeam sunlight daylight backbone wishbone crossbow longbow firework seaside seasick airfield seaport bookshelf hotdog weekend raindrop spaceship spaceport air hot brow lash bow hematite magnetite bismuth cobalt nickel zinc abhor alum amp ants befit bells bits bows buns chintz cops cots cups deft deity dewy dill dims elms fins firs fits flop ghost gilt gins girt hilt hips hits hops mineral opts pest ' +
   'wold tromp trope trod troll woof womb morph nook goof tomb toll tore torn sold yore yon yoke yolk dorm dome done boom bore cord ford fore hoof lore morn pope poll pomp rook toad bog lily mosquito reeds cattail cypress gator egret ibis leech slime muck murky lichen barren caribou musk husky banner festive carnival confetti sparkler diver snorkel fan void poof pooh yule wonk won ' +
-  'aloof bleed bloomed blouse booked boomed boon breed brood brute bud bug bunk clue cooked coon coupe creed crook cub doomed dunk dug flue flume freed funk gloom glue glued glume glute goon greed groom groomed gut hooked hub hug hunk jut jug junk loomed looked loon louse lug rut steed stool stood stook sub tub tug ';
+  'aloof bleed bloomed blouse booked boomed boon breed brood brute bud bug bunk clue cooked coon coupe creed crook cub doomed dunk dug flue flume freed funk gloom glue glued glume glute goon greed groom groomed gut hooked hub hug hunk jut jug junk loomed looked loon louse lug rut steed stool stood stook sub tub tug ' +
+  'cab dab gab nab cad fad lad wad sag wag tag lag nag jag ham yap sap rap bad pad had gag nan wax wry tow paw jaw caw maw pew mew hew get met zag zap wade rode wader wades woken poker tokens cabins waxy weakly weeds weekly weep went widen wider wilt wily wins women yell ' +
+  'droop sway warren burrow furry den bunny outback emu dingo spinifex billy damper ';
 
 export const THEMES = {
   everyday: 'sun rise morning coffee bread house garden street window table chair clock book pen paper water light night sleep dream smile laugh friend family home work school shop',
@@ -293,6 +295,10 @@ export const THEMES = {
   bookshop: 'book shop shelf novel story author page cover quiet study atlas diary poem poet verse paper print learn school class lesson pencil ink wisdom knowledge library chapter volume fiction mystery history science poetry essay thesis archive borrow return silence whisper',
   sweets: 'sweet sugar candy cake cookie pie jam honey treat fudge vanilla cream frosting icing muffin cupcake brownie donut waffle pancake syrup pudding custard sorbet gelato scone brioche bagel croissant tart bake oven flour butter milk egg cheese bread rice lollipop',
   blossom: 'blossom flower rose tulip daisy petal leaf stem root soil seed plant tree bush grass bloom garden water sun rain spring bee bird green sprout orchid lily violet pollen nectar honey butterfly ladybug meadow sunny picnic clover peach apple plum',
+  willow: 'willow tree river shade branch leaf breeze pond stream bank water green droop sway bend curve calm quiet cool soft silver grey bark twig root soil grass flower spring summer autumn garden park lake creek meadow path bench bird nest',
+  warren: 'warren rabbit burrow hole tunnel dig earth grass clover carrot hop jump furry soft nose ear tail paw den nest family baby bunny brown grey white black field meadow garden fence gate path bush flower leaf twig sun rain spring',
+  cabin: 'cabin log wood fire stove kettle blanket quilt pillow lamp candle porch door window roof chimney smoke pine forest lake fish boat paddle canoe trail hike camp night star moon quiet cozy warm wool sweater boots hat scarf glove snow',
+  outback: 'outback desert red sand rock sun heat dry wombat koala kangaroo emu dingo lizard snake spinifex scrub bush plain station fence road track dust wind storm night star moon camp fire billy tea damper bread water bottle hat boot socks',
   mixed: 'sunrise kitchen animal space sport music ocean school weather garden travel word letter forge fire gold chain score level play game fun',
 };
 
@@ -351,5 +357,9 @@ export const MASTER_WORDS = {
   bookshop: 'BOOK',
   sweets: 'COOKIE',
   blossom: 'BLOOM',
+  willow: 'WILLOW',
+  warren: 'RABBIT',
+  cabin: 'CABIN',
+  outback: 'WOMBAT',
   mixed: 'LEXIFORGE',
 };

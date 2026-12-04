@@ -25,27 +25,32 @@ function buildWord(round, word) {
  *   (LATE, a rearrangement of TEAL), 1 LADDER (EAT, one letter off
  *   CAT — tagged LINK LADDER in the chain panel), 2 STAIRs (BEST, its
  *   letters climb the alphabet; ANT — tagged STAIR), 1 SLIDE (TONE, its
- *   letters fall in the alphabet — tagged LINK SLIDE), LINK CHAIN x7,
+ *   letters fall in the alphabet — tagged LINK SLIDE), 7 VALLEYs (CAT,
+ *   TIGER, RAIN, NIGHT, TEAL, EAT, TEN — their letters fall to a low
+ *   point, then rise), LINK CHAIN x7,
  *   furnace 80%, TENANT being built — a LOOP, a NEST (it swallows TEN
  *   and ANT) and a FUSE (TEN + ANT) in progress, worth ~112 pts.
  * howto: the how-to-play screen (now documents LINK, LOOP, LINK CHAIN,
- *   DOUBLE, MIRROR, ECHO, ANAGRAM, LADDER, NEST, FUSE, STAIR, SLIDE and Daily Forge).
+ *   DOUBLE, MIRROR, ECHO, ANAGRAM, LADDER, NEST, FUSE, STAIR, SLIDE, PEAK,
+ *   VALLEY and Daily Forge).
  * molten: molten mode, golden tiles, chain of 14 — 11 LINKs, 1 DOUBLE
  *   (TELL), 1 ECHO (POT, the reverse of TOP), 2 ANAGRAMs (LATE, a
  *   rearrangement of TEAL; PLEA, a rearrangement of LEAP), 2 LADDERs
  *   (EAT, one letter off CAT; TELL, one letter off TEAL), 1 STAIR
  *   (BEST, its letters climb the alphabet) and 2 SLIDEs (PLEA, its
  *   letters fall in the alphabet; SOFA, its letters fall in the
- *   alphabet), LINK CHAIN x11, ALMOST being built (a LINK and a STAIR in
+ *   alphabet), 10 VALLEYs (CAT, TIGER, RAIN, NIGHT, TEAL, EAT, TOP, POT,
+ *   TELL, LEAP), LINK CHAIN x11, ALMOST being built (a LINK and a STAIR in
  *   progress, worth ~157 pts).
- * end: level 60 Grand Forge complete, WORDSMITH forged as the Master Word,
+ * end: level 64 Grand Forge complete, WORDSMITH forged as the Master Word,
  *   13 LINKs, 2 LOOPs (MADAM, TENANT), 4 DOUBLEs (LETTER, REED, DOOR,
  *   ROOD), 1 MIRROR (MADAM), 1 ECHO (ROOD, the reverse of DOOR), 1 ANAGRAM
  *   (DAME, a rearrangement of MEAD), 2 LADDERs (EAT, one letter off CAT;
  *   BEST, one letter off BEAT),
  *   2 NESTs (BEAT, which swallows EAT; TENANT, which swallows TEN and
  *   ANT), 1 FUSE (TENANT, TEN + ANT), 3 STAIRs (DOOR, BEST, ANT), 3 SLIDEs
- *   (REED, ROOD, TONE — their letters fall in the alphabet), 1 theme word (LETTER),
+ *   (REED, ROOD, TONE — their letters fall in the alphabet), 7 VALLEYs
+ *   (CAT, TIGER, RAIN, NIGHT, MEAD, EAT, TEN), 1 theme word (LETTER),
  *   longest link chain x8.
  */
 export function stageShot(name, engine) {
@@ -53,7 +58,7 @@ export function stageShot(name, engine) {
     return { screen: SCREEN_HOWTO };
   }
   if (name === 'end') {
-    startRound(engine, 'campaign', 59);
+    startRound(engine, 'campaign', 63);
     const round = engine.round;
     round.chain = ['CAT', 'TIGER', 'RAIN', 'NIGHT', 'LETTER', 'REED', 'DOOR', 'ROOD', 'DREAM', 'MADAM', 'MEAD', 'DAME', 'EAT', 'BEAT', 'BEST', 'TONE', 'TEN', 'ANT', 'TENANT', 'WORDSMITH'];
     round.timeLeft = 41;
@@ -72,12 +77,14 @@ export function stageShot(name, engine) {
     engine.stats.fuses = 1;
     engine.stats.stairs = 3;
     engine.stats.slides = 3;
+    engine.stats.peaks = 0;
+    engine.stats.valleys = 7;
     engine.stats.maxChainCombo = 8;
     engine.stats.bestWord = 'WORDSMITH';
     engine.stats.bestWordScore = 568;
     engine.stats.themeWords = 1;
     engine.stats.misses = 1;
-    engine.newBadges = ['grand-smith', 'legend', 'link-smith', 'loop-smith', 'twin-smith', 'mirror-smith', 'echo-smith', 'anagram-smith', 'ladder-smith', 'nest-smith', 'fuse-smith', 'stair-smith', 'slide-smith'];
+    engine.newBadges = ['grand-smith', 'legend', 'link-smith', 'loop-smith', 'twin-smith', 'mirror-smith', 'echo-smith', 'anagram-smith', 'ladder-smith', 'nest-smith', 'fuse-smith', 'stair-smith', 'slide-smith', 'valley-smith', 'valley-alley'];
     return { screen: SCREEN_LEVEL_DONE };
   }
   if (name === 'molten') {
@@ -101,6 +108,8 @@ export function stageShot(name, engine) {
     engine.stats.ladders = 2;
     engine.stats.stairs = 1;
     engine.stats.slides = 2;
+    engine.stats.peaks = 0;
+    engine.stats.valleys = 10;
     engine.stats.maxChainCombo = 11;
     engine.stats.themeWords = 0;
     setRack(round, 'ALMOSTXQZ');
@@ -131,6 +140,8 @@ export function stageShot(name, engine) {
   engine.stats.fuses = 0;
   engine.stats.stairs = 2;
   engine.stats.slides = 1;
+  engine.stats.peaks = 0;
+  engine.stats.valleys = 7;
   engine.stats.maxChainCombo = 7;
   engine.stats.themeWords = 0;
   setRack(round, 'TENANTXQZ');

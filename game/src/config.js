@@ -99,6 +99,20 @@ export const STREAK_CAP = 2.0;
 // peak with it (DEED is a LOOP, a MIRROR, a DOUBLE and a PEAK at once).
 // A PEAK is intrinsic, like MIRROR, DOUBLE, STAIR and SLIDE: it needs no
 // earlier word, so it can fire on the very first forge of a round.
+// A VALLEY word's letters fall to a single low point, then rise (CAT,
+// BAG, WET, SAW — a word that dips down the alphabet and comes back up):
+// it pays 50% extra too, on top of anything else it is — a VALLEY that
+// is also a LINK and a LADDER is a rich word. A VALLEY can never be a
+// STAIR (a STAIR never falls) or a SLIDE (a SLIDE never rises), so it
+// never collides with those — but it stacks with everything else: LINK,
+// LOOP, DOUBLE, MIRROR, ECHO, ANAGRAM, LADDER, NEST, FUSE and PEAK all
+// valley with it (DAD is a LOOP, a MIRROR and a VALLEY at once). A
+// VALLEY is intrinsic, like MIRROR, DOUBLE, STAIR, SLIDE and PEAK: it
+// needs no earlier word, so it can fire on the very first forge of a
+// round. A VALLEY is the PEAK's mirror image: where a PEAK climbs then
+// falls, a VALLEY falls then climbs — and the two can never meet in one
+// word (a word cannot rise-then-fall and fall-then-rise at once, unless
+// every letter is the same).
 // LINKs in a row build a chain: each one in a row adds 10%, up to +50%.
 // The master word pays a flat bonus and ends the level.
 export const THEME_MULTIPLIER = 1.5;
@@ -114,6 +128,7 @@ export const FUSE_MULTIPLIER = 1.5;
 export const STAIR_MULTIPLIER = 1.5;
 export const SLIDE_MULTIPLIER = 1.5;
 export const PEAK_MULTIPLIER = 1.5;
+export const VALLEY_MULTIPLIER = 1.5;
 export const CHAIN_STEP = 0.1;
 export const CHAIN_CAP = 1.5;
 export const MASTER_BONUS = 500;
@@ -149,7 +164,7 @@ export const BADGES = [
   { id: 'molten-keeper', name: 'Molten Keeper', desc: 'Go molten twice in one round' },
   { id: 'hoarder', name: 'Hoarder', desc: 'Forge 12 words in one round' },
   { id: 'grand-smith', name: 'Grand Smith', desc: 'Forge the WORDSMITH Master Word' },
-  { id: 'legend', name: 'Legend', desc: 'Finish level 60, Grand Forge' },
+  { id: 'legend', name: 'Legend', desc: 'Finish level 64, Grand Forge' },
   { id: 'loop-smith', name: 'Loop Smith', desc: 'Forge a LOOP word' },
   { id: 'chain-reaction', name: 'Chain Reaction', desc: 'Forge 5 LINKs in a row' },
   { id: 'molten-loop', name: 'Molten Loop', desc: 'Forge a LOOP while molten' },
@@ -174,6 +189,8 @@ export const BADGES = [
   { id: 'slide-alley', name: 'Slide Alley', desc: 'Forge 3 SLIDE words in one round' },
   { id: 'peak-smith', name: 'Peak Smith', desc: 'Forge a PEAK word' },
   { id: 'peak-alley', name: 'Peak Alley', desc: 'Forge 3 PEAK words in one round' },
+  { id: 'valley-smith', name: 'Valley Smith', desc: 'Forge a VALLEY word' },
+  { id: 'valley-alley', name: 'Valley Alley', desc: 'Forge 3 VALLEY words in one round' },
   { id: 'chain-master', name: 'Chain Master', desc: 'Reach a link chain of 8 in one round' },
   { id: 'collector', name: 'Collector', desc: 'Forge 5 theme words in one round' },
 ];
@@ -239,11 +256,15 @@ export const LEVELS = [
   { name: 'Bookshop', theme: 'bookshop', goal: 14, seconds: 240, master: 'BOOK', hint: 'B _ _ K' },
   { name: 'Sweetshop', theme: 'sweets', goal: 14, seconds: 240, master: 'COOKIE', hint: 'C _ _ _ _ E' },
   { name: 'Blossom', theme: 'blossom', goal: 14, seconds: 240, master: 'BLOOM', hint: 'B _ _ _ M' },
+  { name: 'Willow', theme: 'willow', goal: 14, seconds: 240, master: 'WILLOW', hint: 'W _ _ _ _ W' },
+  { name: 'Warren', theme: 'warren', goal: 14, seconds: 240, master: 'RABBIT', hint: 'R _ _ _ _ T' },
+  { name: 'Cabin', theme: 'cabin', goal: 14, seconds: 240, master: 'CABIN', hint: 'C _ _ _ N' },
+  { name: 'Outback', theme: 'outback', goal: 14, seconds: 240, master: 'WOMBAT', hint: 'W _ _ _ _ T' },
   { name: 'Grand Forge', theme: 'mixed', goal: 12, seconds: 210, master: 'WORDSMITH', hint: 'W _ _ _ _ _ _ _ H' },
 ];
 
 export const MODES = {
-  campaign: { name: 'Campaign', desc: '60 themed levels — forge the goal words before time runs out' },
+  campaign: { name: 'Campaign', desc: '64 themed levels — forge the goal words before time runs out' },
   blitz: { name: 'Blitz', desc: '90 seconds, endless rack — how much can you forge?' },
   zen: { name: 'Zen', desc: 'No timer — forge 15 words at your own pace' },
   daily: { name: 'Daily Forge', desc: "Today's puzzle — one master word, same for everyone" },
@@ -251,7 +272,7 @@ export const MODES = {
 
 // Daily Forge: one master word a day, picked by the day of the year, so
 // every player gets the same puzzle on the same day.
-export const DAILY_MASTERS = ['EMBER', 'FORGE', 'ANVIL', 'FLAME', 'STEEL', 'CROWN', 'SILVER', 'GOLD', 'PEARL', 'RUBY', 'COPPER', 'BRONZE', 'CRYSTAL', 'MARBLE', 'OPAL', 'JADE', 'IVORY', 'AMBER', 'CORAL', 'ONYX', 'TOPAZ', 'SAPPHIRE', 'EMERALD', 'QUARTZ', 'GARNET', 'PLATINUM', 'TITANIUM', 'ZIRCON', 'AMETHYST', 'OBSIDIAN', 'MOONSTONE', 'SUNSTONE', 'TURQUOISE', 'MALACHITE', 'LAPIS', 'DIAMOND', 'AGATE', 'JASPER', 'PERIDOT', 'BERYL', 'CITRINE', 'FLINT', 'SPINEL', 'HEMATITE', 'MAGNETITE', 'BISMUTH', 'COBALT', 'NICKEL', 'ZINC', 'SLATE', 'GRANITE', 'BASALT', 'PUMICE', 'SULFUR', 'PEBBLE', 'BOULDER', 'ALLOY', 'INGOT', 'HAMMER', 'SPARK', 'WELD', 'GRIND', 'MOLD', 'APPLE', 'BOOK', 'COOKIE', 'BLOOM', 'MOON', 'DEED', 'NOON'];
+export const DAILY_MASTERS = ['EMBER', 'FORGE', 'ANVIL', 'FLAME', 'STEEL', 'CROWN', 'SILVER', 'GOLD', 'PEARL', 'RUBY', 'COPPER', 'BRONZE', 'CRYSTAL', 'MARBLE', 'OPAL', 'JADE', 'IVORY', 'AMBER', 'CORAL', 'ONYX', 'TOPAZ', 'SAPPHIRE', 'EMERALD', 'QUARTZ', 'GARNET', 'PLATINUM', 'TITANIUM', 'ZIRCON', 'AMETHYST', 'OBSIDIAN', 'MOONSTONE', 'SUNSTONE', 'TURQUOISE', 'MALACHITE', 'LAPIS', 'DIAMOND', 'AGATE', 'JASPER', 'PERIDOT', 'BERYL', 'CITRINE', 'FLINT', 'SPINEL', 'HEMATITE', 'MAGNETITE', 'BISMUTH', 'COBALT', 'NICKEL', 'ZINC', 'SLATE', 'GRANITE', 'BASALT', 'PUMICE', 'SULFUR', 'PEBBLE', 'BOULDER', 'ALLOY', 'INGOT', 'HAMMER', 'SPARK', 'WELD', 'GRIND', 'MOLD', 'APPLE', 'BOOK', 'COOKIE', 'BLOOM', 'MOON', 'DEED', 'NOON', 'CAT', 'RAIN', 'TEAL', 'TIGER', 'NIGHT', 'WET', 'SAW'];
 export const DAILY_GOAL = 8;
 export const DAILY_SECONDS = 150;
 
