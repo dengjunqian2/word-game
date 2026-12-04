@@ -194,17 +194,18 @@ function drawHowto(ctx, engine) {
     '• DIP — a word whose letters fall, step up once, then fall again (CAVE, PLANE, WRITE) pays ×1.5; one wrong step on the way down.',
     '• QUAD — a word where a letter repeats with exactly four letters between (ADVENTURE, VEHICLE, TORNADO) pays ×1.5; the repeat spans four letters.',
     '• SPAN — a word whose first and last letters are exactly three steps apart in the alphabet (BADGE, BRIDGE, EPOCH) pays ×1.5; the ends span three letters.',
+    '• LEAP — a word whose first and last letters are exactly four steps apart in the alphabet (ACTIVE, PARENT, PLANET) pays ×1.5; the ends leap four letters.',
     'THE FURNACE — every forged word adds heat; at full heat the forge goes MOLTEN: points double, tiles glow gold, forging adds +5s.',
     'SCORING — letters pay their value (rare letters pay more); longer words pay more;',
     'a streak of good forges raises your multiplier up to ×2.0; a theme word pays +50%; a LINK pays +50%;',
     'a LOOP pays ×2; a DOUBLE pays +25%; MIRROR, ECHO, ANAGRAM, LADDER, NEST, FUSE, STAIR, SLIDE, PEAK, VALLEY, WAVE, WEAVE, DUET, UNISON each pay ×1.5;',
-    'TWIN, DRY, QUINTET, CLUSTER, CHOIR, BOOKEND, TAIL, SANDWICH, EDGE, GAP, BRIDGE, TRIO, STUMBLE, DIP, QUAD, SPAN each pay ×1.5; the Master Word pays +500 and ends the level.',
+    'TWIN, DRY, QUINTET, CLUSTER, CHOIR, BOOKEND, TAIL, SANDWICH, EDGE, GAP, BRIDGE, TRIO, STUMBLE, DIP, QUAD, SPAN, LEAP each pay ×1.5; the Master Word pays +500 and ends the level.',
     'CONTROLS — type or click tiles to build · ENTER forge · BACKSPACE undo a letter',
     'Ctrl+S shuffle · Ctrl+N new letters (−15 pts, breaks streak) · Ctrl+H hint (−10 pts, 3 per round) · Esc pause · Ctrl+M mute · click a tile to undo · CLEAR empties the word',
     'DAILY FORGE — one puzzle a day, the same master word for everyone. Come back tomorrow for a new one.',
   ];
   lines.forEach((line, i) => {
-    text(ctx, line, 90, 138 + i * 11.8, line.startsWith('•') || line.startsWith('THE') || line.startsWith('SCORING') || line.startsWith('CONTROLS') || line.startsWith('DAILY') ? 13 : 12, line === '' ? COLORS.ink : COLORS.ink, 'left', line.startsWith('•') || line.startsWith('THE') || line.startsWith('SCORING') || line.startsWith('CONTROLS') || line.startsWith('DAILY') ? 'bold' : '');
+    text(ctx, line, 90, 138 + i * 11.6, line.startsWith('•') || line.startsWith('THE') || line.startsWith('SCORING') || line.startsWith('CONTROLS') || line.startsWith('DAILY') ? 13 : 12, line === '' ? COLORS.ink : COLORS.ink, 'left', line.startsWith('•') || line.startsWith('THE') || line.startsWith('SCORING') || line.startsWith('CONTROLS') || line.startsWith('DAILY') ? 'bold' : '');
   });
 
 
@@ -229,15 +230,15 @@ function drawHowto(ctx, engine) {
 
 function drawLevels(ctx, engine) {
   drawFrame(ctx, engine);
-  text(ctx, 'CHOOSE A LEVEL', W / 2, 80, 40, COLORS.gold, 'center', 'bold', 'Georgia, serif');
-  text(ctx, 'Forge the goal words before time runs out — or forge the Master Word to finish at once.', W / 2, 112, 17, COLORS.dim, 'center');
+  text(ctx, 'CHOOSE A LEVEL', W / 2, 70, 40, COLORS.gold, 'center', 'bold', 'Georgia, serif');
+  text(ctx, 'Forge the goal words before time runs out — or forge the Master Word to finish at once.', W / 2, 100, 17, COLORS.dim, 'center');
   const cols = 10;
   const cw = 118;
-  const ch = 42;
+  const ch = 40;
   const gapX = 6;
-  const gapY = 2;
+  const gapY = 1;
   const x0 = (W - (cols * cw + (cols - 1) * gapX)) / 2;
-  const y0 = 118;
+  const y0 = 106;
   LEVELS.forEach((level, i) => {
     const col = i % cols;
     const row = Math.floor(i / cols);
@@ -252,11 +253,11 @@ function drawLevels(ctx, engine) {
     ctx.strokeStyle = hot ? COLORS.gold : COLORS.panelEdge;
     ctx.lineWidth = hot ? 3 : 1.5;
     ctx.stroke();
-    text(ctx, `${i + 1}. ${level.name}`, x + 14, y + 9, 11, locked ? COLORS.faint : COLORS.ink, 'left', 'bold');
-    text(ctx, locked ? 'Locked' : `Theme: ${level.theme}`, x + 14, y + 17, 9, COLORS.dim, 'left');
-    text(ctx, `Goal ${level.goal} · ${fmtTime(level.seconds)}`, x + 14, y + 24, 10, locked ? COLORS.faint : COLORS.ink, 'left');
-    text(ctx, masterHint(level.master), x + 14, y + 31, 9, locked ? COLORS.faint : COLORS.gold, 'left');
-    text(ctx, best > 0 ? `Best ${best}` : 'Not played yet', x + 14, y + 38, 9, COLORS.dim, 'left');
+    text(ctx, `${i + 1}. ${level.name}`, x + 14, y + 8, 11, locked ? COLORS.faint : COLORS.ink, 'left', 'bold');
+    text(ctx, locked ? 'Locked' : `Theme: ${level.theme}`, x + 14, y + 15, 9, COLORS.dim, 'left');
+    text(ctx, `Goal ${level.goal} · ${fmtTime(level.seconds)}`, x + 14, y + 22, 10, locked ? COLORS.faint : COLORS.ink, 'left');
+    text(ctx, masterHint(level.master), x + 14, y + 29, 9, locked ? COLORS.faint : COLORS.gold, 'left');
+    text(ctx, best > 0 ? `Best ${best}` : 'Not played yet', x + 14, y + 36, 9, COLORS.dim, 'left');
     rects.push({ x, y, w: cw, h: ch, action: `level-${i}` });
   });
   button(ctx, W / 2 - 130, 736, 260, 44, 'BACK  (ESC)', '', { action: 'levels-back', size: 18 });
@@ -578,8 +579,8 @@ function drawStats(ctx, engine, title, lines, buttons) {
 function statLines(s) {
   return [
     `Theme ${s.themeWords} · Links ${s.links} · Loops ${s.loops} · Doubles ${s.doubles} · Mirrors ${s.mirrors} · Unisons ${s.unisons} · Twins ${s.twins} · Drys ${s.drys} · Quintets ${s.quintets} · Clusters ${s.clusters} · Choirs ${s.choirs}`,
-    `Bookends ${s.bookends} · Tails ${s.tails} · Sandwiches ${s.sandwiches} · Edges ${s.edges} · Gaps ${s.gaps} · Bridges ${s.bridges} · Trios ${s.trios} · Stumbles ${s.stumbles} · Dips ${s.dips} · Quads ${s.quads} · Spans ${s.spans} · Anagrams ${s.anagrams} · Ladders ${s.ladders} · Nests ${s.nests}`,
-    `Fuses ${s.fuses} · Stairs ${s.stairs} · Slides ${s.slides} · Peaks ${s.peaks} · Valleys ${s.valleys} · Waves ${s.waves} · Weaves ${s.weaves} · Duets ${s.duets} · Echoes ${s.echoes} · Misses ${s.misses}`,
+    `Bookends ${s.bookends} · Tails ${s.tails} · Sandwiches ${s.sandwiches} · Edges ${s.edges} · Gaps ${s.gaps} · Bridges ${s.bridges} · Trios ${s.trios} · Stumbles ${s.stumbles} · Dips ${s.dips} · Quads ${s.quads} · Spans ${s.spans} · Leaps ${s.leaps}`,
+    `Fuses ${s.fuses} · Stairs ${s.stairs} · Slides ${s.slides} · Peaks ${s.peaks} · Valleys ${s.valleys} · Waves ${s.waves} · Weaves ${s.weaves} · Duets ${s.duets} · Echoes ${s.echoes} · Anagrams ${s.anagrams} · Ladders ${s.ladders} · Nests ${s.nests} · Misses ${s.misses}`,
   ];
 }
 

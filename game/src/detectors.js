@@ -205,6 +205,14 @@ export function isSpanWord(word) {
   return word.length >= 3 && Math.abs(word.charCodeAt(0) - word.charCodeAt(word.length - 1)) === 3;
 }
 
+// LEAP — first and last letters exactly four apart in the alphabet
+// (ACTIVE, PARENT, PLANET, PROFIT), no A/Z wrap. Completes the
+// positional family with BOOKEND (0 apart), EDGE (1), GAP (2) and
+// SPAN (3): the five ways a word's ends can relate, all paying.
+export function isLeapWord(word) {
+  return word.length >= 3 && Math.abs(word.charCodeAt(0) - word.charCodeAt(word.length - 1)) === 4;
+}
+
 // The intrinsic (no-earlier-word) mechanic tags, in display order, shared by
 // the preview line and the chain panel so the two can never drift apart.
 export function intrinsicTags(word) {
@@ -235,5 +243,6 @@ export function intrinsicTags(word) {
   if (isDipWord(word)) tags.push('DIP');
   if (isQuadWord(word)) tags.push('QUAD');
   if (isSpanWord(word)) tags.push('SPAN');
+  if (isLeapWord(word)) tags.push('LEAP');
   return tags;
 }
