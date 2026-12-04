@@ -237,7 +237,7 @@ export const DICTIONARY_WORDS =
   'droop sway warren burrow furry den bunny outback emu dingo spinifex billy damper ' +
   'waver waves waving woven rover roves lives winds minds kinds sands bands hands lands wands saver saves caver caves paver bakes waker wakes taker takes taken makes carer cares dares fares hares harem mares rares rarer wares bases baser cases dates fates gates hates hater later mates mater rates rater handy bandy dandy wipes wiper ripes ripen pipes piper liver wove rove haven nave navel gavel gave pave paves gale puzzle giggle recess playroom ' +
   'sin fin gin men ran ban tan pun got rot cog zig wig jig rig fake robot cougar gerbil sealion origami stamp poster clip sketch stripe prey claw fang pounce stalk siberian bengal tropical vitamin potassium duke velvet ballroom corridor pillar fountain servant ' +
-  'puddle soaked raft hull oar knot audio treble stereo vinyl chant lyric fantasy snore cradle fairy wand charm toil pail aim said villain sustain snail frail avail boast feat peat foal glee geese swoon been teen seen feet beet herb hedge pod french filter aroma barista arabica robusta crescent gibbous waxing waning husk kernel ';
+  'puddle soaked raft hull oar knot audio treble stereo vinyl chant lyric fantasy snore cradle fairy wand charm toil pail aim said villain sustain snail frail avail boast feat peat foal glee geese swoon been teen seen feet beet herb hedge pod french filter aroma barista arabica robusta crescent gibbous waxing waning husk kernel balloons footballs successes successor address addresses addressed committee misspell dispell excellent eggshell aggress redress madness sadness badness redness gladness goodness illness sweetness happiness fullness dullness wellness stillness smallness buffoon harass embarrass classroom passbook helium shiny sparkle triumph fame lucky talent meeting council decision secretary treasurer forum office trophy stadium jersey header dribble defense derby ';
 
 export const THEMES = {
   everyday: 'sun rise morning coffee bread house garden street window table chair clock book pen paper water light night sleep dream smile laugh friend family home work school shop',
@@ -318,6 +318,10 @@ export const THEMES = {
   green: 'green leaf grass moss mint lime emerald jade forest plant sprout vine herb sage olive pine fern clover algae kelp pea bean grape apple pear kiwi lawn hedge bush tree stem root seed grow fresh cool calm shade field meadow',
   seed: 'seed sow grow plant soil sprout root stem leaf bloom flower garden farm crop wheat corn bean pea rice grain acorn nut pod shell husk kernel fruit apple cherry berry grape peach plum melon lemon olive almond walnut chestnut harvest',
   coffee: 'coffee bean brew roast cup mug latte mocha cream sugar milk foam steam aroma taste bitter sweet warm morning cafe barista espresso arabica robusta grind filter french press pot kettle spoon paper cozy quiet break dawn sunrise energy awake alert',
+  balloon: 'balloon air sky float party helium basket color bright wind cloud lift rise drift soar string ribbon gift birthday fun light round shiny festival parade cheer happy magic dream wish travel voyage adventure high above breeze gentle soft glow sparkle',
+  success: 'success win goal prize medal champion victory achieve triumph glory winner award honor fame fortune lucky proud brave strong effort focus dream hope faith trust hard work skill talent genius master leader hero star top best first great grand noble',
+  committee: 'committee meeting member vote chair group council board decision discuss agree plan rule law order report minute agenda debate choose elect leader chief officer secretary treasurer speaker panel jury forum summit session office public policy civic local town city state',
+  football: 'football ball goal team kick score field player match coach league season sport winner champion trophy stadium crowd cheer fan jersey boot whistle referee penalty corner header dribble tackle pass shoot sprint defense attack striker keeper captain club derby final',
   mixed: 'sunrise kitchen animal space sport music ocean school weather garden travel word letter forge fire gold chain score level play game fun',
 };
 
@@ -396,5 +400,9 @@ export const MASTER_WORDS = {
   green: 'GREEN',
   seed: 'SEED',
   coffee: 'COFFEE',
+  balloon: 'BALLOON',
+  success: 'SUCCESS',
+  committee: 'COMMITTEE',
+  football: 'FOOTBALL',
   mixed: 'LEXIFORGE',
 };
