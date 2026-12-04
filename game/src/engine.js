@@ -1,9 +1,8 @@
 // State, scoring, furnace, chain, badges, levels, save. No drawing.
 import {
-  BADGES, BLITZ_SECONDS, CHAIN_CAP, CHAIN_STEP, DAILY_GOAL, DAILY_MASTERS, DAILY_SECONDS, ANAGRAM_MULTIPLIER, DOUBLE_MULTIPLIER, ECHO_MULTIPLIER, HEAT_PER_WORD, HINTS_PER_ROUND, LADDER_MULTIPLIER, LENGTH_BONUS_PER_LETTER,
-  LEVELS, LINK_MULTIPLIER, LOOP_MULTIPLIER, MASTER_BONUS, MAX_WORD, MIN_WORD, MIRROR_MULTIPLIER, MOLTEN_BONUS_SECONDS, MOLTEN_MAX_SECONDS,
-  MOLTEN_MULTIPLIER, MOLTEN_SECONDS, NEST_MULTIPLIER, REDRAW_COST, REDRAW_TILES, HINT_COST, FUSE_MULTIPLIER, STAIR_MULTIPLIER, SLIDE_MULTIPLIER, PEAK_MULTIPLIER, VALLEY_MULTIPLIER, WAVE_MULTIPLIER, WEAVE_MULTIPLIER, DUET_MULTIPLIER, UNISON_MULTIPLIER, TWIN_MULTIPLIER, DRY_MULTIPLIER, QUINTET_MULTIPLIER, CLUSTER_MULTIPLIER, CHOIR_MULTIPLIER, BOOKEND_MULTIPLIER,
-  STREAK_CAP, STREAK_STEP, THEME_MULTIPLIER, TAIL_MULTIPLIER, SANDWICH_MULTIPLIER, EDGE_MULTIPLIER, GAP_MULTIPLIER, BRIDGE_MULTIPLIER, TRIO_MULTIPLIER, STUMBLE_MULTIPLIER, DIP_MULTIPLIER, QUAD_MULTIPLIER, SPAN_MULTIPLIER, LEAP_MULTIPLIER, VAULT_MULTIPLIER, TROUGH_MULTIPLIER, CREST_MULTIPLIER, RAVINE_MULTIPLIER, RANGE_MULTIPLIER, STRIDE_MULTIPLIER, BOUND_MULTIPLIER, ZEN_GOAL,
+  BADGES, BLITZ_SECONDS, CHAIN_CAP, CHAIN_STEP, DAILY_GOAL, DAILY_MASTERS, DAILY_SECONDS, HEAT_PER_WORD, HINTS_PER_ROUND, LENGTH_BONUS_PER_LETTER,
+  LEVELS, MASTER_BONUS, MAX_WORD, MIN_WORD, MOLTEN_BONUS_SECONDS, MOLTEN_MAX_SECONDS, MOLTEN_SECONDS, MULTIPLIERS,
+  REDRAW_COST, REDRAW_TILES, HINT_COST, STREAK_CAP, STREAK_STEP, ZEN_GOAL,
 } from './config.js';
 import { makeRng } from './random.js';
 import { DICTIONARY, baseScore, canSpell, dealMasterRack, dealRack, ensureAnchor, ensureForgeable, findHint, refillRack } from './letters.js';
@@ -48,7 +47,7 @@ export function saveSave(save) {
 }
 
 function freshStats() {
-  return { forged: 0, bestWord: '', bestWordScore: 0, themeWords: 0, links: 0, loops: 0, doubles: 0, mirrors: 0, echoes: 0, anagrams: 0, ladders: 0, nests: 0, fuses: 0, stairs: 0, slides: 0, peaks: 0, valleys: 0, waves: 0, weaves: 0, duets: 0, unisons: 0, twins: 0, drys: 0, quintets: 0, clusters: 0, choirs: 0, bookends: 0, tails: 0, sandwiches: 0, edges: 0, gaps: 0, bridges: 0, trios: 0, stumbles: 0, dips: 0, quads: 0, spans: 0, leaps: 0, vaults: 0, troughs: 0, crests: 0, ravines: 0, ranges: 0, strides: 0, bounds: 0, maxChainCombo: 0, moltenCount: 0, misses: 0, consecMisses: 0, moltenWords: 0, startTime: 0, lastForgeAt: 0, forgeTimes: [] };
+  return { forged: 0, bestWord: '', bestWordScore: 0, themeWords: 0, links: 0, loops: 0, doubles: 0, mirrors: 0, echoes: 0, anagrams: 0, ladders: 0, nests: 0, fuses: 0, stairs: 0, slides: 0, peaks: 0, valleys: 0, waves: 0, weaves: 0, duets: 0, unisons: 0, twins: 0, drys: 0, quintets: 0, clusters: 0, choirs: 0, bookends: 0, tails: 0, sandwiches: 0, edges: 0, gaps: 0, bridges: 0, trios: 0, stumbles: 0, dips: 0, quads: 0, spans: 0, leaps: 0, vaults: 0, troughs: 0, crests: 0, ravines: 0, ranges: 0, strides: 0, bounds: 0, reaches: 0, maxChainCombo: 0, moltenCount: 0, misses: 0, consecMisses: 0, moltenWords: 0, startTime: 0, lastForgeAt: 0, forgeTimes: [] };
 }
 
 export function makeEngine(seed) {
@@ -303,6 +302,7 @@ export function forgeWord(engine) {
   const isRange = det.isRangeWord(word);
   const isStride = det.isStrideWord(word);
   const isBound = det.isBoundWord(word);
+  const isReach = det.isReachWord(word);
   const newCombo = isLink ? (round.chainCombo || 0) + 1 : 0;
   const comboMult = isLink ? Math.min(1 + CHAIN_STEP * (newCombo - 1), CHAIN_CAP) : 1;
   let points = baseScore(word);
@@ -311,9 +311,9 @@ export function forgeWord(engine) {
   points *= Math.min(streakMult, STREAK_CAP);
   // One loop over the mechanic multipliers, in the old order (all exact
   // binary fractions, so the product — and the single Math.round below — is unchanged).
-  for (const [hit, m] of [[isTheme, THEME_MULTIPLIER], [isLink, LINK_MULTIPLIER], [isLoop, LOOP_MULTIPLIER], [isDouble, DOUBLE_MULTIPLIER], [isMirror, MIRROR_MULTIPLIER], [isEcho, ECHO_MULTIPLIER], [isAnagram, ANAGRAM_MULTIPLIER], [isLadder, LADDER_MULTIPLIER], [isNest, NEST_MULTIPLIER], [isFuse, FUSE_MULTIPLIER], [isStair, STAIR_MULTIPLIER], [isSlide, SLIDE_MULTIPLIER], [isPeak, PEAK_MULTIPLIER], [isValley, VALLEY_MULTIPLIER], [isWave, WAVE_MULTIPLIER], [isWeave, WEAVE_MULTIPLIER], [isDuet, DUET_MULTIPLIER], [isUnison, UNISON_MULTIPLIER], [isTwin, TWIN_MULTIPLIER], [isDry, DRY_MULTIPLIER], [isQuintet, QUINTET_MULTIPLIER], [isCluster, CLUSTER_MULTIPLIER], [isChoir, CHOIR_MULTIPLIER], [isBookend, BOOKEND_MULTIPLIER], [isTail, TAIL_MULTIPLIER], [isSandwich, SANDWICH_MULTIPLIER], [isEdge, EDGE_MULTIPLIER], [isGap, GAP_MULTIPLIER], [isBridge, BRIDGE_MULTIPLIER], [isTrio, TRIO_MULTIPLIER], [isStumble, STUMBLE_MULTIPLIER], [isDip, DIP_MULTIPLIER], [isQuad, QUAD_MULTIPLIER], [isSpan, SPAN_MULTIPLIER], [isLeap, LEAP_MULTIPLIER], [isVault, VAULT_MULTIPLIER], [isTrough, TROUGH_MULTIPLIER], [isCrest, CREST_MULTIPLIER], [isRavine, RAVINE_MULTIPLIER], [isRange, RANGE_MULTIPLIER], [isStride, STRIDE_MULTIPLIER], [isBound, BOUND_MULTIPLIER]]) if (hit) points *= m;
+  for (const [hit, k] of [[isTheme, 'THEME'], [isLink, 'LINK'], [isLoop, 'LOOP'], [isDouble, 'DOUBLE'], [isMirror, 'MIRROR'], [isEcho, 'ECHO'], [isAnagram, 'ANAGRAM'], [isLadder, 'LADDER'], [isNest, 'NEST'], [isFuse, 'FUSE'], [isStair, 'STAIR'], [isSlide, 'SLIDE'], [isPeak, 'PEAK'], [isValley, 'VALLEY'], [isWave, 'WAVE'], [isWeave, 'WEAVE'], [isDuet, 'DUET'], [isUnison, 'UNISON'], [isTwin, 'TWIN'], [isDry, 'DRY'], [isQuintet, 'QUINTET'], [isCluster, 'CLUSTER'], [isChoir, 'CHOIR'], [isBookend, 'BOOKEND'], [isTail, 'TAIL'], [isSandwich, 'SANDWICH'], [isEdge, 'EDGE'], [isGap, 'GAP'], [isBridge, 'BRIDGE'], [isTrio, 'TRIO'], [isStumble, 'STUMBLE'], [isDip, 'DIP'], [isQuad, 'QUAD'], [isSpan, 'SPAN'], [isLeap, 'LEAP'], [isVault, 'VAULT'], [isTrough, 'TROUGH'], [isCrest, 'CREST'], [isRavine, 'RAVINE'], [isRange, 'RANGE'], [isStride, 'STRIDE'], [isBound, 'BOUND'], [isReach, 'REACH']]) if (hit) points *= MULTIPLIERS[k];
   points *= comboMult;
-  if (round.moltenLeft > 0) points *= MOLTEN_MULTIPLIER;
+  if (round.moltenLeft > 0) points *= MULTIPLIERS.MOLTEN;
   points = Math.round(points);
   if (isMaster) points += MASTER_BONUS;
 
@@ -372,6 +372,7 @@ export function forgeWord(engine) {
     [isRange, 'ranges'],
     [isStride, 'strides'],
     [isBound, 'bounds'],
+    [isReach, 'reaches'],
   ];
   for (const [hit, key] of badgeRows) {
     if (!hit) continue;
@@ -407,7 +408,7 @@ export function forgeWord(engine) {
   if (isTheme) tags.push('THEME!');
   if (isLoop) tags.push('LOOP!');
   else if (isLink) tags.push('LINK!');
-  for (const [hit, t] of [[isMirror, 'MIRROR!'], [isDouble, 'DOUBLE!'], [isEcho, 'ECHO!'], [isAnagram, 'ANAGRAM!'], [isLadder, 'LADDER!'], [isNest, 'NEST!'], [isFuse, 'FUSE!'], [isStair, 'STAIR!'], [isSlide, 'SLIDE!'], [isPeak, 'PEAK!'], [isValley, 'VALLEY!'], [isWave, 'WAVE!'], [isWeave, 'WEAVE!'], [isDuet, 'DUET!'], [isUnison, 'UNISON!'], [isTwin, 'TWIN!'], [isDry, 'DRY!'], [isQuintet, 'QUINTET!'], [isCluster, 'CLUSTER!'], [isChoir, 'CHOIR!'], [isBookend, 'BOOKEND!'], [isTail, 'TAIL!'], [isSandwich, 'SANDWICH!'], [isEdge, 'EDGE!'], [isGap, 'GAP!'], [isBridge, 'BRIDGE!'], [isTrio, 'TRIO!'], [isStumble, 'STUMBLE!'], [isDip, 'DIP!'], [isQuad, 'QUAD!'], [isSpan, 'SPAN!'], [isLeap, 'LEAP!'], [isVault, 'VAULT!'], [isTrough, 'TROUGH!'], [isCrest, 'CREST!'], [isRavine, 'RAVINE!'], [isRange, 'RANGE!'], [isStride, 'STRIDE!'], [isBound, 'BOUND!']]) if (hit) tags.push(t);
+  for (const [hit, t] of [[isMirror, 'MIRROR!'], [isDouble, 'DOUBLE!'], [isEcho, 'ECHO!'], [isAnagram, 'ANAGRAM!'], [isLadder, 'LADDER!'], [isNest, 'NEST!'], [isFuse, 'FUSE!'], [isStair, 'STAIR!'], [isSlide, 'SLIDE!'], [isPeak, 'PEAK!'], [isValley, 'VALLEY!'], [isWave, 'WAVE!'], [isWeave, 'WEAVE!'], [isDuet, 'DUET!'], [isUnison, 'UNISON!'], [isTwin, 'TWIN!'], [isDry, 'DRY!'], [isQuintet, 'QUINTET!'], [isCluster, 'CLUSTER!'], [isChoir, 'CHOIR!'], [isBookend, 'BOOKEND!'], [isTail, 'TAIL!'], [isSandwich, 'SANDWICH!'], [isEdge, 'EDGE!'], [isGap, 'GAP!'], [isBridge, 'BRIDGE!'], [isTrio, 'TRIO!'], [isStumble, 'STUMBLE!'], [isDip, 'DIP!'], [isQuad, 'QUAD!'], [isSpan, 'SPAN!'], [isLeap, 'LEAP!'], [isVault, 'VAULT!'], [isTrough, 'TROUGH!'], [isCrest, 'CREST!'], [isRavine, 'RAVINE!'], [isRange, 'RANGE!'], [isStride, 'STRIDE!'], [isBound, 'BOUND!'], [isReach, 'REACH!']]) if (hit) tags.push(t);
   if (newCombo >= 2) tags.push(`CHAIN x${newCombo}`);
   if (round.moltenLeft > 0) tags.push('MOLTEN x2');
   if (streakMult > 1.01) tags.push(`STREAK x${Math.min(streakMult, STREAK_CAP).toFixed(1)}`);

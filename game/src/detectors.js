@@ -257,6 +257,15 @@ export function isBoundWord(word) {
   return word.length >= 3 && Math.abs(word.charCodeAt(0) - word.charCodeAt(word.length - 1)) === 7;
 }
 
+// REACH — first and last letters exactly eight apart in the alphabet
+// (MACHINE, STICK, STOCK, UNIFORM, COMEBACK, MEGAPHONE), no A/Z wrap.
+// Extends the positional family with BOOKEND (0 apart), EDGE (1), GAP (2),
+// SPAN (3), LEAP (4), VAULT (5), STRIDE (6) and BOUND (7): the nine ways
+// a word's ends can relate, all paying.
+export function isReachWord(word) {
+  return word.length >= 3 && Math.abs(word.charCodeAt(0) - word.charCodeAt(word.length - 1)) === 8;
+}
+
 // RAVINE — letters fall, rise, fall, rise, then fall again: exactly four
 // direction changes, the first a descent, with no flat step (LEXIFORGE,
 // MISTAKE, TSUNAMI). The fall-first twin of RANGE (rise-first, v40); the
@@ -340,5 +349,6 @@ export function intrinsicTags(word) {
   if (isRangeWord(word)) tags.push('RANGE');
   if (isStrideWord(word)) tags.push('STRIDE');
   if (isBoundWord(word)) tags.push('BOUND');
+  if (isReachWord(word)) tags.push('REACH');
   return tags;
 }
