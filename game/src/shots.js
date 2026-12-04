@@ -22,7 +22,7 @@ export function stageShot(name, engine) {
     return { screen: SCREEN_HOWTO };
   }
   if (name === 'end') {
-    startRound(engine, 'campaign', 203);  // Grand Forge, level 204
+    startRound(engine, 'campaign', 207);  // Grand Forge, level 208
     const round = engine.round;
     round.chain = ['CAT', 'TIGER', 'RAIN', 'NIGHT', 'LETTER', 'REED', 'DOOR', 'ROOD', 'DREAM', 'MADAM', 'MEAD', 'DAME', 'EAT', 'EDUCATION', 'QUAINT', 'TRYST', 'COMMITTEE', 'TEN', 'ANT', 'TENANT', 'WORDSMITH'];
     round.timeLeft = 41;
@@ -52,7 +52,8 @@ export function stageShot(name, engine) {
       dozens: 0, // the staged chain holds no DOZEN word (engine-audited)
       bakers: 0, // the staged chain holds no BAKER word (engine-audited)
       fortnights: 3, // REED, DOOR, ROOD are FORTNIGHT words (engine-audited)
-      maxChainCombo: 8, bestWord: 'WORDSMITH', bestWordScore: 603,
+      quarters: 2, // EAT, WORDSMITH are QUARTER words (engine-audited)
+      maxChainCombo: 8, bestWord: 'WORDSMITH', bestWordScore: 615,
       themeWords: 1, misses: 1,
     });
     engine.newBadges = ['grand-smith', 'legend', 'link-smith', 'loop-smith', 'double-smith', 'twin-smith', 'mirror-smith', 'echo-smith', 'anagram-smith', 'ladder-smith', 'nest-smith', 'fuse-smith', 'stair-smith', 'slide-smith', 'valley-smith', 'valley-alley', 'wave-smith', 'wave-alley', 'weave-smith', 'weave-alley', 'duet-smith', 'duet-alley', 'unison-smith', 'unison-alley', 'dry-smith', 'quintet-smith', 'cluster-smith', 'cluster-alley', 'choir-smith', 'bookend-smith', 'bookend-alley', 'tail-smith', 'sandwich-smith', 'edge-smith', 'gap-smith', 'bridge-smith', 'trio-smith', 'stumble-smith', 'dip-smith', 'quad-smith', 'span-smith', 'leap-smith', 'trough-smith', 'trough-alley'];

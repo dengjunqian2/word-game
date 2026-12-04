@@ -47,7 +47,7 @@ export function saveSave(save) {
 }
 
 function freshStats() {
-  return { forged: 0, bestWord: '', bestWordScore: 0, themeWords: 0, links: 0, loops: 0, doubles: 0, mirrors: 0, echoes: 0, anagrams: 0, ladders: 0, nests: 0, fuses: 0, stairs: 0, slides: 0, peaks: 0, valleys: 0, waves: 0, weaves: 0, duets: 0, unisons: 0, twins: 0, drys: 0, quintets: 0, clusters: 0, choirs: 0, bookends: 0, tails: 0, sandwiches: 0, edges: 0, gaps: 0, bridges: 0, trios: 0, stumbles: 0, dips: 0, quads: 0, spans: 0, leaps: 0, vaults: 0, troughs: 0, crests: 0, ravines: 0, ranges: 0, strides: 0, bounds: 0, reaches: 0, stretches: 0, decades: 0, elevens: 0, dozens: 0, bakers: 0, fortnights: 0, maxChainCombo: 0, moltenCount: 0, misses: 0, consecMisses: 0, moltenWords: 0, startTime: 0, lastForgeAt: 0, forgeTimes: [] };
+  return { forged: 0, bestWord: '', bestWordScore: 0, themeWords: 0, links: 0, loops: 0, doubles: 0, mirrors: 0, echoes: 0, anagrams: 0, ladders: 0, nests: 0, fuses: 0, stairs: 0, slides: 0, peaks: 0, valleys: 0, waves: 0, weaves: 0, duets: 0, unisons: 0, twins: 0, drys: 0, quintets: 0, clusters: 0, choirs: 0, bookends: 0, tails: 0, sandwiches: 0, edges: 0, gaps: 0, bridges: 0, trios: 0, stumbles: 0, dips: 0, quads: 0, spans: 0, leaps: 0, vaults: 0, troughs: 0, crests: 0, ravines: 0, ranges: 0, strides: 0, bounds: 0, reaches: 0, stretches: 0, decades: 0, elevens: 0, dozens: 0, bakers: 0, fortnights: 0, quarters: 0, maxChainCombo: 0, moltenCount: 0, misses: 0, consecMisses: 0, moltenWords: 0, startTime: 0, lastForgeAt: 0, forgeTimes: [] };
 }
 
 export function makeEngine(seed) {
