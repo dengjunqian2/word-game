@@ -184,6 +184,19 @@ export function isDipWord(word) {
   return before && after;
 }
 
+// QUAD — a letter repeats with exactly four letters between it (X????X),
+// the same guard as TRIO: the four letters between must differ from the
+// repeated one (ADVENTURE, VEHICLE, TORNADO). Completes the repeat family
+// with SANDWICH (1), BRIDGE (2) and TRIO (3): the four ways a letter can
+// repeat across a gap, all paying.
+export function isQuadWord(word) {
+  if (word.length < 6) return false;
+  for (let i = 5; i < word.length; i += 1) {
+    if (word[i] === word[i - 5] && word[i - 1] !== word[i - 5] && word[i - 2] !== word[i - 5] && word[i - 3] !== word[i - 5] && word[i - 4] !== word[i - 5]) return true;
+  }
+  return false;
+}
+
 // The intrinsic (no-earlier-word) mechanic tags, in display order, shared by
 // the preview line and the chain panel so the two can never drift apart.
 export function intrinsicTags(word) {
@@ -212,5 +225,6 @@ export function intrinsicTags(word) {
   if (isTrioWord(word)) tags.push('TRIO');
   if (isStumbleWord(word)) tags.push('STUMBLE');
   if (isDipWord(word)) tags.push('DIP');
+  if (isQuadWord(word)) tags.push('QUAD');
   return tags;
 }
