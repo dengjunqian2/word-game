@@ -22,24 +22,26 @@ export function stageShot(name, engine) {
     return { screen: SCREEN_HOWTO };
   }
   if (name === 'end') {
-    startRound(engine, 'campaign', 283);  // Grand Forge, level 284
+    startRound(engine, 'campaign', 286);  // Grand Forge, level 287
     const round = engine.round;
     round.chain = ['CAT', 'TIGER', 'RAIN', 'NIGHT', 'LETTER', 'REED', 'DOOR', 'ROOD', 'DREAM', 'MADAM', 'MEAD', 'DAME', 'EAT', 'EDUCATION', 'QUAINT', 'TRYST', 'COMMITTEE', 'TEN', 'ANT', 'TENANT', 'WORDSMITH'];
     round.timeLeft = 41;
     round.over = true;
     round.won = true;
-    engine.score = 1597; // v68: unchanged — no staged-chain word is a ZIGZAG
-    // (engine-audited), so the sum of the 21 chain words' neutral singles,
-    // engine-computed, per-word rounded (LETTER 37, MADAM 333, COMMITTEE 406,
+    engine.score = 1673; // v70: EDUCATION and WORDSMITH are SWITCHBACKs now
+    // (+38 each: 77 -> 115), so the staged total moves 1597 -> 1673; v69:
+    // unchanged at 1597 — no staged-chain word was a SLALOM (engine-audited),
+    // so the sum of the 21 chain words' neutral singles, engine-computed,
+    // per-word rounded (LETTER 37, MADAM 333, COMMITTEE 406,
     // TENANT 66 — the four TWO-PAIR words; COMMITTEE is the one THREE-PAIR
     // word and its neutral single rises 271 -> 406, the v64 LINK value).
     // The v65 literal 1530 no longer reproduces: DREAM (23 -> 35) and
     // QUAINT (110 -> 165) each gained DALE in v66 (+12 +55 = +67).
     // The neutral replay runs in School (level 7) — forging the chain in
-    // the Grand Forge level gives LETTER a THEME x1.5 (THEMES_ARR[283]
+    // the Grand Forge level gives LETTER a THEME x1.5 (THEMES_ARR[286]
     // is the shared 'mixed' list and contains LETTER) and WORDSMITH its
-    // +500 master bonus, totalling 2115; the School replay is the
-    // reproducible method and gives 1597 exactly (neutral anchor = w[1]
+    // +500 master bonus, totalling 2191; the School replay is the
+    // reproducible method and gives 1673 exactly (neutral anchor = w[1]
     // for each word).
     // One literal, not one assignment per stat (dossier lever: the 47
     // assignments cost ~1.4 KB of dossier text; the values are identical).
@@ -82,8 +84,9 @@ export function stageShot(name, engine) {
       knolls: 0, // the staged chain holds no KNOLL word (engine-audited; UPHOLD, UPEND, UPTURN, VISTA are the new level masters, none is in the staged chain)
       zigzags: 0, // the staged chain holds no ZIGZAG word (engine-audited; ABANDON, OVERCOME, BECOMING, OVERDUE are the new level masters, none is in the staged chain)
       slaloms: 0, // the staged chain holds no SLALOM word (engine-audited; SEAWATER, SEAFARER, WHENEVER, WHATEVER are the new level masters, none is in the staged chain)
+      switchbacks: 2, // EDUCATION and WORDSMITH are SWITCHBACK words (engine-audited; VALENTINE, GARDENING, VEGETABLE are the new level masters, none is in the staged chain)
       pentas: 0, // the staged chain holds no PENTA word (engine-audited)
-      maxChainCombo: 8, bestWord: 'WORDSMITH', bestWordScore: 615,
+      maxChainCombo: 8, bestWord: 'WORDSMITH', bestWordScore: 673, // v70: WORDSMITH's Grand Forge master rises 615 -> 673 (SWITCHBACK x1.5 on the 115 neutral single + 500; anchor W = master[0], LINK applies)
       themeWords: 1, misses: 1,
     });
     engine.newBadges = ['grand-smith', 'legend', 'link-smith', 'loop-smith', 'double-smith', 'twin-smith', 'mirror-smith', 'echo-smith', 'anagram-smith', 'ladder-smith', 'nest-smith', 'fuse-smith', 'stair-smith', 'slide-smith', 'valley-smith', 'valley-alley', 'wave-smith', 'wave-alley', 'weave-smith', 'weave-alley', 'duet-smith', 'duet-alley', 'unison-smith', 'unison-alley', 'dry-smith', 'quintet-smith', 'cluster-smith', 'cluster-alley', 'choir-smith', 'bookend-smith', 'bookend-alley', 'tail-smith', 'sandwich-smith', 'edge-smith', 'gap-smith', 'bridge-smith', 'trio-smith', 'stumble-smith', 'dip-smith', 'quad-smith', 'span-smith', 'leap-smith', 'trough-smith', 'trough-alley'];

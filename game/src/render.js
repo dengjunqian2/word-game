@@ -137,7 +137,7 @@ function drawTitle(ctx, engine) {
   text(ctx, 'Every word must carry the Anchor — and hands its last letter on to the next word.', W / 2, 248, 17, COLORS.dim, 'center');
 
   const items = [
-    { label: 'CAMPAIGN', sub: '284 themed levels — forge the goal before time runs out', action: 'menu-campaign' },
+    { label: 'CAMPAIGN', sub: '287 themed levels — forge the goal before time runs out', action: 'menu-campaign' },
     { label: 'BLITZ', sub: '90 seconds, endless rack — how much can you forge?', action: 'menu-blitz' },
     { label: 'ZEN', sub: 'No timer — forge 15 words at your own pace', action: 'menu-zen' },
     { label: 'DAILY FORGE', sub: "Today's puzzle — one master word, same for everyone", action: 'menu-daily' },
@@ -211,12 +211,12 @@ GAP6|where a letter repeats with exactly six letters between|ESTIMATE, EXCHANGE,
 GAP7|where a letter repeats with exactly seven letters between|SOMETIMES, ANDROMEDA, EVAPORATE
 TRIPLE|where one letter appears exactly three times in the word|EERIE, CABANA, TATTOO, FRESHNESS
 TWO-PAIR / THREE-PAIR|where two (or three) different letters each appear exactly twice in the word|ATHLETE, CHURCH / OPINION, PRESSURE`; 
-const MECHB = `TROUGH|whose letters fall, rise, fall, then rise again|BASKET, MARKET, TRAVEL, HARVEST
-CREST|whose letters rise, fall, rise, then fall again|CUSTOM, EMBARK, ORANGE, DRAGON
+const MECHB = `TROUGH / CREST|whose letters change direction three times, falling first (TROUGH) or rising first (CREST)|BASKET, MARKET / CUSTOM, EMBARK
 RAVINE|whose letters fall, rise, fall, rise, then fall again|LEXIFORGE, MISTAKE, TSUNAMI, VINTAGE
 RANGE|whose letters rise, fall, rise, fall, then rise again|ANCIENT, ANIMAL, APOLOGY, AUGUST
 DALE / KNOLL|whose letters change direction twice, rising first (DALE) or falling first (KNOLL)|ABSENT, ADAPT / FALSE, FABLE
-ZIGZAG / SLALOM|whose letters change direction five times, rising first (ZIGZAG) or falling first (SLALOM)|ATHLETE, BICYCLE / BALANCE, CAPITAL`;
+ZIGZAG / SLALOM|whose letters change direction five times, rising first (ZIGZAG) or falling first (SLALOM)|ATHLETE, BICYCLE / BALANCE, CAPITAL
+SWITCHBACK|whose letters change direction six times, falling first|LANGUAGE, NEGATIVE, TELESCOPE, ULTIMATE`;
 const mechLines = (s) => s.split('\n').map((r) => { const [n, d, ex, t] = r.split('|'); return `• ${n} — a word ${d} (${ex}) pays ×1.5${t || '.'}`; });
 export const posLines = () => [
   ...POSA.map(([n, ex], i) => `• ${n} — a word whose first and last letters are exactly ${POSNUM[i + 3]} steps apart in the alphabet (${ex}) pays ×1.5.`),
@@ -263,6 +263,9 @@ function drawHowto(ctx, engine) {
     // 13→12.5px — pays for the new ZIGZAG bullet; the count grows 73→74.
     // v69: ZIGZAG/SLALOM share one MECHB bullet (the DALE/KNOLL merge
     // precedent), so the count stays 74 and the DAILY baseline does not move.
+    // v70: TROUGH/CREST share one MECHB bullet (the same precedent) and
+    // SWITCHBACK takes its own bullet, so the count stays 74 and the DAILY
+    // baseline does not move.
     // Count the lines array (74 entries), never a claimed count: the header is
     // a separate fillText, not in the array.)
     const big = line.startsWith('•') || line.startsWith('THE') || line.startsWith('SCORING') || line.startsWith('CONTROLS') || line.startsWith('DAILY');
@@ -295,7 +298,7 @@ function drawLevels(ctx, engine) {
   text(ctx, 'Forge the goal words before time runs out — or forge the Master Word to finish at once.', W / 2, 88, 17, COLORS.dim, 'center');
   const cols = 10;
   const cw = 118;
-  const ch = 22; // 29 rows for 284 levels: last row 4 cards (281-284), bottoms 732, BACK at 750 (18px clear); ch 22 (v65 note: 24 now, 23 next — 268 filled the 27th row to 8; v69: 23 now, 22 next — 280 filled the 28th row to 10)
+  const ch = 22; // 29 rows for 287 levels: last row 7 cards (281-287), bottoms 732, BACK at 750 (18px clear); ch 22 (v65 note: 24 now, 23 next — 268 filled the 27th row to 8; v69: 23 now, 22 next — 280 filled the 28th row to 10; v70: 22 holds — 287 fills the 29th row to 7)
   const gapX = 6;
   const gapY = 0;
   const x0 = (W - (cols * cw + (cols - 1) * gapX)) / 2;
@@ -511,12 +514,17 @@ function drawPlay(ctx, engine) {
     // Tag font 10px (was 11px in v27): GAP lengthened the longest tags and
     // COMMITTEE's row overlapped its +29 score by ~3px at 11px. 10px restores
     // a clear gap on every staged row without moving any layout.
+    // Floor 6px (was 8px in v70): SWITCHBACK lengthened EDUCATION's row to
+    // six tags, which still overflowed its +23 score at 8px (200px vs 168px
+    // available); 6px fits it with ~17px spare. Eleven-tag words
+    // (REDIVIDER-class) still overflow at any readable size — a pre-existing
+    // panel limit, not a staged-row defect.
     const scoreText = `+${wordScore(engine, w)}`;
     if (tag) {
       let tagSize = 10;
       ctx.font = '15px Arial, sans-serif';
       const limit = px + pw - 24 - ctx.measureText(scoreText).width - 8;
-      while (tagSize > 8) {
+      while (tagSize > 6) {
         ctx.font = `bold ${tagSize}px Arial, sans-serif`;
         if (x + 10 + ctx.measureText(tag).width <= limit) break;
         tagSize -= 1;
@@ -610,12 +618,15 @@ function drawStats(ctx, engine, title, lines, buttons) {
   drawFrame(ctx, engine);
   text(ctx, title, W / 2, 130, 44, COLORS.gold, 'center', 'bold', 'Georgia, serif');
   lines.forEach((line, i) => {
-    // Stat lines at 10px (was 11px, was 12px): with 77 keys the three lines
+    // Stat lines at 9px (was 10px, was 11px, was 12px): with 81 keys the three lines
     // total ~3920px at 12px, so a balanced layout would sit ~9px from the
     // edge at 11px once Three-Pairs joins line C; 10px restores ~50px
-    // margins. Measured with the staged stats before the change: A 1240.9 /
+    // margins. v70: Switchbacks joins line C (TAGFNS order) — at 10px the
+    // line would run to the edge (v69 margins were 38px; the new label costs
+    // ~75px), so the lines drop to 9px, which buys back ~10% of each line's
+    // width. Measured with the staged stats before the change: A 1240.9 /
     // B 1238.1 / C 1251.2 at 12px, " · Gap7s 0" 56.0px.
-    text(ctx, line, W / 2, 200 + i * 28, i >= 2 ? 10 : 20, i === 0 ? COLORS.ink : COLORS.dim, 'center', i === 0 ? 'bold' : '');
+    text(ctx, line, W / 2, 200 + i * 28, i >= 2 ? 9 : 20, i === 0 ? COLORS.ink : COLORS.dim, 'center', i === 0 ? 'bold' : '');
   });
   let badgeRows = 0;
   if (engine.newBadges.length > 0) {
@@ -650,7 +661,7 @@ function drawStats(ctx, engine, title, lines, buttons) {
 const STATGROUPS = [
   'Theme Links Loops Doubles Mirrors Unisons Twins Quintets Clusters Choirs Crests Ravines Ranges Misses Ladders Dozens Fuses Leaps Vaults Nests Twentyfours Triples Drys Three-Pairs', // line A — v67: Drys moves here from C (line C was tightest at 32px); v69: Three-Pairs moves here from C to make room for Slaloms
   'Fortnights Quarters Sweets Seventeens Eighteens Nineteens Bakers Bookends Tails Sandwiches Edges Gaps Bridges Trios Stumbles Dips Quads Pentas Gap6s Gap7s Spans Troughs', // line B — v67: Troughs moves here from C
-  'Stairs Slides Peaks Valleys Waves Weaves Duets Echoes Anagrams Strides Bounds Reaches Stretches Decades Elevens Twenties Twentyones Twentytwos Two-Pairs Dales Knolls Zigzags Slaloms', // line C — v68: Zigzags joins after Knolls (TAGFNS order); the line is centred, so the extra label costs ~35px a side (56px margins → ~21px, pixel-measured); v69: Slaloms joins after Zigzags, paid by moving Three-Pairs to line A (margins back to ~40px, pixel-measured)
+  'Stairs Slides Peaks Valleys Waves Weaves Duets Echoes Anagrams Strides Bounds Reaches Stretches Decades Elevens Twenties Twentyones Twentytwos Two-Pairs Dales Knolls Zigzags Slaloms Switchbacks', // line C — v68: Zigzags joins after Knolls (TAGFNS order); the line is centred, so the extra label costs ~35px a side (56px margins → ~21px, pixel-measured); v69: Slaloms joins after Zigzags, paid by moving Three-Pairs to line A (margins back to ~40px, pixel-measured); v70: Switchbacks joins after Slaloms, paid by the 9px stat-line lever (see drawStats)
 ];
 function statLines(s) {
   return STATGROUPS.map((g) => g.split(' ').map((l) => `${l} ${s[l === 'Theme' ? 'themeWords' : l.toLowerCase()]}`).join(' · '));
