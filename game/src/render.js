@@ -131,7 +131,7 @@ function drawTitle(ctx, engine) {
   text(ctx, 'Every word must carry the Anchor — and hands its last letter on to the next word.', W / 2, 248, 17, COLORS.dim, 'center');
 
   const items = [
-    { label: 'CAMPAIGN', sub: '224 themed levels — forge the goal before time runs out', action: 'menu-campaign' },
+    { label: 'CAMPAIGN', sub: '228 themed levels — forge the goal before time runs out', action: 'menu-campaign' },
     { label: 'BLITZ', sub: '90 seconds, endless rack — how much can you forge?', action: 'menu-blitz' },
     { label: 'ZEN', sub: 'No timer — forge 15 words at your own pace', action: 'menu-zen' },
     { label: 'DAILY FORGE', sub: "Today's puzzle — one master word, same for everyone", action: 'menu-daily' },
@@ -190,7 +190,8 @@ BRIDGE|a word where a letter repeats with exactly two letters between|ALWAYS, CL
 TRIO|a word where a letter repeats with exactly three letters between|GLOBAL, GROCERY, HOMEWORK|; the repeat spans three letters.
 STUMBLE|a word whose letters climb, dip once, then climb again|BLACK, BLADE, BLOCK|; one wrong step on the way up.
 DIP|a word whose letters fall, step up once, then fall again|CAVE, PLANE, WRITE|; one wrong step on the way down.
-QUAD|a word where a letter repeats with exactly four letters between|ADVENTURE, VEHICLE, TORNADO|; the repeat spans four letters.`;
+QUAD|a word where a letter repeats with exactly four letters between|ADVENTURE, VEHICLE, TORNADO|; the repeat spans four letters.
+PENTA|a word where a letter repeats with exactly five letters between|ROSEMARY, COMEBACK, STARFISH|; the repeat spans five letters.`;
 const MECHB = `TROUGH|a word whose letters fall, rise, fall, then rise again|BASKET, MARKET, TRAVEL, HARVEST|; two valleys in one word.
 CREST|a word whose letters rise, fall, rise, then fall again|CUSTOM, EMBARK, ORANGE, DRAGON|; two peaks in one word.
 RAVINE|a word whose letters fall, rise, fall, rise, then fall again|LEXIFORGE, MISTAKE, TSUNAMI, VINTAGE|; two valleys in one word.
@@ -222,7 +223,7 @@ function drawHowto(ctx, engine) {
     'SCORING — letters pay their value (rare letters pay more); longer words pay more;',
     'a streak of good forges raises your multiplier up to ×2.0; a theme word pays +50%; a LINK pays +50%;',
     'a LOOP pays ×2; a DOUBLE pays +25%; MIRROR, ECHO, ANAGRAM, LADDER, NEST, FUSE, STAIR, SLIDE, PEAK, VALLEY, WAVE, WEAVE, DUET, UNISON each pay ×1.5;',
-    'TWIN, DRY, QUINTET, CLUSTER, CHOIR, BOOKEND, TAIL, SANDWICH, EDGE, GAP, BRIDGE, TRIO, STUMBLE, DIP, QUAD, SPAN, LEAP, VAULT each pay ×1.5;',
+    'TWIN, DRY, QUINTET, CLUSTER, CHOIR, BOOKEND, TAIL, SANDWICH, EDGE, GAP, BRIDGE, TRIO, STUMBLE, DIP, QUAD, PENTA, SPAN, LEAP, VAULT each pay ×1.5;',
     'TROUGH, CREST, RAVINE, RANGE, STRIDE, BOUND, REACH, STRETCH, DECADE, ELEVEN, DOZEN, BAKER, FORTNIGHT, QUARTER, SWEET, SEVENTEEN, EIGHTEEN, NINETEEN each pay ×1.5; Master Word +500, ends the level.',
     'CONTROLS — type or click tiles to build · ENTER forge · BACKSPACE undo a letter',
     'Ctrl+S shuffle · Ctrl+N new letters (−15 pts, breaks streak) · Ctrl+H hint (−10 pts, 3 per round) · Esc pause · Ctrl+M mute · click a tile to undo · CLEAR empties the word',
@@ -264,7 +265,7 @@ function drawLevels(ctx, engine) {
   text(ctx, 'Forge the goal words before time runs out — or forge the Master Word to finish at once.', W / 2, 88, 17, COLORS.dim, 'center');
   const cols = 10;
   const cw = 118;
-  const ch = 27; // 23 rows for 224 levels: last row bottoms 715, 21px clear of BACK (736); was 28 (22 rows for 220)
+  const ch = 27; // 23 rows for 228 levels: last row bottoms 715, 21px clear of BACK (736); was 28 (22 rows for 220)
   const gapX = 6;
   const gapY = 0;
   const x0 = (W - (cols * cw + (cols - 1) * gapX)) / 2;
@@ -615,13 +616,15 @@ function drawStats(ctx, engine, title, lines, buttons) {
 }
 
 // The two long stats lines, shared by the level-done and round-over screens
-// so the two can never drift apart. (Dossier lever: the lines were copied.)
+// so the two can never drift apart. (Dossier lever: the lines were copied,
+// then table-driven — every label's key is its lowercase, except Theme.)
+const STATGROUPS = [
+  'Theme Links Loops Doubles Mirrors Unisons Twins Quintets Clusters Choirs Crests Ravines Ranges Misses Ladders Dozens Fuses Leaps Vaults', // line A — Leaps/Vaults moved here from B (v55 rebalance)
+  'Fortnights Quarters Sweets Seventeens Eighteens Nineteens Bakers Bookends Tails Sandwiches Edges Gaps Bridges Trios Stumbles Dips Quads Pentas Spans', // line B — now 49px/side at 12px, was -4px with Pentas added
+  'Stairs Slides Peaks Valleys Waves Weaves Duets Echoes Anagrams Strides Bounds Reaches Stretches Decades Elevens Drys Nests Troughs',
+];
 function statLines(s) {
-  return [
-    `Theme ${s.themeWords} · Links ${s.links} · Loops ${s.loops} · Doubles ${s.doubles} · Mirrors ${s.mirrors} · Unisons ${s.unisons} · Twins ${s.twins} · Quintets ${s.quintets} · Clusters ${s.clusters} · Choirs ${s.choirs} · Crests ${s.crests} · Ravines ${s.ravines} · Ranges ${s.ranges} · Misses ${s.misses} · Ladders ${s.ladders} · Dozens ${s.dozens} · Fuses ${s.fuses}`,
-    `Fortnights ${s.fortnights} · Quarters ${s.quarters} · Sweets ${s.sweets} · Seventeens ${s.seventeens} · Eighteens ${s.eighteens} · Nineteens ${s.nineteens} · Bakers ${s.bakers} · Bookends ${s.bookends} · Tails ${s.tails} · Sandwiches ${s.sandwiches} · Edges ${s.edges} · Gaps ${s.gaps} · Bridges ${s.bridges} · Trios ${s.trios} · Stumbles ${s.stumbles} · Dips ${s.dips} · Quads ${s.quads} · Spans ${s.spans} · Leaps ${s.leaps} · Vaults ${s.vaults}`,
-    `Stairs ${s.stairs} · Slides ${s.slides} · Peaks ${s.peaks} · Valleys ${s.valleys} · Waves ${s.waves} · Weaves ${s.weaves} · Duets ${s.duets} · Echoes ${s.echoes} · Anagrams ${s.anagrams} · Strides ${s.strides} · Bounds ${s.bounds} · Reaches ${s.reaches} · Stretches ${s.stretches} · Decades ${s.decades} · Elevens ${s.elevens} · Drys ${s.drys} · Nests ${s.nests} · Troughs ${s.troughs}`,
-  ];
+  return STATGROUPS.map((g) => g.split(' ').map((l) => `${l} ${s[l === 'Theme' ? 'themeWords' : l.toLowerCase()]}`).join(' · '));
 }
 
 function drawLevelDone(ctx, engine) {
