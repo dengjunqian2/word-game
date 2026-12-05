@@ -50,8 +50,9 @@ export function saveSave(save) {
 // one string now — verified deep-compare identical, same key order.
 // v56: 67 keys — 'twenties' joins after 'nineteens'. v57: 68 keys —
 // 'twentyones' joins after 'twenties'. v58: 69 keys — 'twentytwos'
-// joins after 'twentyones'.)
-const STAT_ZERO = 'themeWords links loops doubles mirrors echoes anagrams ladders nests fuses stairs slides peaks valleys waves weaves duets unisons twins drys quintets clusters choirs bookends tails sandwiches edges gaps bridges trios stumbles dips quads spans leaps vaults troughs crests ravines ranges strides bounds reaches stretches decades elevens dozens bakers fortnights quarters sweets seventeens eighteens nineteens twenties twentyones twentytwos pentas maxChainCombo moltenCount misses consecMisses moltenWords startTime lastForgeAt'.split(' ');
+// joins after 'twentyones'. v59: 70 keys — 'twentythrees' joins after
+// 'twentytwos'.)
+const STAT_ZERO = 'themeWords links loops doubles mirrors echoes anagrams ladders nests fuses stairs slides peaks valleys waves weaves duets unisons twins drys quintets clusters choirs bookends tails sandwiches edges gaps bridges trios stumbles dips quads spans leaps vaults troughs crests ravines ranges strides bounds reaches stretches decades elevens dozens bakers fortnights quarters sweets seventeens eighteens nineteens twenties twentyones twentytwos twentythrees pentas maxChainCombo moltenCount misses consecMisses moltenWords startTime lastForgeAt'.split(' ');
 function freshStats() {
   return { forged: 0, bestWord: '', bestWordScore: 0, ...Object.fromEntries(STAT_ZERO.map((k) => [k, 0])), forgeTimes: [] };
 }
@@ -314,6 +315,8 @@ export function forgeWord(engine) {
   // ('twentyones') — checked in node before the play-test, per the v56
   // lesson: pluralKey('TWENTYONE') === 'twentyones'. TWENTYTWO takes
   // plain +s too ('twentytwos') — checked in node before the play-test.
+  // TWENTYTHREE takes plain +s too ('twentythrees') — checked in node
+  // before the play-test.
   const ALLEY = { DOUBLE: 'double-trouble', MIRROR: 'hall-of-mirrors', ECHO: 'echo-chamber' };
   const pluralKey = (n) => { const s = n.toLowerCase(); if (s === 'twenty') return 'twenties'; return s.endsWith('ch') || s === 'echo' ? `${s}es` : `${s}s`; };
   for (const [hit, name] of MECH) {

@@ -137,7 +137,7 @@ function drawTitle(ctx, engine) {
   text(ctx, 'Every word must carry the Anchor — and hands its last letter on to the next word.', W / 2, 248, 17, COLORS.dim, 'center');
 
   const items = [
-    { label: 'CAMPAIGN', sub: '240 themed levels — forge the goal before time runs out', action: 'menu-campaign' },
+    { label: 'CAMPAIGN', sub: '244 themed levels — forge the goal before time runs out', action: 'menu-campaign' },
     { label: 'BLITZ', sub: '90 seconds, endless rack — how much can you forge?', action: 'menu-blitz' },
     { label: 'ZEN', sub: 'No timer — forge 15 words at your own pace', action: 'menu-zen' },
     { label: 'DAILY FORGE', sub: "Today's puzzle — one master word, same for everyone", action: 'menu-daily' },
@@ -161,20 +161,27 @@ function drawTitle(ctx, engine) {
 // reproduces each line verbatim. The long-form flavour tails ("; the ends span
 // three letters." etc.) were dropped — they only restated the mechanic name,
 // and dropping them also buys how-to JPEG bytes.)
-const POSNUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty', 'twenty-one', 'twenty-two'];
+const POSNUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty', 'twenty-one', 'twenty-two', 'twenty-three'];
 // (Dossier lever v58: the diff numbers are derived from the row index —
 // POSA rows are diffs 3–12, POSB rows 13–22 — so a new positional member
 // is one row. Verified the 19 generated lines match the v57 literals
 // verbatim in node, including the curly apostrophe in "baker’s dozen".)
+// v59: POSB rows are diffs 13–23 (TWENTYTHREE joins).
 const POSA = [['SPAN', 'BADGE, BRIDGE, EPOCH'], ['LEAP', 'ACTIVE, PARENT, PLANET'], ['VAULT', 'BOXING, MASTER, WINTER'], ['STRIDE', 'FESTIVAL, THORN, LUMBER'], ['BOUND', 'NUTMEG, ROSEMARY, ANGELFISH'], ['REACH', 'MACHINE, STICK, STOCK'], ['STRETCH', 'BRICK, THINK, PRICEY'], ['DECADE', 'DESIGN, RADISH, BENGAL'], ['ELEVEN', 'PRICE, PRIDE, PICTURE'], ['DOZEN', 'BROKEN, FINGER, HONEST']];
-const POSB = [['BAKER', 'BINGO, JIGSAW, HAIKU', '; a baker’s dozen'], ['FORTNIGHT', 'FORECAST, SHORE, SLOPE', '; a fortnight is fourteen nights'], ['QUARTER', 'EXPORT, TABLE, TWICE', '; a quarter-hour is fifteen minutes'], ['SWEET', 'BOTHER, DIRECT, DRIFT', ''], ['SEVENTEEN', 'ANGER, CREDIT, TRAGIC', ''], ['EIGHTEEN', 'WASTE, WHILE, WHITE', ''], ['NINETEEN', 'ASPECT, APRICOT, TEMPURA', ''], ['TWENTY', 'ENJOY, CASHEW, ENMITY', ''], ['TWENTYONE', 'DONKEY, COMPLEX, VANILLA', ''], ['TWENTYTWO', 'COMEDY, CHEMISTRY, COMMUNITY', '']];
+const POSB = [['BAKER', 'BINGO, JIGSAW, HAIKU', '; a baker’s dozen'], ['FORTNIGHT', 'FORECAST, SHORE, SLOPE', '; a fortnight is fourteen nights'], ['QUARTER', 'EXPORT, TABLE, TWICE', '; a quarter-hour is fifteen minutes'], ['SWEET', 'BOTHER, DIRECT, DRIFT', ''], ['SEVENTEEN', 'ANGER, CREDIT, TRAGIC', ''], ['EIGHTEEN', 'WASTE, WHILE, WHITE', ''], ['NINETEEN', 'ASPECT, APRICOT, TEMPURA', ''], ['TWENTY', 'ENJOY, CASHEW, ENMITY', ''], ['TWENTYONE', 'DONKEY, COMPLEX, VANILLA', ''], ['TWENTYTWO', 'COMEDY, CHEMISTRY, COMMUNITY', ''], ['TWENTYTHREE', 'BIRTHDAY, BALCONY, BOTANY', '']];
 // Mechanic bullets as two pipe strings, not 33 hand-written lines: each row
 // is name|description|examples|tail? and the generator reproduces the literal
 // line verbatim (verified deep-compare identical, same order, so the how-to
 // line indices — and the DAILY baseline — do not move). (Dossier lever.)
-const MECHA = `MIRROR|that reads the same forwards and backwards|LEVEL, NOON, MADAM|; palindromes are rare.
+// v59: the 17 restatement-only tails are dropped (MIRROR, ANAGRAM, TWIN,
+// TAIL, SANDWICH, EDGE, GAP, BRIDGE, TRIO, STUMBLE, DIP, QUAD, PENTA,
+// TROUGH, CREST, RAVINE, RANGE) — they only restated the mechanic name,
+// like the positional tails dropped in v52; the rule-carrying tails stay
+// (LADDER, NEST, FUSE, DUET, UNISON, DRY, CLUSTER, BOOKEND). How-to JPEG
+// lever: ~9 KB of ink saved, offsetting the new TWENTYTHREE line.
+const MECHA = `MIRROR|that reads the same forwards and backwards|LEVEL, NOON, MADAM
 ECHO|that is the reverse of a word you already forged this round|LIVE, then EVIL
-ANAGRAM|that rearranges a word you already forged this round|LISTEN, then SILENT|; same letters, new word.
+ANAGRAM|that rearranges a word you already forged this round|LISTEN, then SILENT
 LADDER|that differs from a forged word by exactly one letter|CAT, COT, CUT|; change one letter at a time — never an ECHO or an ANAGRAM.
 NEST|that swallows a word you forged this round|EAT, then BEAT, GREAT or TREAT|; spot the word inside the word — never a LADDER, ANAGRAM or ECHO.
 FUSE|that is two words you forged this round joined together|SUN, SHINE, SUNSHINE|; it also counts as a NEST, never a LADDER, ANAGRAM or ECHO.
@@ -186,26 +193,26 @@ WAVE|whose letters zigzag up and down|WAVE, WIND, JUMP, SAND
 WEAVE|whose letters alternate vowel and consonant at every step|CAT, DOG, BANANA, PAPER
 DUET|with two DIFFERENT vowels side by side|BEACH, RAIN, BOAT, READ, TOAD|; a doubled vowel (OO, EE) is not a duet.
 UNISON|with a doubled vowel|MOON, SEED, BOOK, COOKIE, GREEN|; the twin a DUET excludes.
-TWIN|with two DIFFERENT doubled letters|BALLOON, COFFEE, SUCCESS, COMMITTEE| — two pairs, one word.
+TWIN|with two DIFFERENT doubled letters|BALLOON, COFFEE, SUCCESS, COMMITTEE
 DRY|with no vowels at all|CRY, DRY, RHYTHM, SYZYGY|; Y is a consonant.
 QUINTET|holding all five vowels|SEQUOIA, FACETIOUS, EDUCATION
 CLUSTER|with three or more consonants in a row|STREET, SPRING, TRYST|; Y is a consonant, so TRYST counts.
 CHOIR|with three or more vowels in a row|BEAUTIFUL, PRECIOUS, QUEUE
 BOOKEND|that starts and ends with the same letter|TENANT, CLASSIC, SUCCESS|; a LOOP is always a BOOKEND too.
-TAIL|that ends in a doubled letter|FULL, BELL, CLASS, FREE, JAZZ|; the doubled letter is the word’s tail.
-SANDWICH|with a letter wrapped around another|MOM, BABY, ALARM|; the same letter on both sides of one letter.
-EDGE|whose first and last letters sit next to each other in the alphabet|CAB, BANANA, CLOUD|; neighbours at the two ends.
-GAP|whose first and last letters are two steps apart in the alphabet|BED, ROCKET, LISTEN|; one letter sits between the two ends.
-BRIDGE|where a letter repeats with exactly two letters between|ALWAYS, CLOCK, CHECK|; the repeat bridges two letters.
-TRIO|where a letter repeats with exactly three letters between|GLOBAL, GROCERY, HOMEWORK|; the repeat spans three letters.
-STUMBLE|whose letters climb, dip once, then climb again|BLACK, BLADE, BLOCK|; one wrong step on the way up.
-DIP|whose letters fall, step up once, then fall again|CAVE, PLANE, WRITE|; one wrong step on the way down.
-QUAD|where a letter repeats with exactly four letters between|ADVENTURE, VEHICLE, TORNADO|; the repeat spans four letters.
-PENTA|where a letter repeats with exactly five letters between|ROSEMARY, COMEBACK, STARFISH|; the repeat spans five letters.`;
-const MECHB = `TROUGH|whose letters fall, rise, fall, then rise again|BASKET, MARKET, TRAVEL, HARVEST|; two valleys in one word.
-CREST|whose letters rise, fall, rise, then fall again|CUSTOM, EMBARK, ORANGE, DRAGON|; two peaks in one word.
-RAVINE|whose letters fall, rise, fall, rise, then fall again|LEXIFORGE, MISTAKE, TSUNAMI, VINTAGE|; two valleys in one word.
-RANGE|whose letters rise, fall, rise, fall, then rise again|ANCIENT, ANIMAL, APOLOGY, AUGUST|; two peaks in one word.`;
+TAIL|that ends in a doubled letter|FULL, BELL, CLASS, FREE, JAZZ
+SANDWICH|with a letter wrapped around another|MOM, BABY, ALARM
+EDGE|whose first and last letters sit next to each other in the alphabet|CAB, BANANA, CLOUD
+GAP|whose first and last letters are two steps apart in the alphabet|BED, ROCKET, LISTEN
+BRIDGE|where a letter repeats with exactly two letters between|ALWAYS, CLOCK, CHECK
+TRIO|where a letter repeats with exactly three letters between|GLOBAL, GROCERY, HOMEWORK
+STUMBLE|whose letters climb, dip once, then climb again|BLACK, BLADE, BLOCK
+DIP|whose letters fall, step up once, then fall again|CAVE, PLANE, WRITE
+QUAD|where a letter repeats with exactly four letters between|ADVENTURE, VEHICLE, TORNADO
+PENTA|where a letter repeats with exactly five letters between|ROSEMARY, COMEBACK, STARFISH`;
+const MECHB = `TROUGH|whose letters fall, rise, fall, then rise again|BASKET, MARKET, TRAVEL, HARVEST
+CREST|whose letters rise, fall, rise, then fall again|CUSTOM, EMBARK, ORANGE, DRAGON
+RAVINE|whose letters fall, rise, fall, rise, then fall again|LEXIFORGE, MISTAKE, TSUNAMI, VINTAGE
+RANGE|whose letters rise, fall, rise, fall, then rise again|ANCIENT, ANIMAL, APOLOGY, AUGUST`;
 const mechLines = (s) => s.split('\n').map((r) => { const [n, d, ex, t] = r.split('|'); return `• ${n} — a word ${d} (${ex}) pays ×1.5${t || '.'}`; });
 export const posLines = () => [
   ...POSA.map(([n, ex], i) => `• ${n} — a word whose first and last letters are exactly ${POSNUM[i + 3]} steps apart in the alphabet (${ex}) pays ×1.5.`),
@@ -260,9 +267,15 @@ function drawHowto(ctx, engine) {
     // really at 751, cut off by BACK (found by the v58 builder from the
     // saved screenshot). v58: three merges free 3 lines, so with the
     // TWENTYTWO bullet the count is 68 and DAILY is back at 733, ~8px
-    // clear — verified by pixel scan on the v58 screenshot.)
+    // clear — verified by pixel scan on the v58 screenshot. v59: the
+    // TWENTYTHREE bullet makes 69 lines, which at 9.0px would put DAILY at
+    // 742 — 3px past BACK's top edge. The step goes 9.0 -> 8.8px: DAILY at
+    // 130 + 68 x 8.8 = 728.4, ~11px clear of BACK; the caps overlap 0.3px
+    // more than at 9.0px, imperceptible on the saved JPEG — verified by
+    // pixel scan. Count the lines array (69 entries), never a claimed
+    // count: the header is a separate fillText, not in the array.)
     const big = line.startsWith('•') || line.startsWith('THE') || line.startsWith('SCORING') || line.startsWith('CONTROLS') || line.startsWith('DAILY');
-    text(ctx, line, 90, 130 + i * 9.0, big ? 13 : 12, COLORS.ink, 'left', big ? 'bold' : '');
+    text(ctx, line, 90, 130 + i * 8.8, big ? 13 : 12, COLORS.ink, 'left', big ? 'bold' : '');
   });
 
 
@@ -291,7 +304,7 @@ function drawLevels(ctx, engine) {
   text(ctx, 'Forge the goal words before time runs out — or forge the Master Word to finish at once.', W / 2, 88, 17, COLORS.dim, 'center');
   const cols = 10;
   const cw = 118;
-  const ch = 26; // 24 rows for 240 levels: last row bottoms 718, 18px clear of BACK (736); same geometry as v57 (236 levels, also 24 rows)
+  const ch = 25; // 25 rows for 244 levels: last row bottoms 719, 17px clear of BACK (736); ch 25 (was 26 at 240 levels, 27 at 224) — one less per version as the grid grows
   const gapX = 6;
   const gapY = 0;
   const x0 = (W - (cols * cw + (cols - 1) * gapX)) / 2;
