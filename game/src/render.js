@@ -137,7 +137,7 @@ function drawTitle(ctx, engine) {
   text(ctx, 'Every word must carry the Anchor — and hands its last letter on to the next word.', W / 2, 248, 17, COLORS.dim, 'center');
 
   const items = [
-    { label: 'CAMPAIGN', sub: '252 themed levels — forge the goal before time runs out', action: 'menu-campaign' },
+    { label: 'CAMPAIGN', sub: '256 themed levels — forge the goal before time runs out', action: 'menu-campaign' },
     { label: 'BLITZ', sub: '90 seconds, endless rack — how much can you forge?', action: 'menu-blitz' },
     { label: 'ZEN', sub: 'No timer — forge 15 words at your own pace', action: 'menu-zen' },
     { label: 'DAILY FORGE', sub: "Today's puzzle — one master word, same for everyone", action: 'menu-daily' },
@@ -207,7 +207,8 @@ STUMBLE|whose letters climb, dip once, then climb again|BLACK, BLADE, BLOCK
 DIP|whose letters fall, step up once, then fall again|CAVE, PLANE, WRITE
 QUAD|where a letter repeats with exactly four letters between|ADVENTURE, VEHICLE, TORNADO
 PENTA|where a letter repeats with exactly five letters between|ROSEMARY, COMEBACK, STARFISH
-GAP6|where a letter repeats with exactly six letters between|ESTIMATE, EXCHANGE, PROFESSOR`;
+GAP6|where a letter repeats with exactly six letters between|ESTIMATE, EXCHANGE, PROFESSOR
+GAP7|where a letter repeats with exactly seven letters between|SOMETIMES, ANDROMEDA, EVAPORATE`;
 const MECHB = `TROUGH|whose letters fall, rise, fall, then rise again|BASKET, MARKET, TRAVEL, HARVEST
 CREST|whose letters rise, fall, rise, then fall again|CUSTOM, EMBARK, ORANGE, DRAGON
 RAVINE|whose letters fall, rise, fall, rise, then fall again|LEXIFORGE, MISTAKE, TSUNAMI, VINTAGE
@@ -261,11 +262,12 @@ function drawHowto(ctx, engine) {
     // free 3 lines (68 lines, DAILY 733). v59: TWENTYTHREE makes 69 lines,
     // step 9.0 -> 8.8px, DAILY 728.4. v60: GAP6 makes 70 lines, step
     // 8.8 -> 8.7px, DAILY 130 + 69 x 8.7 = 730.3. v61: TWENTYFOUR makes
-    // 71 lines, step 8.7 -> 8.6px, DAILY 130 + 70 x 8.6 = 732. Count the
-    // lines array (71 entries), never a claimed count: the header is a
-    // separate fillText, not in the array.)
+    // 71 lines, step 8.7 -> 8.6px, DAILY 130 + 70 x 8.6 = 732. v62: GAP7
+    // makes 72 lines, step 8.6 -> 8.5px, DAILY 130 + 71 x 8.5 = 733.5.
+    // Count the lines array (72 entries), never a claimed count: the
+    // header is a separate fillText, not in the array.)
     const big = line.startsWith('•') || line.startsWith('THE') || line.startsWith('SCORING') || line.startsWith('CONTROLS') || line.startsWith('DAILY');
-    text(ctx, line, 90, 130 + i * 8.6, big ? 13 : 12, COLORS.ink, 'left', big ? 'bold' : '');
+    text(ctx, line, 90, 130 + i * 8.5, big ? 13 : 12, COLORS.ink, 'left', big ? 'bold' : '');
   });
 
 
@@ -294,7 +296,7 @@ function drawLevels(ctx, engine) {
   text(ctx, 'Forge the goal words before time runs out — or forge the Master Word to finish at once.', W / 2, 88, 17, COLORS.dim, 'center');
   const cols = 10;
   const cw = 118;
-  const ch = 24; // 26 rows for 252 levels: last row 2 cards, bottoms 718, 18px clear of BACK (736); ch 24 (was 25 at 248 levels, 26 at 240, 27 at 224) — one less per version as the grid grows
+  const ch = 24; // 26 rows for 256 levels: last row 6 cards, bottoms 718, 18px clear of BACK (736); ch 24 (was 25 at 248 levels, 26 at 240, 27 at 224) — one less per version as the grid grows
   const gapX = 6;
   const gapY = 0;
   const x0 = (W - (cols * cw + (cols - 1) * gapX)) / 2;
@@ -609,7 +611,12 @@ function drawStats(ctx, engine, title, lines, buttons) {
   drawFrame(ctx, engine);
   text(ctx, title, W / 2, 130, 44, COLORS.gold, 'center', 'bold', 'Georgia, serif');
   lines.forEach((line, i) => {
-    text(ctx, line, W / 2, 200 + i * 28, i >= 2 ? 12 : 20, i === 0 ? COLORS.ink : COLORS.dim, 'center', i === 0 ? 'bold' : '');
+    // Stat lines at 11px (was 12px): with 72 keys the three lines total
+    // ~3786px at 12px, so a balanced layout would sit ~9px from the edge
+    // (under the <10px trigger); 11px restores ~50px margins. Measured
+    // with the staged stats before the change: A 1240.9 / B 1238.1 /
+    // C 1251.2 at 12px, " · Gap7s 0" 56.0px.
+    text(ctx, line, W / 2, 200 + i * 28, i >= 2 ? 11 : 20, i === 0 ? COLORS.ink : COLORS.dim, 'center', i === 0 ? 'bold' : '');
   });
   let badgeRows = 0;
   if (engine.newBadges.length > 0) {
@@ -643,7 +650,7 @@ function drawStats(ctx, engine, title, lines, buttons) {
 // then table-driven — every label's key is its lowercase, except Theme.)
 const STATGROUPS = [
   'Theme Links Loops Doubles Mirrors Unisons Twins Quintets Clusters Choirs Crests Ravines Ranges Misses Ladders Dozens Fuses Leaps Vaults Nests Twentyfours', // line A — Leaps/Vaults (v55) and Nests/Troughs (v58, line C was tightest) moved here from B/C; v61: Twentyfours joins, Troughs moves to C to keep A balanced
-  'Fortnights Quarters Sweets Seventeens Eighteens Nineteens Bakers Bookends Tails Sandwiches Edges Gaps Bridges Trios Stumbles Dips Quads Pentas Gap6s Spans', // line B — now ~46px/side at 12px, was -4px with Pentas added
+  'Fortnights Quarters Sweets Seventeens Eighteens Nineteens Bakers Bookends Tails Sandwiches Edges Gaps Bridges Trios Stumbles Dips Quads Pentas Gap6s Gap7s Spans', // line B — v62: Gap7s joins after Gap6s; the three lines are now ~1262px at 12px, so the stat font drops to 11px (see drawStats) instead of another re-balance
   'Stairs Slides Peaks Valleys Waves Weaves Duets Echoes Anagrams Strides Bounds Reaches Stretches Decades Elevens Twenties Twentyones Twentytwos Drys Troughs',
 ];
 function statLines(s) {
