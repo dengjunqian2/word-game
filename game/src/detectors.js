@@ -145,8 +145,8 @@ export const isPentaWord = (w) => repeatGap(w, 5);
 // DIRECT, DRIFT) / SEVENTEEN 17 (ANGER, CREDIT, TRAGIC) / EIGHTEEN 18
 // (WASTE, WHILE, WHITE) / NINETEEN 19 (ASPECT, APRICOT, TEMPURA) /
 // TWENTY 20 (ENJOY, CASHEW, ENMITY) / TWENTYONE 21 (DONKEY, COMPLEX,
-// VANILLA) — with BOOKEND 0, the twenty-two ways a word's ends can
-// relate, all paying.
+// VANILLA) / TWENTYTWO 22 (COMEDY, CHEMISTRY, COMMUNITY) — with BOOKEND 0,
+// the twenty-three ways a word's ends can relate, all paying.
 // (Dossier lever: twenty near-identical one-liners share one.)
 function posDiff(word, n) {
   return word.length >= 3 && Math.abs(word.charCodeAt(0) - word.charCodeAt(word.length - 1)) === n;
@@ -172,6 +172,7 @@ export const isEighteenWord = (w) => posDiff(w, 18);
 export const isNineteenWord = (w) => posDiff(w, 19);
 export const isTwentyWord = (w) => posDiff(w, 20);
 export const isTwentyoneWord = (w) => posDiff(w, 21);
+export const isTwentytwoWord = (w) => posDiff(w, 22);
 
 
 
@@ -279,7 +280,7 @@ export function isTroughWord(word) {
 // the preview line and the chain panel so the two can never drift apart.
 // One table drives the tags, in the same display order as the old
 // forty ifs (dossier lever: the repeated `if (isXWord(word))` lines).
-export const TAGFNS = [[isDoubleWord, 'DOUBLE'], [isMirrorWord, 'MIRROR'], [isStairWord, 'STAIR'], [isSlideWord, 'SLIDE'], [isPeakWord, 'PEAK'], [isValleyWord, 'VALLEY'], [isWaveWord, 'WAVE'], [isWeaveWord, 'WEAVE'], [isDuetWord, 'DUET'], [isUnisonWord, 'UNISON'], [isTwinWord, 'TWIN'], [isDryWord, 'DRY'], [isQuintetWord, 'QUINTET'], [isClusterWord, 'CLUSTER'], [isChoirWord, 'CHOIR'], [isBookendWord, 'BOOKEND'], [isTailWord, 'TAIL'], [isSandwichWord, 'SANDWICH'], [isEdgeWord, 'EDGE'], [isGapWord, 'GAP'], [isBridgeWord, 'BRIDGE'], [isTrioWord, 'TRIO'], [isStumbleWord, 'STUMBLE'], [isDipWord, 'DIP'], [isQuadWord, 'QUAD'], [isPentaWord, 'PENTA'], [isSpanWord, 'SPAN'], [isLeapWord, 'LEAP'], [isVaultWord, 'VAULT'], [isTroughWord, 'TROUGH'], [isCrestWord, 'CREST'], [isRavineWord, 'RAVINE'], [isRangeWord, 'RANGE'], [isStrideWord, 'STRIDE'], [isBoundWord, 'BOUND'], [isReachWord, 'REACH'], [isStretchWord, 'STRETCH'], [isDecadeWord, 'DECADE'], [isElevenWord, 'ELEVEN'], [isDozenWord, 'DOZEN'], [isBakerWord, 'BAKER'], [isFortnightWord, 'FORTNIGHT'], [isQuarterWord, 'QUARTER'], [isSweetWord, 'SWEET'], [isSeventeenWord, 'SEVENTEEN'], [isEighteenWord, 'EIGHTEEN'], [isNineteenWord, 'NINETEEN'], [isTwentyWord, 'TWENTY'], [isTwentyoneWord, 'TWENTYONE']];
+export const TAGFNS = [[isDoubleWord, 'DOUBLE'], [isMirrorWord, 'MIRROR'], [isStairWord, 'STAIR'], [isSlideWord, 'SLIDE'], [isPeakWord, 'PEAK'], [isValleyWord, 'VALLEY'], [isWaveWord, 'WAVE'], [isWeaveWord, 'WEAVE'], [isDuetWord, 'DUET'], [isUnisonWord, 'UNISON'], [isTwinWord, 'TWIN'], [isDryWord, 'DRY'], [isQuintetWord, 'QUINTET'], [isClusterWord, 'CLUSTER'], [isChoirWord, 'CHOIR'], [isBookendWord, 'BOOKEND'], [isTailWord, 'TAIL'], [isSandwichWord, 'SANDWICH'], [isEdgeWord, 'EDGE'], [isGapWord, 'GAP'], [isBridgeWord, 'BRIDGE'], [isTrioWord, 'TRIO'], [isStumbleWord, 'STUMBLE'], [isDipWord, 'DIP'], [isQuadWord, 'QUAD'], [isPentaWord, 'PENTA'], [isSpanWord, 'SPAN'], [isLeapWord, 'LEAP'], [isVaultWord, 'VAULT'], [isTroughWord, 'TROUGH'], [isCrestWord, 'CREST'], [isRavineWord, 'RAVINE'], [isRangeWord, 'RANGE'], [isStrideWord, 'STRIDE'], [isBoundWord, 'BOUND'], [isReachWord, 'REACH'], [isStretchWord, 'STRETCH'], [isDecadeWord, 'DECADE'], [isElevenWord, 'ELEVEN'], [isDozenWord, 'DOZEN'], [isBakerWord, 'BAKER'], [isFortnightWord, 'FORTNIGHT'], [isQuarterWord, 'QUARTER'], [isSweetWord, 'SWEET'], [isSeventeenWord, 'SEVENTEEN'], [isEighteenWord, 'EIGHTEEN'], [isNineteenWord, 'NINETEEN'], [isTwentyWord, 'TWENTY'], [isTwentyoneWord, 'TWENTYONE'], [isTwentytwoWord, 'TWENTYTWO']];
 export function intrinsicTags(word) {
   const tags = [];
   for (const [fn, name] of TAGFNS) if (fn(word)) tags.push(name);

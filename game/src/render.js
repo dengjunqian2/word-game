@@ -137,7 +137,7 @@ function drawTitle(ctx, engine) {
   text(ctx, 'Every word must carry the Anchor — and hands its last letter on to the next word.', W / 2, 248, 17, COLORS.dim, 'center');
 
   const items = [
-    { label: 'CAMPAIGN', sub: '236 themed levels — forge the goal before time runs out', action: 'menu-campaign' },
+    { label: 'CAMPAIGN', sub: '240 themed levels — forge the goal before time runs out', action: 'menu-campaign' },
     { label: 'BLITZ', sub: '90 seconds, endless rack — how much can you forge?', action: 'menu-blitz' },
     { label: 'ZEN', sub: 'No timer — forge 15 words at your own pace', action: 'menu-zen' },
     { label: 'DAILY FORGE', sub: "Today's puzzle — one master word, same for everyone", action: 'menu-daily' },
@@ -161,9 +161,13 @@ function drawTitle(ctx, engine) {
 // reproduces each line verbatim. The long-form flavour tails ("; the ends span
 // three letters." etc.) were dropped — they only restated the mechanic name,
 // and dropping them also buys how-to JPEG bytes.)
-const POSNUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty', 'twenty-one'];
-const POSA = [['SPAN', 3, 'BADGE, BRIDGE, EPOCH'], ['LEAP', 4, 'ACTIVE, PARENT, PLANET'], ['VAULT', 5, 'BOXING, MASTER, WINTER'], ['STRIDE', 6, 'FESTIVAL, THORN, LUMBER'], ['BOUND', 7, 'NUTMEG, ROSEMARY, ANGELFISH'], ['REACH', 8, 'MACHINE, STICK, STOCK'], ['STRETCH', 9, 'BRICK, THINK, PRICEY'], ['DECADE', 10, 'DESIGN, RADISH, BENGAL'], ['ELEVEN', 11, 'PRICE, PRIDE, PICTURE'], ['DOZEN', 12, 'BROKEN, FINGER, HONEST']];
-const POSB = [['BAKER', 13, 'BINGO, JIGSAW, HAIKU', '; a baker’s dozen'], ['FORTNIGHT', 14, 'FORECAST, SHORE, SLOPE', '; a fortnight is fourteen nights'], ['QUARTER', 15, 'EXPORT, TABLE, TWICE', '; a quarter-hour is fifteen minutes'], ['SWEET', 16, 'BOTHER, DIRECT, DRIFT', ''], ['SEVENTEEN', 17, 'ANGER, CREDIT, TRAGIC', ''], ['EIGHTEEN', 18, 'WASTE, WHILE, WHITE', ''], ['NINETEEN', 19, 'ASPECT, APRICOT, TEMPURA', ''], ['TWENTY', 20, 'ENJOY, CASHEW, ENMITY', ''], ['TWENTYONE', 21, 'DONKEY, COMPLEX, VANILLA', '']];
+const POSNUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty', 'twenty-one', 'twenty-two'];
+// (Dossier lever v58: the diff numbers are derived from the row index —
+// POSA rows are diffs 3–12, POSB rows 13–22 — so a new positional member
+// is one row. Verified the 19 generated lines match the v57 literals
+// verbatim in node, including the curly apostrophe in "baker’s dozen".)
+const POSA = [['SPAN', 'BADGE, BRIDGE, EPOCH'], ['LEAP', 'ACTIVE, PARENT, PLANET'], ['VAULT', 'BOXING, MASTER, WINTER'], ['STRIDE', 'FESTIVAL, THORN, LUMBER'], ['BOUND', 'NUTMEG, ROSEMARY, ANGELFISH'], ['REACH', 'MACHINE, STICK, STOCK'], ['STRETCH', 'BRICK, THINK, PRICEY'], ['DECADE', 'DESIGN, RADISH, BENGAL'], ['ELEVEN', 'PRICE, PRIDE, PICTURE'], ['DOZEN', 'BROKEN, FINGER, HONEST']];
+const POSB = [['BAKER', 'BINGO, JIGSAW, HAIKU', '; a baker’s dozen'], ['FORTNIGHT', 'FORECAST, SHORE, SLOPE', '; a fortnight is fourteen nights'], ['QUARTER', 'EXPORT, TABLE, TWICE', '; a quarter-hour is fifteen minutes'], ['SWEET', 'BOTHER, DIRECT, DRIFT', ''], ['SEVENTEEN', 'ANGER, CREDIT, TRAGIC', ''], ['EIGHTEEN', 'WASTE, WHILE, WHITE', ''], ['NINETEEN', 'ASPECT, APRICOT, TEMPURA', ''], ['TWENTY', 'ENJOY, CASHEW, ENMITY', ''], ['TWENTYONE', 'DONKEY, COMPLEX, VANILLA', ''], ['TWENTYTWO', 'COMEDY, CHEMISTRY, COMMUNITY', '']];
 // Mechanic bullets as two pipe strings, not 33 hand-written lines: each row
 // is name|description|examples|tail? and the generator reproduces the literal
 // line verbatim (verified deep-compare identical, same order, so the how-to
@@ -204,19 +208,31 @@ RAVINE|whose letters fall, rise, fall, rise, then fall again|LEXIFORGE, MISTAKE,
 RANGE|whose letters rise, fall, rise, fall, then rise again|ANCIENT, ANIMAL, APOLOGY, AUGUST|; two peaks in one word.`;
 const mechLines = (s) => s.split('\n').map((r) => { const [n, d, ex, t] = r.split('|'); return `• ${n} — a word ${d} (${ex}) pays ×1.5${t || '.'}`; });
 export const posLines = () => [
-  ...POSA.map(([n, d, ex]) => `• ${n} — a word whose first and last letters are exactly ${POSNUM[d]} steps apart in the alphabet (${ex}) pays ×1.5.`),
-  ...POSB.map(([n, d, ex, t]) => `• ${n} — first and last letters exactly ${POSNUM[d]} steps apart (${ex}) pays ×1.5${t}.`),
+  ...POSA.map(([n, ex], i) => `• ${n} — a word whose first and last letters are exactly ${POSNUM[i + 3]} steps apart in the alphabet (${ex}) pays ×1.5.`),
+  ...POSB.map(([n, ex, t], i) => `• ${n} — first and last letters exactly ${POSNUM[i + 13]} steps apart (${ex}) pays ×1.5${t}.`),
 ];
+
+// Scoring lines as a generator over det.TAGFNS names (v58 dossier lever:
+// the three literals cost ~470 B and grow a name per version; the
+// generator reproduces them verbatim — verified identical in node before
+// the swap, including TWENTYTWO. The six specials are not in TAGFNS, so
+// they stay as a literal prefix on line 1.)
+const scoreLines = () => {
+  const MN = det.TAGFNS.map(([, n]) => n);
+  return [
+    `a LOOP pays ×2; a DOUBLE pays +25%; MIRROR, ECHO, ANAGRAM, LADDER, NEST, FUSE, ${MN.slice(2, 10).join(', ')} each pay ×1.5;`,
+    `${MN.slice(10, 29).join(', ')} each pay ×1.5;`,
+    `${MN.slice(29).join(', ')} each pay ×1.5; Master Word +500, ends the level.`,
+  ];
+};
 
 function drawHowto(ctx, engine) {
   drawFrame(ctx, engine);
   text(ctx, 'HOW TO PLAY', W / 2, 78, 44, COLORS.gold, 'center', 'bold', 'Georgia, serif');
   text(ctx, 'The twist: THE ANCHOR CHAIN', 90, 122, 24, COLORS.ember, 'left', 'bold');
   const lines = [
-    '• You have a rack of 9 letter tiles. Type letters or click tiles to build a word.',
-    '• Every word you forge must contain the ANCHOR letter — the big gold tile.',
-    '• When you forge a word, the anchor becomes that word’s LAST letter — each word hands its final letter to the next.',
-    '• Example chain:  CAT  →  TIGER  →  RAIN  —  CAT ends in T, TIGER ends in R, RAIN follows.',
+    '• You have a rack of 9 letter tiles. Type letters or click tiles to build a word — every word must contain the ANCHOR letter, the big gold tile.',
+    '• When you forge a word, the anchor becomes that word’s LAST letter — each word hands its final letter to the next: CAT ends in T, TIGER ends in R.',
     '• THE LINK — if your word STARTS with the anchor, it is a LINK and pays +50%; link words on purpose.',
     '• THE LOOP — if your word STARTS and ENDS with the anchor, it is a LOOP and pays ×2. It also counts as a LINK, and it keeps the anchor.',
     '• LINK CHAIN — LINKs in a row build a chain: each one adds +10%, up to +50%; a non-LINK or a miss breaks it.',
@@ -225,11 +241,8 @@ function drawHowto(ctx, engine) {
     ...posLines(),
     ...mechLines(MECHB),
     'THE FURNACE — every forged word adds heat; at full heat the forge goes MOLTEN: points double, tiles glow gold, forging adds +5s.',
-    'SCORING — letters pay their value (rare letters pay more); longer words pay more;',
-    'a streak of good forges raises your multiplier up to ×2.0; a theme word pays +50%; a LINK pays +50%;',
-    'a LOOP pays ×2; a DOUBLE pays +25%; MIRROR, ECHO, ANAGRAM, LADDER, NEST, FUSE, STAIR, SLIDE, PEAK, VALLEY, WAVE, WEAVE, DUET, UNISON each pay ×1.5;',
-    'TWIN, DRY, QUINTET, CLUSTER, CHOIR, BOOKEND, TAIL, SANDWICH, EDGE, GAP, BRIDGE, TRIO, STUMBLE, DIP, QUAD, PENTA, SPAN, LEAP, VAULT each pay ×1.5;',
-    'TROUGH, CREST, RAVINE, RANGE, STRIDE, BOUND, REACH, STRETCH, DECADE, ELEVEN, DOZEN, BAKER, FORTNIGHT, QUARTER, SWEET, SEVENTEEN, EIGHTEEN, NINETEEN, TWENTY, TWENTYONE each pay ×1.5; Master Word +500, ends the level.',
+    'SCORING — letters pay their value; longer words pay more; a streak raises your multiplier up to ×2.0; theme words and LINKs pay +50%.',
+    ...scoreLines(),
     'CONTROLS — type or click tiles to build · ENTER forge · BACKSPACE undo a letter',
     'Ctrl+S shuffle · Ctrl+N new letters (−15 pts, breaks streak) · Ctrl+H hint (−10 pts, 3 per round) · Esc pause · Ctrl+M mute · click a tile to undo · CLEAR empties the word',
     'DAILY FORGE — one puzzle a day, the same master word for everyone. Come back tomorrow for a new one.',
@@ -242,7 +255,12 @@ function drawHowto(ctx, engine) {
     // step is no tighter in practice than 13px on 9.5px — the cap height is
     // ~9.1px either way, so consecutive caps still just touch. v56: the
     // LOOP continuation merged into the LOOP bullet, so the TWENTY bullet
-    // keeps the count at 67 lines and DAILY stays at 724.)
+    // keeps the count at 67 lines and DAILY stays at 724. v57's "68 lines,
+    // DAILY 733, 4px" was WRONG — the array held 70 entries, DAILY was
+    // really at 751, cut off by BACK (found by the v58 builder from the
+    // saved screenshot). v58: three merges free 3 lines, so with the
+    // TWENTYTWO bullet the count is 68 and DAILY is back at 733, ~8px
+    // clear — verified by pixel scan on the v58 screenshot.)
     const big = line.startsWith('•') || line.startsWith('THE') || line.startsWith('SCORING') || line.startsWith('CONTROLS') || line.startsWith('DAILY');
     text(ctx, line, 90, 130 + i * 9.0, big ? 13 : 12, COLORS.ink, 'left', big ? 'bold' : '');
   });
@@ -273,7 +291,7 @@ function drawLevels(ctx, engine) {
   text(ctx, 'Forge the goal words before time runs out — or forge the Master Word to finish at once.', W / 2, 88, 17, COLORS.dim, 'center');
   const cols = 10;
   const cw = 118;
-  const ch = 26; // 24 rows for 236 levels: last row bottoms 718, 18px clear of BACK (736); same geometry as v56 (232 levels, also 24 rows)
+  const ch = 26; // 24 rows for 240 levels: last row bottoms 718, 18px clear of BACK (736); same geometry as v57 (236 levels, also 24 rows)
   const gapX = 6;
   const gapY = 0;
   const x0 = (W - (cols * cw + (cols - 1) * gapX)) / 2;
@@ -621,9 +639,9 @@ function drawStats(ctx, engine, title, lines, buttons) {
 // so the two can never drift apart. (Dossier lever: the lines were copied,
 // then table-driven — every label's key is its lowercase, except Theme.)
 const STATGROUPS = [
-  'Theme Links Loops Doubles Mirrors Unisons Twins Quintets Clusters Choirs Crests Ravines Ranges Misses Ladders Dozens Fuses Leaps Vaults', // line A — Leaps/Vaults moved here from B (v55 rebalance)
+  'Theme Links Loops Doubles Mirrors Unisons Twins Quintets Clusters Choirs Crests Ravines Ranges Misses Ladders Dozens Fuses Leaps Vaults Nests Troughs', // line A — Leaps/Vaults (v55) and Nests/Troughs (v58, line C was tightest) moved here from B/C
   'Fortnights Quarters Sweets Seventeens Eighteens Nineteens Bakers Bookends Tails Sandwiches Edges Gaps Bridges Trios Stumbles Dips Quads Pentas Spans', // line B — now 49px/side at 12px, was -4px with Pentas added
-  'Stairs Slides Peaks Valleys Waves Weaves Duets Echoes Anagrams Strides Bounds Reaches Stretches Decades Elevens Twenties Twentyones Drys Nests Troughs',
+  'Stairs Slides Peaks Valleys Waves Weaves Duets Echoes Anagrams Strides Bounds Reaches Stretches Decades Elevens Twenties Twentyones Twentytwos Drys',
 ];
 function statLines(s) {
   return STATGROUPS.map((g) => g.split(' ').map((l) => `${l} ${s[l === 'Theme' ? 'themeWords' : l.toLowerCase()]}`).join(' · '));

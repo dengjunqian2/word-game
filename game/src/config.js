@@ -36,17 +36,15 @@ export const STREAK_CAP = 2.0;
 // Mechanic multipliers as one table, not 44 separate exports: every
 // multiplier is 1.5 except LOOP 2, DOUBLE 1.25 and MOLTEN 2. engine.js reads
 // MULTIPLIERS[k]; the scoring order and the single Math.round are unchanged.
-// (Dossier lever: the 44 one-line exports cost ~1.6 KB of dossier text.)
-export const MULTIPLIERS = {
-  THEME: 1.5, LINK: 1.5, LOOP: 2, DOUBLE: 1.25, MIRROR: 1.5, ECHO: 1.5,
-  ANAGRAM: 1.5, LADDER: 1.5, NEST: 1.5, FUSE: 1.5, STAIR: 1.5, SLIDE: 1.5,
-  PEAK: 1.5, VALLEY: 1.5, WAVE: 1.5, WEAVE: 1.5, DUET: 1.5, UNISON: 1.5,
-  TWIN: 1.5, DRY: 1.5, QUINTET: 1.5, CLUSTER: 1.5, CHOIR: 1.5, BOOKEND: 1.5,
-  TAIL: 1.5, SANDWICH: 1.5, EDGE: 1.5, GAP: 1.5, BRIDGE: 1.5, TRIO: 1.5,
-  STUMBLE: 1.5, DIP: 1.5, QUAD: 1.5, PENTA: 1.5, SPAN: 1.5, LEAP: 1.5, VAULT: 1.5,
-  TROUGH: 1.5, CREST: 1.5, RAVINE: 1.5, RANGE: 1.5, STRIDE: 1.5, BOUND: 1.5,
-  MOLTEN: 2, REACH: 1.5, STRETCH: 1.5, DECADE: 1.5, ELEVEN: 1.5, DOZEN: 1.5, BAKER: 1.5, FORTNIGHT: 1.5, QUARTER: 1.5, SWEET: 1.5, SEVENTEEN: 1.5, EIGHTEEN: 1.5, NINETEEN: 1.5, TWENTY: 1.5, TWENTYONE: 1.5,
-};
+// (Dossier lever: the 44 one-line exports cost ~1.6 KB of dossier text.
+// v58: the literal is one name string now — the 55 ×1.5 entries share one
+// map call; LOOP/DOUBLE/MOLTEN are set after. Verified deep-equal to the
+// v57 literal in node before the swap.)
+const MULT_NAMES = 'THEME LINK MIRROR ECHO ANAGRAM LADDER NEST FUSE STAIR SLIDE PEAK VALLEY WAVE WEAVE DUET UNISON TWIN DRY QUINTET CLUSTER CHOIR BOOKEND TAIL SANDWICH EDGE GAP BRIDGE TRIO STUMBLE DIP QUAD PENTA SPAN LEAP VAULT TROUGH CREST RAVINE RANGE STRIDE BOUND REACH STRETCH DECADE ELEVEN DOZEN BAKER FORTNIGHT QUARTER SWEET SEVENTEEN EIGHTEEN NINETEEN TWENTY TWENTYONE TWENTYTWO'.split(' ');
+export const MULTIPLIERS = Object.fromEntries(MULT_NAMES.map((k) => [k, 1.5]));
+MULTIPLIERS.LOOP = 2;
+MULTIPLIERS.DOUBLE = 1.25;
+MULTIPLIERS.MOLTEN = 2;
 export const CHAIN_STEP = 0.1;
 export const CHAIN_CAP = 1.5;
 export const MASTER_BONUS = 500;
@@ -88,7 +86,7 @@ link-smith|Forge 3 linked words in one round
 molten-keeper|Go molten twice in one round
 hoarder|Forge 12 words in one round
 grand-smith|Forge the WORDSMITH Master Word
-legend|Finish level 236, Grand Forge
+legend|Finish level 240, Grand Forge
 loop-smith
 chain-reaction|Forge 5 LINKs in a row
 molten-loop|Forge a LOOP while molten
@@ -201,6 +199,8 @@ twenty-smith
 twenty-alley
 twentyone-smith
 twentyone-alley
+twentytwo-smith
+twentytwo-alley
 chain-master|Reach a link chain of 8 in one round
 collector|Forge 5 theme words in one round`.split('\n').map((r) => r.split('|'));
 
@@ -461,6 +461,10 @@ Donkey|DONKEY
 Complex|COMPLEX
 Discovery|DISCOVERY
 Vanilla|VANILLA
+Comedy|COMEDY
+Chemistry|CHEMISTRY
+Community|COMMUNITY
+Chimney|CHIMNEY
 Grand Forge|mixed|WORDSMITH|12|210
 `;
 
@@ -479,7 +483,7 @@ export const LEVELS = LEVELS_STR.split('\n').filter(Boolean).map((line) => {
 });
 
 export const MODES = {
-  campaign: { name: 'Campaign', desc: '236 themed levels — forge the goal words before time runs out' },
+  campaign: { name: 'Campaign', desc: '240 themed levels — forge the goal words before time runs out' },
   blitz: { name: 'Blitz', desc: '90 seconds, endless rack — how much can you forge?' },
   zen: { name: 'Zen', desc: 'No timer — forge 15 words at your own pace' },
   daily: { name: 'Daily Forge', desc: "Today's puzzle — one master word, same for everyone" },
@@ -502,7 +506,11 @@ export const MODES = {
 // a new word in an earlier version): 385 + 4 + 4 − 1 = 392, all unique
 // (suffix appended with a replacer function — the v56 $ trap: a string
 // replacement would expand any $2 in the base-85 suffix).
-const DAILY_IDX = 'jEI>jsIvVHFPT<J4P:jSovouFVhajVjWjXAwE$jcjbjUjTjajfrJrKrLrihMrjrkjhjjjiGDjdjejgr/r:jZr;sZsasbscsdsejYhZhLhNhOjGjHiJrmjkU4q5q4q6A(Cmo?CZOMo2O*DtRoWLW9O#Yxj:YiY*L/S-M<SmYhP5ZfPzM3OgW<d+B2RdEPK;C7W+PHAeC!D*I6RJULV/lbEXVuxQr.PEAGSex%x(x*x:OjdPf/x]cdx^b+pPyBVcS]U/WyB0C&YgytcLFYcTy8pCTcy)rhy*SCy+y,y-JSB/ECJGL8J+Vdo)FfQzBjAgo0o1F!xRFjQ5lRd8T=DRD#JBJ!J#QDQiA<CpD0D)D-EIEkOdQ$R&R.SaZrhDCPCXD%D,FAF*GuMZQHQIRuS?TnTqC-ExO/QASJSRX>HePfPsQ^Z$d$oiAVLBLILRLoO?P=NqY/a]bAeWcVcSb,FlH=H^IIJiNjU&XQFcHLJ8RDRHRQU<k0M4OAZ9cKeAeZfnf-D$EpE0RPcbfigFl#eHf>gDkHmEVbg,2CZ*Z.alot2G2H2I2JNRXxe-pV2K2L2M2NC#WqmB2O2P2Q2RF<Z2wc2S2T2U2VQ.Q/QPq<2W2X2Y2ZC*IlK%OJ2a2b2c2dQffth7p*2e2f2g2hI<T6URTz2i2j2k2l2m2n2o2p2q2r2s2tCuGOG1om2u2v2w2xA1FFk!2y2z2021YfY5Y7d722232425BEZdaDYt26272829e]akZ+fR2!2#2$2%HXZ7j+fE2&2(2)2*dCEuZ<';
+// v58 adds the 4 new words and the 4 new level masters, none already in
+// the pool: 392 + 4 + 4 = 400, all unique (suffix indices ASKEW 4660,
+// CHUTNEY 4661, BORAX 4662, WISTERIA 4663, COMEDY 374, CHEMISTRY 2350,
+// COMMUNITY 4408, CHIMNEY 2335).
+const DAILY_IDX = 'jEI>jsIvVHFPT<J4P:jSovouFVhajVjWjXAwE$jcjbjUjTjajfrJrKrLrihMrjrkjhjjjiGDjdjejgr/r:jZr;sZsasbscsdsejYhZhLhNhOjGjHiJrmjkU4q5q4q6A(Cmo?CZOMo2O*DtRoWLW9O#Yxj:YiY*L/S-M<SmYhP5ZfPzM3OgW<d+B2RdEPK;C7W+PHAeC!D*I6RJULV/lbEXVuxQr.PEAGSex%x(x*x:OjdPf/x]cdx^b+pPyBVcS]U/WyB0C&YgytcLFYcTy8pCTcy)rhy*SCy+y,y-JSB/ECJGL8J+Vdo)FfQzBjAgo0o1F!xRFjQ5lRd8T=DRD#JBJ!J#QDQiA<CpD0D)D-EIEkOdQ$R&R.SaZrhDCPCXD%D,FAF*GuMZQHQIRuS?TnTqC-ExO/QASJSRX>HePfPsQ^Z$d$oiAVLBLILRLoO?P=NqY/a]bAeWcVcSb,FlH=H^IIJiNjU&XQFcHLJ8RDRHRQU<k0M4OAZ9cKeAeZfnf-D$EpE0RPcbfigFl#eHf>gDkHmEVbg,2CZ*Z.alot2G2H2I2JNRXxe-pV2K2L2M2NC#WqmB2O2P2Q2RF<Z2wc2S2T2U2VQ.Q/QPq<2W2X2Y2ZC*IlK%OJ2a2b2c2dQffth7p*2e2f2g2hI<T6URTz2i2j2k2l2m2n2o2p2q2r2s2tCuGOG1om2u2v2w2xA1FFk!2y2z2021YfY5Y7d722232425BEZdaDYt26272829e]akZ+fR2!2#2$2%HXZ7j+fE2&2(2)2*dCEuZ<2+2,2-2.Eib3z.bo';
 export const DAILY_MASTERS = DAILY_IDX.match(/../g).map((t) => WORDS[B85.indexOf(t[0]) * 85 + B85.indexOf(t[1])].toUpperCase());
 export const DAILY_GOAL = 8;
 export const DAILY_SECONDS = 150;
