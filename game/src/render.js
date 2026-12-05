@@ -137,7 +137,7 @@ function drawTitle(ctx, engine) {
   text(ctx, 'Every word must carry the Anchor — and hands its last letter on to the next word.', W / 2, 248, 17, COLORS.dim, 'center');
 
   const items = [
-    { label: 'CAMPAIGN', sub: '256 themed levels — forge the goal before time runs out', action: 'menu-campaign' },
+    { label: 'CAMPAIGN', sub: '260 themed levels — forge the goal before time runs out', action: 'menu-campaign' },
     { label: 'BLITZ', sub: '90 seconds, endless rack — how much can you forge?', action: 'menu-blitz' },
     { label: 'ZEN', sub: 'No timer — forge 15 words at your own pace', action: 'menu-zen' },
     { label: 'DAILY FORGE', sub: "Today's puzzle — one master word, same for everyone", action: 'menu-daily' },
@@ -208,7 +208,8 @@ DIP|whose letters fall, step up once, then fall again|CAVE, PLANE, WRITE
 QUAD|where a letter repeats with exactly four letters between|ADVENTURE, VEHICLE, TORNADO
 PENTA|where a letter repeats with exactly five letters between|ROSEMARY, COMEBACK, STARFISH
 GAP6|where a letter repeats with exactly six letters between|ESTIMATE, EXCHANGE, PROFESSOR
-GAP7|where a letter repeats with exactly seven letters between|SOMETIMES, ANDROMEDA, EVAPORATE`;
+GAP7|where a letter repeats with exactly seven letters between|SOMETIMES, ANDROMEDA, EVAPORATE
+TRIPLE|where one letter appears exactly three times in the word|EERIE, CABANA, TATTOO, FRESHNESS`; 
 const MECHB = `TROUGH|whose letters fall, rise, fall, then rise again|BASKET, MARKET, TRAVEL, HARVEST
 CREST|whose letters rise, fall, rise, then fall again|CUSTOM, EMBARK, ORANGE, DRAGON
 RAVINE|whose letters fall, rise, fall, rise, then fall again|LEXIFORGE, MISTAKE, TSUNAMI, VINTAGE
@@ -264,10 +265,13 @@ function drawHowto(ctx, engine) {
     // 8.8 -> 8.7px, DAILY 130 + 69 x 8.7 = 730.3. v61: TWENTYFOUR makes
     // 71 lines, step 8.7 -> 8.6px, DAILY 130 + 70 x 8.6 = 732. v62: GAP7
     // makes 72 lines, step 8.6 -> 8.5px, DAILY 130 + 71 x 8.5 = 733.5.
-    // Count the lines array (72 entries), never a claimed count: the
+    // v63: TRIPLE makes 73 lines, step 8.5 -> 8.35px, DAILY 130 + 72 x
+    // 8.35 = 731.2 (a smaller step keeps the clearance ~7px; the 13px
+    // caps already touch at 8.5px, 0.15px more overlap is invisible).
+    // Count the lines array (73 entries), never a claimed count: the
     // header is a separate fillText, not in the array.)
     const big = line.startsWith('•') || line.startsWith('THE') || line.startsWith('SCORING') || line.startsWith('CONTROLS') || line.startsWith('DAILY');
-    text(ctx, line, 90, 130 + i * 8.5, big ? 13 : 12, COLORS.ink, 'left', big ? 'bold' : '');
+    text(ctx, line, 90, 130 + i * 8.35, big ? 13 : 12, COLORS.ink, 'left', big ? 'bold' : '');
   });
 
 
@@ -296,7 +300,7 @@ function drawLevels(ctx, engine) {
   text(ctx, 'Forge the goal words before time runs out — or forge the Master Word to finish at once.', W / 2, 88, 17, COLORS.dim, 'center');
   const cols = 10;
   const cw = 118;
-  const ch = 24; // 26 rows for 256 levels: last row 6 cards, bottoms 718, 18px clear of BACK (736); ch 24 (was 25 at 248 levels, 26 at 240, 27 at 224) — one less per version as the grid grows
+  const ch = 24; // 26 rows for 260 levels: last row 10 cards (a full row), bottoms 718, 18px clear of BACK (736); ch 24 (same as 256 levels — 260 fills the 26th row)
   const gapX = 6;
   const gapY = 0;
   const x0 = (W - (cols * cw + (cols - 1) * gapX)) / 2;
@@ -649,7 +653,7 @@ function drawStats(ctx, engine, title, lines, buttons) {
 // so the two can never drift apart. (Dossier lever: the lines were copied,
 // then table-driven — every label's key is its lowercase, except Theme.)
 const STATGROUPS = [
-  'Theme Links Loops Doubles Mirrors Unisons Twins Quintets Clusters Choirs Crests Ravines Ranges Misses Ladders Dozens Fuses Leaps Vaults Nests Twentyfours', // line A — Leaps/Vaults (v55) and Nests/Troughs (v58, line C was tightest) moved here from B/C; v61: Twentyfours joins, Troughs moves to C to keep A balanced
+  'Theme Links Loops Doubles Mirrors Unisons Twins Quintets Clusters Choirs Crests Ravines Ranges Misses Ladders Dozens Fuses Leaps Vaults Nests Twentyfours Triples', // line A — Leaps/Vaults (v55) and Nests/Troughs (v58, line C was tightest) moved here from B/C; v61: Twentyfours joins, Troughs moves to C to keep A balanced; v63: Triples joins after Twentyfours (TAGFNS order) — line A has the room (71/72px at v62), line B was tightest at 47/48px
   'Fortnights Quarters Sweets Seventeens Eighteens Nineteens Bakers Bookends Tails Sandwiches Edges Gaps Bridges Trios Stumbles Dips Quads Pentas Gap6s Gap7s Spans', // line B — v62: Gap7s joins after Gap6s; the three lines are now ~1262px at 12px, so the stat font drops to 11px (see drawStats) instead of another re-balance
   'Stairs Slides Peaks Valleys Waves Weaves Duets Echoes Anagrams Strides Bounds Reaches Stretches Decades Elevens Twenties Twentyones Twentytwos Drys Troughs',
 ];

@@ -22,7 +22,7 @@ export function stageShot(name, engine) {
     return { screen: SCREEN_HOWTO };
   }
   if (name === 'end') {
-    startRound(engine, 'campaign', 255);  // Grand Forge, level 256
+    startRound(engine, 'campaign', 259);  // Grand Forge, level 260
     const round = engine.round;
     round.chain = ['CAT', 'TIGER', 'RAIN', 'NIGHT', 'LETTER', 'REED', 'DOOR', 'ROOD', 'DREAM', 'MADAM', 'MEAD', 'DAME', 'EAT', 'EDUCATION', 'QUAINT', 'TRYST', 'COMMITTEE', 'TEN', 'ANT', 'TENANT', 'WORDSMITH'];
     round.timeLeft = 41;
@@ -63,6 +63,7 @@ export function stageShot(name, engine) {
       twentythrees: 0, // the staged chain holds no TWENTYTHREE word (engine-audited; BIRTHDAY, BALCONY, BOTANY, BATTERY are the new level masters, none is in the staged chain)
       twentyfours: 0, // the staged chain holds no TWENTYFOUR word (engine-audited; ALLEY, ANATOMY, APOLOGY, ASTRONOMY are the new level masters, none is in the staged chain)
       gap7s: 0, // the staged chain holds no GAP7 word (engine-audited; only EDUCATION is 9 letters and it is not a GAP7; SOMETIMES, ANDROMEDA, EVAPORATE, ENCOURAGE are the new level masters, none is in the staged chain)
+      triples: 0, // the staged chain holds no TRIPLE word (engine-audited; CRANBERRY, RASPBERRY, SOCIOLOGY, DETERGENT are the new level masters, none is in the staged chain)
       pentas: 0, // the staged chain holds no PENTA word (engine-audited)
       maxChainCombo: 8, bestWord: 'WORDSMITH', bestWordScore: 615,
       themeWords: 1, misses: 1,
