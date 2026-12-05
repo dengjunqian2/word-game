@@ -40,8 +40,8 @@ export const STREAK_CAP = 2.0;
 // v58: the literal is one name string now — the 56 ×1.5 entries share one
 // map call; LOOP/DOUBLE/MOLTEN are set after. Verified deep-equal to the
 // v57 literal in node before the swap.) v59 adds TWENTYTHREE: 57 entries.
-// v60 adds GAP6: 58 entries.
-const MULT_NAMES = 'THEME LINK MIRROR ECHO ANAGRAM LADDER NEST FUSE STAIR SLIDE PEAK VALLEY WAVE WEAVE DUET UNISON TWIN DRY QUINTET CLUSTER CHOIR BOOKEND TAIL SANDWICH EDGE GAP BRIDGE TRIO STUMBLE DIP QUAD PENTA GAP6 SPAN LEAP VAULT TROUGH CREST RAVINE RANGE STRIDE BOUND REACH STRETCH DECADE ELEVEN DOZEN BAKER FORTNIGHT QUARTER SWEET SEVENTEEN EIGHTEEN NINETEEN TWENTY TWENTYONE TWENTYTWO TWENTYTHREE'.split(' ');
+// v60 adds GAP6: 58 entries. v61 adds TWENTYFOUR: 59 entries.
+const MULT_NAMES = 'THEME LINK MIRROR ECHO ANAGRAM LADDER NEST FUSE STAIR SLIDE PEAK VALLEY WAVE WEAVE DUET UNISON TWIN DRY QUINTET CLUSTER CHOIR BOOKEND TAIL SANDWICH EDGE GAP BRIDGE TRIO STUMBLE DIP QUAD PENTA GAP6 SPAN LEAP VAULT TROUGH CREST RAVINE RANGE STRIDE BOUND REACH STRETCH DECADE ELEVEN DOZEN BAKER FORTNIGHT QUARTER SWEET SEVENTEEN EIGHTEEN NINETEEN TWENTY TWENTYONE TWENTYTWO TWENTYTHREE TWENTYFOUR'.split(' ');
 export const MULTIPLIERS = Object.fromEntries(MULT_NAMES.map((k) => [k, 1.5]));
 MULTIPLIERS.LOOP = 2;
 MULTIPLIERS.DOUBLE = 1.25;
@@ -206,6 +206,8 @@ twentytwo-smith
 twentytwo-alley
 twentythree-smith
 twentythree-alley
+twentyfour-smith
+twentyfour-alley
 chain-master|Reach a link chain of 8 in one round
 collector|Forge 5 theme words in one round`.split('\n').map((r) => r.split('|'));
 
@@ -478,6 +480,10 @@ Starlight|STARLIGHT
 Moonbeam|MOONBEAM
 Harmonica|HARMONICA
 Professor|PROFESSOR
+Alley|ALLEY
+Anatomy|ANATOMY
+Apology|APOLOGY
+Astronomy|ASTRONOMY
 Grand Forge|mixed|WORDSMITH|12|210
 `;
 
@@ -496,7 +502,7 @@ export const LEVELS = LEVELS_STR.split('\n').filter(Boolean).map((line) => {
 });
 
 export const MODES = {
-  campaign: { name: 'Campaign', desc: '248 themed levels — forge the goal words before time runs out' },
+  campaign: { name: 'Campaign', desc: '252 themed levels — forge the goal words before time runs out' },
   blitz: { name: 'Blitz', desc: '90 seconds, endless rack — how much can you forge?' },
   zen: { name: 'Zen', desc: 'No timer — forge 15 words at your own pace' },
   daily: { name: 'Daily Forge', desc: "Today's puzzle — one master word, same for everyone" },
@@ -528,7 +534,12 @@ export const MODES = {
 // ZODIAC 4665, AFFIX 4666, BRAVERY 4667, BIRTHDAY 180, BALCONY 2334,
 // BOTANY 2358, BATTERY 3030). Dec 4 stays HEX, Dec 5 stays HOAX (append
 // only — indices 338/339 unchanged).
-const DAILY_IDX = 'jEI>jsIvVHFPT<J4P:jSovouFVhajVjWjXAwE$jcjbjUjTjajfrJrKrLrihMrjrkjhjjjiGDjdjejgr/r:jZr;sZsasbscsdsejYhZhLhNhOjGjHiJrmjkU4q5q4q6A(Cmo?CZOMo2O*DtRoWLW9O#Yxj:YiY*L/S-M<SmYhP5ZfPzM3OgW<d+B2RdEPK;C7W+PHAeC!D*I6RJULV/lbEXVuxQr.PEAGSex%x(x*x:OjdPf/x]cdx^b+pPyBVcS]U/WyB0C&YgytcLFYcTy8pCTcy)rhy*SCy+y,y-JSB/ECJGL8J+Vdo)FfQzBjAgo0o1F!xRFjQ5lRd8T=DRD#JBJ!J#QDQiA<CpD0D)D-EIEkOdQ$R&R.SaZrhDCPCXD%D,FAF*GuMZQHQIRuS?TnTqC-ExO/QASJSRX>HePfPsQ^Z$d$oiAVLBLILRLoO?P=NqY/a]bAeWcVcSb,FlH=H^IIJiNjU&XQFcHLJ8RDRHRQU<k0M4OAZ9cKeAeZfnf-D$EpE0RPcbfigFl#eHf>gDkHmEVbg,2CZ*Z.alot2G2H2I2JNRXxe-pV2K2L2M2NC#WqmB2O2P2Q2RF<Z2wc2S2T2U2VQ.Q/QPq<2W2X2Y2ZC*IlK%OJ2a2b2c2dQffth7p*2e2f2g2hI<T6URTz2i2j2k2l2m2n2o2p2q2r2s2tCuGOG1om2u2v2w2xA1FFk!2y2z2021YfY5Y7d722232425BEZdaDYt26272829e]akZ+fR2!2#2$2%HXZ7j+fE2&2(2)2*dCEuZ<2+2,2-2.Eib3z.bo2/2:2;2<CKbnb#j32=2>2?2@d6sChsRC';
+// v61 adds the 4 new words and the 4 new level masters, none already in
+// the pool: 416 + 4 + 4 = 424, all unique (suffix indices APTLY 4672,
+// ANGRILY 4673, ANOMALY 4674, BLITZ 4675, ALLEY 37, ANATOMY 2361,
+// APOLOGY 64, ASTRONOMY 2530). Dec 4 stays HEX, Dec 5 stays HOAX (append
+// only — indices 338/339 unchanged).
+const DAILY_IDX = 'jEI>jsIvVHFPT<J4P:jSovouFVhajVjWjXAwE$jcjbjUjTjajfrJrKrLrihMrjrkjhjjjiGDjdjejgr/r:jZr;sZsasbscsdsejYhZhLhNhOjGjHiJrmjkU4q5q4q6A(Cmo?CZOMo2O*DtRoWLW9O#Yxj:YiY*L/S-M<SmYhP5ZfPzM3OgW<d+B2RdEPK;C7W+PHAeC!D*I6RJULV/lbEXVuxQr.PEAGSex%x(x*x:OjdPf/x]cdx^b+pPyBVcS]U/WyB0C&YgytcLFYcTy8pCTcy)rhy*SCy+y,y-JSB/ECJGL8J+Vdo)FfQzBjAgo0o1F!xRFjQ5lRd8T=DRD#JBJ!J#QDQiA<CpD0D)D-EIEkOdQ$R&R.SaZrhDCPCXD%D,FAF*GuMZQHQIRuS?TnTqC-ExO/QASJSRX>HePfPsQ^Z$d$oiAVLBLILRLoO?P=NqY/a]bAeWcVcSb,FlH=H^IIJiNjU&XQFcHLJ8RDRHRQU<k0M4OAZ9cKeAeZfnf-D$EpE0RPcbfigFl#eHf>gDkHmEVbg,2CZ*Z.alot2G2H2I2JNRXxe-pV2K2L2M2NC#WqmB2O2P2Q2RF<Z2wc2S2T2U2VQ.Q/QPq<2W2X2Y2ZC*IlK%OJ2a2b2c2dQffth7p*2e2f2g2hI<T6URTz2i2j2k2l2m2n2o2p2q2r2s2tCuGOG1om2u2v2w2xA1FFk!2y2z2021YfY5Y7d722232425BEZdaDYt26272829e]akZ+fR2!2#2$2%HXZ7j+fE2&2(2)2*dCEuZ<2+2,2-2.Eib3z.bo2/2:2;2<CKbnb#j32=2>2?2@d6sChsRC2[2]2^3AAlb&A$d%';
 export const DAILY_MASTERS = DAILY_IDX.match(/../g).map((t) => WORDS[B85.indexOf(t[0]) * 85 + B85.indexOf(t[1])].toUpperCase());
 export const DAILY_GOAL = 8;
 export const DAILY_SECONDS = 150;

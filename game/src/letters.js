@@ -1,8 +1,9 @@
 // Letter tiles.
 import { LETTER_FREQ, LETTER_VALUES, MAX_WORD, RACK_SIZE } from './config.js';
-import { DICTIONARY_WORDS } from './words.js';
-
-export const DICTIONARY = new Set(DICTIONARY_WORDS.split(/\s+/).filter(Boolean));
+import { WORDS } from './words.js';
+// (v61: the dictionary is bit-packed in words.js now; letters.js uses the
+// decoded WORDS instead of the old DICTIONARY_WORDS literal.)
+export const DICTIONARY = new Set(WORDS);
 export const WORD_LIST = [...DICTIONARY].filter((w) => w.length >= 4 && w.length <= MAX_WORD);
 
 export function letterValue(letter) {

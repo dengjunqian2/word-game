@@ -137,7 +137,7 @@ function drawTitle(ctx, engine) {
   text(ctx, 'Every word must carry the Anchor — and hands its last letter on to the next word.', W / 2, 248, 17, COLORS.dim, 'center');
 
   const items = [
-    { label: 'CAMPAIGN', sub: '248 themed levels — forge the goal before time runs out', action: 'menu-campaign' },
+    { label: 'CAMPAIGN', sub: '252 themed levels — forge the goal before time runs out', action: 'menu-campaign' },
     { label: 'BLITZ', sub: '90 seconds, endless rack — how much can you forge?', action: 'menu-blitz' },
     { label: 'ZEN', sub: 'No timer — forge 15 words at your own pace', action: 'menu-zen' },
     { label: 'DAILY FORGE', sub: "Today's puzzle — one master word, same for everyone", action: 'menu-daily' },
@@ -161,14 +161,15 @@ function drawTitle(ctx, engine) {
 // reproduces each line verbatim. The long-form flavour tails ("; the ends span
 // three letters." etc.) were dropped — they only restated the mechanic name,
 // and dropping them also buys how-to JPEG bytes.)
-const POSNUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty', 'twenty-one', 'twenty-two', 'twenty-three'];
+const POSNUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty', 'twenty-one', 'twenty-two', 'twenty-three', 'twenty-four'];
 // (Dossier lever v58: the diff numbers are derived from the row index —
-// POSA rows are diffs 3–12, POSB rows 13–22 — so a new positional member
+// POSA rows are diffs 3–12, POSB rows 13–24 — so a new positional member
 // is one row. Verified the 19 generated lines match the v57 literals
 // verbatim in node, including the curly apostrophe in "baker’s dozen".)
-// v59: POSB rows are diffs 13–23 (TWENTYTHREE joins).
+// v59: POSB rows are diffs 13–23 (TWENTYTHREE joins). v61: rows are
+// diffs 13–24 (TWENTYFOUR joins).
 const POSA = [['SPAN', 'BADGE, BRIDGE, EPOCH'], ['LEAP', 'ACTIVE, PARENT, PLANET'], ['VAULT', 'BOXING, MASTER, WINTER'], ['STRIDE', 'FESTIVAL, THORN, LUMBER'], ['BOUND', 'NUTMEG, ROSEMARY, ANGELFISH'], ['REACH', 'MACHINE, STICK, STOCK'], ['STRETCH', 'BRICK, THINK, PRICEY'], ['DECADE', 'DESIGN, RADISH, BENGAL'], ['ELEVEN', 'PRICE, PRIDE, PICTURE'], ['DOZEN', 'BROKEN, FINGER, HONEST']];
-const POSB = [['BAKER', 'BINGO, JIGSAW, HAIKU', '; a baker’s dozen'], ['FORTNIGHT', 'FORECAST, SHORE, SLOPE', '; a fortnight is fourteen nights'], ['QUARTER', 'EXPORT, TABLE, TWICE', '; a quarter-hour is fifteen minutes'], ['SWEET', 'BOTHER, DIRECT, DRIFT', ''], ['SEVENTEEN', 'ANGER, CREDIT, TRAGIC', ''], ['EIGHTEEN', 'WASTE, WHILE, WHITE', ''], ['NINETEEN', 'ASPECT, APRICOT, TEMPURA', ''], ['TWENTY', 'ENJOY, CASHEW, ENMITY', ''], ['TWENTYONE', 'DONKEY, COMPLEX, VANILLA', ''], ['TWENTYTWO', 'COMEDY, CHEMISTRY, COMMUNITY', ''], ['TWENTYTHREE', 'BIRTHDAY, BALCONY, BOTANY', '']];
+const POSB = [['BAKER', 'BINGO, JIGSAW, HAIKU', '; a baker’s dozen'], ['FORTNIGHT', 'FORECAST, SHORE, SLOPE', '; a fortnight is fourteen nights'], ['QUARTER', 'EXPORT, TABLE, TWICE', '; a quarter-hour is fifteen minutes'], ['SWEET', 'BOTHER, DIRECT, DRIFT', ''], ['SEVENTEEN', 'ANGER, CREDIT, TRAGIC', ''], ['EIGHTEEN', 'WASTE, WHILE, WHITE', ''], ['NINETEEN', 'ASPECT, APRICOT, TEMPURA', ''], ['TWENTY', 'ENJOY, CASHEW, ENMITY', ''], ['TWENTYONE', 'DONKEY, COMPLEX, VANILLA', ''], ['TWENTYTWO', 'COMEDY, CHEMISTRY, COMMUNITY', ''], ['TWENTYTHREE', 'BIRTHDAY, BALCONY, BOTANY', ''], ['TWENTYFOUR', 'ALLEY, ALREADY, ANGRY', '']];
 // Mechanic bullets as two pipe strings, not hand-written lines: each row is
 // name|description|examples|tail? and the generator reproduces the literal
 // line verbatim (verified deep-compare identical, same order, so the how-to
@@ -259,11 +260,12 @@ function drawHowto(ctx, engine) {
     // entries, DAILY was really at 751, cut off by BACK. v58: three merges
     // free 3 lines (68 lines, DAILY 733). v59: TWENTYTHREE makes 69 lines,
     // step 9.0 -> 8.8px, DAILY 728.4. v60: GAP6 makes 70 lines, step
-    // 8.8 -> 8.7px, DAILY 130 + 69 x 8.7 = 730.3. Count the lines array
-    // (70 entries), never a claimed count: the header is a separate
-    // fillText, not in the array.)
+    // 8.8 -> 8.7px, DAILY 130 + 69 x 8.7 = 730.3. v61: TWENTYFOUR makes
+    // 71 lines, step 8.7 -> 8.6px, DAILY 130 + 70 x 8.6 = 732. Count the
+    // lines array (71 entries), never a claimed count: the header is a
+    // separate fillText, not in the array.)
     const big = line.startsWith('•') || line.startsWith('THE') || line.startsWith('SCORING') || line.startsWith('CONTROLS') || line.startsWith('DAILY');
-    text(ctx, line, 90, 130 + i * 8.7, big ? 13 : 12, COLORS.ink, 'left', big ? 'bold' : '');
+    text(ctx, line, 90, 130 + i * 8.6, big ? 13 : 12, COLORS.ink, 'left', big ? 'bold' : '');
   });
 
 
@@ -292,7 +294,7 @@ function drawLevels(ctx, engine) {
   text(ctx, 'Forge the goal words before time runs out — or forge the Master Word to finish at once.', W / 2, 88, 17, COLORS.dim, 'center');
   const cols = 10;
   const cw = 118;
-  const ch = 25; // 25 rows for 248 levels: last row 8 cards, bottoms 719, 17px clear of BACK (736); ch 25 (was 26 at 240 levels, 27 at 224) — one less per version as the grid grows
+  const ch = 24; // 26 rows for 252 levels: last row 2 cards, bottoms 718, 18px clear of BACK (736); ch 24 (was 25 at 248 levels, 26 at 240, 27 at 224) — one less per version as the grid grows
   const gapX = 6;
   const gapY = 0;
   const x0 = (W - (cols * cw + (cols - 1) * gapX)) / 2;
@@ -640,9 +642,9 @@ function drawStats(ctx, engine, title, lines, buttons) {
 // so the two can never drift apart. (Dossier lever: the lines were copied,
 // then table-driven — every label's key is its lowercase, except Theme.)
 const STATGROUPS = [
-  'Theme Links Loops Doubles Mirrors Unisons Twins Quintets Clusters Choirs Crests Ravines Ranges Misses Ladders Dozens Fuses Leaps Vaults Nests Troughs', // line A — Leaps/Vaults (v55) and Nests/Troughs (v58, line C was tightest) moved here from B/C
+  'Theme Links Loops Doubles Mirrors Unisons Twins Quintets Clusters Choirs Crests Ravines Ranges Misses Ladders Dozens Fuses Leaps Vaults Nests Twentyfours', // line A — Leaps/Vaults (v55) and Nests/Troughs (v58, line C was tightest) moved here from B/C; v61: Twentyfours joins, Troughs moves to C to keep A balanced
   'Fortnights Quarters Sweets Seventeens Eighteens Nineteens Bakers Bookends Tails Sandwiches Edges Gaps Bridges Trios Stumbles Dips Quads Pentas Gap6s Spans', // line B — now ~46px/side at 12px, was -4px with Pentas added
-  'Stairs Slides Peaks Valleys Waves Weaves Duets Echoes Anagrams Strides Bounds Reaches Stretches Decades Elevens Twenties Twentyones Twentytwos Drys',
+  'Stairs Slides Peaks Valleys Waves Weaves Duets Echoes Anagrams Strides Bounds Reaches Stretches Decades Elevens Twenties Twentyones Twentytwos Drys Troughs',
 ];
 function statLines(s) {
   return STATGROUPS.map((g) => g.split(' ').map((l) => `${l} ${s[l === 'Theme' ? 'themeWords' : l.toLowerCase()]}`).join(' · '));
