@@ -137,7 +137,7 @@ function drawTitle(ctx, engine) {
   text(ctx, 'Every word must carry the Anchor — and hands its last letter on to the next word.', W / 2, 248, 17, COLORS.dim, 'center');
 
   const items = [
-    { label: 'CAMPAIGN', sub: '244 themed levels — forge the goal before time runs out', action: 'menu-campaign' },
+    { label: 'CAMPAIGN', sub: '248 themed levels — forge the goal before time runs out', action: 'menu-campaign' },
     { label: 'BLITZ', sub: '90 seconds, endless rack — how much can you forge?', action: 'menu-blitz' },
     { label: 'ZEN', sub: 'No timer — forge 15 words at your own pace', action: 'menu-zen' },
     { label: 'DAILY FORGE', sub: "Today's puzzle — one master word, same for everyone", action: 'menu-daily' },
@@ -169,16 +169,13 @@ const POSNUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', '
 // v59: POSB rows are diffs 13–23 (TWENTYTHREE joins).
 const POSA = [['SPAN', 'BADGE, BRIDGE, EPOCH'], ['LEAP', 'ACTIVE, PARENT, PLANET'], ['VAULT', 'BOXING, MASTER, WINTER'], ['STRIDE', 'FESTIVAL, THORN, LUMBER'], ['BOUND', 'NUTMEG, ROSEMARY, ANGELFISH'], ['REACH', 'MACHINE, STICK, STOCK'], ['STRETCH', 'BRICK, THINK, PRICEY'], ['DECADE', 'DESIGN, RADISH, BENGAL'], ['ELEVEN', 'PRICE, PRIDE, PICTURE'], ['DOZEN', 'BROKEN, FINGER, HONEST']];
 const POSB = [['BAKER', 'BINGO, JIGSAW, HAIKU', '; a baker’s dozen'], ['FORTNIGHT', 'FORECAST, SHORE, SLOPE', '; a fortnight is fourteen nights'], ['QUARTER', 'EXPORT, TABLE, TWICE', '; a quarter-hour is fifteen minutes'], ['SWEET', 'BOTHER, DIRECT, DRIFT', ''], ['SEVENTEEN', 'ANGER, CREDIT, TRAGIC', ''], ['EIGHTEEN', 'WASTE, WHILE, WHITE', ''], ['NINETEEN', 'ASPECT, APRICOT, TEMPURA', ''], ['TWENTY', 'ENJOY, CASHEW, ENMITY', ''], ['TWENTYONE', 'DONKEY, COMPLEX, VANILLA', ''], ['TWENTYTWO', 'COMEDY, CHEMISTRY, COMMUNITY', ''], ['TWENTYTHREE', 'BIRTHDAY, BALCONY, BOTANY', '']];
-// Mechanic bullets as two pipe strings, not 33 hand-written lines: each row
-// is name|description|examples|tail? and the generator reproduces the literal
+// Mechanic bullets as two pipe strings, not hand-written lines: each row is
+// name|description|examples|tail? and the generator reproduces the literal
 // line verbatim (verified deep-compare identical, same order, so the how-to
 // line indices — and the DAILY baseline — do not move). (Dossier lever.)
-// v59: the 17 restatement-only tails are dropped (MIRROR, ANAGRAM, TWIN,
-// TAIL, SANDWICH, EDGE, GAP, BRIDGE, TRIO, STUMBLE, DIP, QUAD, PENTA,
-// TROUGH, CREST, RAVINE, RANGE) — they only restated the mechanic name,
-// like the positional tails dropped in v52; the rule-carrying tails stay
-// (LADDER, NEST, FUSE, DUET, UNISON, DRY, CLUSTER, BOOKEND). How-to JPEG
-// lever: ~9 KB of ink saved, offsetting the new TWENTYTHREE line.
+// v59: the 17 restatement-only tails are dropped — they only restated the
+// mechanic name; the rule-carrying tails stay. How-to JPEG lever: ~9 KB
+// of ink saved, offsetting the new TWENTYTHREE line.
 const MECHA = `MIRROR|that reads the same forwards and backwards|LEVEL, NOON, MADAM
 ECHO|that is the reverse of a word you already forged this round|LIVE, then EVIL
 ANAGRAM|that rearranges a word you already forged this round|LISTEN, then SILENT
@@ -208,7 +205,8 @@ TRIO|where a letter repeats with exactly three letters between|GLOBAL, GROCERY, 
 STUMBLE|whose letters climb, dip once, then climb again|BLACK, BLADE, BLOCK
 DIP|whose letters fall, step up once, then fall again|CAVE, PLANE, WRITE
 QUAD|where a letter repeats with exactly four letters between|ADVENTURE, VEHICLE, TORNADO
-PENTA|where a letter repeats with exactly five letters between|ROSEMARY, COMEBACK, STARFISH`;
+PENTA|where a letter repeats with exactly five letters between|ROSEMARY, COMEBACK, STARFISH
+GAP6|where a letter repeats with exactly six letters between|ESTIMATE, EXCHANGE, PROFESSOR`;
 const MECHB = `TROUGH|whose letters fall, rise, fall, then rise again|BASKET, MARKET, TRAVEL, HARVEST
 CREST|whose letters rise, fall, rise, then fall again|CUSTOM, EMBARK, ORANGE, DRAGON
 RAVINE|whose letters fall, rise, fall, rise, then fall again|LEXIFORGE, MISTAKE, TSUNAMI, VINTAGE
@@ -255,27 +253,17 @@ function drawHowto(ctx, engine) {
     'DAILY FORGE — one puzzle a day, the same master word for everyone. Come back tomorrow for a new one.',
   ];
   lines.forEach((line, i) => {
-    // (How-to leading fix v53: the step was 9.5px for 66 lines, which put the
-    // DAILY line's baseline at 747.5 — past the BACK button's top edge (745).
-    // 9.0px for 67 lines puts DAILY at 724 with ~18px clear, and the
-    // SCORING lines clear the chain tiles at y=694 too. 13px type on a 9px
-    // step is no tighter in practice than 13px on 9.5px — the cap height is
-    // ~9.1px either way, so consecutive caps still just touch. v56: the
-    // LOOP continuation merged into the LOOP bullet, so the TWENTY bullet
-    // keeps the count at 67 lines and DAILY stays at 724. v57's "68 lines,
-    // DAILY 733, 4px" was WRONG — the array held 70 entries, DAILY was
-    // really at 751, cut off by BACK (found by the v58 builder from the
-    // saved screenshot). v58: three merges free 3 lines, so with the
-    // TWENTYTWO bullet the count is 68 and DAILY is back at 733, ~8px
-    // clear — verified by pixel scan on the v58 screenshot. v59: the
-    // TWENTYTHREE bullet makes 69 lines, which at 9.0px would put DAILY at
-    // 742 — 3px past BACK's top edge. The step goes 9.0 -> 8.8px: DAILY at
-    // 130 + 68 x 8.8 = 728.4, ~11px clear of BACK; the caps overlap 0.3px
-    // more than at 9.0px, imperceptible on the saved JPEG — verified by
-    // pixel scan. Count the lines array (69 entries), never a claimed
-    // count: the header is a separate fillText, not in the array.)
+    // (How-to leading: the step was 9.5px for 66 lines, which put the DAILY
+    // baseline past BACK's top edge (745). v53: 9.0px, 67 lines, DAILY 724.
+    // v57's "68 lines, DAILY 733, 4px" was WRONG — the array held 70
+    // entries, DAILY was really at 751, cut off by BACK. v58: three merges
+    // free 3 lines (68 lines, DAILY 733). v59: TWENTYTHREE makes 69 lines,
+    // step 9.0 -> 8.8px, DAILY 728.4. v60: GAP6 makes 70 lines, step
+    // 8.8 -> 8.7px, DAILY 130 + 69 x 8.7 = 730.3. Count the lines array
+    // (70 entries), never a claimed count: the header is a separate
+    // fillText, not in the array.)
     const big = line.startsWith('•') || line.startsWith('THE') || line.startsWith('SCORING') || line.startsWith('CONTROLS') || line.startsWith('DAILY');
-    text(ctx, line, 90, 130 + i * 8.8, big ? 13 : 12, COLORS.ink, 'left', big ? 'bold' : '');
+    text(ctx, line, 90, 130 + i * 8.7, big ? 13 : 12, COLORS.ink, 'left', big ? 'bold' : '');
   });
 
 
@@ -304,7 +292,7 @@ function drawLevels(ctx, engine) {
   text(ctx, 'Forge the goal words before time runs out — or forge the Master Word to finish at once.', W / 2, 88, 17, COLORS.dim, 'center');
   const cols = 10;
   const cw = 118;
-  const ch = 25; // 25 rows for 244 levels: last row bottoms 719, 17px clear of BACK (736); ch 25 (was 26 at 240 levels, 27 at 224) — one less per version as the grid grows
+  const ch = 25; // 25 rows for 248 levels: last row 8 cards, bottoms 719, 17px clear of BACK (736); ch 25 (was 26 at 240 levels, 27 at 224) — one less per version as the grid grows
   const gapX = 6;
   const gapY = 0;
   const x0 = (W - (cols * cw + (cols - 1) * gapX)) / 2;
@@ -653,7 +641,7 @@ function drawStats(ctx, engine, title, lines, buttons) {
 // then table-driven — every label's key is its lowercase, except Theme.)
 const STATGROUPS = [
   'Theme Links Loops Doubles Mirrors Unisons Twins Quintets Clusters Choirs Crests Ravines Ranges Misses Ladders Dozens Fuses Leaps Vaults Nests Troughs', // line A — Leaps/Vaults (v55) and Nests/Troughs (v58, line C was tightest) moved here from B/C
-  'Fortnights Quarters Sweets Seventeens Eighteens Nineteens Bakers Bookends Tails Sandwiches Edges Gaps Bridges Trios Stumbles Dips Quads Pentas Spans', // line B — now 49px/side at 12px, was -4px with Pentas added
+  'Fortnights Quarters Sweets Seventeens Eighteens Nineteens Bakers Bookends Tails Sandwiches Edges Gaps Bridges Trios Stumbles Dips Quads Pentas Gap6s Spans', // line B — now ~46px/side at 12px, was -4px with Pentas added
   'Stairs Slides Peaks Valleys Waves Weaves Duets Echoes Anagrams Strides Bounds Reaches Stretches Decades Elevens Twenties Twentyones Twentytwos Drys',
 ];
 function statLines(s) {
