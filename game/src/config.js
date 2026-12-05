@@ -45,7 +45,7 @@ export const MULTIPLIERS = {
   TAIL: 1.5, SANDWICH: 1.5, EDGE: 1.5, GAP: 1.5, BRIDGE: 1.5, TRIO: 1.5,
   STUMBLE: 1.5, DIP: 1.5, QUAD: 1.5, PENTA: 1.5, SPAN: 1.5, LEAP: 1.5, VAULT: 1.5,
   TROUGH: 1.5, CREST: 1.5, RAVINE: 1.5, RANGE: 1.5, STRIDE: 1.5, BOUND: 1.5,
-  MOLTEN: 2, REACH: 1.5, STRETCH: 1.5, DECADE: 1.5, ELEVEN: 1.5, DOZEN: 1.5, BAKER: 1.5, FORTNIGHT: 1.5, QUARTER: 1.5, SWEET: 1.5, SEVENTEEN: 1.5, EIGHTEEN: 1.5, NINETEEN: 1.5,
+  MOLTEN: 2, REACH: 1.5, STRETCH: 1.5, DECADE: 1.5, ELEVEN: 1.5, DOZEN: 1.5, BAKER: 1.5, FORTNIGHT: 1.5, QUARTER: 1.5, SWEET: 1.5, SEVENTEEN: 1.5, EIGHTEEN: 1.5, NINETEEN: 1.5, TWENTY: 1.5,
 };
 export const CHAIN_STEP = 0.1;
 export const CHAIN_CAP = 1.5;
@@ -88,7 +88,7 @@ link-smith|Forge 3 linked words in one round
 molten-keeper|Go molten twice in one round
 hoarder|Forge 12 words in one round
 grand-smith|Forge the WORDSMITH Master Word
-legend|Finish level 228, Grand Forge
+legend|Finish level 232, Grand Forge
 loop-smith
 chain-reaction|Forge 5 LINKs in a row
 molten-loop|Forge a LOOP while molten
@@ -197,6 +197,8 @@ nineteen-smith
 nineteen-alley
 penta-smith
 penta-alley
+twenty-smith
+twenty-alley
 chain-master|Reach a link chain of 8 in one round
 collector|Forge 5 theme words in one round`.split('\n').map((r) => r.split('|'));
 
@@ -449,6 +451,10 @@ Starfish|STARFISH
 Seahorse|SEAHORSE
 Oregano|OREGANO
 Lightning|LIGHTNING
+Enjoy|ENJOY
+Cashew|CASHEW
+Umbrella|UMBRELLA
+Estuary|ESTUARY
 Grand Forge|mixed|WORDSMITH|12|210
 `;
 
@@ -467,7 +473,7 @@ export const LEVELS = LEVELS_STR.split('\n').filter(Boolean).map((line) => {
 });
 
 export const MODES = {
-  campaign: { name: 'Campaign', desc: '228 themed levels — forge the goal words before time runs out' },
+  campaign: { name: 'Campaign', desc: '232 themed levels — forge the goal words before time runs out' },
   blitz: { name: 'Blitz', desc: '90 seconds, endless rack — how much can you forge?' },
   zen: { name: 'Zen', desc: 'No timer — forge 15 words at your own pace' },
   daily: { name: 'Daily Forge', desc: "Today's puzzle — one master word, same for everyone" },
@@ -485,7 +491,7 @@ export const MODES = {
 // all unique. The dedup
 // shifts only doy ≥ 353 one day earlier (doy 353 → FLUX, was COBALT;
 // doy 361 → ADROIT, was SUPERNOVA); Dec 4 stays HEX, Dec 5 stays HOAX.
-const DAILY_IDX = 'jEI>jsIvVHFPT<J4P:jSovouFVhajVjWjXAwE$jcjbjUjTjajfrJrKrLrihMrjrkjhjjjiGDjdjejgr/r:jZr;sZsasbscsdsejYhZhLhNhOjGjHiJrmjkU4q5q4q6A(Cmo?CZOMo2O*DtRoWLW9O#Yxj:YiY*L/S-M<SmYhP5ZfPzM3OgW<d+B2RdEPK;C7W+PHAeC!D*I6RJULV/lbEXVuxQr.PEAGSex%x(x*x:OjdPf/x]cdx^b+pPyBVcS]U/WyB0C&YgytcLFYcTy8pCTcy)rhy*SCy+y,y-JSB/ECJGL8J+Vdo)FfQzBjAgo0o1F!xRFjQ5lRd8T=DRD#JBJ!J#QDQiA<CpD0D)D-EIEkOdQ$R&R.SaZrhDCPCXD%D,FAF*GuMZQHQIRuS?TnTqC-ExO/QASJSRX>HePfPsQ^Z$d$oiAVLBLILRLoO?P=NqY/a]bAeWcVcSb,FlH=H^IIJiNjU&XQFcHLJ8RDRHRQU<k0M4OAZ9cKeAeZfnf-D$EpE0RPcbfigFl#eHf>gDkHmEVbg,2CZ*Z.alot2G2H2I2JNRXxe-pV2K2L2M2NC#WqmB2O2P2Q2RF<Z2wc2S2T2U2VQ.Q/QPq<2W2X2Y2ZC*IlK%OJ2a2b2c2dQffth7p*2e2f2g2hI<T6URTz2i2j2k2l2m2n2o2p2q2r2s2tCuGOG1om2u2v2w2xA1FFk!2y2z2021YfY5Y7d722232425BEZdaDYt26272829e]akZ+fR';
+const DAILY_IDX = 'jEI>jsIvVHFPT<J4P:jSovouFVhajVjWjXAwE$jcjbjUjTjajfrJrKrLrihMrjrkjhjjjiGDjdjejgr/r:jZr;sZsasbscsdsejYhZhLhNhOjGjHiJrmjkU4q5q4q6A(Cmo?CZOMo2O*DtRoWLW9O#Yxj:YiY*L/S-M<SmYhP5ZfPzM3OgW<d+B2RdEPK;C7W+PHAeC!D*I6RJULV/lbEXVuxQr.PEAGSex%x(x*x:OjdPf/x]cdx^b+pPyBVcS]U/WyB0C&YgytcLFYcTy8pCTcy)rhy*SCy+y,y-JSB/ECJGL8J+Vdo)FfQzBjAgo0o1F!xRFjQ5lRd8T=DRD#JBJ!J#QDQiA<CpD0D)D-EIEkOdQ$R&R.SaZrhDCPCXD%D,FAF*GuMZQHQIRuS?TnTqC-ExO/QASJSRX>HePfPsQ^Z$d$oiAVLBLILRLoO?P=NqY/a]bAeWcVcSb,FlH=H^IIJiNjU&XQFcHLJ8RDRHRQU<k0M4OAZ9cKeAeZfnf-D$EpE0RPcbfigFl#eHf>gDkHmEVbg,2CZ*Z.alot2G2H2I2JNRXxe-pV2K2L2M2NC#WqmB2O2P2Q2RF<Z2wc2S2T2U2VQ.Q/QPq<2W2X2Y2ZC*IlK%OJ2a2b2c2dQffth7p*2e2f2g2hI<T6URTz2i2j2k2l2m2n2o2p2q2r2s2tCuGOG1om2u2v2w2xA1FFk!2y2z2021YfY5Y7d722232425BEZdaDYt26272829e]akZ+fR2!2#2$2%HXZ7j+fE';
 export const DAILY_MASTERS = DAILY_IDX.match(/../g).map((t) => WORDS[B85.indexOf(t[0]) * 85 + B85.indexOf(t[1])].toUpperCase());
 export const DAILY_GOAL = 8;
 export const DAILY_SECONDS = 150;
