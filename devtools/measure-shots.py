@@ -1,4 +1,4 @@
-# v66 shot measurements (run after shots.cjs regenerates the JPEGs):
+# v67 shot measurements (run after shots.cjs regenerates the JPEGs):
 # - end-screen stat-line margins (baselines y=256/284/312, 10px, centered)
 # - how-to DAILY clearance (DAILY baseline 731.2, BACK top edge 744)
 # - level-select grid: card rows, last-row bottom, BACK top, clearance
@@ -68,7 +68,7 @@ px = g.load()
 x0, y0, cw, ch, gapX = 23, 94, 118, 23, 6
 cards = 0
 rows_seen = set()
-for i in range(272):
+for i in range(276):
     col, row = i % 10, i // 10
     x = x0 + col * (cw + gapX)
     y = y0 + row * ch
@@ -80,7 +80,7 @@ for i in range(272):
     if bright >= 100:
         cards += 1
         rows_seen.add(row)
-print(f'level-select cards verified: {cards}/272 in {len(rows_seen)} rows (rows {min(rows_seen)}-{max(rows_seen)})')
+print(f'level-select cards verified: {cards}/276 in {len(rows_seen)} rows (rows {min(rows_seen)}-{max(rows_seen)})')
 last_row_y = y0 + 27 * ch
 bottom = None
 for y in range(last_row_y + ch - 1, last_row_y - 1, -1):
