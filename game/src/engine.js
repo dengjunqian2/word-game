@@ -53,8 +53,9 @@ export function saveSave(save) {
 // joins after 'twentyones'. v59: 70 keys — 'twentythrees' joins after
 // 'twentytwos'. v61: 71 keys — 'twentyfours' joins after 'twentythrees'.
 // v62: 72 keys — 'gap7s' joins after 'gap6s'.
-// v63: 73 keys — 'triples' joins after 'gap7s'.)
-const STAT_ZERO = 'themeWords links loops doubles mirrors echoes anagrams ladders nests fuses stairs slides peaks valleys waves weaves duets unisons twins drys quintets clusters choirs bookends tails sandwiches edges gaps bridges trios stumbles dips quads spans leaps vaults troughs crests ravines ranges strides bounds reaches stretches decades elevens dozens bakers fortnights quarters sweets seventeens eighteens nineteens twenties twentyones twentytwos twentythrees twentyfours pentas gap6s gap7s triples maxChainCombo moltenCount misses consecMisses moltenWords startTime lastForgeAt'.split(' ');
+// v63: 73 keys — 'triples' joins after 'gap7s'.
+// v64: 74 keys — 'two-pairs' joins after 'triples'.)
+const STAT_ZERO = 'themeWords links loops doubles mirrors echoes anagrams ladders nests fuses stairs slides peaks valleys waves weaves duets unisons twins drys quintets clusters choirs bookends tails sandwiches edges gaps bridges trios stumbles dips quads spans leaps vaults troughs crests ravines ranges strides bounds reaches stretches decades elevens dozens bakers fortnights quarters sweets seventeens eighteens nineteens twenties twentyones twentytwos twentythrees twentyfours pentas gap6s gap7s triples two-pairs maxChainCombo moltenCount misses consecMisses moltenWords startTime lastForgeAt'.split(' ');
 function freshStats() {
   return { forged: 0, bestWord: '', bestWordScore: 0, ...Object.fromEntries(STAT_ZERO.map((k) => [k, 0])), forgeTimes: [] };
 }
@@ -321,7 +322,8 @@ export function forgeWord(engine) {
   // before the play-test. TWENTYFOUR takes plain +s too ('twentyfours')
   // — checked in node before the play-test. GAP7 takes plain +s too
   // ('gap7s') — checked in node before the play-test. TRIPLE takes
-  // plain +s too ('triples') — checked in node before the play-test.
+  // plain +s too ('triples') — checked in node before the play-test. TWO-PAIR takes
+  // plain +s too ('two-pairs') — checked in node before the play-test.
   const ALLEY = { DOUBLE: 'double-trouble', MIRROR: 'hall-of-mirrors', ECHO: 'echo-chamber' };
   const pluralKey = (n) => { const s = n.toLowerCase(); if (s === 'twenty') return 'twenties'; return s.endsWith('ch') || s === 'echo' ? `${s}es` : `${s}s`; };
   for (const [hit, name] of MECH) {
