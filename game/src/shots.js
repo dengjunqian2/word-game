@@ -22,13 +22,14 @@ export function stageShot(name, engine) {
     return { screen: SCREEN_HOWTO };
   }
   if (name === 'end') {
-    startRound(engine, 'campaign', 271);  // Grand Forge, level 272
+    startRound(engine, 'campaign', 275);  // Grand Forge, level 276
     const round = engine.round;
     round.chain = ['CAT', 'TIGER', 'RAIN', 'NIGHT', 'LETTER', 'REED', 'DOOR', 'ROOD', 'DREAM', 'MADAM', 'MEAD', 'DAME', 'EAT', 'EDUCATION', 'QUAINT', 'TRYST', 'COMMITTEE', 'TEN', 'ANT', 'TENANT', 'WORDSMITH'];
     round.timeLeft = 41;
     round.over = true;
     round.won = true;
-    engine.score = 1597; // v66: sum of the 21 chain words' neutral singles,
+    engine.score = 1597; // v67: unchanged — no staged-chain word is a KNOLL
+    // (engine-audited), so the sum of the 21 chain words' neutral singles,
     // engine-computed, per-word rounded (LETTER 37, MADAM 333, COMMITTEE 406,
     // TENANT 66 — the four TWO-PAIR words; COMMITTEE is the one THREE-PAIR
     // word and its neutral single rises 271 -> 406, the v64 LINK value).
@@ -77,6 +78,7 @@ export function stageShot(name, engine) {
       'two-pairs': 4, // LETTER, MADAM, COMMITTEE, TENANT are TWO-PAIR words (engine-audited; ATHLETE, POPCORN, AFTERNOON, KETTLE are the new level masters, none is in the staged chain)
       'three-pairs': 1, // COMMITTEE is a THREE-PAIR word (engine-audited; OPINION, PREPARE, PRESSURE, BLUEBERRY are the new level masters, none is in the staged chain)
       dales: 2, // DREAM and QUAINT are DALE words (engine-audited; ABSTRACT, FIREFLY, EQUINOX, AVOCADO are the new level masters, none is in the staged chain)
+      knolls: 0, // the staged chain holds no KNOLL word (engine-audited; UPHOLD, UPEND, UPTURN, VISTA are the new level masters, none is in the staged chain)
       pentas: 0, // the staged chain holds no PENTA word (engine-audited)
       maxChainCombo: 8, bestWord: 'WORDSMITH', bestWordScore: 615,
       themeWords: 1, misses: 1,
