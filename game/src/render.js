@@ -137,7 +137,7 @@ function drawTitle(ctx, engine) {
   text(ctx, 'Every word must carry the Anchor — and hands its last letter on to the next word.', W / 2, 248, 17, COLORS.dim, 'center');
 
   const items = [
-    { label: 'CAMPAIGN', sub: '268 themed levels — forge the goal before time runs out', action: 'menu-campaign' },
+    { label: 'CAMPAIGN', sub: '272 themed levels — forge the goal before time runs out', action: 'menu-campaign' },
     { label: 'BLITZ', sub: '90 seconds, endless rack — how much can you forge?', action: 'menu-blitz' },
     { label: 'ZEN', sub: 'No timer — forge 15 words at your own pace', action: 'menu-zen' },
     { label: 'DAILY FORGE', sub: "Today's puzzle — one master word, same for everyone", action: 'menu-daily' },
@@ -214,22 +214,25 @@ TWO-PAIR / THREE-PAIR|where two (or three) different letters each appear exactly
 const MECHB = `TROUGH|whose letters fall, rise, fall, then rise again|BASKET, MARKET, TRAVEL, HARVEST
 CREST|whose letters rise, fall, rise, then fall again|CUSTOM, EMBARK, ORANGE, DRAGON
 RAVINE|whose letters fall, rise, fall, rise, then fall again|LEXIFORGE, MISTAKE, TSUNAMI, VINTAGE
-RANGE|whose letters rise, fall, rise, fall, then rise again|ANCIENT, ANIMAL, APOLOGY, AUGUST`;
+RANGE|whose letters rise, fall, rise, fall, then rise again|ANCIENT, ANIMAL, APOLOGY, AUGUST
+DALE|whose letters rise, fall, then rise again|ABSENT, ADAPT, ADVICE, AGENT`;
 const mechLines = (s) => s.split('\n').map((r) => { const [n, d, ex, t] = r.split('|'); return `• ${n} — a word ${d} (${ex}) pays ×1.5${t || '.'}`; });
 export const posLines = () => [
   ...POSA.map(([n, ex], i) => `• ${n} — a word whose first and last letters are exactly ${POSNUM[i + 3]} steps apart in the alphabet (${ex}) pays ×1.5.`),
   ...POSB.map(([n, ex, t], i) => `• ${n} — first and last letters exactly ${POSNUM[i + 13]} steps apart (${ex}) pays ×1.5${t}.`),
 ];
 
-// Scoring lines as two short summary lines (v64: the three name-listing
+// Scoring lines as one short summary line (v64: the three name-listing
 // lines ran off the right edge at 12px — lines 68 and 69 both clipped at
 // x=1279 on the v63 how-to JPEG — and the names are already listed in the
 // bullets above. The summary keeps every rule (LOOP ×2, DOUBLE +25%, all
 // other mechanics ×1.5, Master Word +500) and drops the line count by one,
-// which pays for the new TWO-PAIR bullet: the how-to stays at 73 lines.)
+// which pays for the new TWO-PAIR bullet: the how-to stays at 73 lines.
+// v66: the two summary lines merge into one — the combined line fits at
+// 12px (110 chars, ends well short of the right edge) — which pays for the
+// new DALE bullet, so the count stays 73.)
 const scoreLines = () => [
-  'a LOOP pays ×2; a DOUBLE pays +25%; every other mechanic above pays ×1.5.',
-  'Master Word +500, ends the level.',
+  'a LOOP pays ×2; a DOUBLE pays +25%; every other mechanic above pays ×1.5; Master Word +500, ends the level.',
 ];
 
 function drawHowto(ctx, engine) {
@@ -259,7 +262,9 @@ function drawHowto(ctx, engine) {
     // v64: the score lines shrink 3 -> 2 (the name list ran off the right
     // edge) which pays for the new TWO-PAIR bullet, so the count stays 73.
     // v65: the TWO-PAIR and THREE-PAIR bullets MERGE into one line — the
-    // step lever is spent at 8.35px, so the count stays 73. Count the
+    // step lever is spent at 8.35px, so the count stays 73. v66: the score
+    // lines merge 2 -> 1 (the combined line fits at 12px), which pays for
+    // the new DALE bullet, so the count stays 73. Count the
     // lines array (73 entries), never a claimed count: the header is a
     // separate fillText, not in the array.)
     const big = line.startsWith('•') || line.startsWith('THE') || line.startsWith('SCORING') || line.startsWith('CONTROLS') || line.startsWith('DAILY');
@@ -292,7 +297,7 @@ function drawLevels(ctx, engine) {
   text(ctx, 'Forge the goal words before time runs out — or forge the Master Word to finish at once.', W / 2, 88, 17, COLORS.dim, 'center');
   const cols = 10;
   const cw = 118;
-  const ch = 24; // 27 rows for 268 levels: last row 8 cards (261-268, Grand Forge last), bottoms 742, BACK at 750 (8px clear); ch 24 (same as 264 levels — 268 fills the 27th row to 8)
+  const ch = 23; // 28 rows for 272 levels: last row 2 cards (271-272, Grand Forge last), bottoms 738, BACK at 750 (12px clear); ch 23 (v65 note: 24 now, 23 next — 268 filled the 27th row to 8)
   const gapX = 6;
   const gapY = 0;
   const x0 = (W - (cols * cw + (cols - 1) * gapX)) / 2;
@@ -647,7 +652,7 @@ function drawStats(ctx, engine, title, lines, buttons) {
 const STATGROUPS = [
   'Theme Links Loops Doubles Mirrors Unisons Twins Quintets Clusters Choirs Crests Ravines Ranges Misses Ladders Dozens Fuses Leaps Vaults Nests Twentyfours Triples', // line A — Leaps/Vaults (v55) and Nests/Troughs (v58, line C was tightest) moved here from B/C; v61: Twentyfours joins, Troughs moves to C to keep A balanced; v63: Triples joins after Twentyfours (TAGFNS order) — line A has the room (71/72px at v62), line B was tightest at 47/48px
   'Fortnights Quarters Sweets Seventeens Eighteens Nineteens Bakers Bookends Tails Sandwiches Edges Gaps Bridges Trios Stumbles Dips Quads Pentas Gap6s Gap7s Spans', // line B — v62: Gap7s joins after Gap6s; the three lines are now ~1262px at 12px, so the stat font drops to 11px (see drawStats) instead of another re-balance
-  'Stairs Slides Peaks Valleys Waves Weaves Duets Echoes Anagrams Strides Bounds Reaches Stretches Decades Elevens Twenties Twentyones Twentytwos Drys Troughs Two-Pairs Three-Pairs', // line C — v64: Two-Pairs joins here (67/67px at v63), line A stays tightest at 46px; v65: Three-Pairs joins after Two-Pairs (TAGFNS order) and the stat font drops 11 -> 10px (see drawStats) — line C would overflow at 11px
+  'Stairs Slides Peaks Valleys Waves Weaves Duets Echoes Anagrams Strides Bounds Reaches Stretches Decades Elevens Twenties Twentyones Twentytwos Drys Troughs Two-Pairs Three-Pairs Dales', // line C — v64: Two-Pairs joins here (67/67px at v63), line A stays tightest at 46px; v65: Three-Pairs joins after Two-Pairs (TAGFNS order) and the stat font drops 11 -> 10px (see drawStats) — line C would overflow at 11px; v66: Dales joins after Three-Pairs (TAGFNS order), margins 32px at 10px
 ];
 function statLines(s) {
   return STATGROUPS.map((g) => g.split(' ').map((l) => `${l} ${s[l === 'Theme' ? 'themeWords' : l.toLowerCase()]}`).join(' · '));

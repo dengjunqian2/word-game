@@ -48,8 +48,9 @@ export function saveSave(save) {
 
 // (Dossier lever v53: the 64-key literal cost ~1.1 KB; the zero keys are
 // one string now — verified deep-compare identical, same key order.
-// v65: 75 keys — 'three-pairs' joins after 'two-pairs'.)
-const STAT_ZERO = 'themeWords links loops doubles mirrors echoes anagrams ladders nests fuses stairs slides peaks valleys waves weaves duets unisons twins drys quintets clusters choirs bookends tails sandwiches edges gaps bridges trios stumbles dips quads spans leaps vaults troughs crests ravines ranges strides bounds reaches stretches decades elevens dozens bakers fortnights quarters sweets seventeens eighteens nineteens twenties twentyones twentytwos twentythrees twentyfours pentas gap6s gap7s triples two-pairs three-pairs maxChainCombo moltenCount misses consecMisses moltenWords startTime lastForgeAt'.split(' ');
+// v65: 75 keys — 'three-pairs' joins after 'two-pairs'.
+// v66: 76 keys — 'dales' joins after 'three-pairs'.)
+const STAT_ZERO = 'themeWords links loops doubles mirrors echoes anagrams ladders nests fuses stairs slides peaks valleys waves weaves duets unisons twins drys quintets clusters choirs bookends tails sandwiches edges gaps bridges trios stumbles dips quads spans leaps vaults troughs crests ravines ranges strides bounds reaches stretches decades elevens dozens bakers fortnights quarters sweets seventeens eighteens nineteens twenties twentyones twentytwos twentythrees twentyfours pentas gap6s gap7s triples two-pairs three-pairs dales maxChainCombo moltenCount misses consecMisses moltenWords startTime lastForgeAt'.split(' ');
 function freshStats() {
   return { forged: 0, bestWord: '', bestWordScore: 0, ...Object.fromEntries(STAT_ZERO.map((k) => [k, 0])), forgeTimes: [] };
 }

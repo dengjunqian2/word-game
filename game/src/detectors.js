@@ -143,13 +143,10 @@ export function isTailWord(word) {
 }
 
 // Repeat family — a letter repeats with exactly N letters between it,
-// all N between letters differing from the repeated one: SANDWICH 1 (MOM,
-// BABY, ALARM) / BRIDGE 2 (ALWAYS, CLOCK, CHECK) / TRIO 3 (GLOBAL,
-// GROCERY, HOMEWORK) / QUAD 4 (ADVENTURE, VEHICLE, TORNADO) / PENTA 5
-// (ROSEMARY, COMEBACK, STARFISH) / GAP6 6 (ESTIMATE, EXCHANGE, PROFESSOR)
-// / GAP7 7 (SOMETIMES, ANDROMEDA, EVAPORATE) — the seven ways a letter
-// can repeat across a gap, all paying.
-// (Dossier lever: six near-identical loops share one.)
+// all N between letters differing from the repeated one: SANDWICH 1 /
+// BRIDGE 2 / TRIO 3 / QUAD 4 / PENTA 5 / GAP6 6 / GAP7 7 — the seven ways
+// a letter can repeat across a gap, all paying. (Dossier lever: six
+// near-identical loops share one.)
 function repeatGap(word, gap) {
   if (word.length < gap + 2) return false;
   for (let i = gap + 1; i < word.length; i += 1) {
@@ -262,10 +259,8 @@ function slopeScan(word) {
 
 
 // RAVINE — letters fall, rise, fall, rise, then fall again: exactly four
-// direction changes, the first a descent, with no flat step (LEXIFORGE,
-// MISTAKE, TSUNAMI). The fall-first twin of RANGE (rise-first, v40); the
-// slope family gains its two-valleys member. Every 6-letter WAVE is also
-// a RAVINE (four changes on five steps is forced alternation).
+// direction changes, the first a descent, with no flat step. The fall-first
+// twin of RANGE; the slope family gains its two-valleys member.
 export function isRavineWord(word) {
   if (word.length < 6) return false;
   const s = slopeScan(word);
@@ -273,12 +268,9 @@ export function isRavineWord(word) {
 }
 
 // RANGE — letters rise, fall, rise, fall, then rise again: exactly four
-// direction changes, the first an ascent, with no flat step (ANCIENT,
-// ANIMAL, APOLOGY, AUGUST). The rise-first twin of RAVINE (four changes,
-// first descent); the slope family gains its two-peaks member, completing
-// the four-change pair: RAVINE falls first, RANGE rises first. Every
-// 6-letter WAVE is also a RANGE or a RAVINE (four changes on five steps is
-// forced alternation) — the rise-first half are RANGEs.
+// direction changes, the first an ascent, with no flat step. The rise-first
+// twin of RAVINE; the slope family gains its two-peaks member, completing
+// the four-change pair: RAVINE falls first, RANGE rises first.
 export function isRangeWord(word) {
   if (word.length < 6) return false;
   const s = slopeScan(word);
@@ -286,14 +278,12 @@ export function isRangeWord(word) {
 }
 
 // TROUGH — letters fall, rise, fall, then rise again: exactly three
-// direction changes, the first a descent, with no flat step (BASKET,
-// MARKET, TRAVEL, HARVEST). The fall-first twin of CREST (two peaks);
-// the slope family gains its two-valleys member.
+// direction changes, the first a descent, with no flat step. The fall-first
+// twin of CREST; the slope family gains its two-valleys member.
 // CREST — letters rise, fall, rise, then fall again: exactly three
-// direction changes, the first an ascent, with no flat step (CUSTOM,
-// EMBARK, ORANGE, DRAGON). The rise-first twin of TROUGH (two peaks);
-// the slope family gains its two-peaks member, completing the
-// three-change pair: TROUGH falls first, CREST rises first.
+// direction changes, the first an ascent, with no flat step. The rise-first
+// twin of TROUGH; the slope family gains its two-peaks member, completing
+// the three-change pair: TROUGH falls first, CREST rises first.
 export function isCrestWord(word) {
   if (word.length < 5) return false;
   const s = slopeScan(word);
@@ -306,11 +296,24 @@ export function isTroughWord(word) {
   return !!s && s[0] === -1 && s[1] === 3;
 }
 
+// DALE — letters rise, fall, then rise again: exactly two direction
+// changes, the first an ascent, with no flat step (ABSENT, ACTOR, ADAPT,
+// ADMIT). The missing two-change member of the slope family: STAIR/SLIDE
+// (none), PEAK/VALLEY (one), DALE (two), TROUGH/CREST (three),
+// RAVINE/RANGE (four), WAVE (a change at every step). A doubled letter is
+// a flat step, so a DALE can never be a DOUBLE, a TWIN, a TAIL, a UNISON,
+// a MIRROR or a THREE-PAIR; two changes is none of the other slope shapes.
+export function isDaleWord(word) {
+  if (word.length < 5) return false;
+  const s = slopeScan(word);
+  return !!s && s[0] === 1 && s[1] === 2;
+}
+
 // The intrinsic (no-earlier-word) mechanic tags, in display order, shared by
 // the preview line and the chain panel so the two can never drift apart.
 // One table drives the tags, in the same display order as the old
 // forty ifs (dossier lever: the repeated `if (isXWord(word))` lines).
-export const TAGFNS = [[isDoubleWord, 'DOUBLE'], [isMirrorWord, 'MIRROR'], [isStairWord, 'STAIR'], [isSlideWord, 'SLIDE'], [isPeakWord, 'PEAK'], [isValleyWord, 'VALLEY'], [isWaveWord, 'WAVE'], [isWeaveWord, 'WEAVE'], [isDuetWord, 'DUET'], [isUnisonWord, 'UNISON'], [isTwinWord, 'TWIN'], [isDryWord, 'DRY'], [isQuintetWord, 'QUINTET'], [isClusterWord, 'CLUSTER'], [isChoirWord, 'CHOIR'], [isBookendWord, 'BOOKEND'], [isTailWord, 'TAIL'], [isSandwichWord, 'SANDWICH'], [isEdgeWord, 'EDGE'], [isGapWord, 'GAP'], [isBridgeWord, 'BRIDGE'], [isTrioWord, 'TRIO'], [isStumbleWord, 'STUMBLE'], [isDipWord, 'DIP'], [isQuadWord, 'QUAD'], [isPentaWord, 'PENTA'], [isGapSixWord, 'GAP6'], [isGapSevenWord, 'GAP7'], [isSpanWord, 'SPAN'], [isLeapWord, 'LEAP'], [isVaultWord, 'VAULT'], [isTroughWord, 'TROUGH'], [isCrestWord, 'CREST'], [isRavineWord, 'RAVINE'], [isRangeWord, 'RANGE'], [isStrideWord, 'STRIDE'], [isBoundWord, 'BOUND'], [isReachWord, 'REACH'], [isStretchWord, 'STRETCH'], [isDecadeWord, 'DECADE'], [isElevenWord, 'ELEVEN'], [isDozenWord, 'DOZEN'], [isBakerWord, 'BAKER'], [isFortnightWord, 'FORTNIGHT'], [isQuarterWord, 'QUARTER'], [isSweetWord, 'SWEET'], [isSeventeenWord, 'SEVENTEEN'], [isEighteenWord, 'EIGHTEEN'], [isNineteenWord, 'NINETEEN'], [isTwentyWord, 'TWENTY'], [isTwentyoneWord, 'TWENTYONE'], [isTwentytwoWord, 'TWENTYTWO'], [isTwentythreeWord, 'TWENTYTHREE'], [isTwentyfourWord, 'TWENTYFOUR'], [isTripleWord, 'TRIPLE'], [isTwoPairWord, 'TWO-PAIR'], [isThreePairWord, 'THREE-PAIR']];
+export const TAGFNS = [[isDoubleWord, 'DOUBLE'], [isMirrorWord, 'MIRROR'], [isStairWord, 'STAIR'], [isSlideWord, 'SLIDE'], [isPeakWord, 'PEAK'], [isValleyWord, 'VALLEY'], [isWaveWord, 'WAVE'], [isWeaveWord, 'WEAVE'], [isDuetWord, 'DUET'], [isUnisonWord, 'UNISON'], [isTwinWord, 'TWIN'], [isDryWord, 'DRY'], [isQuintetWord, 'QUINTET'], [isClusterWord, 'CLUSTER'], [isChoirWord, 'CHOIR'], [isBookendWord, 'BOOKEND'], [isTailWord, 'TAIL'], [isSandwichWord, 'SANDWICH'], [isEdgeWord, 'EDGE'], [isGapWord, 'GAP'], [isBridgeWord, 'BRIDGE'], [isTrioWord, 'TRIO'], [isStumbleWord, 'STUMBLE'], [isDipWord, 'DIP'], [isQuadWord, 'QUAD'], [isPentaWord, 'PENTA'], [isGapSixWord, 'GAP6'], [isGapSevenWord, 'GAP7'], [isSpanWord, 'SPAN'], [isLeapWord, 'LEAP'], [isVaultWord, 'VAULT'], [isTroughWord, 'TROUGH'], [isCrestWord, 'CREST'], [isRavineWord, 'RAVINE'], [isRangeWord, 'RANGE'], [isStrideWord, 'STRIDE'], [isBoundWord, 'BOUND'], [isReachWord, 'REACH'], [isStretchWord, 'STRETCH'], [isDecadeWord, 'DECADE'], [isElevenWord, 'ELEVEN'], [isDozenWord, 'DOZEN'], [isBakerWord, 'BAKER'], [isFortnightWord, 'FORTNIGHT'], [isQuarterWord, 'QUARTER'], [isSweetWord, 'SWEET'], [isSeventeenWord, 'SEVENTEEN'], [isEighteenWord, 'EIGHTEEN'], [isNineteenWord, 'NINETEEN'], [isTwentyWord, 'TWENTY'], [isTwentyoneWord, 'TWENTYONE'], [isTwentytwoWord, 'TWENTYTWO'], [isTwentythreeWord, 'TWENTYTHREE'], [isTwentyfourWord, 'TWENTYFOUR'], [isTripleWord, 'TRIPLE'], [isTwoPairWord, 'TWO-PAIR'], [isThreePairWord, 'THREE-PAIR'], [isDaleWord, 'DALE']];
 export function intrinsicTags(word) {
   const tags = [];
   for (const [fn, name] of TAGFNS) if (fn(word)) tags.push(name);

@@ -22,18 +22,23 @@ export function stageShot(name, engine) {
     return { screen: SCREEN_HOWTO };
   }
   if (name === 'end') {
-    startRound(engine, 'campaign', 267);  // Grand Forge, level 268
+    startRound(engine, 'campaign', 271);  // Grand Forge, level 272
     const round = engine.round;
     round.chain = ['CAT', 'TIGER', 'RAIN', 'NIGHT', 'LETTER', 'REED', 'DOOR', 'ROOD', 'DREAM', 'MADAM', 'MEAD', 'DAME', 'EAT', 'EDUCATION', 'QUAINT', 'TRYST', 'COMMITTEE', 'TEN', 'ANT', 'TENANT', 'WORDSMITH'];
     round.timeLeft = 41;
     round.over = true;
     round.won = true;
-    engine.score = 1530; // v65: sum of the 21 chain words' neutral singles,
+    engine.score = 1597; // v66: sum of the 21 chain words' neutral singles,
     // engine-computed, per-word rounded (LETTER 37, MADAM 333, COMMITTEE 406,
     // TENANT 66 — the four TWO-PAIR words; COMMITTEE is the one THREE-PAIR
     // word and its neutral single rises 271 -> 406, the v64 LINK value).
-    // The v53-derived 1154 no longer reproduces (neutral sum under v63 mechanics is 1158), so from v64 the
-    // literal follows this stated method.
+    // The v65 literal 1530 no longer reproduces: DREAM (23 -> 35) and
+    // QUAINT (110 -> 165) each gained DALE in v66 (+12 +55 = +67).
+    // The neutral replay runs in School (level 7) — forging the chain in
+    // the Grand Forge level gives LETTER a THEME x1.5 (THEMES['mixed']
+    // contains LETTER) and WORDSMITH its +500 master bonus, totalling
+    // 2115; the School replay is the reproducible method and gives 1597
+    // exactly (neutral anchor = w[1] for each word).
     // One literal, not one assignment per stat (dossier lever: the 47
     // assignments cost ~1.4 KB of dossier text; the values are identical).
     Object.assign(engine.stats, {
@@ -71,6 +76,7 @@ export function stageShot(name, engine) {
       triples: 0, // the staged chain holds no TRIPLE word (engine-audited; CRANBERRY, RASPBERRY, SOCIOLOGY, DETERGENT are the new level masters, none is in the staged chain)
       'two-pairs': 4, // LETTER, MADAM, COMMITTEE, TENANT are TWO-PAIR words (engine-audited; ATHLETE, POPCORN, AFTERNOON, KETTLE are the new level masters, none is in the staged chain)
       'three-pairs': 1, // COMMITTEE is a THREE-PAIR word (engine-audited; OPINION, PREPARE, PRESSURE, BLUEBERRY are the new level masters, none is in the staged chain)
+      dales: 2, // DREAM and QUAINT are DALE words (engine-audited; ABSTRACT, FIREFLY, EQUINOX, AVOCADO are the new level masters, none is in the staged chain)
       pentas: 0, // the staged chain holds no PENTA word (engine-audited)
       maxChainCombo: 8, bestWord: 'WORDSMITH', bestWordScore: 615,
       themeWords: 1, misses: 1,
