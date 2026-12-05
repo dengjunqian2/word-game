@@ -137,7 +137,7 @@ function drawTitle(ctx, engine) {
   text(ctx, 'Every word must carry the Anchor — and hands its last letter on to the next word.', W / 2, 248, 17, COLORS.dim, 'center');
 
   const items = [
-    { label: 'CAMPAIGN', sub: '264 themed levels — forge the goal before time runs out', action: 'menu-campaign' },
+    { label: 'CAMPAIGN', sub: '268 themed levels — forge the goal before time runs out', action: 'menu-campaign' },
     { label: 'BLITZ', sub: '90 seconds, endless rack — how much can you forge?', action: 'menu-blitz' },
     { label: 'ZEN', sub: 'No timer — forge 15 words at your own pace', action: 'menu-zen' },
     { label: 'DAILY FORGE', sub: "Today's puzzle — one master word, same for everyone", action: 'menu-daily' },
@@ -210,7 +210,7 @@ PENTA|where a letter repeats with exactly five letters between|ROSEMARY, COMEBAC
 GAP6|where a letter repeats with exactly six letters between|ESTIMATE, EXCHANGE, PROFESSOR
 GAP7|where a letter repeats with exactly seven letters between|SOMETIMES, ANDROMEDA, EVAPORATE
 TRIPLE|where one letter appears exactly three times in the word|EERIE, CABANA, TATTOO, FRESHNESS
-TWO-PAIR|where two different letters each appear exactly twice in the word|ATHLETE, AVERAGE, CHURCH, CLINIC`; 
+TWO-PAIR / THREE-PAIR|where two (or three) different letters each appear exactly twice in the word|ATHLETE, CHURCH / OPINION, PRESSURE`; 
 const MECHB = `TROUGH|whose letters fall, rise, fall, then rise again|BASKET, MARKET, TRAVEL, HARVEST
 CREST|whose letters rise, fall, rise, then fall again|CUSTOM, EMBARK, ORANGE, DRAGON
 RAVINE|whose letters fall, rise, fall, rise, then fall again|LEXIFORGE, MISTAKE, TSUNAMI, VINTAGE
@@ -258,8 +258,10 @@ function drawHowto(ctx, engine) {
     // 731.2, BACK top 745 — 4px clear, pixel-measured on the saved JPEG.
     // v64: the score lines shrink 3 -> 2 (the name list ran off the right
     // edge) which pays for the new TWO-PAIR bullet, so the count stays 73.
-    // Count the lines array (73 entries), never a claimed count: the
-    // header is a separate fillText, not in the array.)
+    // v65: the TWO-PAIR and THREE-PAIR bullets MERGE into one line — the
+    // step lever is spent at 8.35px, so the count stays 73. Count the
+    // lines array (73 entries), never a claimed count: the header is a
+    // separate fillText, not in the array.)
     const big = line.startsWith('•') || line.startsWith('THE') || line.startsWith('SCORING') || line.startsWith('CONTROLS') || line.startsWith('DAILY');
     text(ctx, line, 90, 130 + i * 8.35, big ? 13 : 12, COLORS.ink, 'left', big ? 'bold' : '');
   });
@@ -290,7 +292,7 @@ function drawLevels(ctx, engine) {
   text(ctx, 'Forge the goal words before time runs out — or forge the Master Word to finish at once.', W / 2, 88, 17, COLORS.dim, 'center');
   const cols = 10;
   const cw = 118;
-  const ch = 24; // 27 rows for 264 levels: last row 4 cards, bottoms 718, 17px clear of BACK (735); ch 24 (same as 260 levels — 264 fills a 27th row)
+  const ch = 24; // 27 rows for 268 levels: last row 8 cards (261-268, Grand Forge last), bottoms 742, BACK at 750 (8px clear); ch 24 (same as 264 levels — 268 fills the 27th row to 8)
   const gapX = 6;
   const gapY = 0;
   const x0 = (W - (cols * cw + (cols - 1) * gapX)) / 2;
@@ -316,7 +318,7 @@ function drawLevels(ctx, engine) {
     text(ctx, best > 0 ? `Best ${best}` : 'Not played yet', x + 14, y + 25, 9, COLORS.dim, 'left');
     rects.push({ x, y, w: cw, h: ch, action: `level-${i}` });
   });
-  button(ctx, W / 2 - 130, 736, 260, 44, 'BACK  (ESC)', '', { action: 'levels-back', size: 18 });
+  button(ctx, W / 2 - 130, 750, 260, 44, 'BACK  (ESC)', '', { action: 'levels-back', size: 18 });
 }
 
 
@@ -605,12 +607,12 @@ function drawStats(ctx, engine, title, lines, buttons) {
   drawFrame(ctx, engine);
   text(ctx, title, W / 2, 130, 44, COLORS.gold, 'center', 'bold', 'Georgia, serif');
   lines.forEach((line, i) => {
-    // Stat lines at 11px (was 12px): with 72 keys the three lines total
-    // ~3786px at 12px, so a balanced layout would sit ~9px from the edge
-    // (under the <10px trigger); 11px restores ~50px margins. Measured
-    // with the staged stats before the change: A 1240.9 / B 1238.1 /
-    // C 1251.2 at 12px, " · Gap7s 0" 56.0px.
-    text(ctx, line, W / 2, 200 + i * 28, i >= 2 ? 11 : 20, i === 0 ? COLORS.ink : COLORS.dim, 'center', i === 0 ? 'bold' : '');
+    // Stat lines at 10px (was 11px, was 12px): with 75 keys the three lines
+    // total ~3920px at 12px, so a balanced layout would sit ~9px from the
+    // edge at 11px once Three-Pairs joins line C; 10px restores ~50px
+    // margins. Measured with the staged stats before the change: A 1240.9 /
+    // B 1238.1 / C 1251.2 at 12px, " · Gap7s 0" 56.0px.
+    text(ctx, line, W / 2, 200 + i * 28, i >= 2 ? 10 : 20, i === 0 ? COLORS.ink : COLORS.dim, 'center', i === 0 ? 'bold' : '');
   });
   let badgeRows = 0;
   if (engine.newBadges.length > 0) {
@@ -645,7 +647,7 @@ function drawStats(ctx, engine, title, lines, buttons) {
 const STATGROUPS = [
   'Theme Links Loops Doubles Mirrors Unisons Twins Quintets Clusters Choirs Crests Ravines Ranges Misses Ladders Dozens Fuses Leaps Vaults Nests Twentyfours Triples', // line A — Leaps/Vaults (v55) and Nests/Troughs (v58, line C was tightest) moved here from B/C; v61: Twentyfours joins, Troughs moves to C to keep A balanced; v63: Triples joins after Twentyfours (TAGFNS order) — line A has the room (71/72px at v62), line B was tightest at 47/48px
   'Fortnights Quarters Sweets Seventeens Eighteens Nineteens Bakers Bookends Tails Sandwiches Edges Gaps Bridges Trios Stumbles Dips Quads Pentas Gap6s Gap7s Spans', // line B — v62: Gap7s joins after Gap6s; the three lines are now ~1262px at 12px, so the stat font drops to 11px (see drawStats) instead of another re-balance
-  'Stairs Slides Peaks Valleys Waves Weaves Duets Echoes Anagrams Strides Bounds Reaches Stretches Decades Elevens Twenties Twentyones Twentytwos Drys Troughs Two-Pairs', // line C — v64: Two-Pairs joins here (67/67px at v63), line A stays tightest at 46px
+  'Stairs Slides Peaks Valleys Waves Weaves Duets Echoes Anagrams Strides Bounds Reaches Stretches Decades Elevens Twenties Twentyones Twentytwos Drys Troughs Two-Pairs Three-Pairs', // line C — v64: Two-Pairs joins here (67/67px at v63), line A stays tightest at 46px; v65: Three-Pairs joins after Two-Pairs (TAGFNS order) and the stat font drops 11 -> 10px (see drawStats) — line C would overflow at 11px
 ];
 function statLines(s) {
   return STATGROUPS.map((g) => g.split(' ').map((l) => `${l} ${s[l === 'Theme' ? 'themeWords' : l.toLowerCase()]}`).join(' · '));

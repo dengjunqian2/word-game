@@ -48,14 +48,8 @@ export function saveSave(save) {
 
 // (Dossier lever v53: the 64-key literal cost ~1.1 KB; the zero keys are
 // one string now — verified deep-compare identical, same key order.
-// v56: 67 keys — 'twenties' joins after 'nineteens'. v57: 68 keys —
-// 'twentyones' joins after 'twenties'. v58: 69 keys — 'twentytwos'
-// joins after 'twentyones'. v59: 70 keys — 'twentythrees' joins after
-// 'twentytwos'. v61: 71 keys — 'twentyfours' joins after 'twentythrees'.
-// v62: 72 keys — 'gap7s' joins after 'gap6s'.
-// v63: 73 keys — 'triples' joins after 'gap7s'.
-// v64: 74 keys — 'two-pairs' joins after 'triples'.)
-const STAT_ZERO = 'themeWords links loops doubles mirrors echoes anagrams ladders nests fuses stairs slides peaks valleys waves weaves duets unisons twins drys quintets clusters choirs bookends tails sandwiches edges gaps bridges trios stumbles dips quads spans leaps vaults troughs crests ravines ranges strides bounds reaches stretches decades elevens dozens bakers fortnights quarters sweets seventeens eighteens nineteens twenties twentyones twentytwos twentythrees twentyfours pentas gap6s gap7s triples two-pairs maxChainCombo moltenCount misses consecMisses moltenWords startTime lastForgeAt'.split(' ');
+// v65: 75 keys — 'three-pairs' joins after 'two-pairs'.)
+const STAT_ZERO = 'themeWords links loops doubles mirrors echoes anagrams ladders nests fuses stairs slides peaks valleys waves weaves duets unisons twins drys quintets clusters choirs bookends tails sandwiches edges gaps bridges trios stumbles dips quads spans leaps vaults troughs crests ravines ranges strides bounds reaches stretches decades elevens dozens bakers fortnights quarters sweets seventeens eighteens nineteens twenties twentyones twentytwos twentythrees twentyfours pentas gap6s gap7s triples two-pairs three-pairs maxChainCombo moltenCount misses consecMisses moltenWords startTime lastForgeAt'.split(' ');
 function freshStats() {
   return { forged: 0, bestWord: '', bestWordScore: 0, ...Object.fromEntries(STAT_ZERO.map((k) => [k, 0])), forgeTimes: [] };
 }
@@ -313,17 +307,9 @@ export function forgeWord(engine) {
   // Badge ids derive from the mechanic name (lowercase + '-smith' /
   // '-alley'), except the three named alleys. The stats key is the plural:
   // +es for the two -ch names and ECHO, +s for everything else — except
-  // TWENTY, whose key is 'twenties' (-y → -ies; DRY stays 'drys', so the
-  // rule is TWENTY-only, not a general -y rule). TWENTYONE takes plain +s
-  // ('twentyones') — checked in node before the play-test, per the v56
-  // lesson: pluralKey('TWENTYONE') === 'twentyones'. TWENTYTWO takes
-  // plain +s too ('twentytwos') — checked in node before the play-test.
-  // TWENTYTHREE takes plain +s too ('twentythrees') — checked in node
-  // before the play-test. TWENTYFOUR takes plain +s too ('twentyfours')
-  // — checked in node before the play-test. GAP7 takes plain +s too
-  // ('gap7s') — checked in node before the play-test. TRIPLE takes
-  // plain +s too ('triples') — checked in node before the play-test. TWO-PAIR takes
-  // plain +s too ('two-pairs') — checked in node before the play-test.
+  // TWENTY, whose key is 'twenties'. Every new mechanic's pluralKey is
+  // checked in node against the STAT_ZERO key BEFORE the play-test (v56
+  // lesson); v65: pluralKey('THREE-PAIR') === 'three-pairs'.
   const ALLEY = { DOUBLE: 'double-trouble', MIRROR: 'hall-of-mirrors', ECHO: 'echo-chamber' };
   const pluralKey = (n) => { const s = n.toLowerCase(); if (s === 'twenty') return 'twenties'; return s.endsWith('ch') || s === 'echo' ? `${s}es` : `${s}s`; };
   for (const [hit, name] of MECH) {

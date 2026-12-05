@@ -44,7 +44,8 @@ export const STREAK_CAP = 2.0;
 // v62 adds GAP7: 60 entries.
 // v63 adds TRIPLE: 61 entries.
 // v64 adds TWO-PAIR: 62 entries.
-const MULT_NAMES = 'THEME LINK MIRROR ECHO ANAGRAM LADDER NEST FUSE STAIR SLIDE PEAK VALLEY WAVE WEAVE DUET UNISON TWIN DRY QUINTET CLUSTER CHOIR BOOKEND TAIL SANDWICH EDGE GAP BRIDGE TRIO STUMBLE DIP QUAD PENTA GAP6 GAP7 SPAN LEAP VAULT TROUGH CREST RAVINE RANGE STRIDE BOUND REACH STRETCH DECADE ELEVEN DOZEN BAKER FORTNIGHT QUARTER SWEET SEVENTEEN EIGHTEEN NINETEEN TWENTY TWENTYONE TWENTYTWO TWENTYTHREE TWENTYFOUR TRIPLE TWO-PAIR'.split(' ');
+// v65 adds THREE-PAIR: 63 entries.
+const MULT_NAMES = 'THEME LINK MIRROR ECHO ANAGRAM LADDER NEST FUSE STAIR SLIDE PEAK VALLEY WAVE WEAVE DUET UNISON TWIN DRY QUINTET CLUSTER CHOIR BOOKEND TAIL SANDWICH EDGE GAP BRIDGE TRIO STUMBLE DIP QUAD PENTA GAP6 GAP7 SPAN LEAP VAULT TROUGH CREST RAVINE RANGE STRIDE BOUND REACH STRETCH DECADE ELEVEN DOZEN BAKER FORTNIGHT QUARTER SWEET SEVENTEEN EIGHTEEN NINETEEN TWENTY TWENTYONE TWENTYTWO TWENTYTHREE TWENTYFOUR TRIPLE TWO-PAIR THREE-PAIR'.split(' ');
 export const MULTIPLIERS = Object.fromEntries(MULT_NAMES.map((k) => [k, 1.5]));
 MULTIPLIERS.LOOP = 2;
 MULTIPLIERS.DOUBLE = 1.25;
@@ -90,7 +91,7 @@ link-smith|Forge 3 linked words in one round
 molten-keeper|Go molten twice in one round
 hoarder|Forge 12 words in one round
 grand-smith|Forge the WORDSMITH Master Word
-legend|Finish level 264, Grand Forge
+legend|Finish level 268, Grand Forge
 loop-smith
 chain-reaction|Forge 5 LINKs in a row
 molten-loop|Forge a LOOP while molten
@@ -217,6 +218,8 @@ triple-smith
 triple-alley
 two-pair-smith
 two-pair-alley
+three-pair-smith
+three-pair-alley
 chain-master|Reach a link chain of 8 in one round
 collector|Forge 5 theme words in one round`.split('\n').map((r) => r.split('|'));
 
@@ -505,6 +508,10 @@ Athlete|ATHLETE
 Popcorn|POPCORN
 Afternoon|AFTERNOON
 Kettle|KETTLE
+Opinion|OPINION
+Prepare|PREPARE
+Pressure|PRESSURE
+Blueberry|BLUEBERRY
 Grand Forge|mixed|WORDSMITH|12|210
 `;
 
@@ -523,7 +530,7 @@ export const LEVELS = LEVELS_STR.split('\n').filter(Boolean).map((line) => {
 });
 
 export const MODES = {
-  campaign: { name: 'Campaign', desc: '264 themed levels — forge the goal words before time runs out' },
+  campaign: { name: 'Campaign', desc: '268 themed levels — forge the goal words before time runs out' },
   blitz: { name: 'Blitz', desc: '90 seconds, endless rack — how much can you forge?' },
   zen: { name: 'Zen', desc: 'No timer — forge 15 words at your own pace' },
   daily: { name: 'Daily Forge', desc: "Today's puzzle — one master word, same for everyone" },
@@ -539,13 +546,15 @@ export const MODES = {
 // the dedup shifts only doy >= 353 one day earlier; Dec 4 stays HEX, Dec 5
 // stays HOAX) -> v55 377 -> v56 385 -> v57 392 (DISCOVERY was already in the
 // pool at index 260, so -1) -> v58 400 -> v59 408 -> v60 416 -> v61 424 ->
-// v62 432 -> v63 440 -> v64 448. Suffixes are appended with a replacer
+// v62 432 -> v63 440 -> v64 448 -> v65 456. Suffixes are appended with a replacer
 // function (the v56 $ trap: a plain-string replacement would expand any
 // $ sequences in the base-85 suffix). v64 suffix indices: SEESAW 4684,
 // TOFFEE 4685, STACCATO 4686, DOORBELL 4687, ATHLETE 99, POPCORN 2223,
-// AFTERNOON 3563, KETTLE 1018. Dec 4 stays HEX, Dec 5 stays HOAX (append
+// AFTERNOON 3563, KETTLE 1018. v65 suffix indices: BAYBERRY 4688,
+// ANNATTO 4689, BARBERA 4690, SASKATOON 4691, OPINION 1298, PREPARE 1427,
+// PRESSURE 1430, BLUEBERRY 2157. Dec 4 stays HEX, Dec 5 stays HOAX (append
 // only - indices 338/339 unchanged).
-const DAILY_IDX = 'jEI>jsIvVHFPT<J4P:jSovouFVhajVjWjXAwE$jcjbjUjTjajfrJrKrLrihMrjrkjhjjjiGDjdjejgr/r:jZr;sZsasbscsdsejYhZhLhNhOjGjHiJrmjkU4q5q4q6A(Cmo?CZOMo2O*DtRoWLW9O#Yxj:YiY*L/S-M<SmYhP5ZfPzM3OgW<d+B2RdEPK;C7W+PHAeC!D*I6RJULV/lbEXVuxQr.PEAGSex%x(x*x:OjdPf/x]cdx^b+pPyBVcS]U/WyB0C&YgytcLFYcTy8pCTcy)rhy*SCy+y,y-JSB/ECJGL8J+Vdo)FfQzBjAgo0o1F!xRFjQ5lRd8T=DRD#JBJ!J#QDQiA<CpD0D)D-EIEkOdQ$R&R.SaZrhDCPCXD%D,FAF*GuMZQHQIRuS?TnTqC-ExO/QASJSRX>HePfPsQ^Z$d$oiAVLBLILRLoO?P=NqY/a]bAeWcVcSb,FlH=H^IIJiNjU&XQFcHLJ8RDRHRQU<k0M4OAZ9cKeAeZfnf-D$EpE0RPcbfigFl#eHf>gDkHmEVbg,2CZ*Z.alot2G2H2I2JNRXxe-pV2K2L2M2NC#WqmB2O2P2Q2RF<Z2wc2S2T2U2VQ.Q/QPq<2W2X2Y2ZC*IlK%OJ2a2b2c2dQffth7p*2e2f2g2hI<T6URTz2i2j2k2l2m2n2o2p2q2r2s2tCuGOG1om2u2v2w2xA1FFk!2y2z2021YfY5Y7d722232425BEZdaDYt26272829e]akZ+fR2!2#2$2%HXZ7j+fE2&2(2)2*dCEuZ<2+2,2-2.Eib3z.bo2/2:2;2<CKbnb#j32=2>2?2@d6sChsRC2[2]2^3AAlb&A$d%3B3C3D3EUqd!fon.3F3G3H3IZiZqb8mw3J3K3L3MBOaNp=L]';
+const DAILY_IDX = 'jEI>jsIvVHFPT<J4P:jSovouFVhajVjWjXAwE$jcjbjUjTjajfrJrKrLrihMrjrkjhjjjiGDjdjejgr/r:jZr;sZsasbscsdsejYhZhLhNhOjGjHiJrmjkU4q5q4q6A(Cmo?CZOMo2O*DtRoWLW9O#Yxj:YiY*L/S-M<SmYhP5ZfPzM3OgW<d+B2RdEPK;C7W+PHAeC!D*I6RJULV/lbEXVuxQr.PEAGSex%x(x*x:OjdPf/x]cdx^b+pPyBVcS]U/WyB0C&YgytcLFYcTy8pCTcy)rhy*SCy+y,y-JSB/ECJGL8J+Vdo)FfQzBjAgo0o1F!xRFjQ5lRd8T=DRD#JBJ!J#QDQiA<CpD0D)D-EIEkOdQ$R&R.SaZrhDCPCXD%D,FAF*GuMZQHQIRuS?TnTqC-ExO/QASJSRX>HePfPsQ^Z$d$oiAVLBLILRLoO?P=NqY/a]bAeWcVcSb,FlH=H^IIJiNjU&XQFcHLJ8RDRHRQU<k0M4OAZ9cKeAeZfnf-D$EpE0RPcbfigFl#eHf>gDkHmEVbg,2CZ*Z.alot2G2H2I2JNRXxe-pV2K2L2M2NC#WqmB2O2P2Q2RF<Z2wc2S2T2U2VQ.Q/QPq<2W2X2Y2ZC*IlK%OJ2a2b2c2dQffth7p*2e2f2g2hI<T6URTz2i2j2k2l2m2n2o2p2q2r2s2tCuGOG1om2u2v2w2xA1FFk!2y2z2021YfY5Y7d722232425BEZdaDYt26272829e]akZ+fR2!2#2$2%HXZ7j+fE2&2(2)2*dCEuZ<2+2,2-2.Eib3z.bo2/2:2;2<CKbnb#j32=2>2?2@d6sChsRC2[2]2^3AAlb&A$d%3B3C3D3EUqd!fon.3F3G3H3IZiZqb8mw3J3K3L3MBOaNp=L]3N3O3P3QPXQ(Q+Zg';
 export const DAILY_MASTERS = DAILY_IDX.match(/../g).map((t) => WORDS[B85.indexOf(t[0]) * 85 + B85.indexOf(t[1])].toUpperCase());
 export const DAILY_GOAL = 8;
 export const DAILY_SECONDS = 150;

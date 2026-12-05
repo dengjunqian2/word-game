@@ -22,16 +22,17 @@ export function stageShot(name, engine) {
     return { screen: SCREEN_HOWTO };
   }
   if (name === 'end') {
-    startRound(engine, 'campaign', 263);  // Grand Forge, level 264
+    startRound(engine, 'campaign', 267);  // Grand Forge, level 268
     const round = engine.round;
     round.chain = ['CAT', 'TIGER', 'RAIN', 'NIGHT', 'LETTER', 'REED', 'DOOR', 'ROOD', 'DREAM', 'MADAM', 'MEAD', 'DAME', 'EAT', 'EDUCATION', 'QUAINT', 'TRYST', 'COMMITTEE', 'TEN', 'ANT', 'TENANT', 'WORDSMITH'];
     round.timeLeft = 41;
     round.over = true;
     round.won = true;
-    engine.score = 1395; // v64: sum of the 21 chain words' neutral singles,
-    // engine-computed, per-word rounded (LETTER 37, MADAM 333, COMMITTEE 271,
-    // TENANT 66 — the four TWO-PAIR words). The v53-derived 1154 no longer
-    // reproduces (neutral sum under v63 mechanics is 1158), so from v64 the
+    engine.score = 1530; // v65: sum of the 21 chain words' neutral singles,
+    // engine-computed, per-word rounded (LETTER 37, MADAM 333, COMMITTEE 406,
+    // TENANT 66 — the four TWO-PAIR words; COMMITTEE is the one THREE-PAIR
+    // word and its neutral single rises 271 -> 406, the v64 LINK value).
+    // The v53-derived 1154 no longer reproduces (neutral sum under v63 mechanics is 1158), so from v64 the
     // literal follows this stated method.
     // One literal, not one assignment per stat (dossier lever: the 47
     // assignments cost ~1.4 KB of dossier text; the values are identical).
@@ -69,6 +70,7 @@ export function stageShot(name, engine) {
       gap7s: 0, // the staged chain holds no GAP7 word (engine-audited; only EDUCATION is 9 letters and it is not a GAP7; SOMETIMES, ANDROMEDA, EVAPORATE, ENCOURAGE are the new level masters, none is in the staged chain)
       triples: 0, // the staged chain holds no TRIPLE word (engine-audited; CRANBERRY, RASPBERRY, SOCIOLOGY, DETERGENT are the new level masters, none is in the staged chain)
       'two-pairs': 4, // LETTER, MADAM, COMMITTEE, TENANT are TWO-PAIR words (engine-audited; ATHLETE, POPCORN, AFTERNOON, KETTLE are the new level masters, none is in the staged chain)
+      'three-pairs': 1, // COMMITTEE is a THREE-PAIR word (engine-audited; OPINION, PREPARE, PRESSURE, BLUEBERRY are the new level masters, none is in the staged chain)
       pentas: 0, // the staged chain holds no PENTA word (engine-audited)
       maxChainCombo: 8, bestWord: 'WORDSMITH', bestWordScore: 615,
       themeWords: 1, misses: 1,
