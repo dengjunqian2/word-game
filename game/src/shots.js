@@ -22,13 +22,13 @@ export function stageShot(name, engine) {
     return { screen: SCREEN_HOWTO };
   }
   if (name === 'end') {
-    startRound(engine, 'campaign', 219);  // Grand Forge, level 220
+    startRound(engine, 'campaign', 223);  // Grand Forge, level 224
     const round = engine.round;
     round.chain = ['CAT', 'TIGER', 'RAIN', 'NIGHT', 'LETTER', 'REED', 'DOOR', 'ROOD', 'DREAM', 'MADAM', 'MEAD', 'DAME', 'EAT', 'EDUCATION', 'QUAINT', 'TRYST', 'COMMITTEE', 'TEN', 'ANT', 'TENANT', 'WORDSMITH'];
     round.timeLeft = 41;
     round.over = true;
     round.won = true;
-    engine.score = 1145;
+    engine.score = 1154; // v53 staged 1145 + 9: ANT is a NINETEEN word now (18→27 in-sequence, engine replay)
     // One literal, not one assignment per stat (dossier lever: the 47
     // assignments cost ~1.4 KB of dossier text; the values are identical).
     Object.assign(engine.stats, {
@@ -56,6 +56,7 @@ export function stageShot(name, engine) {
       sweets: 0, // the staged chain holds no SWEET word (engine-audited)
       seventeens: 1, // CAT is a SEVENTEEN word (engine-audited); the staged chain holds no other
       eighteens: 0, // the staged chain holds no EIGHTEEN word (engine-audited)
+      nineteens: 1, // ANT is a NINETEEN word (engine-audited); the staged chain holds no other
       maxChainCombo: 8, bestWord: 'WORDSMITH', bestWordScore: 615,
       themeWords: 1, misses: 1,
     });
