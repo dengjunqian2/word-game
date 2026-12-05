@@ -137,7 +137,7 @@ function drawTitle(ctx, engine) {
   text(ctx, 'Every word must carry the Anchor — and hands its last letter on to the next word.', W / 2, 248, 17, COLORS.dim, 'center');
 
   const items = [
-    { label: 'CAMPAIGN', sub: '280 themed levels — forge the goal before time runs out', action: 'menu-campaign' },
+    { label: 'CAMPAIGN', sub: '284 themed levels — forge the goal before time runs out', action: 'menu-campaign' },
     { label: 'BLITZ', sub: '90 seconds, endless rack — how much can you forge?', action: 'menu-blitz' },
     { label: 'ZEN', sub: 'No timer — forge 15 words at your own pace', action: 'menu-zen' },
     { label: 'DAILY FORGE', sub: "Today's puzzle — one master word, same for everyone", action: 'menu-daily' },
@@ -216,7 +216,7 @@ CREST|whose letters rise, fall, rise, then fall again|CUSTOM, EMBARK, ORANGE, DR
 RAVINE|whose letters fall, rise, fall, rise, then fall again|LEXIFORGE, MISTAKE, TSUNAMI, VINTAGE
 RANGE|whose letters rise, fall, rise, fall, then rise again|ANCIENT, ANIMAL, APOLOGY, AUGUST
 DALE / KNOLL|whose letters change direction twice, rising first (DALE) or falling first (KNOLL)|ABSENT, ADAPT / FALSE, FABLE
-ZIGZAG|whose letters change direction five times, rising first|ATHLETE, BICYCLE, CHAMPION`;
+ZIGZAG / SLALOM|whose letters change direction five times, rising first (ZIGZAG) or falling first (SLALOM)|ATHLETE, BICYCLE / BALANCE, CAPITAL`;
 const mechLines = (s) => s.split('\n').map((r) => { const [n, d, ex, t] = r.split('|'); return `• ${n} — a word ${d} (${ex}) pays ×1.5${t || '.'}`; });
 export const posLines = () => [
   ...POSA.map(([n, ex], i) => `• ${n} — a word whose first and last letters are exactly ${POSNUM[i + 3]} steps apart in the alphabet (${ex}) pays ×1.5.`),
@@ -261,6 +261,8 @@ function drawHowto(ctx, engine) {
     // v67: DALE/KNOLL share one MECHB bullet (the step lever is spent), so
     // the count stayed 73. v68: the layout lever — step 8.35→8.2px, big font
     // 13→12.5px — pays for the new ZIGZAG bullet; the count grows 73→74.
+    // v69: ZIGZAG/SLALOM share one MECHB bullet (the DALE/KNOLL merge
+    // precedent), so the count stays 74 and the DAILY baseline does not move.
     // Count the lines array (74 entries), never a claimed count: the header is
     // a separate fillText, not in the array.)
     const big = line.startsWith('•') || line.startsWith('THE') || line.startsWith('SCORING') || line.startsWith('CONTROLS') || line.startsWith('DAILY');
@@ -293,7 +295,7 @@ function drawLevels(ctx, engine) {
   text(ctx, 'Forge the goal words before time runs out — or forge the Master Word to finish at once.', W / 2, 88, 17, COLORS.dim, 'center');
   const cols = 10;
   const cw = 118;
-  const ch = 23; // 28 rows for 280 levels: last row 10 cards (271-280, Grand Forge last), bottoms 738, BACK at 749 (11px clear); ch 23 (v65 note: 24 now, 23 next — 268 filled the 27th row to 8)
+  const ch = 22; // 29 rows for 284 levels: last row 4 cards (281-284), bottoms 732, BACK at 750 (18px clear); ch 22 (v65 note: 24 now, 23 next — 268 filled the 27th row to 8; v69: 23 now, 22 next — 280 filled the 28th row to 10)
   const gapX = 6;
   const gapY = 0;
   const x0 = (W - (cols * cw + (cols - 1) * gapX)) / 2;
@@ -646,9 +648,9 @@ function drawStats(ctx, engine, title, lines, buttons) {
 // so the two can never drift apart. (Dossier lever: the lines were copied,
 // then table-driven — every label's key is its lowercase, except Theme.)
 const STATGROUPS = [
-  'Theme Links Loops Doubles Mirrors Unisons Twins Quintets Clusters Choirs Crests Ravines Ranges Misses Ladders Dozens Fuses Leaps Vaults Nests Twentyfours Triples Drys', // line A — v67: Drys moves here from C (line C was tightest at 32px)
+  'Theme Links Loops Doubles Mirrors Unisons Twins Quintets Clusters Choirs Crests Ravines Ranges Misses Ladders Dozens Fuses Leaps Vaults Nests Twentyfours Triples Drys Three-Pairs', // line A — v67: Drys moves here from C (line C was tightest at 32px); v69: Three-Pairs moves here from C to make room for Slaloms
   'Fortnights Quarters Sweets Seventeens Eighteens Nineteens Bakers Bookends Tails Sandwiches Edges Gaps Bridges Trios Stumbles Dips Quads Pentas Gap6s Gap7s Spans Troughs', // line B — v67: Troughs moves here from C
-  'Stairs Slides Peaks Valleys Waves Weaves Duets Echoes Anagrams Strides Bounds Reaches Stretches Decades Elevens Twenties Twentyones Twentytwos Two-Pairs Three-Pairs Dales Knolls Zigzags', // line C — v68: Zigzags joins after Knolls (TAGFNS order); the line is centred, so the extra label costs ~35px a side (56px margins → ~21px, pixel-measured)
+  'Stairs Slides Peaks Valleys Waves Weaves Duets Echoes Anagrams Strides Bounds Reaches Stretches Decades Elevens Twenties Twentyones Twentytwos Two-Pairs Dales Knolls Zigzags Slaloms', // line C — v68: Zigzags joins after Knolls (TAGFNS order); the line is centred, so the extra label costs ~35px a side (56px margins → ~21px, pixel-measured); v69: Slaloms joins after Zigzags, paid by moving Three-Pairs to line A (margins back to ~40px, pixel-measured)
 ];
 function statLines(s) {
   return STATGROUPS.map((g) => g.split(' ').map((l) => `${l} ${s[l === 'Theme' ? 'themeWords' : l.toLowerCase()]}`).join(' · '));

@@ -22,7 +22,7 @@ export function stageShot(name, engine) {
     return { screen: SCREEN_HOWTO };
   }
   if (name === 'end') {
-    startRound(engine, 'campaign', 279);  // Grand Forge, level 280
+    startRound(engine, 'campaign', 283);  // Grand Forge, level 284
     const round = engine.round;
     round.chain = ['CAT', 'TIGER', 'RAIN', 'NIGHT', 'LETTER', 'REED', 'DOOR', 'ROOD', 'DREAM', 'MADAM', 'MEAD', 'DAME', 'EAT', 'EDUCATION', 'QUAINT', 'TRYST', 'COMMITTEE', 'TEN', 'ANT', 'TENANT', 'WORDSMITH'];
     round.timeLeft = 41;
@@ -36,7 +36,7 @@ export function stageShot(name, engine) {
     // The v65 literal 1530 no longer reproduces: DREAM (23 -> 35) and
     // QUAINT (110 -> 165) each gained DALE in v66 (+12 +55 = +67).
     // The neutral replay runs in School (level 7) — forging the chain in
-    // the Grand Forge level gives LETTER a THEME x1.5 (THEMES_ARR[279]
+    // the Grand Forge level gives LETTER a THEME x1.5 (THEMES_ARR[283]
     // is the shared 'mixed' list and contains LETTER) and WORDSMITH its
     // +500 master bonus, totalling 2115; the School replay is the
     // reproducible method and gives 1597 exactly (neutral anchor = w[1]
@@ -81,6 +81,7 @@ export function stageShot(name, engine) {
       dales: 2, // DREAM and QUAINT are DALE words (engine-audited; ABSTRACT, FIREFLY, EQUINOX, AVOCADO are the new level masters, none is in the staged chain)
       knolls: 0, // the staged chain holds no KNOLL word (engine-audited; UPHOLD, UPEND, UPTURN, VISTA are the new level masters, none is in the staged chain)
       zigzags: 0, // the staged chain holds no ZIGZAG word (engine-audited; ABANDON, OVERCOME, BECOMING, OVERDUE are the new level masters, none is in the staged chain)
+      slaloms: 0, // the staged chain holds no SLALOM word (engine-audited; SEAWATER, SEAFARER, WHENEVER, WHATEVER are the new level masters, none is in the staged chain)
       pentas: 0, // the staged chain holds no PENTA word (engine-audited)
       maxChainCombo: 8, bestWord: 'WORDSMITH', bestWordScore: 615,
       themeWords: 1, misses: 1,
