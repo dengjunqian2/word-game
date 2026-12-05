@@ -6,7 +6,7 @@ import {
 } from './config.js';
 import { makeRng } from './random.js';
 import { DICTIONARY, baseScore, canSpell, dealMasterRack, dealRack, ensureAnchor, ensureForgeable, findHint, refillRack } from './letters.js';
-import { THEMES } from './words.js';
+import { THEMES_ARR, MIXED_TOKENS, decodeTheme } from './words.js';
 import * as det from './detectors.js';
 
 export const SCREEN_TITLE = 'title';
@@ -50,7 +50,7 @@ export function saveSave(save) {
 // one string now — verified deep-compare identical, same key order.
 // v65: 75 keys — 'three-pairs' joins after 'two-pairs'.
 // v67: 77 keys — 'knolls' joins after 'dales'.)
-const STAT_ZERO = 'themeWords links loops doubles mirrors echoes anagrams ladders nests fuses stairs slides peaks valleys waves weaves duets unisons twins drys quintets clusters choirs bookends tails sandwiches edges gaps bridges trios stumbles dips quads spans leaps vaults troughs crests ravines ranges strides bounds reaches stretches decades elevens dozens bakers fortnights quarters sweets seventeens eighteens nineteens twenties twentyones twentytwos twentythrees twentyfours pentas gap6s gap7s triples two-pairs three-pairs dales knolls maxChainCombo moltenCount misses consecMisses moltenWords startTime lastForgeAt'.split(' ');
+const STAT_ZERO = 'themeWords links loops doubles mirrors echoes anagrams ladders nests fuses stairs slides peaks valleys waves weaves duets unisons twins drys quintets clusters choirs bookends tails sandwiches edges gaps bridges trios stumbles dips quads spans leaps vaults troughs crests ravines ranges strides bounds reaches stretches decades elevens dozens bakers fortnights quarters sweets seventeens eighteens nineteens twenties twentyones twentytwos twentythrees twentyfours pentas gap6s gap7s triples two-pairs three-pairs dales knolls zigzags maxChainCombo moltenCount misses consecMisses moltenWords startTime lastForgeAt'.split(' ');
 function freshStats() {
   return { forged: 0, bestWord: '', bestWordScore: 0, ...Object.fromEntries(STAT_ZERO.map((k) => [k, 0])), forgeTimes: [] };
 }
@@ -113,8 +113,9 @@ export function startRound(engine, mode, levelIndex) {
   const level = mode === 'campaign' ? LEVELS[levelIndex] : null;
   const daily = mode === 'daily' ? dailyInfo() : null;
   const master = level ? level.master : daily ? daily.master : '';
-  const themeKey = level ? level.theme : 'mixed';
-  const themeSet = new Set((THEMES[themeKey] || '').split(' ').filter(Boolean).map((w) => w.toUpperCase()));
+  // v68: themes live in THEMES_ARR, one token string per campaign level in
+  // LEVELS order; non-campaign modes share the MIXED_TOKENS list.
+  const themeSet = new Set(decodeTheme(level ? THEMES_ARR[levelIndex] : MIXED_TOKENS).split(' ').filter(Boolean).map((w) => w.toUpperCase()));
   const goal = mode === 'campaign' ? level.goal : mode === 'zen' ? ZEN_GOAL : mode === 'daily' ? DAILY_GOAL : Infinity;
   const seconds = mode === 'campaign' ? level.seconds : mode === 'blitz' ? BLITZ_SECONDS : mode === 'daily' ? DAILY_SECONDS : Infinity;
 
@@ -131,7 +132,6 @@ export function startRound(engine, mode, levelIndex) {
     levelIndex,
     level,
     master,
-    themeKey,
     themeSet,
     goal,
     secondsLeft: seconds,
@@ -310,7 +310,8 @@ export function forgeWord(engine) {
   // +es for the two -ch names and ECHO, +s for everything else — except
   // TWENTY, whose key is 'twenties'. Every new mechanic's pluralKey is
   // checked in node against the STAT_ZERO key BEFORE the play-test (v56
-  // lesson); v65: pluralKey('THREE-PAIR') === 'three-pairs'.
+  // lesson); v65: pluralKey('THREE-PAIR') === 'three-pairs'; v68:
+  // pluralKey('ZIGZAG') === 'zigzags'.
   const ALLEY = { DOUBLE: 'double-trouble', MIRROR: 'hall-of-mirrors', ECHO: 'echo-chamber' };
   const pluralKey = (n) => { const s = n.toLowerCase(); if (s === 'twenty') return 'twenties'; return s.endsWith('ch') || s === 'echo' ? `${s}es` : `${s}s`; };
   for (const [hit, name] of MECH) {

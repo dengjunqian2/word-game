@@ -22,13 +22,13 @@ export function stageShot(name, engine) {
     return { screen: SCREEN_HOWTO };
   }
   if (name === 'end') {
-    startRound(engine, 'campaign', 275);  // Grand Forge, level 276
+    startRound(engine, 'campaign', 279);  // Grand Forge, level 280
     const round = engine.round;
     round.chain = ['CAT', 'TIGER', 'RAIN', 'NIGHT', 'LETTER', 'REED', 'DOOR', 'ROOD', 'DREAM', 'MADAM', 'MEAD', 'DAME', 'EAT', 'EDUCATION', 'QUAINT', 'TRYST', 'COMMITTEE', 'TEN', 'ANT', 'TENANT', 'WORDSMITH'];
     round.timeLeft = 41;
     round.over = true;
     round.won = true;
-    engine.score = 1597; // v67: unchanged — no staged-chain word is a KNOLL
+    engine.score = 1597; // v68: unchanged — no staged-chain word is a ZIGZAG
     // (engine-audited), so the sum of the 21 chain words' neutral singles,
     // engine-computed, per-word rounded (LETTER 37, MADAM 333, COMMITTEE 406,
     // TENANT 66 — the four TWO-PAIR words; COMMITTEE is the one THREE-PAIR
@@ -36,10 +36,11 @@ export function stageShot(name, engine) {
     // The v65 literal 1530 no longer reproduces: DREAM (23 -> 35) and
     // QUAINT (110 -> 165) each gained DALE in v66 (+12 +55 = +67).
     // The neutral replay runs in School (level 7) — forging the chain in
-    // the Grand Forge level gives LETTER a THEME x1.5 (THEMES['mixed']
-    // contains LETTER) and WORDSMITH its +500 master bonus, totalling
-    // 2115; the School replay is the reproducible method and gives 1597
-    // exactly (neutral anchor = w[1] for each word).
+    // the Grand Forge level gives LETTER a THEME x1.5 (THEMES_ARR[279]
+    // is the shared 'mixed' list and contains LETTER) and WORDSMITH its
+    // +500 master bonus, totalling 2115; the School replay is the
+    // reproducible method and gives 1597 exactly (neutral anchor = w[1]
+    // for each word).
     // One literal, not one assignment per stat (dossier lever: the 47
     // assignments cost ~1.4 KB of dossier text; the values are identical).
     Object.assign(engine.stats, {
@@ -79,6 +80,7 @@ export function stageShot(name, engine) {
       'three-pairs': 1, // COMMITTEE is a THREE-PAIR word (engine-audited; OPINION, PREPARE, PRESSURE, BLUEBERRY are the new level masters, none is in the staged chain)
       dales: 2, // DREAM and QUAINT are DALE words (engine-audited; ABSTRACT, FIREFLY, EQUINOX, AVOCADO are the new level masters, none is in the staged chain)
       knolls: 0, // the staged chain holds no KNOLL word (engine-audited; UPHOLD, UPEND, UPTURN, VISTA are the new level masters, none is in the staged chain)
+      zigzags: 0, // the staged chain holds no ZIGZAG word (engine-audited; ABANDON, OVERCOME, BECOMING, OVERDUE are the new level masters, none is in the staged chain)
       pentas: 0, // the staged chain holds no PENTA word (engine-audited)
       maxChainCombo: 8, bestWord: 'WORDSMITH', bestWordScore: 615,
       themeWords: 1, misses: 1,
