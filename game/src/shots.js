@@ -22,7 +22,7 @@ export function stageShot(name, engine) {
     return { screen: SCREEN_HOWTO };
   }
   if (name === 'end') {
-    startRound(engine, 'campaign', 286);  // Grand Forge, level 287
+    startRound(engine, 'campaign', 289);  // Grand Forge, level 290
     const round = engine.round;
     round.chain = ['CAT', 'TIGER', 'RAIN', 'NIGHT', 'LETTER', 'REED', 'DOOR', 'ROOD', 'DREAM', 'MADAM', 'MEAD', 'DAME', 'EAT', 'EDUCATION', 'QUAINT', 'TRYST', 'COMMITTEE', 'TEN', 'ANT', 'TENANT', 'WORDSMITH'];
     round.timeLeft = 41;
@@ -85,6 +85,7 @@ export function stageShot(name, engine) {
       zigzags: 0, // the staged chain holds no ZIGZAG word (engine-audited; ABANDON, OVERCOME, BECOMING, OVERDUE are the new level masters, none is in the staged chain)
       slaloms: 0, // the staged chain holds no SLALOM word (engine-audited; SEAWATER, SEAFARER, WHENEVER, WHATEVER are the new level masters, none is in the staged chain)
       switchbacks: 2, // EDUCATION and WORDSMITH are SWITCHBACK words (engine-audited; VALENTINE, GARDENING, VEGETABLE are the new level masters, none is in the staged chain)
+      auroras: 0, // the staged chain holds no AURORA word (engine-audited; AEROSPACE, AUSTRALIA, ATTITUDE are the new level masters, none is in the staged chain)
       pentas: 0, // the staged chain holds no PENTA word (engine-audited)
       maxChainCombo: 8, bestWord: 'WORDSMITH', bestWordScore: 673, // v70: WORDSMITH's Grand Forge master rises 615 -> 673 (SWITCHBACK x1.5 on the 115 neutral single + 500; anchor W = master[0], LINK applies)
       themeWords: 1, misses: 1,

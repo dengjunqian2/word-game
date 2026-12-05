@@ -40,8 +40,8 @@ export const STREAK_CAP = 2.0;
 // name string now — the 56 ×1.5 entries share one map call; LOOP/DOUBLE/
 // MOLTEN are set after. Verified deep-equal to the v57 literal in node.)
 // Entries: v59 TWENTYTHREE 57, v60 GAP6 58, v61 TWENTYFOUR 59, v62 GAP7 60,
-// v63 TRIPLE 61, v64 TWO-PAIR 62, v65 THREE-PAIR 63, v66 DALE 64, v67 KNOLL 65, v68 ZIGZAG 66, v69 SLALOM 67, v70 SWITCHBACK 68.
-const MULT_NAMES = 'THEME LINK MIRROR ECHO ANAGRAM LADDER NEST FUSE STAIR SLIDE PEAK VALLEY WAVE WEAVE DUET UNISON TWIN DRY QUINTET CLUSTER CHOIR BOOKEND TAIL SANDWICH EDGE GAP BRIDGE TRIO STUMBLE DIP QUAD PENTA GAP6 GAP7 SPAN LEAP VAULT TROUGH CREST RAVINE RANGE STRIDE BOUND REACH STRETCH DECADE ELEVEN DOZEN BAKER FORTNIGHT QUARTER SWEET SEVENTEEN EIGHTEEN NINETEEN TWENTY TWENTYONE TWENTYTWO TWENTYTHREE TWENTYFOUR TRIPLE TWO-PAIR THREE-PAIR DALE KNOLL ZIGZAG SLALOM SWITCHBACK'.split(' ');
+// v63 TRIPLE 61, v64 TWO-PAIR 62, v65 THREE-PAIR 63, v66 DALE 64, v67 KNOLL 65, v68 ZIGZAG 66, v69 SLALOM 67, v70 SWITCHBACK 68, v71 AURORA 69.
+const MULT_NAMES = 'THEME LINK MIRROR ECHO ANAGRAM LADDER NEST FUSE STAIR SLIDE PEAK VALLEY WAVE WEAVE DUET UNISON TWIN DRY QUINTET CLUSTER CHOIR BOOKEND TAIL SANDWICH EDGE GAP BRIDGE TRIO STUMBLE DIP QUAD PENTA GAP6 GAP7 SPAN LEAP VAULT TROUGH CREST RAVINE RANGE STRIDE BOUND REACH STRETCH DECADE ELEVEN DOZEN BAKER FORTNIGHT QUARTER SWEET SEVENTEEN EIGHTEEN NINETEEN TWENTY TWENTYONE TWENTYTWO TWENTYTHREE TWENTYFOUR TRIPLE TWO-PAIR THREE-PAIR DALE KNOLL ZIGZAG SLALOM SWITCHBACK AURORA'.split(' ');
 export const MULTIPLIERS = Object.fromEntries(MULT_NAMES.map((k) => [k, 1.5]));
 MULTIPLIERS.LOOP = 2;
 MULTIPLIERS.DOUBLE = 1.25;
@@ -87,7 +87,7 @@ link-smith|Forge 3 linked words in one round
 molten-keeper|Go molten twice in one round
 hoarder|Forge 12 words in one round
 grand-smith|Forge the WORDSMITH Master Word
-legend|Finish level 287, Grand Forge
+legend|Finish level 290, Grand Forge
 loop-smith
 chain-reaction|Forge 5 LINKs in a row
 molten-loop|Forge a LOOP while molten
@@ -226,6 +226,8 @@ slalom-smith
 slalom-alley
 switchback-smith
 switchback-alley
+aurora-smith
+aurora-alley
 chain-master|Reach a link chain of 8 in one round
 collector|Forge 5 theme words in one round`.split('\n').map((r) => r.split('|'));
 
@@ -250,342 +252,333 @@ export const BADGES = BADGES_RAW.map(([id, desc]) => ({ id, name: badgeName(id),
 // the theme is omitted when it is the lowercase level name. (Dossier lever:
 // the 208 array rows cost ~2 KB of dossier text; the string form is ~1.8 KB
 // smaller and the parser below reproduces the mapped objects exactly.)
-const LEVELS_STR = `
-First Light|everyday|SUNRISE|6|150
-Kitchen|SAUCEPAN|7|150
-Animals|ELEPHANT|7|150
-Space|TELESCOPE|7|150
-Sports|CHAMPION|8|150
-Music|HARMONY|8|150
-Ocean|DOLPHIN|8|150
-School|LIBRARY|8|150
-Weather|THUNDER|9|150
-Garden|BUTTERFLY|9|150
-Travel|ADVENTURE|9|150
-Master Forge|mixed|LEXIFORGE|10|180
-Forest|REDWOOD|10|180
-Winter|SNOWFLAKE|10|180
-Castle|TREASURE|11|180
-Desert|MIRAGE|11|180
-Jungle|JAGUAR|11|180
-Volcano|ERUPTION|12|210
-Summit|sky|RAINBOW|12|210
-Farm|HARVEST|12|210
-Circus|ACROBAT|12|210
-Market|MERCHANT|12|210
-Harbor|ANCHOR|12|210
-Workshop|HAMMER|12|210
-Bakery|CROISSANT|12|210
-Theater|SPOTLIGHT|12|210
-Mountain|AVALANCHE|12|210
-Library|BOOKWORM|12|210
-River|WATERFALL|12|210
-Island|PARADISE|12|210
-Village|COTTAGE|12|210
-Meadow|BUTTERCUP|13|240
-Observatory|STARGAZER|13|240
-Vineyard|GRAPEVINE|13|240
-Lighthouse|LANTERN|13|240
-Foundry|FOUNDRY|13|240
-Orchard|ORCHARD|13|240
-Museum|MUSEUM|13|240
-Aurora|AURORA|13|240
-Canyon|CANYON|13|240
-Safari|SAFARI|13|240
-Glacier|GLACIER|13|240
-Comet|COMET
-Beach|SEASHELL
-Rainforest|PARROT
-Arctic|PENGUIN
-Spaceport|STARSHIP
-Zoo|GIRAFFE
-Cavern|CRYSTAL
-Prairie|SUNFLOWER
-Lagoon|MERMAID
-Festival|FIREWORK
-Swamp|CROCODILE
-Tundra|WALRUS
-Reef|OCTOPUS
-Grove|APPLE
-Bookshop|BOOK
-Sweetshop|sweets|COOKIE
-Blossom|BLOOM
-Willow|WILLOW
-Warren|RABBIT
-Cabin|CABIN
-Outback|WOMBAT
-Surf|WAVE
-Gale|WIND
-Playground|play|JUMP
-Dunes|SAND
-Paper|PAPER
-Tiger|TIGER
-Banana|BANANA
-Palace|PALACE
-Rain|RAIN
-Boat|BOAT
-Audio|AUDIO
-Dream|DREAM
-Moon|MOON
-Green|GREEN
-Seed|SEED
-Coffee|COFFEE
-Balloon|BALLOON
-Success|SUCCESS
-Committee|COMMITTEE
-Football|FOOTBALL
-Rhythm|RHYTHM
-Glyph|GLYPH
-Crypt|CRYPT
-Myth|MYTH
-Sequoia|SEQUOIA
-Facetious|FACETIOUS
-Education|EDUCATION
-Eunoia|EUNOIA
-Street|STREET
-Spring|SPRING
-Battle|BATTLE
-Bright|BRIGHT
-Beauty|BEAUTIFUL
-Curious|CURIOUS
-Precious|PRECIOUS
-Gorgeous|GORGEOUS
-Classic|CLASSIC
-Elevate|ELEVATE
-Seamless|SEAMLESS
-Memory|REMEMBER
-Full|FULL
-Bell|BELL
-Class|CLASS
-Jazz|JAZZ
-Mom|MOM
-Alarm|ALARM
-Civic|CIVIC
-Radar|RADAR
-Degree|DEGREE
-Misspell|spell|MISSPELL
-Damage|DAMAGE
-Potato|POTATO
-Rocket|ROCKET
-Listen|LISTEN
-Together|TOGETHER
-Cupcake|CUPCAKE
-Always|ALWAYS
-Canvas|CANVAS
-Clock|CLOCK
-Concert|CONCERT
-Global|GLOBAL
-Grocery|GROCERY
-Homework|HOMEWORK
-Internal|INTERNAL
-Black|BLACK
-Century|CENTURY
-History|HISTORY
-Destiny|DESTINY
-Plane|PLANE
-Garlic|GARLIC
-Shape|SHAPE
-Write|WRITE
-Adventure|VENTURE
-Vehicle|VEHICLE
-Tornado|TORNADO
-Lecture|LECTURE
-Badge|BADGE
-Bridge|BRIDGE
-Victory|VICTORY
-Network|NETWORK
-Active|ACTIVE
-Hospital|HOSPITAL
-Planet|PLANET
-Vendor|VENDOR
-Warrior|WARRIOR
-Mentor|MENTOR
-Saturn|SATURN
-Boxing|BOXING
-Basket|BASKET
-Carpet|CARPET
-Jacket|JACKET
-Melody|MELODY
-Dragon|DRAGON
-Chipmunk|CHIPMUNK
-Surfing|SURFING
-Orange|ORANGE
-Tsunami|TSUNAMI
-Skating|SKATING
-Sidewalk|SIDEWALK
-Vintage|VINTAGE
-Chapter|CHAPTER
-Gravity|GRAVITY
-Discover|DISCOVER
-Produce|PRODUCE
-Thorn|THORN
-Lumber|LUMBER
-Kindle|KINDLE
-Toucan|TOUCAN
-Nutmeg|NUTMEG
-Rosemary|ROSEMARY
-Angelfish|ANGELFISH
-Golden|GOLDEN
-Machine|MACHINE
-Uniform|UNIFORM
-Comeback|COMEBACK
-Megaphone|MEGAPHONE
-Brick|BRICK
-Think|THINK
-Pricey|PRICEY
-Bookmark|BOOKMARK
-Design|DESIGN
-Radish|RADISH
-Bengal|BENGAL
-Dandelion|DANDELION
-Price|PRICE
-Pride|PRIDE
-Picture|PICTURE
-Angel|ANGEL
-Broken|BROKEN
-Finger|FINGER
-Honest|HONEST
-Monkey|MONKEY
-Plastic|PLASTIC
-Aspen|ASPEN
-Abdomen|ABDOMEN
-Rinse|RINSE
-Forecast|FORECAST
-Shore|SHORE
-Slope|SLOPE
-Shine|SHINE
-Export|EXPORT
-Table|TABLE
-Twice|TWICE
-Enlist|ENLIST
-Bother|BOTHER
-Direct|DIRECT
-Drift|DRIFT
-Campus|CAMPUS
-Anger|ANGER
-Credit|CREDIT
-Tragic|TRAGIC
-Cobalt|COBALT
-Waste|WASTE
-While|WHILE
-White|WHITE
-Supernova|SUPERNOVA
-Aspect|ASPECT
-Apricot|APRICOT
-Tempura|TEMPURA
-Weird|WEIRD
-Starfish|STARFISH
-Seahorse|SEAHORSE
-Oregano|OREGANO
-Lightning|LIGHTNING
-Enjoy|ENJOY
-Cashew|CASHEW
-Umbrella|UMBRELLA
-Estuary|ESTUARY
-Donkey|DONKEY
-Complex|COMPLEX
-Discovery|DISCOVERY
-Vanilla|VANILLA
-Comedy|COMEDY
-Chemistry|CHEMISTRY
-Community|COMMUNITY
-Chimney|CHIMNEY
-Birthday|BIRTHDAY
-Balcony|BALCONY
-Botany|BOTANY
-Battery|BATTERY
-Starlight|STARLIGHT
-Moonbeam|MOONBEAM
-Harmonica|HARMONICA
-Professor|PROFESSOR
-Alley|ALLEY
-Anatomy|ANATOMY
-Apology|APOLOGY
-Astronomy|ASTRONOMY
-Sometimes|SOMETIMES
-Andromeda|ANDROMEDA
-Evaporate|EVAPORATE
-Encourage|ENCOURAGE
-Cranberry|CRANBERRY
-Raspberry|RASPBERRY
-Sociology|SOCIOLOGY
-Detergent|DETERGENT
-Athlete|ATHLETE
-Popcorn|POPCORN
-Afternoon|AFTERNOON
-Kettle|KETTLE
-Opinion|OPINION
-Prepare|PREPARE
-Pressure|PRESSURE
-Blueberry|BLUEBERRY
-Abstract|ABSTRACT
-Firefly|FIREFLY
-Equinox|EQUINOX
-Avocado|AVOCADO
-Uphold|UPHOLD
-Upend|UPEND
-Upturn|UPTURN
-Vista|VISTA
-Abandon|ABANDON
-Overcome|OVERCOME
-Becoming|BECOMING
-Overdue|OVERDUE
-Seawater|SEAWATER
-Seafarer|SEAFARER
-Whenever|WHENEVER
-Whatever|WHATEVER
-Valentine|VALENTINE
-Gardening|GARDENING
-Vegetable|VEGETABLE
-Grand Forge|mixed|WORDSMITH|12|210
-`;
+const LEVELS_STR = `First Light|everyday|@V4|6|150
+Kitchen|@S:|7|150
+Animals|@HH|7|150
+Space|@WQ|7|150
+Sports|@D5|8|150
+Music|@KY|8|150
+Ocean|@Gj|8|150
+School|@M7|8|150
+Weather|@W3|9|150
+Garden|@DL|9|150
+Travel|@AU|9|150
+Master Forge|mixed|@M4|10|180
+Forest|@f+|10|180
+Winter|@ow|10|180
+Castle|@ox|11|180
+Desert|@g1|11|180
+Jungle|@dL|11|180
+Volcano|@hH|12|210
+Summit|sky|@Rp|12|210
+Farm|@KZ|12|210
+Circus|@h/|12|210
+Market|@i&|12|210
+Harbor|@Az|12|210
+Workshop|@jk|12|210
+Bakery|@pj|12|210
+Theater|@ef|12|210
+Mountain|@gE|12|210
+Library|@qo|12|210
+River|@pa|12|210
+Island|@qp|12|210
+Village|@qq|12|210
+Meadow|@rG|13|240
+Observatory|@rH|13|240
+Vineyard|@rI|13|240
+Lighthouse|@j8|13|240
+Foundry|@rl|13|240
+Orchard|@k@|13|240
+Museum|@Of|13|240
+Aurora|@hk|13|240
+Canyon|@g3|13|240
+Safari|@hA|13|240
+Glacier|@fG|13|240
+Comet|@Ej
+Beach|@e?
+Rainforest|@dV
+Arctic|@P>
+Spaceport|@d4
+Zoo|@Jr
+Cavern|@FV
+Prairie|@lJ
+Lagoon|@e:
+Festival|@sJ
+Swamp|@dk
+Tundra|@dd
+Reef|@PJ
+Grove|@A(
+Bookshop|@Cm
+Sweetshop|sweets|@o?
+Blossom|@CZ
+Willow|@f^
+Warren|@Rk
+Cabin|@DQ
+Outback|@df
+Surf|@Yi
+Gale|@Y*
+Playground|play|@L/
+Dunes|@S-
+Paper|@P5
+Tiger|@W9
+Banana|@Zf
+Palace|@Pz
+Rain|@Ro
+Boat|@Cd
+Audio|@wt
+Dream|@Gz
+Moon|@OM
+Green|@J;
+Seed|@TQ
+Coffee|@EX
+Balloon|@lb
+Success|@Vu
+Committee|@xQ
+Football|@r.
+Rhythm|@Se
+Glyph|@x(
+Crypt|@x:
+Myth|@Oj
+Sequoia|@f/
+Facetious|@x]
+Education|@cd
+Eunoia|@x^
+Street|@Vc
+Spring|@U/
+Battle|@B0
+Bright|@C&
+Beauty|@cL
+Curious|@FY
+Precious|@cT
+Gorgeous|@y8
+Classic|@y)
+Elevate|@rh
+Seamless|@y*
+Memory|@SC
+Full|@JS
+Bell|@B/
+Class|@EC
+Jazz|@L8
+Mom|@o)
+Alarm|@Ag
+Civic|@o0
+Radar|@o1
+Degree|@F!
+Misspell|spell|@xR
+Damage|@Fj
+Potato|@Q5
+Rocket|@Sq
+Listen|@M:
+Together|@W.
+Cupcake|@aQ
+Always|@Av
+Canvas|@Dc
+Clock|@EM
+Concert|@Ew
+Global|@Jx
+Grocery|@J]
+Homework|@K$
+Internal|@Ls
+Black|@CO
+Century|@D1
+History|@K3
+Destiny|@ca
+Plane|@Qc
+Garlic|@a0
+Shape|@To
+Write|@ZO
+Adventure|@X>
+Vehicle|@X<
+Tornado|@fY
+Lecture|@Mr
+Badge|@Bl
+Bridge|@C$
+Victory|@YB
+Network|@O4
+Active|@AL
+Hospital|@K-
+Planet|@Qd
+Vendor|@X=
+Warrior|@i^
+Mentor|@i%
+Saturn|@d-
+Boxing|@C0
+Basket|@By
+Carpet|@Dm
+Jacket|@L2
+Melody|@N6
+Dragon|@gd
+Chipmunk|@nG
+Surfing|@ey
+Orange|@Pa
+Tsunami|@e^
+Skating|@eu
+Sidewalk|@yl
+Vintage|@rM
+Chapter|@D!
+Gravity|@J.
+Discover|@GT
+Produce|@RB
+Thorn|@f>
+Lumber|@gD
+Kindle|@2C
+Toucan|@g,
+Nutmeg|@Z*
+Rosemary|@Z.
+Angelfish|@al
+Golden|@ot
+Machine|@NR
+Uniform|@Xx
+Comeback|@e-
+Megaphone|@pV
+Brick|@C#
+Think|@Wq
+Pricey|@mB
+Bookmark|@2O
+Design|@F<
+Radish|@Z2
+Bengal|@wc
+Dandelion|@2S
+Price|@Q.
+Pride|@Q/
+Picture|@QP
+Angel|@q<
+Broken|@C*
+Finger|@Il
+Honest|@K%
+Monkey|@OJ
+Plastic|@Qf
+Aspen|@ft
+Abdomen|@h7
+Rinse|@p*
+Forecast|@I<
+Shore|@T6
+Slope|@UR
+Shine|@Tz
+Export|@H+
+Table|@V@
+Twice|@Xm
+Enlist|@rE
+Bother|@Cu
+Direct|@GO
+Drift|@G1
+Campus|@om
+Anger|@A1
+Credit|@FF
+Tragic|@k!
+Cobalt|@sc
+Waste|@Yf
+While|@Y5
+White|@Y7
+Supernova|@d7
+Aspect|@BE
+Apricot|@Zd
+Tempura|@aD
+Weird|@Yt
+Starfish|@e]
+Seahorse|@ak
+Oregano|@Z+
+Lightning|@fR
+Enjoy|@HX
+Cashew|@Z7
+Umbrella|@j+
+Estuary|@fE
+Donkey|@dC
+Complex|@Eu
+Discovery|@cb
+Vanilla|@Z<
+Comedy|@Ei
+Chemistry|@b3
+Community|@z.
+Chimney|@bo
+Birthday|@CK
+Balcony|@bn
+Botany|@b#
+Battery|@j3
+Starlight|@d6
+Moonbeam|@sC
+Harmonica|@eA
+Professor|@RC
+Alley|@Al
+Anatomy|@b&
+Apology|@A$
+Astronomy|@d%
+Sometimes|@Uq
+Andromeda|@d!
+Evaporate|@fo
+Encourage|@n.
+Cranberry|@Zi
+Raspberry|@Zq
+Sociology|@b8
+Detergent|@mw
+Athlete|@BO
+Popcorn|@aN
+Afternoon|@p=
+Kettle|@L]
+Opinion|@PX
+Prepare|@Q(
+Pressure|@Q+
+Blueberry|@Zg
+Abstract|@h(
+Firefly|@r%
+Equinox|@d(
+Avocado|@Ze
+Uphold|@3V
+Upend|@3W
+Upturn|@3X
+Vista|@3Y
+Abandon|@3d
+Overcome|@3e
+Becoming|@3f
+Overdue|@3g
+Seawater|@3h
+Seafarer|@3i
+Whenever|@3j
+Whatever|@3k
+Valentine|@3l
+Gardening|@3m
+Vegetable|@3n
+Aerospace|@3o
+Australia|@3p
+Attitude|@3q
+Grand Forge|mixed|@q1|12|210`;
 
-// A field is the theme when it is lowercase, the master when it is all-uppercase —
-// masters are always uppercase, themes always lowercase.
+// v71 lever: masters are '@' + 2 base-85 chars (the WORDS index), not the
+// word itself — the 290 master words cost ~1.1 KB as text. A field is the
+// theme when it does not start with '@' (themes are lowercase words); the
+// master field starts with '@' and decodes to WORDS[idx].toUpperCase().
 export const LEVELS = LEVELS_STR.split('\n').filter(Boolean).map((line) => {
   const f = line.split('|');
   const name = f[0];
   let i = 1;
   let theme = name.toLowerCase();
-  if (!/^[A-Z]+$/.test(f[i])) { theme = f[i]; i += 1; }
-  const master = f[i]; i += 1;
+  if (!f[i].startsWith('@')) { theme = f[i]; i += 1; }
+  const tok = f[i]; i += 1;
+  if (tok[0] !== '@' || tok.length !== 3) throw new Error('bad master token: ' + line);
+  const master = WORDS[B85.indexOf(tok[1]) * 85 + B85.indexOf(tok[2])].toUpperCase();
   const goal = f[i] === undefined ? 14 : +f[i]; i += 1;
   const seconds = f[i] === undefined ? 240 : +f[i];
   return { name, theme, goal, seconds, master };
 });
 
 export const MODES = {
-  campaign: { name: 'Campaign', desc: '287 themed levels — forge the goal words before time runs out' },
+  campaign: { name: 'Campaign', desc: '290 themed levels — forge the goal words before time runs out' },
   blitz: { name: 'Blitz', desc: '90 seconds, endless rack — how much can you forge?' },
   zen: { name: 'Zen', desc: 'No timer — forge 15 words at your own pace' },
   daily: { name: 'Daily Forge', desc: "Today's puzzle — one master word, same for everyone" },
 };
 
 
-// Daily Forge master pool as base-85 indices into WORDS (2 chars/word):
-// the 338-word list cost ~2.6 KB as text; the encoded form + decoder is
-// ~0.85 KB and decodes identically (verified deep-compare). Pool +8/version
-// (4 new words + 4 masters, dedupe first): v54 369, v55 377, v56 385,
-// v57 392, v58 400, v59 408, v60 416, v61 424, v62 432, v63 440, v64 448,
-// v65 456, v66 464, v67 472. Dedupe: v54 COBALT was in twice (46, 353 — v52's 'All
-// 354 unique' was wrong; the dedup shifts only doy >= 353 one day
-// earlier); v57 DISCOVERY was already in at 260, so -1. Dec 4 stays HEX,
-// Dec 5 stays HOAX (append only — indices 338/339 unchanged). Suffixes
-// are appended with a replacer function (the v56 $ trap: a plain-string
-// replacement would expand $ sequences in the base-85 suffix). v64 suffix:
-// SEESAW 4684, TOFFEE 4685, STACCATO 4686, DOORBELL 4687, ATHLETE 99,
-// POPCORN 2223, AFTERNOON 3563, KETTLE 1018. v65 suffix: BAYBERRY 4688,
-// ANNATTO 4689, BARBERA 4690, SASKATOON 4691, OPINION 1298, PREPARE 1427,
-// PRESSURE 1430, BLUEBERRY 2157. v66 suffix: ISLET 4692, JUMBO 4693,
-// QUEASY 4694, INSET 4695, ABSTRACT 2872, FIREFLY 3720, EQUINOX 2532,
-// AVOCADO 2155. v67 suffix: UPHOLD 4696, UPEND 4697, UPTURN 4698,
-// VISTA 4699, SHASTA 4700, NAMIB 4701, SPARTA 4702, MEDUSA 4703 (the 8 new
-// words; the first 4 are also the new level masters). v68 suffix: ABANDON 4704,
-// OVERCOME 4705, BECOMING 4706, OVERDUE 4707 (the 4 new words, all new level
-// masters). v69 suffix: SEAWATER 4708, SEAFARER 4709, WHENEVER 4710,
-// WHATEVER 4711 (the 4 new words, all new level masters). v70 suffix: VALENTINE 4712,
-// GARDENING 4713, VEGETABLE 4714 (the 3 new words, all new level masters).
-const DAILY_IDX = 'jEI>jsIvVHFPT<J4P:jSovouFVhajVjWjXAwE$jcjbjUjTjajfrJrKrLrihMrjrkjhjjjiGDjdjejgr/r:jZr;sZsasbscsdsejYhZhLhNhOjGjHiJrmjkU4q5q4q6A(Cmo?CZOMo2O*DtRoWLW9O#Yxj:YiY*L/S-M<SmYhP5ZfPzM3OgW<d+B2RdEPK;C7W+PHAeC!D*I6RJULV/lbEXVuxQr.PEAGSex%x(x*x:OjdPf/x]cdx^b+pPyBVcS]U/WyB0C&YgytcLFYcTy8pCTcy)rhy*SCy+y,y-JSB/ECJGL8J+Vdo)FfQzBjAgo0o1F!xRFjQ5lRd8T=DRD#JBJ!J#QDQiA<CpD0D)D-EIEkOdQ$R&R.SaZrhDCPCXD%D,FAF*GuMZQHQIRuS?TnTqC-ExO/QASJSRX>HePfPsQ^Z$d$oiAVLBLILRLoO?P=NqY/a]bAeWcVcSb,FlH=H^IIJiNjU&XQFcHLJ8RDRHRQU<k0M4OAZ9cKeAeZfnf-D$EpE0RPcbfigFl#eHf>gDkHmEVbg,2CZ*Z.alot2G2H2I2JNRXxe-pV2K2L2M2NC#WqmB2O2P2Q2RF<Z2wc2S2T2U2VQ.Q/QPq<2W2X2Y2ZC*IlK%OJ2a2b2c2dQffth7p*2e2f2g2hI<T6URTz2i2j2k2l2m2n2o2p2q2r2s2tCuGOG1om2u2v2w2xA1FFk!2y2z2021YfY5Y7d722232425BEZdaDYt26272829e]akZ+fR2!2#2$2%HXZ7j+fE2&2(2)2*dCEuZ<2+2,2-2.Eib3z.bo2/2:2;2<CKbnb#j32=2>2?2@d6sChsRC2[2]2^3AAlb&A$d%3B3C3D3EUqd!fon.3F3G3H3IZiZqb8mw3J3K3L3MBOaNp=L]3N3O3P3QPXQ(Q+Zg3R3S3T3Uh(r%d(Ze3V3W3X3Y3Z3a3b3c3d3e3f3g3h3i3j3k3l3m3n';
+// Daily Forge master pool as base-85 indices into WORDS (2 chars/word).
+// Append-only: Dec 4 stays HEX, Dec 5 stays HOAX (indices 338/339
+// unchanged). Dedupe before appending (v54 COBALT was in twice; v57
+// DISCOVERY was already in at 260). Suffixes are appended with a replacer
+// function (the v56 $ trap: a plain-string replacement would expand $
+// sequences in the base-85 suffix). Pool: v54 369 ... v70 483.
+// Suffix history (word indices) lives in devtools/apply-daily-vNN.mjs +
+// logs and in VERIFICATION.md.
+// v71 suffix: AEROSPACE 4715, AUSTRALIA 4716, ATTITUDE 4717 (the 3 new words, all new level masters).
+const DAILY_IDX = 'jEI>jsIvVHFPT<J4P:jSovouFVhajVjWjXAwE$jcjbjUjTjajfrJrKrLrihMrjrkjhjjjiGDjdjejgr/r:jZr;sZsasbscsdsejYhZhLhNhOjGjHiJrmjkU4q5q4q6A(Cmo?CZOMo2O*DtRoWLW9O#Yxj:YiY*L/S-M<SmYhP5ZfPzM3OgW<d+B2RdEPK;C7W+PHAeC!D*I6RJULV/lbEXVuxQr.PEAGSex%x(x*x:OjdPf/x]cdx^b+pPyBVcS]U/WyB0C&YgytcLFYcTy8pCTcy)rhy*SCy+y,y-JSB/ECJGL8J+Vdo)FfQzBjAgo0o1F!xRFjQ5lRd8T=DRD#JBJ!J#QDQiA<CpD0D)D-EIEkOdQ$R&R.SaZrhDCPCXD%D,FAF*GuMZQHQIRuS?TnTqC-ExO/QASJSRX>HePfPsQ^Z$d$oiAVLBLILRLoO?P=NqY/a]bAeWcVcSb,FlH=H^IIJiNjU&XQFcHLJ8RDRHRQU<k0M4OAZ9cKeAeZfnf-D$EpE0RPcbfigFl#eHf>gDkHmEVbg,2CZ*Z.alot2G2H2I2JNRXxe-pV2K2L2M2NC#WqmB2O2P2Q2RF<Z2wc2S2T2U2VQ.Q/QPq<2W2X2Y2ZC*IlK%OJ2a2b2c2dQffth7p*2e2f2g2hI<T6URTz2i2j2k2l2m2n2o2p2q2r2s2tCuGOG1om2u2v2w2xA1FFk!2y2z2021YfY5Y7d722232425BEZdaDYt26272829e]akZ+fR2!2#2$2%HXZ7j+fE2&2(2)2*dCEuZ<2+2,2-2.Eib3z.bo2/2:2;2<CKbnb#j32=2>2?2@d6sChsRC2[2]2^3AAlb&A$d%3B3C3D3EUqd!fon.3F3G3H3IZiZqb8mw3J3K3L3MBOaNp=L]3N3O3P3QPXQ(Q+Zg3R3S3T3Uh(r%d(Ze3V3W3X3Y3Z3a3b3c3d3e3f3g3h3i3j3k3l3m3n3o3p3q';
 export const DAILY_MASTERS = DAILY_IDX.match(/../g).map((t) => WORDS[B85.indexOf(t[0]) * 85 + B85.indexOf(t[1])].toUpperCase());
 export const DAILY_GOAL = 8;
 export const DAILY_SECONDS = 150;

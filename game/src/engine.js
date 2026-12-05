@@ -50,7 +50,7 @@ export function saveSave(save) {
 // one string now — verified deep-compare identical, same key order.
 // v65: 75 keys — 'three-pairs' joins after 'two-pairs'.
 // v67: 77 keys — 'knolls' joins after 'dales'.)
-const STAT_ZERO = 'themeWords links loops doubles mirrors echoes anagrams ladders nests fuses stairs slides peaks valleys waves weaves duets unisons twins drys quintets clusters choirs bookends tails sandwiches edges gaps bridges trios stumbles dips quads spans leaps vaults troughs crests ravines ranges strides bounds reaches stretches decades elevens dozens bakers fortnights quarters sweets seventeens eighteens nineteens twenties twentyones twentytwos twentythrees twentyfours pentas gap6s gap7s triples two-pairs three-pairs dales knolls zigzags slaloms switchbacks maxChainCombo moltenCount misses consecMisses moltenWords startTime lastForgeAt'.split(' ');
+const STAT_ZERO = 'themeWords links loops doubles mirrors echoes anagrams ladders nests fuses stairs slides peaks valleys waves weaves duets unisons twins drys quintets clusters choirs bookends tails sandwiches edges gaps bridges trios stumbles dips quads spans leaps vaults troughs crests ravines ranges strides bounds reaches stretches decades elevens dozens bakers fortnights quarters sweets seventeens eighteens nineteens twenties twentyones twentytwos twentythrees twentyfours pentas gap6s gap7s triples two-pairs three-pairs dales knolls zigzags slaloms switchbacks auroras maxChainCombo moltenCount misses consecMisses moltenWords startTime lastForgeAt'.split(' ');
 function freshStats() {
   return { forged: 0, bestWord: '', bestWordScore: 0, ...Object.fromEntries(STAT_ZERO.map((k) => [k, 0])), forgeTimes: [] };
 }
@@ -312,7 +312,7 @@ export function forgeWord(engine) {
   // checked in node against the STAT_ZERO key BEFORE the play-test (v56
   // lesson); v65: pluralKey('THREE-PAIR') === 'three-pairs'; v68:
   // pluralKey('ZIGZAG') === 'zigzags'; v69: pluralKey('SLALOM') === 'slaloms';
-  // v70: pluralKey('SWITCHBACK') === 'switchbacks'.
+  // v70: pluralKey('SWITCHBACK') === 'switchbacks'; v71: pluralKey('AURORA') === 'auroras'.
   const ALLEY = { DOUBLE: 'double-trouble', MIRROR: 'hall-of-mirrors', ECHO: 'echo-chamber' };
   const pluralKey = (n) => { const s = n.toLowerCase(); if (s === 'twenty') return 'twenties'; return s.endsWith('ch') || s === 'echo' ? `${s}es` : `${s}s`; };
   for (const [hit, name] of MECH) {
