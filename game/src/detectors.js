@@ -385,9 +385,23 @@ export function isAriaWord(word) {
   return v * 2 > word.length;
 }
 
+// ING — the word ends in -ING (GUIDING, GLIDING, GROWING). The SUFFIX
+// mechanic: the first suffix family member (the -ING ending is the most
+// common English verb ending, and -ING words are the game's action words).
+// It meets 35 of the 64 other mechanics and never meets MIRROR, STAIR,
+// SLIDE, VALLEY, WEAVE, TWIN, DRY, QUINTET, TAIL, STUMBLE, GAP6, TROUGH,
+// RANGE, REACH, DECADE, FORTNIGHT, QUARTER, SEVENTEEN, EIGHTEEN, NINETEEN,
+// TWENTY, TWENTYONE, TWENTYTWO, TWENTYTHREE, TWENTYFOUR, DALE, SLALOM,
+// AURORA or ARIA (engine-counted on the v73 dict; the v73 probe and census).
+// GUIDING itself ends in -ING (and is a DUET, BOOKEND, SANDWICH, PENTA,
+// CREST and TWO-PAIR word).
+export function isIngWord(word) {
+  return word.length >= 4 && word.endsWith('ING');
+}
+
 // The intrinsic (no-earlier-word) mechanic tags, in display order, shared by
 // the preview line and the chain panel so the two can never drift apart.
-export const TAGFNS = [[isDoubleWord, 'DOUBLE'], [isMirrorWord, 'MIRROR'], [isStairWord, 'STAIR'], [isSlideWord, 'SLIDE'], [isPeakWord, 'PEAK'], [isValleyWord, 'VALLEY'], [isWaveWord, 'WAVE'], [isWeaveWord, 'WEAVE'], [isDuetWord, 'DUET'], [isUnisonWord, 'UNISON'], [isTwinWord, 'TWIN'], [isDryWord, 'DRY'], [isQuintetWord, 'QUINTET'], [isClusterWord, 'CLUSTER'], [isChoirWord, 'CHOIR'], [isBookendWord, 'BOOKEND'], [isTailWord, 'TAIL'], [isSandwichWord, 'SANDWICH'], [isEdgeWord, 'EDGE'], [isGapWord, 'GAP'], [isBridgeWord, 'BRIDGE'], [isTrioWord, 'TRIO'], [isStumbleWord, 'STUMBLE'], [isDipWord, 'DIP'], [isQuadWord, 'QUAD'], [isPentaWord, 'PENTA'], [isGapSixWord, 'GAP6'], [isGapSevenWord, 'GAP7'], [isSpanWord, 'SPAN'], [isLeapWord, 'LEAP'], [isVaultWord, 'VAULT'], [isTroughWord, 'TROUGH'], [isCrestWord, 'CREST'], [isRavineWord, 'RAVINE'], [isRangeWord, 'RANGE'], [isStrideWord, 'STRIDE'], [isBoundWord, 'BOUND'], [isReachWord, 'REACH'], [isStretchWord, 'STRETCH'], [isDecadeWord, 'DECADE'], [isElevenWord, 'ELEVEN'], [isDozenWord, 'DOZEN'], [isBakerWord, 'BAKER'], [isFortnightWord, 'FORTNIGHT'], [isQuarterWord, 'QUARTER'], [isSweetWord, 'SWEET'], [isSeventeenWord, 'SEVENTEEN'], [isEighteenWord, 'EIGHTEEN'], [isNineteenWord, 'NINETEEN'], [isTwentyWord, 'TWENTY'], [isTwentyoneWord, 'TWENTYONE'], [isTwentytwoWord, 'TWENTYTWO'], [isTwentythreeWord, 'TWENTYTHREE'], [isTwentyfourWord, 'TWENTYFOUR'], [isTripleWord, 'TRIPLE'], [isTwoPairWord, 'TWO-PAIR'], [isThreePairWord, 'THREE-PAIR'], [isDaleWord, 'DALE'], [isKnollWord, 'KNOLL'], [isZigzagWord, 'ZIGZAG'], [isSlalomWord, 'SLALOM'], [isSwitchbackWord, 'SWITCHBACK'], [isAuroraWord, 'AURORA'], [isAriaWord, 'ARIA']];
+export const TAGFNS = [[isDoubleWord, 'DOUBLE'], [isMirrorWord, 'MIRROR'], [isStairWord, 'STAIR'], [isSlideWord, 'SLIDE'], [isPeakWord, 'PEAK'], [isValleyWord, 'VALLEY'], [isWaveWord, 'WAVE'], [isWeaveWord, 'WEAVE'], [isDuetWord, 'DUET'], [isUnisonWord, 'UNISON'], [isTwinWord, 'TWIN'], [isDryWord, 'DRY'], [isQuintetWord, 'QUINTET'], [isClusterWord, 'CLUSTER'], [isChoirWord, 'CHOIR'], [isBookendWord, 'BOOKEND'], [isTailWord, 'TAIL'], [isSandwichWord, 'SANDWICH'], [isEdgeWord, 'EDGE'], [isGapWord, 'GAP'], [isBridgeWord, 'BRIDGE'], [isTrioWord, 'TRIO'], [isStumbleWord, 'STUMBLE'], [isDipWord, 'DIP'], [isQuadWord, 'QUAD'], [isPentaWord, 'PENTA'], [isGapSixWord, 'GAP6'], [isGapSevenWord, 'GAP7'], [isSpanWord, 'SPAN'], [isLeapWord, 'LEAP'], [isVaultWord, 'VAULT'], [isTroughWord, 'TROUGH'], [isCrestWord, 'CREST'], [isRavineWord, 'RAVINE'], [isRangeWord, 'RANGE'], [isStrideWord, 'STRIDE'], [isBoundWord, 'BOUND'], [isReachWord, 'REACH'], [isStretchWord, 'STRETCH'], [isDecadeWord, 'DECADE'], [isElevenWord, 'ELEVEN'], [isDozenWord, 'DOZEN'], [isBakerWord, 'BAKER'], [isFortnightWord, 'FORTNIGHT'], [isQuarterWord, 'QUARTER'], [isSweetWord, 'SWEET'], [isSeventeenWord, 'SEVENTEEN'], [isEighteenWord, 'EIGHTEEN'], [isNineteenWord, 'NINETEEN'], [isTwentyWord, 'TWENTY'], [isTwentyoneWord, 'TWENTYONE'], [isTwentytwoWord, 'TWENTYTWO'], [isTwentythreeWord, 'TWENTYTHREE'], [isTwentyfourWord, 'TWENTYFOUR'], [isTripleWord, 'TRIPLE'], [isTwoPairWord, 'TWO-PAIR'], [isThreePairWord, 'THREE-PAIR'], [isDaleWord, 'DALE'], [isKnollWord, 'KNOLL'], [isZigzagWord, 'ZIGZAG'], [isSlalomWord, 'SLALOM'], [isSwitchbackWord, 'SWITCHBACK'], [isAuroraWord, 'AURORA'], [isAriaWord, 'ARIA'], [isIngWord, 'ING']];
 export function intrinsicTags(word) {
   const tags = [];
   for (const [fn, name] of TAGFNS) if (fn(word)) tags.push(name);
