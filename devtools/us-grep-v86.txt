@@ -1,0 +1,13 @@
+CURIOUS: README 2 | playtest 12
+OCTOPUS: README 0 | playtest 2
+SERIOUS: README 0 | playtest 1
+PRECIOUS: README 1 | playtest 7
+WALRUS: README 0 | playtest 2
+VENUS: README 0 | playtest 1
+ANXIOUS: README 1 | playtest 7
+CAMPUS: README 2 | playtest 11
+DELICIOUS: README 0 | playtest 1
+FACETIOUS: README 4 | playtest 23
+GORGEOUS: README 2 | playtest 13
+STUDIOUS: README 5 | playtest 15
+LOTUS: README 0 | playtest 1
