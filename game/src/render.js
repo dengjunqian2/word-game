@@ -137,7 +137,7 @@ function drawTitle(ctx, engine) {
   text(ctx, 'Every word must carry the Anchor — and hands its last letter on to the next word.', W / 2, 248, 17, COLORS.dim, 'center');
 
   const items = [
-    { label: 'CAMPAIGN', sub: '302 themed levels — forge the goal before time runs out', action: 'menu-campaign' },
+    { label: 'CAMPAIGN', sub: '335 themed levels — forge the goal before time runs out', action: 'menu-campaign' },
     { label: 'BLITZ', sub: '90 seconds, endless rack — how much can you forge?', action: 'menu-blitz' },
     { label: 'ZEN', sub: 'No timer — forge 15 words at your own pace', action: 'menu-zen' },
     { label: 'DAILY FORGE', sub: "Today's puzzle — one master word, same for everyone", action: 'menu-daily' },
@@ -196,7 +196,9 @@ CHOIR|with three or more vowels in a row|BEAUTIFUL, PRECIOUS, QUEUE
 BOOKEND|that starts and ends with the same letter|TENANT, CLASSIC, SUCCESS|; a LOOP is always a BOOKEND too.
 AURORA|that starts and ends with a vowel|ABLE, ABOVE, AURORA
 ARIA|with more vowels than consonants|AERIE, AUREOLE, AEROSOL
-ING / ER|that ends in -ING or -ER|GUIDING, GLIDING, GROWING / REDIVIDER, REVIVER, REPAPER
+ING / ER / ED / LY / AGE / IC|that ends in -ING, -ER, -ED, -LY, -AGE or -IC|GUIDING / REDIVIDER / DEIFIED / ACTUALLY / AVERAGE / TECTONIC
+EST / INE / OR / AR|that ends in -EST, -INE, -OR or -AR|TEMPEST / EXAMINE / ROTATOR / RACECAR
+AL / ET / US|that ends in -AL, -ET or -US|REHEARSAL / TREBUCHET / CALCULUS
 TAIL|that ends in a doubled letter|FULL, BELL, CLASS, FREE, JAZZ
 SANDWICH|with a letter wrapped around another|MOM, BABY, ALARM
 EDGE|whose first and last letters sit next to each other in the alphabet|CAB, BANANA, CLOUD
@@ -253,15 +255,17 @@ function drawHowto(ctx, engine) {
     'DAILY FORGE — one puzzle a day, the same master word for everyone. Come back tomorrow for a new one.',
   ];
   lines.forEach((line, i) => {
-    // (How-to leading: 77 lines at 7.9px, DAILY baseline 130 + 76 x 7.9 =
-    // 730.4, BACK top 744 — ~4px clear, pixel-measured on the saved JPEG.
+    // (How-to leading: 79 lines at 7.7px, DAILY baseline 130 + 78 x 7.7 =
+    // 730.6, BACK top 744 — ~4px clear, pixel-measured on the saved JPEG.
     // Step lever: 8.35→8.2 (v68), 8.2→8.1 (v71), 8.1→8.0 (v72), 8.0→7.9
-    // (v73) — each new bullet costs 0.1px; merged bullets (DALE/KNOLL,
-    // ZIGZAG/SLALOM, TROUGH/CREST) cost nothing. Count the lines array (77
-    // entries), never a claimed count: the header is a separate fillText,
-    // not in the array.)
+    // (v73), 7.9→7.8 (v82), 7.8→7.7 (v86 — suffix row splits in two, +1 line; 79 x 7.7 keeps DAILY at 730.6) — each new bullet costs 0.1px; merged bullets
+    // (DALE/KNOLL, ZIGZAG/SLALOM, TROUGH/CREST) cost nothing. v82 splits
+    // the suffix row in two (ING–IC / EST–OR): the single row would have
+    // clipped ROTATOR mid-word — v81's row already clipped its "pays ×1.5."
+    // tail at the right edge. v86 splits the EST–ET row in two (EST/INE/OR/AR + AL/ET/US): the single row would have ended x=1242.7, 52.7px past the ~1190 margin. Count the lines array (79 entries), never a
+    // claimed count: the header is a separate fillText, not in the array.)
     const big = line.startsWith('•') || line.startsWith('THE') || line.startsWith('SCORING') || line.startsWith('CONTROLS') || line.startsWith('DAILY');
-    text(ctx, line, 90, 130 + i * 7.9, big ? 12.5 : 12, COLORS.ink, 'left', big ? 'bold' : '');
+    text(ctx, line, 90, 130 + i * 7.7, big ? 12.5 : 12, COLORS.ink, 'left', big ? 'bold' : '');
   });
 
 
@@ -288,9 +292,9 @@ function drawLevels(ctx, engine) {
   drawFrame(ctx, engine);
   text(ctx, 'CHOOSE A LEVEL', W / 2, 62, 40, COLORS.gold, 'center', 'bold', 'Georgia, serif');
   text(ctx, 'Forge the goal words before time runs out — or forge the Master Word to finish at once.', W / 2, 88, 17, COLORS.dim, 'center');
-  const cols = 10;
-  const cw = 118;
-  const ch = 20; // 31 rows for 302 levels: last row 2 cards (301-302), bottoms 714, BACK at 750 (top edge 749, 35px clear, pixel-measured); ch 20 (v69: 23→22; v71: 22 holds for 290; v72: 22→21 — the 30th row needs 21px; v75: 21→20 — the 31st row needs 20px. The 5th text line already overflows the card by 4px at ch 21; 20px costs 1px more of the same dense rendering.)
+  const cols = 11;
+  const cw = 110;
+  const ch = 20; // v85 reflow: 11 cols x 110px, x0 5, 31 rows for 335 levels: last row 5 cards (331-335), bottoms 714, BACK top 769 (55px clear, pixel-measured); capacity 34 rows = 374 levels. 33 rows for 329 levels (v84): last row 9 cards (321-329), bottoms 754, BACK top 769 (15px clear); v82's "324th level needs a reflow" warning was a miscount — 33 rows hold up to 330 levels, the 34th row starts at level 331; ch history in VERIFICATION.md.
   const gapX = 6;
   const gapY = 0;
   const x0 = (W - (cols * cw + (cols - 1) * gapX)) / 2;
@@ -316,7 +320,7 @@ function drawLevels(ctx, engine) {
     text(ctx, best > 0 ? `Best ${best}` : 'Not played yet', x + 14, y + 25, 9, COLORS.dim, 'left');
     rects.push({ x, y, w: cw, h: ch, action: `level-${i}` });
   });
-  button(ctx, W / 2 - 130, 750, 260, 44, 'BACK  (ESC)', '', { action: 'levels-back', size: 18 });
+  button(ctx, W / 2 - 130, 770, 260, 28, 'BACK  (ESC)', '', { action: 'levels-back', size: 18 });
 }
 
 
@@ -610,14 +614,9 @@ function drawStats(ctx, engine, title, lines, buttons) {
   drawFrame(ctx, engine);
   text(ctx, title, W / 2, 130, 44, COLORS.gold, 'center', 'bold', 'Georgia, serif');
   lines.forEach((line, i) => {
-    // Stat lines at 9px (was 10px, was 11px, was 12px): with 84 keys the three lines
-    // total ~3920px at 12px, so a balanced layout would sit ~9px from the
-    // edge at 11px once Three-Pairs joins line C; 10px restores ~50px
-    // margins. v70: Switchbacks joins line C (TAGFNS order) — at 10px the
-    // line would run to the edge (v69 margins were 38px; the new label costs
-    // ~75px), so the lines drop to 9px, which buys back ~10% of each line's
-    // width. Measured with the staged stats before the change: A 1240.9 /
-    // B 1238.1 / C 1251.2 at 12px, " · Gap7s 0" 56.0px.
+    // Stat lines at 9px (was 10px, 11px, 12px): with 84+ keys the three lines
+    // total ~3920px at 12px; 9px keeps the margins. v70 lever; full history
+    // (margins per version, moves per version) lives in VERIFICATION.md.
     text(ctx, line, W / 2, 200 + i * 28, i >= 2 ? 9 : 20, i === 0 ? COLORS.ink : COLORS.dim, 'center', i === 0 ? 'bold' : '');
   });
   let badgeRows = 0;
@@ -651,9 +650,9 @@ function drawStats(ctx, engine, title, lines, buttons) {
 // so the two can never drift apart. (Dossier lever: the lines were copied,
 // then table-driven — every label's key is its lowercase, except Theme.)
 const STATGROUPS = [
-  'Theme Links Loops Doubles Mirrors Unisons Twins Quintets Clusters Choirs Crests Ravines Ranges Misses Ladders Dozens Fuses Leaps Vaults Nests Twentyfours Triples Drys Three-Pairs Dales Knolls Ings', // line A — v67: Drys moves here from C (line C was tightest at 32px); v69: Three-Pairs moves here from C to make room for Slaloms; v73: Dales moves here from C to make room for Ings; v74: Knolls moves here from C to make room for Ascents; v75: Ings moves here from C to make room for Ers
-  'Fortnights Quarters Sweets Seventeens Eighteens Nineteens Bakers Bookends Tails Sandwiches Edges Gaps Bridges Trios Stumbles Dips Quads Pentas Gap6s Gap7s Spans Troughs', // line B — v67: Troughs moves here from C
-  'Stairs Slides Peaks Valleys Waves Weaves Duets Echoes Anagrams Strides Bounds Reaches Stretches Decades Elevens Twenties Twentyones Twentytwos Two-Pairs Zigzags Slaloms Switchbacks Auroras Arias Ascents Ers', // line C — v68: Zigzags joins after Knolls (TAGFNS order); the line is centred, so the extra label costs ~35px a side (56px margins → ~21px, pixel-measured); v69: Slaloms joins after Zigzags, paid by moving Three-Pairs to line A (margins back to ~40px, pixel-measured); v70: Switchbacks joins after Slaloms, paid by the 9px stat-line lever (see drawStats); v71: Auroras joins after Switchbacks (TAGFNS order), no re-balance — margins were 65px; v72: Arias joins after Auroras (TAGFNS order), no re-balance — margins were 42px; v73: Ings joins after Arias (TAGFNS order), paid by moving Dales to line A (margins were 24px); v74: Ascents joins after Ings (TAGFNS order), paid by moving Knolls to line A (margins were 27px); v75: Ers joins after Ascents (TAGFNS order), paid by moving Ings to line A (margins were 23px)
+  'Theme Links Loops Doubles Mirrors Unisons Twins Quintets Clusters Choirs Crests Ravines Ranges Misses Ladders Dozens Fuses Leaps Vaults Nests Twentyfours Triples Drys Three-Pairs Dales Knolls Ings Two-Pairs', // line A — v77: Two-Pairs moves here from C to make room for Lys (line C margins were 9px); earlier moves (Drys, Three-Pairs, Dales, Knolls, Ings) in VERIFICATION.md
+  'Fortnights Quarters Sweets Seventeens Eighteens Nineteens Bakers Bookends Tails Sandwiches Edges Gaps Bridges Trios Stumbles Dips Quads Pentas Gap6s Gap7s Spans Troughs Ages Ics Ests Ines Ors Ars Als Ets', // line B — v85: Ets joins after Als (B margins were 23/23 in v84, room to spare); v84: Als joins after Ars (B margins were 37/37 in v83, room to spare); v83: Ars joins after Ors (B margins were 52/52 in v82, room to spare); v82: Ors joins after Ines (B margins were 67/67 in v81, room to spare); v81: Ines joins after Ests (B margins were 83/83 in v80, room to spare); v80: Ests joins after Ics (B margins were 100/99 in v79, room to spare); v79: Ics joins after Ages (B margins were 113px in v78, room to spare); v78: Ages joins after Troughs, moved from C (C margins were 5px with Ages here); v67: Troughs moves here from C
+  'Stairs Slides Peaks Valleys Waves Weaves Duets Echoes Anagrams Strides Bounds Reaches Stretches Decades Elevens Twenties Twentyones Twentytwos Zigzags Slaloms Switchbacks Auroras Arias Ascents Ers Eds Lys Uss', // line C — v86: Uss joins after Lys (C margins were 23/22 in v85; B at 9/9 cannot take it — measured -6.5px CLIPPED; C goes to ~7/7; C already carries the ER/ED/LY suffix labels); v78: Ages moves to line B (C margins 5/4px with it, v77 was 23/22); earlier history in VERIFICATION.md
 ];
 function statLines(s) {
   return STATGROUPS.map((g) => g.split(' ').map((l) => `${l} ${s[l === 'Theme' ? 'themeWords' : l.toLowerCase()]}`).join(' · '));

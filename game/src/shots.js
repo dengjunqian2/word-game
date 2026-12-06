@@ -22,38 +22,40 @@ export function stageShot(name, engine) {
     return { screen: SCREEN_HOWTO };
   }
   if (name === 'end') {
-    startRound(engine, 'campaign', 301);  // Grand Forge, level 302
+    startRound(engine, 'campaign', 334);  // Grand Forge, level 335
     const round = engine.round;
     round.chain = ['CAT', 'TIGER', 'RAIN', 'NIGHT', 'LETTER', 'REED', 'DOOR', 'ROOD', 'DREAM', 'MADAM', 'MEAD', 'DAME', 'EAT', 'EDUCATION', 'QUAINT', 'TRYST', 'COMMITTEE', 'TEN', 'ANT', 'TENANT', 'WORDSMITH'];
     round.timeLeft = 41;
     round.over = true;
     round.won = true;
-    engine.score = 1770; // v75: 1739 -> 1770 — TIGER (26 -> 39) and LETTER
-    // (37 -> 55) are ER words now (engine-audited; forge-v75.mjs §4 prints
-    // the staged ers, expect TIGER, LETTER); v74: unchanged at 1739 — no
-    // staged-chain word is an ASCENT word (engine-audited; forge-v74.mjs
-    // §4 prints the staged ascents, expect none); v73: unchanged at 1739
-    // — no staged-chain word is an ING word (engine-audited), so the sum of
-    // the 21 chain words' neutral singles is the same as v72; v72: EAT
-    // (15 -> 23) and EDUCATION (115 -> 173) are ARIA words now (each x1.5),
-    // so the staged total moves 1673 -> 1739 (+66); v70: EDUCATION and
-    // WORDSMITH are SWITCHBACKs now (+38 each: 77 -> 115), so the staged
-    // total moves 1597 -> 1673; v69: unchanged at 1597 — no staged-chain
-    // word was a SLALOM (engine-audited), so the sum of the 21 chain words'
-    // neutral singles, engine-computed, per-word rounded (LETTER 37, MADAM
-    // 333, COMMITTEE 406, TENANT 66 — the four TWO-PAIR words; COMMITTEE is
-    // the one THREE-PAIR word and its neutral single rises 271 -> 406, the
-    // v64 LINK value).
-    // The v65 literal 1530 no longer reproduces: DREAM (23 -> 35) and
-    // QUAINT (110 -> 165) each gained DALE in v66 (+12 +55 = +67).
-    // The neutral replay runs in School (level 7) — forging the chain in
-    // the Grand Forge level gives LETTER a THEME x1.5 (THEMES_ARR[301]
-    // is the shared 'mixed' list and contains LETTER) and WORDSMITH its
-    // +500 master bonus, totalling 2298; the School replay is the
-    // reproducible method and gives 1770 exactly (neutral anchor = w[1]
-    // for each word).
-    // One literal, not one assignment per stat (dossier lever: the 47
-    // assignments cost ~1.4 KB of dossier text; the values are identical).
+    engine.score = 1794; // Sum of the 21 chain words' neutral singles,
+    // engine-computed, per-word rounded (LETTER 37, MADAM 333, COMMITTEE
+    // 406, TENANT 66 — the four TWO-PAIR words; COMMITTEE is the one
+    // THREE-PAIR word). v76: 1770 -> 1782 — REED (24 -> 36) is an ED word
+    // now (engine-audited; forge-v76.mjs §4 prints the staged eds, expect
+    // REED). v77: unchanged at 1782 — no LY word in the staged chain
+    // (engine-audited; forge-v77.mjs §4 prints the staged lys, expect none).
+    // v78: unchanged at 1782 — no AGE word in the staged chain
+    // (engine-audited; forge-v78.mjs §4 prints the staged ages, expect none).
+    // v79: unchanged at 1782 — no IC word in the staged chain
+    // (engine-audited; forge-v79.mjs §4 prints the staged ics, expect none).
+    // v80: unchanged at 1782 — no EST word in the staged chain
+    // (engine-audited; forge-v80.mjs §4 prints the staged ests, expect none).
+    // v81: unchanged at 1782 — no INE word in the staged chain
+    // (engine-audited; forge-v81.mjs §4 prints the staged ines, expect none).
+    // v82: 1782 -> 1794 — DOOR (24 -> 36) is an OR word now
+    // (engine-audited; forge-v82.mjs §4 prints the staged ors, expect DOOR).
+    // v83: unchanged at 1794 — no AR word in the staged chain
+    // (engine-audited; forge-v83.mjs §4 prints the staged ars, expect none).
+    // v84: unchanged at 1794 — no AL word in the staged chain
+    // (engine-audited; forge-v84.mjs §4 prints the staged als, expect none).
+    // v85: unchanged at 1794 — no ET word in the staged chain
+    // (engine-audited; forge-v85.mjs §4 prints the staged ets, expect none).
+    // Reproduce by forging the chain in School (level 7), neutral anchor =
+    // w[1] for each word; the Grand Forge replay gives 2322 (LETTER THEME
+    // x1.5 + WORDSMITH +500).
+    // One literal, not one assignment per stat (the 47 assignments cost
+    // ~1.4 KB of dossier text; the values are identical).
     Object.assign(engine.stats, {
       forged: 21, links: 13, loops: 3, doubles: 5, mirrors: 1, echoes: 1,
       anagrams: 1, ladders: 1, nests: 2, fuses: 1, stairs: 2, slides: 2,
@@ -74,6 +76,16 @@ export function stageShot(name, engine) {
       switchbacks: 2, // EDUCATION and WORDSMITH are SWITCHBACK words (engine-audited; VALENTINE, GARDENING, VEGETABLE are the new level masters, none is in the staged chain)
       arias: 2, // EAT and EDUCATION are ARIA words (engine-audited)
       ers: 2, // TIGER and LETTER are ER words (engine-audited)
+      eds: 1, // REED is an ED word (engine-audited)
+      lys: 0, // no LY word in the staged chain (engine-audited)
+      ages: 0, // no AGE word in the staged chain (engine-audited)
+      ics: 0, // no IC word in the staged chain (engine-audited)
+      ests: 0, // no EST word in the staged chain (engine-audited)
+      ines: 0, // no INE word in the staged chain (engine-audited)
+      ors: 1, // DOOR is an OR word (engine-audited)
+      ars: 0, // no AR word in the staged chain (engine-audited)
+      als: 0, // no AL word in the staged chain (engine-audited)
+      ets: 0, // no ET word in the staged chain (engine-audited)
       maxChainCombo: 8, bestWord: 'WORDSMITH', bestWordScore: 673, // v70: WORDSMITH's Grand Forge master rises 615 -> 673 (SWITCHBACK x1.5 on the 115 neutral single + 500; anchor W = master[0], LINK applies)
       themeWords: 1, misses: 1,
     });
