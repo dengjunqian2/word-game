@@ -1,0 +1,3 @@
+L382 CROSSBAR: A word where **a letter repeats with exactly five letters between it** — ROSEMARY, COMEBACK, STARFISH — is a **PENTA** (×1.5). One letter repeats with five letters between it: the same letter on both sides of five letter
+L459 DREAR: A word whose **first and last letters are exactly fourteen steps apart in the alphabet** — FORECAST, SHORE, SLOPE — is a **FORTNIGHT** (×1.5). The two ends of the word are fourteen steps apart: F and T, S and E, S and E 
+L461 COSTAR: A word whose **first and last letters are exactly fifteen steps apart in the alphabet** — EXPORT, TABLE, TWICE — is a **QUARTER** (×1.5). The two ends of the word are fifteen steps apart: E and T, T and E, T and E — four
