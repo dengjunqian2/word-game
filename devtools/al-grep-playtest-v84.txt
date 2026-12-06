@@ -1,0 +1,151 @@
+ACTUAL :: L1285 :: check('level 305 master is ACTUALLY', content.level305master === 'ACTUALLY', content.level305master);
+ACTUAL :: L13185 :: // LY: a word that ends in -LY (ACTUALLY, WOOLLY, LOUDLY).
+ACTUAL :: L13188 :: // ACTUALLY (anchor A) is a LINK, a DOUBLE, a DUET, a CLUSTER, a TRIO, a
+ACTUAL :: L13199 :: e.round.rack = 'ACTUALLY'.split('').map((letter) => ({ letter, used: false }));
+ACTUAL :: L13202 :: for (const ch of 'ACTUALLY') await page.keyboard.press(ch);
+ACTUAL :: L13207 :: check('ACTUALLY forges for 729 (LINK+DOUBLE+DUET+CLUSTER+TRIO+STUMBLE+TWENTYFOUR+TWO-PAIR+LY)', actuallyState.includes('Score 729') && actuallyState.includes('A
+ACTUAL :: L13212 :: check('ACTUALLY counts one LY', actuallyInfo.lys === 1, 'lys=' + actuallyInfo.lys);
+ACTUAL :: L13245 :: // LY alley: ACTUALLY -> FIREFLY -> WOOLLY in the School round
+ACTUAL :: L13246 :: // (anchor A, then Y after ACTUALLY ends in Y, then Y again after
+ACTUAL :: L13247 :: // FIREFLY ends in Y). Only ACTUALLY is a LINK — FIREFLY and WOOLLY
+ACTUAL :: L13258 :: e.round.rack = 'ACTUALLY'.split('').map((letter) => ({ letter, used: false }));
+ACTUAL :: L13261 :: for (const ch of 'ACTUALLY') await page.keyboard.press(ch);
+ACTUAL :: L13266 :: check('ly alley ACTUALLY (score 729)', lyAlleyActuallyState.includes('Score 729') && lyAlleyActuallyState.includes('ACTUALLY forged!'), lyAlleyActuallyState);
+ACTUAL :: L13296 :: // LY masters: ACTUALLY 1593, WOOLLY 1336, LOUDLY 1057
+ACTUAL :: L13299 :: // LY, on top of the +500 master bonus. ACTUALLY is a MASTER, a THEME,
+ACTUAL :: L13312 :: for (const ch of 'ACTUALLY') await page.keyboard.press(ch);
+ACTUAL :: L13317 :: check('ACTUALLY master ends the level (level-done)', actuallyMasterState.includes('level-done'), actuallyMasterState);
+ACTUAL :: L13319 :: check('ACTUALLY master pays 1593', actuallyMasterScore === 1593, 'score=' + actuallyMasterScore);
+ACTUAL :: L14513 :: check('daily master is one of the five hundred and twenty-three', ['EMBER', 'FORGE', 'ANVIL', 'FLAME', 'STEEL', 'CROWN', 'SILVER', 'GOLD', 'PEARL', 'RUBY', 'COP
+ANIMAL :: L6272 :: // flat step (ANCIENT, ANIMAL, APOLOGY, AUGUST) pays ×1.5. The
+BENGAL :: L1079 :: check('level 186 master is BENGAL', content.level186master === 'BENGAL', content.level186master);
+BENGAL :: L7116 :: // apart in the alphabet (DESIGN, RADISH, BENGAL) pays ×1.5 — the eleventh
+BENGAL :: L7119 :: // DECADEs, 3 of them bare (DESIGN, RADISH, BENGAL). DESIGN (anchor D) is
+BENGAL :: L7122 :: // x1.5 decade = 33. BENGAL (anchor B) is a bare DECADE: 9 base
+BENGAL :: L7167 :: e.round.rack = 'BENGALXQZ'.split('').map((letter) => ({ letter, used: false }));
+BENGAL :: L7170 :: for (const ch of 'BENGAL') await page.keyboard.press(ch);
+BENGAL :: L7175 :: check('BENGAL forges for 44 (LINK+DECADE+DALE)', bengalState.includes('Score 44') && bengalState.includes('BENGAL forged!'), bengalState);
+BENGAL :: L7302 :: // DECADE masters: DESIGN 539, RADISH 549, BENGAL 544, DANDELION 659 —
+BENGAL :: L7305 :: // DECADE, on top of the +500 master bonus. DESIGN, RADISH and BENGAL
+BENGAL :: L7340 :: for (const ch of 'BENGAL') await page.keyboard.press(ch);
+BENGAL :: L7345 :: check('BENGAL master ends the level (level-done)', bengalMasterState.includes('level-done'), bengalMasterState);
+BENGAL :: L7347 :: check('BENGAL master pays 566', bengalMasterScore === 566, 'score=' + bengalMasterScore);
+BENGAL :: L14452 :: // 615 -> 673 (LEAP masters); BENGAL 566 -> 599 has no dedicated
+BENGAL :: L14513 :: check('daily master is one of the five hundred and twenty-three', ['EMBER', 'FORGE', 'ANVIL', 'FLAME', 'STEEL', 'CROWN', 'SILVER', 'GOLD', 'PEARL', 'RUBY', 'COP
+CAPITAL :: L12286 :: // SLALOM: 134 points (neutral 89). CAPITAL (anchor C) is a LINK, a
+CAPITAL :: L12322 :: e.round.rack = 'CAPITAL'.split('').map((letter) => ({ letter, used: false }));
+CAPITAL :: L12325 :: for (const ch of 'CAPITAL') await page.keyboard.press(ch);
+CAPITAL :: L12330 :: check('CAPITAL forges for 200 (LINK+WAVE+WEAVE+TRIO+STRETCH+SLALOM)', capitalState.includes('Score 200') && capitalState.includes('CAPITAL forged!'), capitalSta
+CELESTIAL :: L1329 :: check('level 327 master is CELESTIAL', content.level327master === 'CELESTIAL', content.level327master);
+CELESTIAL :: L14331 :: // AL: a word that ends in -AL (REHEARSAL, CELESTIAL, SEASONAL).
+CELESTIAL :: L14337 :: // CELESTIAL (anchor C) is a LINK, a DUET, a SANDWICH, a PENTA, a
+CELESTIAL :: L14367 :: e.round.rack = 'CELESTIAL'.split('').map((letter) => ({ letter, used: false }));
+CELESTIAL :: L14370 :: for (const ch of 'CELESTIAL') await page.keyboard.press(ch);
+CELESTIAL :: L14375 :: check('CELESTIAL forges for 536 (LINK+DUET+SANDWICH+PENTA+RANGE+STRETCH+TWO-PAIR+AL)', celestialState.includes('Score 536') && celestialState.includes('CELESTIA
+CELESTIAL :: L14440 :: // AL masters: REHEARSAL 2472, CELESTIAL 1303, SEASONAL 1038
+CELESTIAL :: L14445 :: // THREE-PAIR, a SLALOM and an AL; CELESTIAL is a MASTER, a THEME, a
+CELESTIAL :: L14473 :: for (const ch of 'CELESTIAL') await page.keyboard.press(ch);
+CELESTIAL :: L14478 :: check('CELESTIAL master ends the level (level-done)', celestialMasterState.includes('level-done'), celestialMasterState);
+CELESTIAL :: L14480 :: check('CELESTIAL master pays 1303', celestialMasterScore === 1303, 'score=' + celestialMasterScore);
+CELESTIAL :: L14513 :: check('daily master is one of the five hundred and twenty-three', ['EMBER', 'FORGE', 'ANVIL', 'FLAME', 'STEEL', 'CROWN', 'SILVER', 'GOLD', 'PEARL', 'RUBY', 'COP
+CORAL :: L14513 :: check('daily master is one of the five hundred and twenty-three', ['EMBER', 'FORGE', 'ANVIL', 'FLAME', 'STEEL', 'CROWN', 'SILVER', 'GOLD', 'PEARL', 'RUBY', 'COP
+CRYSTAL :: L813 :: check('level 49 master is CRYSTAL', content.level49master === 'CRYSTAL', content.level49master);
+CRYSTAL :: L14449 :: // Five older masters gained AL and are re-checked above: CRYSTAL
+CRYSTAL :: L14513 :: check('daily master is one of the five hundred and twenty-three', ['EMBER', 'FORGE', 'ANVIL', 'FLAME', 'STEEL', 'CROWN', 'SILVER', 'GOLD', 'PEARL', 'RUBY', 'COP
+DIAL :: L14513 :: check('daily master is one of the five hundred and twenty-three', ['EMBER', 'FORGE', 'ANVIL', 'FLAME', 'STEEL', 'CROWN', 'SILVER', 'GOLD', 'PEARL', 'RUBY', 'COP
+FESTIVAL :: L6431 :: // apart in the alphabet (FESTIVAL, THORN, LUMBER, FORMAL, FRUGAL) pays
+FESTIVAL :: L14513 :: check('daily master is one of the five hundred and twenty-three', ['EMBER', 'FORGE', 'ANVIL', 'FLAME', 'STEEL', 'CROWN', 'SILVER', 'GOLD', 'PEARL', 'RUBY', 'COP
+FORMAL :: L6431 :: // apart in the alphabet (FESTIVAL, THORN, LUMBER, FORMAL, FRUGAL) pays
+FORMAL :: L14513 :: check('daily master is one of the five hundred and twenty-three', ['EMBER', 'FORGE', 'ANVIL', 'FLAME', 'STEEL', 'CROWN', 'SILVER', 'GOLD', 'PEARL', 'RUBY', 'COP
+FRUGAL :: L6431 :: // apart in the alphabet (FESTIVAL, THORN, LUMBER, FORMAL, FRUGAL) pays
+FRUGAL :: L14513 :: check('daily master is one of the five hundred and twenty-three', ['EMBER', 'FORGE', 'ANVIL', 'FLAME', 'STEEL', 'CROWN', 'SILVER', 'GOLD', 'PEARL', 'RUBY', 'COP
+GLOBAL :: L955 :: check('level 124 master is GLOBAL', content.level124master === 'GLOBAL', content.level124master);
+GLOBAL :: L4809 :: // between it (GLOBAL, GROCERY, HOMEWORK) pays ×1.5 — the repeat family
+GLOBAL :: L4812 :: // GLOBAL (anchor G) is a TRIO and a VAULT (G to L is five steps): 9 base x1.45 length x1.5 link
+GLOBAL :: L4813 :: // x1.5 trio x1.5 vault x1.5 dale x1.5 al = 99. And the GLOBAL -> LIKELY -> LIVELY alley forges
+GLOBAL :: L4814 :: // three TRIOs in one round: GLOBAL 99 (LINK + TRIO + VAULT + DALE + AL), LIKELY 173
+GLOBAL :: L4823 :: e.round.rack = ('GLOBAL' + 'XQZ').split('').map((letter) => ({ letter, used: false }));
+GLOBAL :: L4826 :: for (const ch of 'GLOBAL') await page.keyboard.press(ch);
+GLOBAL :: L4831 :: check('GLOBAL forges for 99 (TRIO + VAULT + DALE + AL)', globalState.includes('Score 99') && globalState.includes('GLOBAL forged!'), globalState);
+GLOBAL :: L4836 :: check('GLOBAL counts one TRIO', globalInfo.trios === 1, 'trios=' + globalInfo.trios);
+GLOBAL :: L4837 :: check('GLOBAL counts one VAULT', globalInfo.vaults === 1, 'vaults=' + globalInfo.vaults);
+GLOBAL :: L4840 :: // TRIO alley: GLOBAL (99) -> LIKELY (272) -> LIVELY (431) in one School
+GLOBAL :: L4847 :: e.round.rack = ('GLOBAL' + 'XQZ').split('').map((letter) => ({ letter, used: false }));
+GLOBAL :: L4850 :: for (const ch of 'GLOBAL') await page.keyboard.press(ch);
+GLOBAL :: L4855 :: check('trio alley GLOBAL (score 99)', alleyGlobalState.includes('Score 99') && alleyGlobalState.includes('GLOBAL forged!'), alleyGlobalState);
+GLOBAL :: L4959 :: // TRIO masters: GLOBAL 599, GROCERY 605, HOMEWORK 766, INTERNAL 659 — the
+GLOBAL :: L4962 :: // GLOBAL is a VAULT too (G to L is five steps); HOMEWORK and INTERNAL
+GLOBAL :: L4965 :: // (v84: GLOBAL 566 -> 599 and INTERNAL 606 -> 659 — both are AL words now.)
+GLOBAL :: L4971 :: for (const ch of 'GLOBAL') await page.keyboard.press(ch);
+GLOBAL :: L4976 :: check('GLOBAL master ends the level (level-done)', globalMasterState.includes('level-done'), globalMasterState);
+GLOBAL :: L4978 :: check('GLOBAL master pays 599', globalMasterScore === 599, 'score=' + globalMasterScore);
+GLOBAL :: L14450 :: // 646 -> 719 has no dedicated master check in this file; GLOBAL
+HOSPITAL :: L997 :: check('level 145 master is HOSPITAL', content.level145master === 'HOSPITAL', content.level145master);
+HOSPITAL :: L5594 :: // LEAP masters: ACTIVE 621, HOSPITAL 673, PLANET 559, VENDOR 610 — the four
+HOSPITAL :: L5598 :: // (v84: HOSPITAL 615 -> 673 — HOSPITAL is an AL word now.)
+HOSPITAL :: L5618 :: for (const ch of 'HOSPITAL') await page.keyboard.press(ch);
+HOSPITAL :: L5623 :: check('HOSPITAL master ends the level (level-done)', hospitalMasterState.includes('level-done'), hospitalMasterState);
+HOSPITAL :: L5625 :: check('HOSPITAL master pays 673', hospitalMasterScore === 673, 'score=' + hospitalMasterScore);
+HOSPITAL :: L14451 :: // 566 -> 599 and INTERNAL 606 -> 659 (TRIO masters), HOSPITAL
+INTERNAL :: L961 :: check('level 127 master is INTERNAL', content.level127master === 'INTERNAL', content.level127master);
+INTERNAL :: L4959 :: // TRIO masters: GLOBAL 599, GROCERY 605, HOMEWORK 766, INTERNAL 659 — the
+INTERNAL :: L4962 :: // GLOBAL is a VAULT too (G to L is five steps); HOMEWORK and INTERNAL
+INTERNAL :: L4963 :: // are theme words in their own levels too (INTERNAL gained THEME in v64
+INTERNAL :: L4964 :: // when its theme list swapped KERNEL for INTERNAL: 571 -> 606).
+INTERNAL :: L4965 :: // (v84: GLOBAL 566 -> 599 and INTERNAL 606 -> 659 — both are AL words now.)
+INTERNAL :: L5013 :: for (const ch of 'INTERNAL') await page.keyboard.press(ch);
+INTERNAL :: L5018 :: check('INTERNAL master ends the level (level-done)', internalMasterState.includes('level-done'), internalMasterState);
+INTERNAL :: L5020 :: check('INTERNAL master pays 659', internalMasterScore === 659, 'score=' + internalMasterScore);
+INTERNAL :: L14451 :: // 566 -> 599 and INTERNAL 606 -> 659 (TRIO masters), HOSPITAL
+LOCAL :: L14392 :: // AL alley: REHEARSAL -> LOCAL -> LOYAL in the School round
+LOCAL :: L14394 :: // LOCAL ends in L). All three are LINKs: 1315 + 251 + 768 = 2334, the best AL alley (exact arithmetic
+LOCAL :: L14396 :: // LOCAL pays 251 in the alley (207 x1.1 streak, x1.1 chain); LOYAL pays 768 (355 x1.5 ladder, x1.2 streak, x1.2 chain).
+LOCAL :: L14413 :: e.round.rack = 'LOCAL'.split('').map((letter) => ({ letter, used: false }));
+LOCAL :: L14416 :: for (const ch of 'LOCAL') await page.keyboard.press(ch);
+LOCAL :: L14421 :: check('al alley LOCAL (score 1566)', alAlleyLocalState.includes('Score 1566') && alAlleyLocalState.includes('LOCAL forged!'), alAlleyLocalState);
+LOYAL :: L14392 :: // AL alley: REHEARSAL -> LOCAL -> LOYAL in the School round
+LOYAL :: L14396 :: // LOCAL pays 251 in the alley (207 x1.1 streak, x1.1 chain); LOYAL pays 768 (355 x1.5 ladder, x1.2 streak, x1.2 chain).
+LOYAL :: L14424 :: e.round.rack = 'LOYAL'.split('').map((letter) => ({ letter, used: false }));
+LOYAL :: L14427 :: for (const ch of 'LOYAL') await page.keyboard.press(ch);
+LOYAL :: L14432 :: check('al alley LOYAL (score 2334)', alAlleyLoyalState.includes('Score 2334') && alAlleyLoyalState.includes('LOYAL forged!'), alAlleyLoyalState);
+OPAL :: L14513 :: check('daily master is one of the five hundred and twenty-three', ['EMBER', 'FORGE', 'ANVIL', 'FLAME', 'STEEL', 'CROWN', 'SILVER', 'GOLD', 'PEARL', 'RUBY', 'COP
+ORAL :: L14513 :: check('daily master is one of the five hundred and twenty-three', ['EMBER', 'FORGE', 'ANVIL', 'FLAME', 'STEEL', 'CROWN', 'SILVER', 'GOLD', 'PEARL', 'RUBY', 'COP
+ORBITAL :: L14513 :: check('daily master is one of the five hundred and twenty-three', ['EMBER', 'FORGE', 'ANVIL', 'FLAME', 'STEEL', 'CROWN', 'SILVER', 'GOLD', 'PEARL', 'RUBY', 'COP
+REHEARSAL :: L1327 :: check('level 326 master is REHEARSAL', content.level326master === 'REHEARSAL', content.level326master);
+REHEARSAL :: L14331 :: // AL: a word that ends in -AL (REHEARSAL, CELESTIAL, SEASONAL).
+REHEARSAL :: L14334 :: // REHEARSAL (anchor R) is a LINK, a DUET, a SANDWICH, a BRIDGE, a
+REHEARSAL :: L14346 :: e.round.rack = 'REHEARSAL'.split('').map((letter) => ({ letter, used: false }));
+REHEARSAL :: L14349 :: for (const ch of 'REHEARSAL') await page.keyboard.press(ch);
+REHEARSAL :: L14354 :: check('REHEARSAL forges for 1315 (LINK+DUET+SANDWICH+BRIDGE+QUAD+STRIDE+TWO-PAIR+THREE-PAIR+SLALOM+AL)', rehearsalState.includes('Score 1315') && rehearsalState
+REHEARSAL :: L14359 :: check('REHEARSAL counts one AL', rehearsalInfo.als === 1, 'als=' + rehearsalInfo.als);
+REHEARSAL :: L14392 :: // AL alley: REHEARSAL -> LOCAL -> LOYAL in the School round
+REHEARSAL :: L14393 :: // (anchor R, then L after REHEARSAL ends in L, then L again after
+REHEARSAL :: L14402 :: e.round.rack = 'REHEARSAL'.split('').map((letter) => ({ letter, used: false }));
+REHEARSAL :: L14405 :: for (const ch of 'REHEARSAL') await page.keyboard.press(ch);
+REHEARSAL :: L14410 :: check('al alley REHEARSAL (score 1315)', alAlleyRehearsalState.includes('Score 1315') && alAlleyRehearsalState.includes('REHEARSAL forged!'), alAlleyRehearsalSt
+REHEARSAL :: L14440 :: // AL masters: REHEARSAL 2472, CELESTIAL 1303, SEASONAL 1038
+REHEARSAL :: L14443 :: // top of the +500 master bonus. REHEARSAL is a MASTER, a THEME, a LINK,
+REHEARSAL :: L14459 :: for (const ch of 'REHEARSAL') await page.keyboard.press(ch);
+REHEARSAL :: L14464 :: check('REHEARSAL master ends the level (level-done)', rehearsalMasterState.includes('level-done'), rehearsalMasterState);
+REHEARSAL :: L14466 :: check('REHEARSAL master pays 2472', rehearsalMasterScore === 2472, 'score=' + rehearsalMasterScore);
+REHEARSAL :: L14513 :: check('daily master is one of the five hundred and twenty-three', ['EMBER', 'FORGE', 'ANVIL', 'FLAME', 'STEEL', 'CROWN', 'SILVER', 'GOLD', 'PEARL', 'RUBY', 'COP
+SEASONAL :: L1331 :: check('level 328 master is SEASONAL', content.level328master === 'SEASONAL', content.level328master);
+SEASONAL :: L14331 :: // AL: a word that ends in -AL (REHEARSAL, CELESTIAL, SEASONAL).
+SEASONAL :: L14339 :: // SEASONAL (anchor S) is a LINK, a DUET, a BRIDGE, a TRIO, a
+SEASONAL :: L14382 :: e.round.rack = 'SEASONAL'.split('').map((letter) => ({ letter, used: false }));
+SEASONAL :: L14385 :: for (const ch of 'SEASONAL') await page.keyboard.press(ch);
+SEASONAL :: L14390 :: check('SEASONAL forges for 359 (LINK+DUET+BRIDGE+TRIO+TROUGH+BOUND+TWO-PAIR+AL)', seasonalState.includes('Score 359') && seasonalState.includes('SEASONAL forged
+SEASONAL :: L14440 :: // AL masters: REHEARSAL 2472, CELESTIAL 1303, SEASONAL 1038
+SEASONAL :: L14447 :: // and an AL; SEASONAL is a MASTER, a THEME, a LINK, a DUET, a BRIDGE,
+SEASONAL :: L14487 :: for (const ch of 'SEASONAL') await page.keyboard.press(ch);
+SEASONAL :: L14492 :: check('SEASONAL master ends the level (level-done)', seasonalMasterState.includes('level-done'), seasonalMasterState);
+SEASONAL :: L14494 :: check('SEASONAL master pays 1038', seasonalMasterScore === 1038, 'score=' + seasonalMasterScore);
+SEASONAL :: L14513 :: check('daily master is one of the five hundred and twenty-three', ['EMBER', 'FORGE', 'ANVIL', 'FLAME', 'STEEL', 'CROWN', 'SILVER', 'GOLD', 'PEARL', 'RUBY', 'COP
+SERVAL :: L14513 :: check('daily master is one of the five hundred and twenty-three', ['EMBER', 'FORGE', 'ANVIL', 'FLAME', 'STEEL', 'CROWN', 'SILVER', 'GOLD', 'PEARL', 'RUBY', 'COP
+SPIRAL :: L14513 :: check('daily master is one of the five hundred and twenty-three', ['EMBER', 'FORGE', 'ANVIL', 'FLAME', 'STEEL', 'CROWN', 'SILVER', 'GOLD', 'PEARL', 'RUBY', 'COP
+TEAL :: L14513 :: check('daily master is one of the five hundred and twenty-three', ['EMBER', 'FORGE', 'ANVIL', 'FLAME', 'STEEL', 'CROWN', 'SILVER', 'GOLD', 'PEARL', 'RUBY', 'COP
+TROPICAL :: L5852 :: // TROUGH alley: BASKET (59) -> TROPICAL (145) -> LAWYER (272) in one
+TROPICAL :: L5854 :: // TROPICAL is a TROUGH and a REACH (T and L are eight apart), so it
+TROPICAL :: L5874 :: e.round.rack = 'TROPICALX'.split('').map((letter) => ({ letter, used: false }));
+TROPICAL :: L5877 :: for (const ch of 'TROPICAL') await page.keyboard.press(ch);
+TROPICAL :: L5882 :: check('trough alley TROPICAL (score 145)', alleyTropicalState.includes('Score 145') && alleyTropicalState.includes('TROPICAL forged!'), alleyTropicalState);

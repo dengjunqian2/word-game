@@ -1,4 +1,4 @@
-# v75 shot measurements (run after shots.cjs regenerates the JPEGs):
+# v82 shot measurements (run after shots.cjs regenerates the JPEGs):
 # - end-screen stat-line margins (baselines y=256/284/312, 9px, centered)
 # - how-to DAILY clearance (DAILY baseline 730.4, BACK top edge 745)
 # - level-select grid: card rows, last-row bottom, BACK top, clearance
@@ -68,7 +68,7 @@ px = g.load()
 x0, y0, cw, ch, gapX = 23, 94, 118, 20, 6
 cards = 0
 rows_seen = set()
-for i in range(302):
+for i in range(323):
     col, row = i % 10, i // 10
     x = x0 + col * (cw + gapX)
     y = y0 + row * ch
@@ -80,8 +80,9 @@ for i in range(302):
     if bright >= 100:
         cards += 1
         rows_seen.add(row)
-print(f'level-select cards verified: {cards}/302 in {len(rows_seen)} rows (rows {min(rows_seen)}-{max(rows_seen)})')
-last_row_y = y0 + 30 * ch
+print(f'level-select cards verified: {cards}/323 in {len(rows_seen)} rows (rows {min(rows_seen)}-{max(rows_seen)})')
+last_row = max(rows_seen)  # v78 fix kept: was hardcoded row 30 (v77's last row); v82 has 33 rows, last row 32 (3 cards)
+last_row_y = y0 + last_row * ch
 bottom = None
 for y in range(last_row_y + ch - 1, last_row_y - 1, -1):
     dark = sum(1 for x in range(x0, x0 + 10 * cw + 9 * gapX) if px[x, y] < 60)
@@ -89,10 +90,10 @@ for y in range(last_row_y + ch - 1, last_row_y - 1, -1):
         bottom = y
         break
 print(f'level-select last row bottom y={bottom} (card bottom edge {last_row_y + ch})')
-for y in range(745, 765):
+for y in range(745, 780):
     run = sum(1 for x in range(510, 770) if px[x, y] > 30)
     if run > 200:
         print(f'level-select BACK top edge y={y} (clearance {y - bottom - 1}px)')
         break
 else:
-    print('level-select BACK top edge not found in 745-764')
+    print('level-select BACK top edge not found in 745-779')  # v82: BACK moved to y=770 (top ~769), h 28 — band widened from 745-764
