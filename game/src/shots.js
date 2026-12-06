@@ -22,13 +22,15 @@ export function stageShot(name, engine) {
     return { screen: SCREEN_HOWTO };
   }
   if (name === 'end') {
-    startRound(engine, 'campaign', 295);  // Grand Forge, level 296
+    startRound(engine, 'campaign', 298);  // Grand Forge, level 299
     const round = engine.round;
     round.chain = ['CAT', 'TIGER', 'RAIN', 'NIGHT', 'LETTER', 'REED', 'DOOR', 'ROOD', 'DREAM', 'MADAM', 'MEAD', 'DAME', 'EAT', 'EDUCATION', 'QUAINT', 'TRYST', 'COMMITTEE', 'TEN', 'ANT', 'TENANT', 'WORDSMITH'];
     round.timeLeft = 41;
     round.over = true;
     round.won = true;
-    engine.score = 1739; // v73: unchanged at 1739 — no staged-chain word is
+    engine.score = 1739; // v74: unchanged at 1739 — no staged-chain word is
+    // an ASCENT word (engine-audited; forge-v74.mjs §4 prints the staged
+    // ascents, expect none); v73: unchanged at 1739 — no staged-chain word is
     // an ING word (engine-audited), so the sum of the 21 chain words'
     // neutral singles is the same as v72; v72: EAT (15 -> 23) and EDUCATION
     // (115 -> 173) are ARIA words now (each x1.5), so the staged total moves
@@ -43,7 +45,7 @@ export function stageShot(name, engine) {
     // The v65 literal 1530 no longer reproduces: DREAM (23 -> 35) and
     // QUAINT (110 -> 165) each gained DALE in v66 (+12 +55 = +67).
     // The neutral replay runs in School (level 7) — forging the chain in
-    // the Grand Forge level gives LETTER a THEME x1.5 (THEMES_ARR[295]
+    // the Grand Forge level gives LETTER a THEME x1.5 (THEMES_ARR[298]
     // is the shared 'mixed' list and contains LETTER) and WORDSMITH its
     // +500 master bonus, totalling 2257; the School replay is the
     // reproducible method and gives 1739 exactly (neutral anchor = w[1]
