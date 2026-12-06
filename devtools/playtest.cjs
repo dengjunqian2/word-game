@@ -155,14 +155,14 @@ function check(name, ok, extra = '') {
   await sleep(300);
   check('zen starts', (await state()).includes('Score 0'));
 
-  // v73 content: 296 levels, 162 badges, 4,724-word dictionary, Grove/
+  // v74 content: 299 levels, 164 badges, 4,724-word dictionary, Grove/
   // Bookshop/Sweetshop/Blossom/Willow/Warren/Cabin/Outback/Surf/Gale/
   // Playground/Dunes/Paper/Tiger/Banana/Palace/Rain/Boat/Audio/Dream/Moon/
   // Green/Seed/Coffee/Balloon/Success/Committee/Football/Rhythm/Glyph/
   // Crypt/Myth/Sequoia/Facetious/Education/Eunoia/Street/Spring/Battle/
   // Bright/Beauty/Curious/Precious/Gorgeous/Classic/Elevate/Seamless/
   // Memory/Full/Bell/Class/Jazz/Mom/Alarm/Civic/Radar/Degree/Misspell/
-  // Damage/Potato/Rocket/Listen/Together/Cupcake/Always/Canvas/Clock/Concert/Global/Grocery/Homework/Internal/Black/Century/History/Destiny/Plane/Garlic/Shape/Write/Adventure/Vehicle/Tornado/Lecture/Badge/Bridge/Victory/Network/Active/Hospital/Planet/Vendor/Warrior/Mentor/Saturn/Boxing/Basket/Carpet/Jacket/Melody/Tsunami/Skating/Sidewalk/Vintage/Chapter/Gravity/Discover/Produce/Thorn/Lumber/Kindle/Toucan/Nutmeg/Rosemary/Angelfish/Golden/Machine/Uniform/Comeback/Megaphone/Brick/Think/Pricey/Bookmark/Design/Radish/Bengal/Dandelion/Price/Pride/Picture/Angel/Broken/Finger/Honest/Monkey/Plastic/Aspen/Abdomen/Rinse/Forecast/Shore/Slope/Shine/Export/Table/Twice/Enlist/Bother/Direct/Drift/Campus/Anger/Credit/Tragic/Cobalt/Waste/While/White/Supernova/Aspect/Apricot/Tempura/Weird/Starfish/Seahorse/Oregano/Lightning/Enjoy/Cashew/Umbrella/Estuary/Donkey/Complex/Discovery/Vanilla/Comedy/Chemistry/Community/Chimney/Birthday/Balcony/Botany/Battery/Starlight/Moonbeam/Harmonica/Professor/Alley/Anatomy/Apology/Astronomy/Sometimes/Andromeda/Evaporate/Encourage/Cranberry/Raspberry/Sociology/Detergent/Athlete/Popcorn/Afternoon/Kettle/Opinion/Prepare/Pressure/Blueberry/Abstract/Firefly/Equinox/Avocado/Uphold/Upend/Upturn/Vista/Abandon/Overcome/Becoming/Overdue/Seawater/Seafarer/Whenever/Whatever/Valentine/Gardening/Vegetable/Aerospace/Australia/Attitude/Aerie/Aureole/Aerosol/Guiding/Gliding/Growing, WORDSMITH finale at level 296.
+  // Damage/Potato/Rocket/Listen/Together/Cupcake/Always/Canvas/Clock/Concert/Global/Grocery/Homework/Internal/Black/Century/History/Destiny/Plane/Garlic/Shape/Write/Adventure/Vehicle/Tornado/Lecture/Badge/Bridge/Victory/Network/Active/Hospital/Planet/Vendor/Warrior/Mentor/Saturn/Boxing/Basket/Carpet/Jacket/Melody/Tsunami/Skating/Sidewalk/Vintage/Chapter/Gravity/Discover/Produce/Thorn/Lumber/Kindle/Toucan/Nutmeg/Rosemary/Angelfish/Golden/Machine/Uniform/Comeback/Megaphone/Brick/Think/Pricey/Bookmark/Design/Radish/Bengal/Dandelion/Price/Pride/Picture/Angel/Broken/Finger/Honest/Monkey/Plastic/Aspen/Abdomen/Rinse/Forecast/Shore/Slope/Shine/Export/Table/Twice/Enlist/Bother/Direct/Drift/Campus/Anger/Credit/Tragic/Cobalt/Waste/While/White/Supernova/Aspect/Apricot/Tempura/Weird/Starfish/Seahorse/Oregano/Lightning/Enjoy/Cashew/Umbrella/Estuary/Donkey/Complex/Discovery/Vanilla/Comedy/Chemistry/Community/Chimney/Birthday/Balcony/Botany/Battery/Starlight/Moonbeam/Harmonica/Professor/Alley/Anatomy/Apology/Astronomy/Sometimes/Andromeda/Evaporate/Encourage/Cranberry/Raspberry/Sociology/Detergent/Athlete/Popcorn/Afternoon/Kettle/Opinion/Prepare/Pressure/Blueberry/Abstract/Firefly/Equinox/Avocado/Uphold/Upend/Upturn/Vista/Abandon/Overcome/Becoming/Overdue/Seawater/Seafarer/Whenever/Whatever/Valentine/Gardening/Vegetable/Aerospace/Australia/Attitude/Aerie/Aureole/Aerosol/Guiding/Gliding/Growing/Studious/Defender/Defend, WORDSMITH finale at level 299.
   const content = await page.evaluate(() => {
     const h = window.__lexiforge;
     return {
@@ -681,11 +681,17 @@ function check(name, ok, extra = '') {
       level295master: h.LEVELS[294].master,
       level296: h.LEVELS[295].name,
       level296master: h.LEVELS[295].master,
+      level297: h.LEVELS[296].name,
+      level297master: h.LEVELS[296].master,
+      level298: h.LEVELS[297].name,
+      level298master: h.LEVELS[297].master,
+      level299: h.LEVELS[298].name,
+      level299master: h.LEVELS[298].master,
     };
   });
   console.log('content:', JSON.stringify(content));
-  check('296 levels', content.levels === 296, 'got ' + content.levels);
-  check('162 badges', content.badges === 162, 'got ' + content.badges);
+  check('299 levels', content.levels === 299, 'got ' + content.levels);
+  check('164 badges', content.badges === 164, 'got ' + content.badges);
   check('4,724-word dictionary', content.dict === 4724, 'got ' + content.dict);
   check('level 13 is Forest', content.level13 === 'Forest', content.level13);
   check('level 16 is Desert', content.level16 === 'Desert', content.level16);
@@ -1197,8 +1203,14 @@ function check(name, ok, extra = '') {
   check('level 294 master is GLIDING', content.level294master === 'GLIDING', content.level294master);
   check('level 295 is Growing', content.level295 === 'Growing', content.level295);
   check('level 295 master is GROWING', content.level295master === 'GROWING', content.level295master);
-  check('level 296 is Grand Forge', content.level296 === 'Grand Forge', content.level296);
-  check('level 296 master is WORDSMITH', content.level296master === 'WORDSMITH', content.level296master);
+  check('level 296 is Studious', content.level296 === 'Studious', content.level296);
+  check('level 296 master is STUDIOUS', content.level296master === 'STUDIOUS', content.level296master);
+  check('level 297 is Defender', content.level297 === 'Defender', content.level297);
+  check('level 297 master is DEFENDER', content.level297master === 'DEFENDER', content.level297master);
+  check('level 298 is Defend', content.level298 === 'Defend', content.level298);
+  check('level 298 master is DEFEND', content.level298master === 'DEFEND', content.level298master);
+  check('level 299 is Grand Forge', content.level299 === 'Grand Forge', content.level299);
+  check('level 299 master is WORDSMITH', content.level299master === 'WORDSMITH', content.level299master);
 
   // LINK test: fresh Kitchen round (anchor S, rack holds SAUCEPAN letters).
   // SAUCE starts with the anchor and is a theme word: 7 base x1.3 length
@@ -1520,10 +1532,11 @@ function check(name, ok, extra = '') {
 
   // ANAGRAM stacks with THEME: DUSTY then STUDY in a fresh School round
   // (anchor D): DUSTY 9 base x1.3 length x1.5 link x1.5 cluster x1.5
-  // stumble x1.5 twentyone = 59 (DUSTY ends in STY, three consonants in
+  // stumble x1.5 twentyone x1.5 dale = 89 (DUSTY ends in STY, three consonants in
   // a row, and its letters climb, dip once, then climb again; it gained
-  // TWENTYONE in v57, 39 -> 59); STUDY 9 base
-  // x1.3 length x1.1 streak x1.5 theme x1.5 anagram x1.5 stumble x1.5 stride = 65 (total 124).
+  // TWENTYONE in v57, 39 -> 59, and DALE since — the comment's 59/65 were
+  // stale); STUDY 9 base x1.3 length x1.1 streak x1.5 theme x1.5 anagram
+  // x1.5 stumble x1.5 stride x1.5 dale x1.5 ascent = 147 (total 236).
   await page.evaluate(() => {
     const h = window.__lexiforge;
     h.startRound(h.engine, 'campaign', 7);
@@ -1546,7 +1559,7 @@ function check(name, ok, extra = '') {
   await page.keyboard.press('Enter');
   await sleep(300);
   const studyState = await state();
-  check('ANAGRAM + THEME + STUMBLE + STRIDE word pays all four (score 187)', studyState.includes('Score 187') && studyState.includes('STUDY forged!'), studyState);
+  check('ANAGRAM + THEME + STUMBLE + STRIDE + ASCENT word pays all five (score 236)', studyState.includes('Score 236') && studyState.includes('STUDY forged!'), studyState);
   const studyInfo = await page.evaluate(() => window.__lexiforge.engine.stats.anagrams);
   check('anagram counted in a fresh round', studyInfo === 1, 'anagrams=' + studyInfo);
 
@@ -2137,7 +2150,7 @@ function check(name, ok, extra = '') {
 
   // STAIR: a word whose letters climb in alphabetical order pays x1.5.
   // FIRST in a fresh School round (anchor F): 8 base x1.3 length x1.5
-  // link x1.5 stair x1.5 cluster x1.5 fortnight = 53 (35 without the fortnight bonus).
+  // link x1.5 stair x1.5 cluster x1.5 fortnight x1.5 ascent = 79 (53 without the ascent bonus).
   await page.evaluate(() => {
     const h = window.__lexiforge;
     h.startRound(h.engine, 'campaign', 7);
@@ -2151,13 +2164,15 @@ function check(name, ok, extra = '') {
   await page.keyboard.press('Enter');
   await sleep(300);
   const firstState = await state();
-  check('FIRST forges for 53', firstState.includes('Score 53') && firstState.includes('FIRST forged!'), firstState);
+  check('FIRST forges for 79', firstState.includes('Score 79') && firstState.includes('FIRST forged!'), firstState);
   const firstInfo = await page.evaluate(() => {
     const e = window.__lexiforge.engine;
-    return { stairs: e.stats.stairs, badge: e.save.badges.includes('stair-smith') };
+    return { stairs: e.stats.stairs, ascents: e.stats.ascents, badge: e.save.badges.includes('stair-smith'), ascentBadge: e.save.badges.includes('ascent-smith') };
   });
   check('FIRST counted as a STAIR', firstInfo.stairs === 1, 'stairs=' + firstInfo.stairs);
   check('Stair Smith badge granted', firstInfo.badge, 'stair-smith=' + firstInfo.badge);
+  check('FIRST counted as an ASCENT', firstInfo.ascents === 1, 'ascents=' + firstInfo.ascents);
+  check('Ascent Smith badge granted', firstInfo.ascentBadge, 'ascent-smith=' + firstInfo.ascentBadge);
 
   // GHOST (anchor G): 9 base x1.3 length x1.5 link x1.5 stair x1.5 baker = 39.
   await page.evaluate(() => {
@@ -9652,12 +9667,13 @@ function check(name, ok, extra = '') {
   check('three TWENTYs counted in the alley', twentyAlleyInfo.twenties === 3, 'twenties=' + twentyAlleyInfo.twenties);
   check('Twenty Alley badge granted', twentyAlleyInfo.badge, 'twenty-alley=' + twentyAlleyInfo.badge);
 
-  // TWENTY masters: ENJOY 599, CASHEW 603, UMBRELLA 699, ESTUARY 622 —
+  // TWENTY masters: ENJOY 599, CASHEW 603, UMBRELLA 699, ESTUARY 773 —
   // the four new levels 228-231 (indices 227-230) before the Grand
   // Forge. Each master is a THEME word in its own level, a LINK and a
   // TWENTY, on top of the +500 master bonus. ENJOY is a STUMBLE and a
   // TWENTY; CASHEW is a TROUGH and a TWENTY; UMBRELLA is a DOUBLE, a
-  // CLUSTER and a TWENTY; ESTUARY is a DUET, a STUMBLE and a TWENTY. No
+  // CLUSTER and a TWENTY; ESTUARY is a DUET, a STUMBLE, a TWENTY and an
+  // ASCENT (v74). No
   // older master gained TWENTY — none of the 28 old TWENTY words is a
   // level master except the four new levels' masters.
   await page.evaluate(() => {
@@ -9714,7 +9730,7 @@ function check(name, ok, extra = '') {
   const estuaryMasterState = await state();
   check('ESTUARY master ends the level (level-done)', estuaryMasterState.includes('level-done'), estuaryMasterState);
   const estuaryMasterScore = await page.evaluate(() => window.__lexiforge.engine.score);
-  check('ESTUARY master pays 682', estuaryMasterScore === 682, 'score=' + estuaryMasterScore);
+  check('ESTUARY master pays 773', estuaryMasterScore === 773, 'score=' + estuaryMasterScore);
 
   // TWENTYONE — a word whose first and last letters are exactly
   // twenty-one steps apart in the alphabet (DONKEY, COMPLEX, VANILLA)
@@ -12573,6 +12589,112 @@ function check(name, ok, extra = '') {
   check('three INGs counted in the alley', ingAlleyInfo.ings === 3, 'ings=' + ingAlleyInfo.ings);
   check('Ing Alley badge granted', ingAlleyInfo.badge, 'ing-alley=' + ingAlleyInfo.badge);
 
+  // ASCENT: three alphabet-consecutive letters in a row (DEF, STU, RST).
+  // 26 words in the dictionary are ASCENTs, 0 of them bare; by length 4:1,
+  // 5:5, 6:7, 7:8, 8:5. It meets 39 of the other 65 mechanics.
+  // STUDIOUS (anchor S) is a LOOP, a DUET, a CHOIR, a BOOKEND, a TRIO, a
+  // GAP6, a CREST, a TWO-PAIR and an ASCENT: 1211 points (neutral 404).
+  // DEFENDER (anchor D) is a LINK, a SANDWICH, a BRIDGE, a QUAD, a RANGE, a
+  // FORTNIGHT, a TRIPLE and an ASCENT: 583 points (neutral 389). DEFEND
+  // (anchor D) is a LOOP, a BOOKEND, a SANDWICH, a QUAD, a CREST, a TWO-PAIR
+  // and an ASCENT: 545 points (neutral 182).
+  await page.evaluate(() => {
+    const h = window.__lexiforge;
+    h.startRound(h.engine, 'campaign', 7);
+    const e = h.engine;
+    e.round.anchor = 'S';
+    e.round.rack = 'STUDIOUS'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(300);
+  for (const ch of 'STUDIOUS') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  const studiousState = await state();
+  check('STUDIOUS forges for 1211 (LOOP+DUET+CHOIR+BOOKEND+TRIO+GAP6+CREST+TWO-PAIR+ASCENT)', studiousState.includes('Score 1211') && studiousState.includes('STUDIOUS forged!'), studiousState);
+  const studiousInfo = await page.evaluate(() => {
+    const e = window.__lexiforge.engine;
+    return { ascents: e.stats['ascents'], badge: e.save.badges.includes('ascent-smith') };
+  });
+  check('STUDIOUS counts one ASCENT', studiousInfo.ascents === 1, 'ascents=' + studiousInfo.ascents);
+  check('Ascent Smith badge granted', studiousInfo.badge, 'ascent-smith=' + studiousInfo.badge);
+
+  await page.evaluate(() => {
+    const h = window.__lexiforge;
+    h.startRound(h.engine, 'campaign', 7);
+    const e = h.engine;
+    e.round.anchor = 'D';
+    e.round.rack = 'DEFENDER'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(300);
+  for (const ch of 'DEFENDER') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  const defenderState = await state();
+  check('DEFENDER forges for 583 (LINK+SANDWICH+BRIDGE+QUAD+RANGE+FORTNIGHT+TRIPLE+ASCENT)', defenderState.includes('Score 583') && defenderState.includes('DEFENDER forged!'), defenderState);
+
+  await page.evaluate(() => {
+    const h = window.__lexiforge;
+    h.startRound(h.engine, 'campaign', 7);
+    const e = h.engine;
+    e.round.anchor = 'D';
+    e.round.rack = 'DEFEND'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(300);
+  for (const ch of 'DEFEND') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  const defendState = await state();
+  check('DEFEND forges for 545 (LOOP+BOOKEND+SANDWICH+QUAD+CREST+TWO-PAIR+ASCENT)', defendState.includes('Score 545') && defendState.includes('DEFEND forged!'), defendState);
+
+  // Ascent alley: STUDIOUS -> STUFFED -> DEFENDER in the School round
+  // (anchor S, then S after STUDIOUS ends in S, then D). 1211 + 172
+  // + 840 = 2223, the best ASCENT alley (engine-verified).
+  await page.evaluate(() => {
+    const h = window.__lexiforge;
+    h.startRound(h.engine, 'campaign', 7);
+    const e = h.engine;
+    e.round.anchor = 'S';
+    e.round.rack = 'STUDIOUS'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(300);
+  for (const ch of 'STUDIOUS') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  const ascentAlleyStudiousState = await state();
+  check('ascent alley STUDIOUS (score 1211)', ascentAlleyStudiousState.includes('Score 1211') && ascentAlleyStudiousState.includes('STUDIOUS forged!'), ascentAlleyStudiousState);
+  await page.evaluate(() => {
+    const e = window.__lexiforge.engine;
+    e.round.rack = 'STUFFED'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(200);
+  for (const ch of 'STUFFED') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  const ascentAlleyStuffedState = await state();
+  check('ascent alley STUFFED (score 1383)', ascentAlleyStuffedState.includes('Score 1383') && ascentAlleyStuffedState.includes('STUFFED forged!'), ascentAlleyStuffedState);
+  await page.evaluate(() => {
+    const e = window.__lexiforge.engine;
+    e.round.rack = 'DEFENDER'.split('').map((letter) => ({ letter, used: false }));
+  });
+  await sleep(200);
+  for (const ch of 'DEFENDER') await page.keyboard.press(ch);
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  const ascentAlleyDefenderState = await state();
+  check('ascent alley DEFENDER (score 2223)', ascentAlleyDefenderState.includes('Score 2223') && ascentAlleyDefenderState.includes('DEFENDER forged!'), ascentAlleyDefenderState);
+  const ascentAlleyInfo = await page.evaluate(() => {
+    const e = window.__lexiforge.engine;
+    return { ascents: e.stats['ascents'], badge: e.save.badges.includes('ascent-alley') };
+  });
+  check('three ASCENTs counted in the alley', ascentAlleyInfo.ascents === 3, 'ascents=' + ascentAlleyInfo.ascents);
+  check('Ascent Alley badge granted', ascentAlleyInfo.badge, 'ascent-alley=' + ascentAlleyInfo.badge);
+
   // DALE masters: ABSTRACT 1038, FIREFLY 937, EQUINOX 919, AVOCADO 1033
   // — the four new levels 268-271 (indices 267-270) before the Grand
   // Forge. Each master is a THEME word in its own level, a LINK and a
@@ -12721,7 +12843,7 @@ function check(name, ok, extra = '') {
   });
   console.log('daily:', JSON.stringify(dailyInfo));
   check('daily mode is daily', dailyInfo.mode === 'daily', dailyInfo.mode);
-  check('daily master is one of the four hundred and ninety-two', ['EMBER', 'FORGE', 'ANVIL', 'FLAME', 'STEEL', 'CROWN', 'SILVER', 'GOLD', 'PEARL', 'RUBY', 'COPPER', 'BRONZE', 'CRYSTAL', 'MARBLE', 'OPAL', 'JADE', 'IVORY', 'AMBER', 'CORAL', 'ONYX', 'TOPAZ', 'SAPPHIRE', 'EMERALD', 'QUARTZ', 'GARNET', 'PLATINUM', 'TITANIUM', 'ZIRCON', 'AMETHYST', 'OBSIDIAN', 'MOONSTONE', 'SUNSTONE', 'TURQUOISE', 'MALACHITE', 'LAPIS', 'DIAMOND', 'AGATE', 'JASPER', 'PERIDOT', 'BERYL', 'CITRINE', 'FLINT', 'SPINEL', 'HEMATITE', 'MAGNETITE', 'BISMUTH', 'COBALT', 'NICKEL', 'ZINC', 'SLATE', 'GRANITE', 'BASALT', 'PUMICE', 'SULFUR', 'PEBBLE', 'BOULDER', 'ALLOY', 'INGOT', 'HAMMER', 'SPARK', 'WELD', 'GRIND', 'MOLD', 'APPLE', 'BOOK', 'COOKIE', 'BLOOM', 'MOON', 'DEED', 'NOON', 'CAT', 'RAIN', 'TEAL', 'TIGER', 'NIGHT', 'WET', 'SAW', 'WAVE', 'WIND', 'JUMP', 'SAND', 'LIVE', 'RIVER', 'WATER', 'PAPER', 'BANANA', 'PALACE', 'LEVEL', 'MUSIC', 'TOMATO', 'VENUS', 'BEACH', 'QUEEN', 'CLOUD', 'HOUSE', 'BREAD', 'TOAST', 'OCEAN', 'AGREE', 'BREEZE', 'CHEESE', 'FLOOR', 'PROOF', 'SLEEP', 'SWEET', 'BALLOON', 'COFFEE', 'SUCCESS', 'COMMITTEE', 'FOOTBALL', 'OCCASION', 'ACCESS', 'RHYTHM', 'SYZYGY', 'GLYPH', 'NYMPH', 'CRYPT', 'MYTH', 'LYNX', 'SEQUOIA', 'FACETIOUS', 'EDUCATION', 'EUNOIA', 'EQUATION', 'DIALOGUE', 'AUDIOTAPE', 'STREET', 'SCHOOL', 'SPRING', 'THREE', 'BATTLE', 'BRIGHT', 'WATCH', 'QUEUE', 'BEAUTIFUL', 'CURIOUS', 'PRECIOUS', 'GORGEOUS', 'DELICIOUS', 'SERIOUS', 'CLASSIC', 'ELEVATE', 'SEAMLESS', 'REMEMBER', 'RUMOR', 'ALFALFA', 'DEIFIED', 'FULL', 'BELL', 'CLASS', 'FREE', 'JAZZ', 'GRASS', 'STRESS', 'MOM', 'DAD', 'POP', 'BABY', 'ALARM', 'CIVIC', 'RADAR', 'DEGREE', 'MISSPELL', 'DAMAGE', 'POTATO', 'FLEECE', 'QUASAR', 'SIMILAR', 'CABLE', 'CHARGE', 'FORWARD', 'GRACE', 'GRADE', 'PERSON', 'PLAYER', 'ARMOR', 'BORDER', 'CENTER', 'CHECK', 'CHICKEN', 'CLICK', 'COMFORT', 'MULTIPLE', 'PRECISE', 'RECORD', 'REFORM', 'RETURN', 'TANGERINE', 'MAHOGANY', 'BLADE', 'BLOCK', 'CHART', 'CHEST', 'CRAFT', 'DEPART', 'DRAFT', 'LARGE', 'PHASE', 'PHONE', 'RANGE', 'SCARE', 'SHAME', 'SHARK', 'BROTHER', 'CONDUCT', 'NOTHING', 'PERHAPS', 'REPLACE', 'RESOLVE', 'VENTURE', 'EPOCH', 'OTHER', 'OWNER', 'PROBLEM', 'WALNUT', 'ORBITAL', 'DIPLOMA', 'ADVICE', 'HUSBAND', 'IGNORE', 'INCOME', 'INTAKE', 'NUMBER', 'PENCIL', 'MASTER', 'WINTER', 'TURKEY', 'YOGURT', 'TEMPO', 'JUSTICE', 'GRACEFUL', 'FORMULA', 'DANGER', 'FACTOR', 'FAMILY', 'FATHER', 'GATHER', 'MARKET', 'SPIRAL', 'TRAVEL', 'CUSTOM', 'EMBARK', 'GOVERN', 'PROFILE', 'PROMISE', 'PUBLIC', 'STABLE', 'SUPERB', 'LEXIFORGE', 'MISTAKE', 'HAZELNUT', 'WONDERFUL', 'HARMONICA', 'VIBRATO', 'MELTING', 'SAPLING', 'CHARITY', 'COMPANY', 'CONSIDER', 'PROVIDE', 'DISCOVERY', 'BLUSTERY', 'BLANKET', 'CUSTOMER', 'FESTIVAL', 'THORN', 'LUMBER', 'FORMAL', 'FRUGAL', 'STREAM', 'TOUCAN', 'KINDLE', 'NUTMEG', 'ROSEMARY', 'ANGELFISH', 'GOLDEN', 'LOTUS', 'VIREO', 'SERVAL', 'MUSKRAT', 'MACHINE', 'UNIFORM', 'COMEBACK', 'MEGAPHONE', 'ALIBI', 'HICCUP', 'OUTLAW', 'PHOENIX', 'BRICK', 'THINK', 'PRICEY', 'BOOKMARK', 'NECKLACE', 'LOGIC', 'KNOB', 'DESIGN', 'RADISH', 'BENGAL', 'DANDELION', 'DECAGON', 'DROWN', 'AARDVARK', 'PRICE', 'PRIDE', 'PICTURE', 'ANGEL', 'CAUTION', 'DOMINO', 'INHERIT', 'MATRIX', 'BROKEN', 'FINGER', 'HONEST', 'MONKEY', 'BECKON', 'FOSTER', 'LATEX', 'SOMETHING', 'PLASTIC', 'ASPEN', 'ABDOMEN', 'RINSE', 'BINGO', 'JIGSAW', 'HAIKU', 'ALIEN', 'FORECAST', 'SHORE', 'SLOPE', 'SHINE', 'ALTO', 'DREAR', 'KINDLY', 'PLUMB', 'COSTAR', 'CROSSBAR', 'INBOX', 'INFLUX', 'HEX', 'HOAX', 'QUOTA', 'STATIC', 'BOTHER', 'DIRECT', 'DRIFT', 'CAMPUS', 'AVIATOR', 'RIVIERA', 'UNWIND', 'VIRTUE', 'ANGER', 'CREDIT', 'TRAGIC', 'FLUX', 'HERTZ', 'VEXED', 'FAX', 'WASTE', 'WHILE', 'WHITE', 'SUPERNOVA', 'ADROIT', 'WICKED', 'FIERY', 'VOLCANIC', 'ASPECT', 'APRICOT', 'TEMPURA', 'WEIRD', 'UNDERCUT', 'UPPERCUT', 'OVERFLOW', 'HEADACHE', 'STARFISH', 'SEAHORSE', 'OREGANO', 'LIGHTNING', 'ENMITY', 'ENVOY', 'UMBRA', 'EBONY', 'ENJOY', 'CASHEW', 'UMBRELLA', 'ESTUARY', 'VISA', 'DROWSY', 'BELLOW', 'ZOMBIE', 'DONKEY', 'COMPLEX', 'VANILLA', 'ASKEW', 'CHUTNEY', 'BORAX', 'WISTERIA', 'COMEDY', 'CHEMISTRY', 'COMMUNITY', 'CHIMNEY', 'BRAY', 'ZODIAC', 'AFFIX', 'BRAVERY', 'BIRTHDAY', 'BALCONY', 'BOTANY', 'BATTERY', 'HEADLIGHT', 'STEAMBOAT', 'PENTHOUSE', 'ENTANGLE', 'STARLIGHT', 'MOONBEAM', 'TWILIGHT', 'PROFESSOR', 'APTLY', 'ANGRILY', 'ANOMALY', 'BLITZ', 'ALLEY', 'ANATOMY', 'APOLOGY', 'ASTRONOMY', 'DEVELOPED', 'ELABORATE', 'TRANSPORT', 'YESTERDAY', 'SOMETIMES', 'ANDROMEDA', 'EVAPORATE', 'ENCOURAGE', 'EERIE', 'CABANA', 'TATTOO', 'FRESHNESS', 'CRANBERRY', 'RASPBERRY', 'SOCIOLOGY', 'DETERGENT', 'SEESAW', 'TOFFEE', 'STACCATO', 'DOORBELL', 'ATHLETE', 'POPCORN', 'AFTERNOON', 'KETTLE', 'OPINION', 'PREPARE', 'PRESSURE', 'BLUEBERRY', 'ISLET', 'JUMBO', 'QUEASY', 'INSET', 'ABSTRACT', 'FIREFLY', 'EQUINOX', 'AVOCADO', 'UPHOLD', 'UPEND', 'UPTURN', 'VISTA', 'SHASTA', 'NAMIB', 'SPARTA', 'MEDUSA', 'BAYBERRY', 'ANNATTO', 'BARBERA', 'SASKATOON', 'ABANDON', 'OVERCOME', 'BECOMING', 'OVERDUE', 'SEAWATER', 'SEAFARER', 'WHENEVER', 'WHATEVER', 'VALENTINE', 'GARDENING', 'VEGETABLE', 'AEROSPACE', 'AUSTRALIA', 'ATTITUDE', 'AERIE', 'AUREOLE', 'AEROSOL', 'GUIDING', 'GLIDING', 'GROWING'].includes(dailyInfo.master), dailyInfo.master);
+  check('daily master is one of the four hundred and ninety-five', ['EMBER', 'FORGE', 'ANVIL', 'FLAME', 'STEEL', 'CROWN', 'SILVER', 'GOLD', 'PEARL', 'RUBY', 'COPPER', 'BRONZE', 'CRYSTAL', 'MARBLE', 'OPAL', 'JADE', 'IVORY', 'AMBER', 'CORAL', 'ONYX', 'TOPAZ', 'SAPPHIRE', 'EMERALD', 'QUARTZ', 'GARNET', 'PLATINUM', 'TITANIUM', 'ZIRCON', 'AMETHYST', 'OBSIDIAN', 'MOONSTONE', 'SUNSTONE', 'TURQUOISE', 'MALACHITE', 'LAPIS', 'DIAMOND', 'AGATE', 'JASPER', 'PERIDOT', 'BERYL', 'CITRINE', 'FLINT', 'SPINEL', 'HEMATITE', 'MAGNETITE', 'BISMUTH', 'COBALT', 'NICKEL', 'ZINC', 'SLATE', 'GRANITE', 'BASALT', 'PUMICE', 'SULFUR', 'PEBBLE', 'BOULDER', 'ALLOY', 'INGOT', 'HAMMER', 'SPARK', 'WELD', 'GRIND', 'MOLD', 'APPLE', 'BOOK', 'COOKIE', 'BLOOM', 'MOON', 'DEED', 'NOON', 'CAT', 'RAIN', 'TEAL', 'TIGER', 'NIGHT', 'WET', 'SAW', 'WAVE', 'WIND', 'JUMP', 'SAND', 'LIVE', 'RIVER', 'WATER', 'PAPER', 'BANANA', 'PALACE', 'LEVEL', 'MUSIC', 'TOMATO', 'VENUS', 'BEACH', 'QUEEN', 'CLOUD', 'HOUSE', 'BREAD', 'TOAST', 'OCEAN', 'AGREE', 'BREEZE', 'CHEESE', 'FLOOR', 'PROOF', 'SLEEP', 'SWEET', 'BALLOON', 'COFFEE', 'SUCCESS', 'COMMITTEE', 'FOOTBALL', 'OCCASION', 'ACCESS', 'RHYTHM', 'SYZYGY', 'GLYPH', 'NYMPH', 'CRYPT', 'MYTH', 'LYNX', 'SEQUOIA', 'FACETIOUS', 'EDUCATION', 'EUNOIA', 'EQUATION', 'DIALOGUE', 'AUDIOTAPE', 'STREET', 'SCHOOL', 'SPRING', 'THREE', 'BATTLE', 'BRIGHT', 'WATCH', 'QUEUE', 'BEAUTIFUL', 'CURIOUS', 'PRECIOUS', 'GORGEOUS', 'DELICIOUS', 'SERIOUS', 'CLASSIC', 'ELEVATE', 'SEAMLESS', 'REMEMBER', 'RUMOR', 'ALFALFA', 'DEIFIED', 'FULL', 'BELL', 'CLASS', 'FREE', 'JAZZ', 'GRASS', 'STRESS', 'MOM', 'DAD', 'POP', 'BABY', 'ALARM', 'CIVIC', 'RADAR', 'DEGREE', 'MISSPELL', 'DAMAGE', 'POTATO', 'FLEECE', 'QUASAR', 'SIMILAR', 'CABLE', 'CHARGE', 'FORWARD', 'GRACE', 'GRADE', 'PERSON', 'PLAYER', 'ARMOR', 'BORDER', 'CENTER', 'CHECK', 'CHICKEN', 'CLICK', 'COMFORT', 'MULTIPLE', 'PRECISE', 'RECORD', 'REFORM', 'RETURN', 'TANGERINE', 'MAHOGANY', 'BLADE', 'BLOCK', 'CHART', 'CHEST', 'CRAFT', 'DEPART', 'DRAFT', 'LARGE', 'PHASE', 'PHONE', 'RANGE', 'SCARE', 'SHAME', 'SHARK', 'BROTHER', 'CONDUCT', 'NOTHING', 'PERHAPS', 'REPLACE', 'RESOLVE', 'VENTURE', 'EPOCH', 'OTHER', 'OWNER', 'PROBLEM', 'WALNUT', 'ORBITAL', 'DIPLOMA', 'ADVICE', 'HUSBAND', 'IGNORE', 'INCOME', 'INTAKE', 'NUMBER', 'PENCIL', 'MASTER', 'WINTER', 'TURKEY', 'YOGURT', 'TEMPO', 'JUSTICE', 'GRACEFUL', 'FORMULA', 'DANGER', 'FACTOR', 'FAMILY', 'FATHER', 'GATHER', 'MARKET', 'SPIRAL', 'TRAVEL', 'CUSTOM', 'EMBARK', 'GOVERN', 'PROFILE', 'PROMISE', 'PUBLIC', 'STABLE', 'SUPERB', 'LEXIFORGE', 'MISTAKE', 'HAZELNUT', 'WONDERFUL', 'HARMONICA', 'VIBRATO', 'MELTING', 'SAPLING', 'CHARITY', 'COMPANY', 'CONSIDER', 'PROVIDE', 'DISCOVERY', 'BLUSTERY', 'BLANKET', 'CUSTOMER', 'FESTIVAL', 'THORN', 'LUMBER', 'FORMAL', 'FRUGAL', 'STREAM', 'TOUCAN', 'KINDLE', 'NUTMEG', 'ROSEMARY', 'ANGELFISH', 'GOLDEN', 'LOTUS', 'VIREO', 'SERVAL', 'MUSKRAT', 'MACHINE', 'UNIFORM', 'COMEBACK', 'MEGAPHONE', 'ALIBI', 'HICCUP', 'OUTLAW', 'PHOENIX', 'BRICK', 'THINK', 'PRICEY', 'BOOKMARK', 'NECKLACE', 'LOGIC', 'KNOB', 'DESIGN', 'RADISH', 'BENGAL', 'DANDELION', 'DECAGON', 'DROWN', 'AARDVARK', 'PRICE', 'PRIDE', 'PICTURE', 'ANGEL', 'CAUTION', 'DOMINO', 'INHERIT', 'MATRIX', 'BROKEN', 'FINGER', 'HONEST', 'MONKEY', 'BECKON', 'FOSTER', 'LATEX', 'SOMETHING', 'PLASTIC', 'ASPEN', 'ABDOMEN', 'RINSE', 'BINGO', 'JIGSAW', 'HAIKU', 'ALIEN', 'FORECAST', 'SHORE', 'SLOPE', 'SHINE', 'ALTO', 'DREAR', 'KINDLY', 'PLUMB', 'COSTAR', 'CROSSBAR', 'INBOX', 'INFLUX', 'HEX', 'HOAX', 'QUOTA', 'STATIC', 'BOTHER', 'DIRECT', 'DRIFT', 'CAMPUS', 'AVIATOR', 'RIVIERA', 'UNWIND', 'VIRTUE', 'ANGER', 'CREDIT', 'TRAGIC', 'FLUX', 'HERTZ', 'VEXED', 'FAX', 'WASTE', 'WHILE', 'WHITE', 'SUPERNOVA', 'ADROIT', 'WICKED', 'FIERY', 'VOLCANIC', 'ASPECT', 'APRICOT', 'TEMPURA', 'WEIRD', 'UNDERCUT', 'UPPERCUT', 'OVERFLOW', 'HEADACHE', 'STARFISH', 'SEAHORSE', 'OREGANO', 'LIGHTNING', 'ENMITY', 'ENVOY', 'UMBRA', 'EBONY', 'ENJOY', 'CASHEW', 'UMBRELLA', 'ESTUARY', 'VISA', 'DROWSY', 'BELLOW', 'ZOMBIE', 'DONKEY', 'COMPLEX', 'VANILLA', 'ASKEW', 'CHUTNEY', 'BORAX', 'WISTERIA', 'COMEDY', 'CHEMISTRY', 'COMMUNITY', 'CHIMNEY', 'BRAY', 'ZODIAC', 'AFFIX', 'BRAVERY', 'BIRTHDAY', 'BALCONY', 'BOTANY', 'BATTERY', 'HEADLIGHT', 'STEAMBOAT', 'PENTHOUSE', 'ENTANGLE', 'STARLIGHT', 'MOONBEAM', 'TWILIGHT', 'PROFESSOR', 'APTLY', 'ANGRILY', 'ANOMALY', 'BLITZ', 'ALLEY', 'ANATOMY', 'APOLOGY', 'ASTRONOMY', 'DEVELOPED', 'ELABORATE', 'TRANSPORT', 'YESTERDAY', 'SOMETIMES', 'ANDROMEDA', 'EVAPORATE', 'ENCOURAGE', 'EERIE', 'CABANA', 'TATTOO', 'FRESHNESS', 'CRANBERRY', 'RASPBERRY', 'SOCIOLOGY', 'DETERGENT', 'SEESAW', 'TOFFEE', 'STACCATO', 'DOORBELL', 'ATHLETE', 'POPCORN', 'AFTERNOON', 'KETTLE', 'OPINION', 'PREPARE', 'PRESSURE', 'BLUEBERRY', 'ISLET', 'JUMBO', 'QUEASY', 'INSET', 'ABSTRACT', 'FIREFLY', 'EQUINOX', 'AVOCADO', 'UPHOLD', 'UPEND', 'UPTURN', 'VISTA', 'SHASTA', 'NAMIB', 'SPARTA', 'MEDUSA', 'BAYBERRY', 'ANNATTO', 'BARBERA', 'SASKATOON', 'ABANDON', 'OVERCOME', 'BECOMING', 'OVERDUE', 'SEAWATER', 'SEAFARER', 'WHENEVER', 'WHATEVER', 'VALENTINE', 'GARDENING', 'VEGETABLE', 'AEROSPACE', 'AUSTRALIA', 'ATTITUDE', 'AERIE', 'AUREOLE', 'AEROSOL', 'GUIDING', 'GLIDING', 'GROWING', 'STUDIOUS', 'DEFENDER', 'DEFEND'].includes(dailyInfo.master), dailyInfo.master);
   check('daily goal is 8', dailyInfo.goal === 8, 'goal=' + dailyInfo.goal);
   check('daily date looks like a date', /^\d{4}-\d{2}-\d{2}$/.test(dailyInfo.dateStr), dailyInfo.dateStr);
 
