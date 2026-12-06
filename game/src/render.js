@@ -137,7 +137,7 @@ function drawTitle(ctx, engine) {
   text(ctx, 'Every word must carry the Anchor — and hands its last letter on to the next word.', W / 2, 248, 17, COLORS.dim, 'center');
 
   const items = [
-    { label: 'CAMPAIGN', sub: '299 themed levels — forge the goal before time runs out', action: 'menu-campaign' },
+    { label: 'CAMPAIGN', sub: '302 themed levels — forge the goal before time runs out', action: 'menu-campaign' },
     { label: 'BLITZ', sub: '90 seconds, endless rack — how much can you forge?', action: 'menu-blitz' },
     { label: 'ZEN', sub: 'No timer — forge 15 words at your own pace', action: 'menu-zen' },
     { label: 'DAILY FORGE', sub: "Today's puzzle — one master word, same for everyone", action: 'menu-daily' },
@@ -170,13 +170,10 @@ const POSNUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', '
 // diffs 13–24 (TWENTYFOUR joins).
 const POSA = [['SPAN', 'BADGE, BRIDGE, EPOCH'], ['LEAP', 'ACTIVE, PARENT, PLANET'], ['VAULT', 'BOXING, MASTER, WINTER'], ['STRIDE', 'FESTIVAL, THORN, LUMBER'], ['BOUND', 'NUTMEG, ROSEMARY, ANGELFISH'], ['REACH', 'MACHINE, STICK, STOCK'], ['STRETCH', 'BRICK, THINK, PRICEY'], ['DECADE', 'DESIGN, RADISH, BENGAL'], ['ELEVEN', 'PRICE, PRIDE, PICTURE'], ['DOZEN', 'BROKEN, FINGER, HONEST']];
 const POSB = [['BAKER', 'BINGO, JIGSAW, HAIKU', '; a baker’s dozen'], ['FORTNIGHT', 'FORECAST, SHORE, SLOPE', '; a fortnight is fourteen nights'], ['QUARTER', 'EXPORT, TABLE, TWICE', '; a quarter-hour is fifteen minutes'], ['SWEET', 'BOTHER, DIRECT, DRIFT', ''], ['SEVENTEEN', 'ANGER, CREDIT, TRAGIC', ''], ['EIGHTEEN', 'WASTE, WHILE, WHITE', ''], ['NINETEEN', 'ASPECT, APRICOT, TEMPURA', ''], ['TWENTY', 'ENJOY, CASHEW, ENMITY', ''], ['TWENTYONE', 'DONKEY, COMPLEX, VANILLA', ''], ['TWENTYTWO', 'COMEDY, CHEMISTRY, COMMUNITY', ''], ['TWENTYTHREE', 'BIRTHDAY, BALCONY, BOTANY', ''], ['TWENTYFOUR', 'ALLEY, ALREADY, ANGRY', '']];
-// Mechanic bullets as two pipe strings, not hand-written lines: each row is
-// name|description|examples|tail? and the generator reproduces the literal
-// line verbatim (verified deep-compare identical, same order, so the how-to
-// line indices — and the DAILY baseline — do not move). (Dossier lever.)
-// v59: the 17 restatement-only tails are dropped — they only restated the
-// mechanic name; the rule-carrying tails stay. How-to JPEG lever: ~9 KB
-// of ink saved, offsetting the new TWENTYTHREE line.
+// Mechanic bullets as pipe rows (name|description|examples|tail?); the
+// generator reproduces each line verbatim, same order — the how-to line
+// indices and the DAILY baseline do not move. (Dossier lever v75: the
+// v59 history above is trimmed; the rule is unchanged.)
 const MECHA = `MIRROR|that reads the same forwards and backwards|LEVEL, NOON, MADAM
 ECHO|that is the reverse of a word you already forged this round|LIVE, then EVIL
 ANAGRAM|that rearranges a word you already forged this round|LISTEN, then SILENT
@@ -199,7 +196,7 @@ CHOIR|with three or more vowels in a row|BEAUTIFUL, PRECIOUS, QUEUE
 BOOKEND|that starts and ends with the same letter|TENANT, CLASSIC, SUCCESS|; a LOOP is always a BOOKEND too.
 AURORA|that starts and ends with a vowel|ABLE, ABOVE, AURORA
 ARIA|with more vowels than consonants|AERIE, AUREOLE, AEROSOL
-ING|that ends in -ING|GUIDING, GLIDING, GROWING
+ING / ER|that ends in -ING or -ER|GUIDING, GLIDING, GROWING / REDIVIDER, REVIVER, REPAPER
 TAIL|that ends in a doubled letter|FULL, BELL, CLASS, FREE, JAZZ
 SANDWICH|with a letter wrapped around another|MOM, BABY, ALARM
 EDGE|whose first and last letters sit next to each other in the alphabet|CAB, BANANA, CLOUD
@@ -226,13 +223,10 @@ export const posLines = () => [
   ...POSB.map(([n, ex, t], i) => `• ${n} — first and last letters exactly ${POSNUM[i + 13]} steps apart (${ex}) pays ×1.5${t}.`),
 ];
 
-// Scoring lines as one short summary line (v64: the three name-listing lines
-// ran off the right edge at 12px — the names are already listed in the
-// bullets above. The summary keeps every rule and drops the line count by
-// one. v66: the two summary lines merge into one, which pays for the new
-// DALE bullet, so the count stays 73. v68: the count grows 73→74 for the
-// ZIGZAG bullet, paid by the layout lever — step 8.35→8.2px, big font
-// 13→12.5px — not another merge.)
+// Scoring lines as one short summary line (v64: the three name-listing
+// lines ran off the right edge at 12px — the names are already listed in
+// the bullets above; the summary keeps every rule and drops the line
+// count by one). (Dossier lever v75: the v66/v68 merge history is trimmed.)
 const scoreLines = () => [
   'a LOOP pays ×2; a DOUBLE pays +25%; every other mechanic above pays ×1.5; Master Word +500, ends the level.',
 ];
@@ -296,7 +290,7 @@ function drawLevels(ctx, engine) {
   text(ctx, 'Forge the goal words before time runs out — or forge the Master Word to finish at once.', W / 2, 88, 17, COLORS.dim, 'center');
   const cols = 10;
   const cw = 118;
-  const ch = 21; // 30 rows for 299 levels: last row 9 cards (291-299), bottoms 724, BACK at 750 (top edge 749, 25px clear, pixel-measured); ch 21 (v69: 23→22; v71: 22 holds for 290; v72: 22→21 — the 30th row needs 21px. The 5th text line already overflows the card by 3px at ch 22; 21px costs 1px more of the same dense rendering.)
+  const ch = 20; // 31 rows for 302 levels: last row 2 cards (301-302), bottoms 714, BACK at 750 (top edge 749, 35px clear, pixel-measured); ch 20 (v69: 23→22; v71: 22 holds for 290; v72: 22→21 — the 30th row needs 21px; v75: 21→20 — the 31st row needs 20px. The 5th text line already overflows the card by 4px at ch 21; 20px costs 1px more of the same dense rendering.)
   const gapX = 6;
   const gapY = 0;
   const x0 = (W - (cols * cw + (cols - 1) * gapX)) / 2;
@@ -657,9 +651,9 @@ function drawStats(ctx, engine, title, lines, buttons) {
 // so the two can never drift apart. (Dossier lever: the lines were copied,
 // then table-driven — every label's key is its lowercase, except Theme.)
 const STATGROUPS = [
-  'Theme Links Loops Doubles Mirrors Unisons Twins Quintets Clusters Choirs Crests Ravines Ranges Misses Ladders Dozens Fuses Leaps Vaults Nests Twentyfours Triples Drys Three-Pairs Dales Knolls', // line A — v67: Drys moves here from C (line C was tightest at 32px); v69: Three-Pairs moves here from C to make room for Slaloms; v73: Dales moves here from C to make room for Ings; v74: Knolls moves here from C to make room for Ascents
+  'Theme Links Loops Doubles Mirrors Unisons Twins Quintets Clusters Choirs Crests Ravines Ranges Misses Ladders Dozens Fuses Leaps Vaults Nests Twentyfours Triples Drys Three-Pairs Dales Knolls Ings', // line A — v67: Drys moves here from C (line C was tightest at 32px); v69: Three-Pairs moves here from C to make room for Slaloms; v73: Dales moves here from C to make room for Ings; v74: Knolls moves here from C to make room for Ascents; v75: Ings moves here from C to make room for Ers
   'Fortnights Quarters Sweets Seventeens Eighteens Nineteens Bakers Bookends Tails Sandwiches Edges Gaps Bridges Trios Stumbles Dips Quads Pentas Gap6s Gap7s Spans Troughs', // line B — v67: Troughs moves here from C
-  'Stairs Slides Peaks Valleys Waves Weaves Duets Echoes Anagrams Strides Bounds Reaches Stretches Decades Elevens Twenties Twentyones Twentytwos Two-Pairs Zigzags Slaloms Switchbacks Auroras Arias Ings Ascents', // line C — v68: Zigzags joins after Knolls (TAGFNS order); the line is centred, so the extra label costs ~35px a side (56px margins → ~21px, pixel-measured); v69: Slaloms joins after Zigzags, paid by moving Three-Pairs to line A (margins back to ~40px, pixel-measured); v70: Switchbacks joins after Slaloms, paid by the 9px stat-line lever (see drawStats); v71: Auroras joins after Switchbacks (TAGFNS order), no re-balance — margins were 65px; v72: Arias joins after Auroras (TAGFNS order), no re-balance — margins were 42px; v73: Ings joins after Arias (TAGFNS order), paid by moving Dales to line A (margins were 24px); v74: Ascents joins after Ings (TAGFNS order), paid by moving Knolls to line A (margins were 27px)
+  'Stairs Slides Peaks Valleys Waves Weaves Duets Echoes Anagrams Strides Bounds Reaches Stretches Decades Elevens Twenties Twentyones Twentytwos Two-Pairs Zigzags Slaloms Switchbacks Auroras Arias Ascents Ers', // line C — v68: Zigzags joins after Knolls (TAGFNS order); the line is centred, so the extra label costs ~35px a side (56px margins → ~21px, pixel-measured); v69: Slaloms joins after Zigzags, paid by moving Three-Pairs to line A (margins back to ~40px, pixel-measured); v70: Switchbacks joins after Slaloms, paid by the 9px stat-line lever (see drawStats); v71: Auroras joins after Switchbacks (TAGFNS order), no re-balance — margins were 65px; v72: Arias joins after Auroras (TAGFNS order), no re-balance — margins were 42px; v73: Ings joins after Arias (TAGFNS order), paid by moving Dales to line A (margins were 24px); v74: Ascents joins after Ings (TAGFNS order), paid by moving Knolls to line A (margins were 27px); v75: Ers joins after Ascents (TAGFNS order), paid by moving Ings to line A (margins were 23px)
 ];
 function statLines(s) {
   return STATGROUPS.map((g) => g.split(' ').map((l) => `${l} ${s[l === 'Theme' ? 'themeWords' : l.toLowerCase()]}`).join(' · '));
