@@ -1,4 +1,4 @@
-# v74 shot measurements (run after shots.cjs regenerates the JPEGs):
+# v75 shot measurements (run after shots.cjs regenerates the JPEGs):
 # - end-screen stat-line margins (baselines y=256/284/312, 9px, centered)
 # - how-to DAILY clearance (DAILY baseline 730.4, BACK top edge 745)
 # - level-select grid: card rows, last-row bottom, BACK top, clearance
@@ -62,13 +62,13 @@ w, h = ls.size
 print(f'level-select.jpg {w}x{h}')
 g = ls.convert('L')
 px = g.load()
-# Card geometry from render.js: cols 10, cw 118, ch 21, gapX 6, gapY 0,
+# Card geometry from render.js: cols 10, cw 118, ch 20, gapX 6, gapY 0,
 # x0 = (1280 - (10*118 + 9*6)) / 2 = 23, y0 = 94. Card fill is dark
 # (#1d1815 locked / #241d18 unlocked, ~25-30 luminance) on a lighter bg.
-x0, y0, cw, ch, gapX = 23, 94, 118, 21, 6
+x0, y0, cw, ch, gapX = 23, 94, 118, 20, 6
 cards = 0
 rows_seen = set()
-for i in range(299):
+for i in range(302):
     col, row = i % 10, i // 10
     x = x0 + col * (cw + gapX)
     y = y0 + row * ch
@@ -80,8 +80,8 @@ for i in range(299):
     if bright >= 100:
         cards += 1
         rows_seen.add(row)
-print(f'level-select cards verified: {cards}/299 in {len(rows_seen)} rows (rows {min(rows_seen)}-{max(rows_seen)})')
-last_row_y = y0 + 29 * ch
+print(f'level-select cards verified: {cards}/302 in {len(rows_seen)} rows (rows {min(rows_seen)}-{max(rows_seen)})')
+last_row_y = y0 + 30 * ch
 bottom = None
 for y in range(last_row_y + ch - 1, last_row_y - 1, -1):
     dark = sum(1 for x in range(x0, x0 + 10 * cw + 9 * gapX) if px[x, y] < 60)
