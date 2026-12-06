@@ -373,9 +373,21 @@ export function isAuroraWord(word) {
   return /^[AEIOU]/.test(word) && /[AEIOU]$/.test(word);
 }
 
+// ARIA — more vowels than consonants (AERIE, AUREOLE, AEROSOL). The vowel-
+// BALANCE mechanic: AURORA is about vowel position, ARIA about vowel share.
+// It meets 56 of the 63 other mechanics and never meets TWIN, DRY, TWENTY,
+// TWENTYTWO, TWENTYTHREE, TWENTYFOUR or SLALOM (engine-counted on the v72
+// dict; the v72 probe and census). ARIA itself is a vowel-heavy word
+// (3 vowels, 1 consonant).
+export function isAriaWord(word) {
+  let v = 0;
+  for (const ch of word) if ('AEIOU'.includes(ch)) v++;
+  return v * 2 > word.length;
+}
+
 // The intrinsic (no-earlier-word) mechanic tags, in display order, shared by
 // the preview line and the chain panel so the two can never drift apart.
-export const TAGFNS = [[isDoubleWord, 'DOUBLE'], [isMirrorWord, 'MIRROR'], [isStairWord, 'STAIR'], [isSlideWord, 'SLIDE'], [isPeakWord, 'PEAK'], [isValleyWord, 'VALLEY'], [isWaveWord, 'WAVE'], [isWeaveWord, 'WEAVE'], [isDuetWord, 'DUET'], [isUnisonWord, 'UNISON'], [isTwinWord, 'TWIN'], [isDryWord, 'DRY'], [isQuintetWord, 'QUINTET'], [isClusterWord, 'CLUSTER'], [isChoirWord, 'CHOIR'], [isBookendWord, 'BOOKEND'], [isTailWord, 'TAIL'], [isSandwichWord, 'SANDWICH'], [isEdgeWord, 'EDGE'], [isGapWord, 'GAP'], [isBridgeWord, 'BRIDGE'], [isTrioWord, 'TRIO'], [isStumbleWord, 'STUMBLE'], [isDipWord, 'DIP'], [isQuadWord, 'QUAD'], [isPentaWord, 'PENTA'], [isGapSixWord, 'GAP6'], [isGapSevenWord, 'GAP7'], [isSpanWord, 'SPAN'], [isLeapWord, 'LEAP'], [isVaultWord, 'VAULT'], [isTroughWord, 'TROUGH'], [isCrestWord, 'CREST'], [isRavineWord, 'RAVINE'], [isRangeWord, 'RANGE'], [isStrideWord, 'STRIDE'], [isBoundWord, 'BOUND'], [isReachWord, 'REACH'], [isStretchWord, 'STRETCH'], [isDecadeWord, 'DECADE'], [isElevenWord, 'ELEVEN'], [isDozenWord, 'DOZEN'], [isBakerWord, 'BAKER'], [isFortnightWord, 'FORTNIGHT'], [isQuarterWord, 'QUARTER'], [isSweetWord, 'SWEET'], [isSeventeenWord, 'SEVENTEEN'], [isEighteenWord, 'EIGHTEEN'], [isNineteenWord, 'NINETEEN'], [isTwentyWord, 'TWENTY'], [isTwentyoneWord, 'TWENTYONE'], [isTwentytwoWord, 'TWENTYTWO'], [isTwentythreeWord, 'TWENTYTHREE'], [isTwentyfourWord, 'TWENTYFOUR'], [isTripleWord, 'TRIPLE'], [isTwoPairWord, 'TWO-PAIR'], [isThreePairWord, 'THREE-PAIR'], [isDaleWord, 'DALE'], [isKnollWord, 'KNOLL'], [isZigzagWord, 'ZIGZAG'], [isSlalomWord, 'SLALOM'], [isSwitchbackWord, 'SWITCHBACK'], [isAuroraWord, 'AURORA']];
+export const TAGFNS = [[isDoubleWord, 'DOUBLE'], [isMirrorWord, 'MIRROR'], [isStairWord, 'STAIR'], [isSlideWord, 'SLIDE'], [isPeakWord, 'PEAK'], [isValleyWord, 'VALLEY'], [isWaveWord, 'WAVE'], [isWeaveWord, 'WEAVE'], [isDuetWord, 'DUET'], [isUnisonWord, 'UNISON'], [isTwinWord, 'TWIN'], [isDryWord, 'DRY'], [isQuintetWord, 'QUINTET'], [isClusterWord, 'CLUSTER'], [isChoirWord, 'CHOIR'], [isBookendWord, 'BOOKEND'], [isTailWord, 'TAIL'], [isSandwichWord, 'SANDWICH'], [isEdgeWord, 'EDGE'], [isGapWord, 'GAP'], [isBridgeWord, 'BRIDGE'], [isTrioWord, 'TRIO'], [isStumbleWord, 'STUMBLE'], [isDipWord, 'DIP'], [isQuadWord, 'QUAD'], [isPentaWord, 'PENTA'], [isGapSixWord, 'GAP6'], [isGapSevenWord, 'GAP7'], [isSpanWord, 'SPAN'], [isLeapWord, 'LEAP'], [isVaultWord, 'VAULT'], [isTroughWord, 'TROUGH'], [isCrestWord, 'CREST'], [isRavineWord, 'RAVINE'], [isRangeWord, 'RANGE'], [isStrideWord, 'STRIDE'], [isBoundWord, 'BOUND'], [isReachWord, 'REACH'], [isStretchWord, 'STRETCH'], [isDecadeWord, 'DECADE'], [isElevenWord, 'ELEVEN'], [isDozenWord, 'DOZEN'], [isBakerWord, 'BAKER'], [isFortnightWord, 'FORTNIGHT'], [isQuarterWord, 'QUARTER'], [isSweetWord, 'SWEET'], [isSeventeenWord, 'SEVENTEEN'], [isEighteenWord, 'EIGHTEEN'], [isNineteenWord, 'NINETEEN'], [isTwentyWord, 'TWENTY'], [isTwentyoneWord, 'TWENTYONE'], [isTwentytwoWord, 'TWENTYTWO'], [isTwentythreeWord, 'TWENTYTHREE'], [isTwentyfourWord, 'TWENTYFOUR'], [isTripleWord, 'TRIPLE'], [isTwoPairWord, 'TWO-PAIR'], [isThreePairWord, 'THREE-PAIR'], [isDaleWord, 'DALE'], [isKnollWord, 'KNOLL'], [isZigzagWord, 'ZIGZAG'], [isSlalomWord, 'SLALOM'], [isSwitchbackWord, 'SWITCHBACK'], [isAuroraWord, 'AURORA'], [isAriaWord, 'ARIA']];
 export function intrinsicTags(word) {
   const tags = [];
   for (const [fn, name] of TAGFNS) if (fn(word)) tags.push(name);

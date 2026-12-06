@@ -22,26 +22,28 @@ export function stageShot(name, engine) {
     return { screen: SCREEN_HOWTO };
   }
   if (name === 'end') {
-    startRound(engine, 'campaign', 289);  // Grand Forge, level 290
+    startRound(engine, 'campaign', 292);  // Grand Forge, level 293
     const round = engine.round;
     round.chain = ['CAT', 'TIGER', 'RAIN', 'NIGHT', 'LETTER', 'REED', 'DOOR', 'ROOD', 'DREAM', 'MADAM', 'MEAD', 'DAME', 'EAT', 'EDUCATION', 'QUAINT', 'TRYST', 'COMMITTEE', 'TEN', 'ANT', 'TENANT', 'WORDSMITH'];
     round.timeLeft = 41;
     round.over = true;
     round.won = true;
-    engine.score = 1673; // v70: EDUCATION and WORDSMITH are SWITCHBACKs now
-    // (+38 each: 77 -> 115), so the staged total moves 1597 -> 1673; v69:
-    // unchanged at 1597 — no staged-chain word was a SLALOM (engine-audited),
-    // so the sum of the 21 chain words' neutral singles, engine-computed,
-    // per-word rounded (LETTER 37, MADAM 333, COMMITTEE 406,
-    // TENANT 66 — the four TWO-PAIR words; COMMITTEE is the one THREE-PAIR
-    // word and its neutral single rises 271 -> 406, the v64 LINK value).
+    engine.score = 1739; // v72: EAT (15 -> 23) and EDUCATION (115 -> 173) are ARIA words
+    // now (each x1.5), so the staged total moves 1673 -> 1739 (+66); v70:
+    // EDUCATION and WORDSMITH are SWITCHBACKs now (+38 each: 77 -> 115),
+    // so the staged total moves 1597 -> 1673; v69: unchanged at 1597 — no
+    // staged-chain word was a SLALOM (engine-audited), so the sum of the 21
+    // chain words' neutral singles, engine-computed, per-word rounded
+    // (LETTER 37, MADAM 333, COMMITTEE 406, TENANT 66 — the four TWO-PAIR
+    // words; COMMITTEE is the one THREE-PAIR word and its neutral single
+    // rises 271 -> 406, the v64 LINK value).
     // The v65 literal 1530 no longer reproduces: DREAM (23 -> 35) and
     // QUAINT (110 -> 165) each gained DALE in v66 (+12 +55 = +67).
     // The neutral replay runs in School (level 7) — forging the chain in
-    // the Grand Forge level gives LETTER a THEME x1.5 (THEMES_ARR[286]
+    // the Grand Forge level gives LETTER a THEME x1.5 (THEMES_ARR[292]
     // is the shared 'mixed' list and contains LETTER) and WORDSMITH its
-    // +500 master bonus, totalling 2191; the School replay is the
-    // reproducible method and gives 1673 exactly (neutral anchor = w[1]
+    // +500 master bonus, totalling 2257; the School replay is the
+    // reproducible method and gives 1739 exactly (neutral anchor = w[1]
     // for each word).
     // One literal, not one assignment per stat (dossier lever: the 47
     // assignments cost ~1.4 KB of dossier text; the values are identical).
@@ -86,6 +88,7 @@ export function stageShot(name, engine) {
       slaloms: 0, // the staged chain holds no SLALOM word (engine-audited; SEAWATER, SEAFARER, WHENEVER, WHATEVER are the new level masters, none is in the staged chain)
       switchbacks: 2, // EDUCATION and WORDSMITH are SWITCHBACK words (engine-audited; VALENTINE, GARDENING, VEGETABLE are the new level masters, none is in the staged chain)
       auroras: 0, // the staged chain holds no AURORA word (engine-audited; AEROSPACE, AUSTRALIA, ATTITUDE are the new level masters, none is in the staged chain)
+      arias: 2, // EAT and EDUCATION are ARIA words (engine-audited)
       pentas: 0, // the staged chain holds no PENTA word (engine-audited)
       maxChainCombo: 8, bestWord: 'WORDSMITH', bestWordScore: 673, // v70: WORDSMITH's Grand Forge master rises 615 -> 673 (SWITCHBACK x1.5 on the 115 neutral single + 500; anchor W = master[0], LINK applies)
       themeWords: 1, misses: 1,
@@ -108,7 +111,8 @@ export function stageShot(name, engine) {
       forged: 14, links: 11, loops: 0, doubles: 2, mirrors: 0, echoes: 1,
       anagrams: 1, ladders: 1, stairs: 1, slides: 3, peaks: 0, valleys: 9,
       waves: 5, weaves: 6, duets: 4, unisons: 1, clusters: 1, choirs: 0,
-      bookends: 0, maxChainCombo: 6, themeWords: 0,
+      bookends: 0, arias: 1, // EAT is an ARIA word (engine-audited)
+      maxChainCombo: 6, themeWords: 0,
     });
     setRack(round, 'ALMOSTXQZ');
     buildWord(round, 'ALMOST');
@@ -130,6 +134,7 @@ export function stageShot(name, engine) {
     anagrams: 0, ladders: 1, nests: 1, fuses: 0, stairs: 1, slides: 2,
     peaks: 0, valleys: 6, waves: 5, weaves: 5, duets: 3, unisons: 1,
     drys: 1, quintets: 1, clusters: 2, choirs: 0, bookends: 1,
+    arias: 2, // EAT and EDUCATION are ARIA words (engine-audited)
     maxChainCombo: 9, themeWords: 0,
   });
   setRack(round, 'TENANTXQZ');
