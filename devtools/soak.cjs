@@ -35,7 +35,7 @@ function findWord(rack, anchor, chain) {
 }
 
 (async () => {
-  const { WORDS } = await import('/home/hatch/workspace/more-bounties/word-game-20261204-v71/game/src/words.js');
+  const { WORDS } = await import('/home/hatch/workspace/more-bounties/word-game-20261204-v72/game/src/words.js');
   WORD_LIST = WORDS.map((w) => w.toUpperCase()).filter((w) => w.length >= 3 && w.length <= 9);
   const browser = await chromium.launch({
     executablePath: '/home/hatch/.cache/ms-playwright/chromium-1148/chrome-linux/chrome',
